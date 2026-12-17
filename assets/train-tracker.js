@@ -59,9 +59,13 @@ function parseDate(value){
   if(date.getTime()<Date.now()-12*60*60*1000)date.setDate(date.getDate()+1);
   return date.getTime();
 }
-function callTime(call){
-  const expected=valueOf(call?.ExpectedDepartureTime)||valueOf(call?.ExpectedArrivalTime);
-  const aimed=valueOf(call?.AimedDepartureTime)||valueOf(call?.AimedArrivalTime);
+function callTime(call,arriving=false){
+  const expected=arriving
+    ?valueOf(call?.ExpectedArrivalTime)||valueOf(call?.ExpectedDepartureTime)
+    :valueOf(call?.ExpectedDepartureTime)||valueOf(call?.ExpectedArrivalTime);
+  const aimed=arriving
+    ?valueOf(call?.AimedArrivalTime)||valueOf(call?.AimedDepartureTime)
+    :valueOf(call?.AimedDepartureTime)||valueOf(call?.AimedArrivalTime);
   const raw=expected||aimed;
   return {time:parseDate(raw),estimated:!!expected};
 }
@@ -170,7 +174,7 @@ function createModelLayer(L,map){
       this._map=currentMap;
       this._canvas=L.DomUtil.create('canvas','leaflet-train-models');
       this._canvas.style.pointerEvents='none';
-      currentMap.getPanes().overlayPane.appendChild(this._canvas);
+      currentMap.getPane('train-models').appendChild(this._canvas);
       currentMap.on('moveend zoomend resize viewreset',this._reset,this);
       this._reset();
     },
@@ -205,6 +209,7 @@ function createModelLayer(L,map){
       this._markers=markers;
     }
   });
+  if(!map.getPane('train-models')){map.createPane('train-models');map.getPane('train-models').style.zIndex=625;map.getPane('train-models').style.pointerEvents='none'}
   const layer=new TrainLayer();layer.addTo(map);
   return {
     setTrains(trains){layer.setTrains(trains)},
@@ -237,6 +242,13 @@ function drawTrain(ctx,x,y,angle,train){
   polygon(ctx,[[long/2-6,-wide/2+1],[long/2,0],[long/2-5,wide/2-1],[long/2-8,0]],'#163655');
   polygon(ctx,[[long/2-6,-wide/2+2],[long/2-2,0],[long/2-6,0]],'rgba(177,223,246,.9)');
   ctx.beginPath();ctx.arc(long/2-2,0,1.3,0,Math.PI*2);ctx.fillStyle='#ffe29a';ctx.fill();
+  ctx.rotate(-angle);
+  const label=train.line.replace(/^(METRO|TRAM|RER|TRAIN)\s*/i,'');
+  const labelWidth=Math.max(14,label.length*5.2+7);
+  ctx.shadowColor='rgba(15,35,58,.2)';ctx.shadowBlur=4;ctx.shadowOffsetY=1;
+  ctx.beginPath();ctx.roundRect(-labelWidth/2,-15,labelWidth,10,5);ctx.fillStyle='#fff';ctx.fill();
+  ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.fillStyle=train.color;ctx.font='800 7px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,0,-10);
   ctx.restore();
 }
 
@@ -273,8 +285,10 @@ function collectTrips(payload,lineName,lineMeta,DATA){
     let active=null;
     for(let i=1;i<calls.length;i++){
       const a=calls[i-1],b=calls[i];
-      if(!a.station||!b.station||b.time<=a.time||b.time-a.time>45*60*1000)continue;
-      if(a.time<=now&&now<=b.time){active={a,b};break}
+      if(!a.station||!b.station)continue;
+      const startTiming=callTime(a.call,false),endTiming=callTime(b.call,true);
+      if(!Number.isFinite(startTiming.time)||!Number.isFinite(endTiming.time)||endTiming.time<=startTiming.time||endTiming.time-startTiming.time>45*60*1000)continue;
+      if(startTiming.time<=now&&now<=endTiming.time){active={a:{...a,time:startTiming.time,estimated:startTiming.estimated},b:{...b,time:endTiming.time,estimated:endTiming.estimated}};break}
     }
     if(!active)continue;
     const startCoord=active.a.station.coord,endCoord=active.b.station.coord;
@@ -318,6 +332,18 @@ export function mountTrainTracker({L,map,DATA,lineMeta}){
   if(eligible.includes('RER A'))lineSelect.value='RER A';
   const layer=createModelLayer(L,map);
   let active=false,refreshTimer=0,motionTimer=0,controller=null,disposed=false;
+  function showTrainPopup(event){
+    if(!active)return;
+    const marker=layer.hit(event.containerPoint);if(!marker)return;
+    const train=marker.train,progress=Math.max(0,Math.min(1,(Date.now()-train.start)/(train.end-train.start)));
+    const remaining=Math.max(0,Math.round((train.end-Date.now())/60000));
+    const title=escapeHtml(train.line),mission=train.code?'<br><small>Mission '+escapeHtml(train.code)+'</small>':'';
+    const destination=train.destination?'<br>Direction : '+escapeHtml(train.destination):'';
+    const content='<strong>'+title+'</strong>'+mission+'<br>'+escapeHtml(train.from)+' → '+escapeHtml(train.to)+destination+
+      '<br><small>'+escapeHtml(train.source)+' · environ '+remaining+' min avant le prochain arrêt · estimation '+Math.round(progress*100)+' %</small>';
+    L.popup({offset:[0,-7],maxWidth:250}).setLatLng(marker.latlng).setContent(content).openOn(map);
+  }
+  map.on('click',showTrainPopup);
   function storedKey(){try{return localStorage.getItem(KEY_STORAGE)||''}catch{return ''}}
   function setStatus(message,type){status.textContent=message;status.classList.toggle('is-error',type==='error');status.classList.toggle('is-good',type==='good')}
   function stop(){
@@ -343,7 +369,7 @@ export function mountTrainTracker({L,map,DATA,lineMeta}){
       const payload=await response.json(),trains=collectTrips(payload,line,lineMeta,DATA);
       layer.setTrains(trains);
       const time=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit'}).format(new Date());
-      setStatus(trains.length?trains.length+' rame(s) estimée(s) · mise à jour '+time:'Aucune rame exploitable pour le moment sur '+line+'. Couverture ou horaires disponibles variables.','good');
+      setStatus(trains.length?trains.length+' rame(s) estimée(s) · mise à jour '+time:'Aucune rame exploitable pour le moment sur '+line+'. Couverture ou horaires disponibles variables.',trains.length?'good':'');
     }catch(error){
       if(error?.name==='AbortError')return;
       layer.setTrains([]);
@@ -375,5 +401,5 @@ export function mountTrainTracker({L,map,DATA,lineMeta}){
     if(document.hidden){clearTimeout(refreshTimer);controller?.abort();layer.redraw()}
     else refresh();
   });
-  return {toggle(){button.click()},stop(){stop();disposed=true;panel.remove();layer.remove()}};
+  return {toggle(){button.click()},stop(){stop();disposed=true;map.off('click',showTrainPopup);panel.remove();layer.remove()}};
 }
