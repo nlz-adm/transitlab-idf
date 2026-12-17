@@ -15,7 +15,7 @@ async function loadVectorMap(){
 }
 const start=async()=>{
   try{await loadVectorMap()}catch(error){console.warn('TransitLab: fond vectoriel indisponible, utilisation du fond de secours.',error)}
-  import('./map-app.js?v=idf-network-focus-20261217-v3').catch((error)=>{
+  import('./map-app.js?v=idf-network-focus-20261217-v4').catch((error)=>{
     const map=document.getElementById('map');
     if(!map)return;
     map.textContent='Impossible de charger le moteur de la carte. '+(error?.message||'');
