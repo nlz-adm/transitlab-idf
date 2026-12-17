@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transitlab-idf-network-focus-20261217-v7';
+const CACHE_NAME = 'transitlab-idf-train-tracking-20261217-v8';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const STATIC_ASSETS = [
   './assets/leaflet.css',
   './assets/map-boot.js',
   './assets/map-app.js',
+  './assets/train-tracker.js',
   './assets/line-index-worker.js',
   './assets/data-catalog.json',
   './assets/transitlab-favicon-32.png',
