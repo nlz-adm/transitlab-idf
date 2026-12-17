@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transitlab-idf-custom-transport-20261026-trace-20261029-b11';
+const CACHE_NAME = 'transitlab-idf-modern-map-20261217-v1';
 const STATIC_ASSETS = [
   './',
   './index.html',
