@@ -63,24 +63,33 @@ function callTime(call,arriving=false){
   const expected=arriving
     ?valueOf(call?.ExpectedArrivalTime)||valueOf(call?.ExpectedDepartureTime)
     :valueOf(call?.ExpectedDepartureTime)||valueOf(call?.ExpectedArrivalTime);
+  const actual=arriving
+    ?valueOf(call?.ActualArrivalTime)||valueOf(call?.ActualDepartureTime)
+    :valueOf(call?.ActualDepartureTime)||valueOf(call?.ActualArrivalTime);
   const aimed=arriving
     ?valueOf(call?.AimedArrivalTime)||valueOf(call?.AimedDepartureTime)
     :valueOf(call?.AimedDepartureTime)||valueOf(call?.AimedArrivalTime);
-  const raw=expected||aimed;
-  return {time:parseDate(raw),estimated:!!expected};
+  const raw=expected||actual||aimed;
+  return {time:parseDate(raw),estimated:!!expected,observed:!!actual};
 }
 function callsOf(journey){
-  const wrapper=journey?.EstimatedCalls;
-  if(!wrapper)return [];
-  const calls=wrapper.EstimatedCall??wrapper;
-  return asArray(calls).filter(call=>call&&typeof call==='object');
+  const collect=(wrapper,key)=>{
+    if(!wrapper)return [];
+    return asArray(wrapper[key]??wrapper).filter(call=>call&&typeof call==='object');
+  };
+  const all=[...collect(journey?.RecordedCalls,'RecordedCall'),...collect(journey?.EstimatedCalls,'EstimatedCall')],seen=new Set();
+  return all.filter(call=>{
+    const identity=valueOf(call.StopPointRef)+'|'+(callTime(call,false).time||callTime(call,true).time||'');
+    if(seen.has(identity))return false;
+    seen.add(identity);return true;
+  });
 }
 function journeysOf(payload){
   const found=[],seenObjects=new Set();
   function visit(node,depth){
     if(!node||typeof node!=='object'||depth>18||seenObjects.has(node))return;
     seenObjects.add(node);
-    if(!Array.isArray(node)&&node.EstimatedCalls&&callsOf(node).length)found.push(node);
+    if(!Array.isArray(node)&&(node.EstimatedCalls||node.RecordedCalls)&&callsOf(node).length)found.push(node);
     if(Array.isArray(node)){for(const child of node)visit(child,depth+1);return}
     for(const key of Object.keys(node))visit(node[key],depth+1);
   }
@@ -246,12 +255,18 @@ function drawTrain(ctx,x,y,angle,train){
   const label=train.line.replace(/^(METRO|TRAM|RER|TRAIN)\s*/i,'');
   const labelWidth=Math.max(14,label.length*5.2+7);
   ctx.shadowColor='rgba(15,35,58,.2)';ctx.shadowBlur=4;ctx.shadowOffsetY=1;
-  ctx.beginPath();ctx.roundRect(-labelWidth/2,-15,labelWidth,10,5);ctx.fillStyle='#fff';ctx.fill();
+  ctx.beginPath();ctx.rect(-labelWidth/2,-15,labelWidth,10);ctx.fillStyle='#fff';ctx.fill();
   ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
   ctx.fillStyle=train.color;ctx.font='800 7px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,0,-10);
   ctx.restore();
 }
 
+function installStyles(){
+  if(document.getElementById('trainTrackerStyles'))return;
+  const style=document.createElement('style');style.id='trainTrackerStyles';
+  style.textContent='.leaflet-train-models{position:absolute;left:0;top:0;pointer-events:none}.train-tracker-panel{position:absolute;z-index:710;right:14px;bottom:146px;width:min(340px,calc(100vw - 28px));max-height:calc(100% - 170px);overflow:auto;padding:14px;border:1px solid #ffffffd9;border-radius:18px;background:#ffffffed;color:#26384d;font:12px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;box-shadow:0 18px 48px #132a4540;backdrop-filter:blur(18px)}.train-tracker-panel[hidden]{display:none}.train-tracker-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.train-tracker-header>div{display:grid;gap:2px}.train-tracker-header span{color:#64809e;font-size:8px;font-weight:850;letter-spacing:1px}.train-tracker-header strong{font-size:17px;letter-spacing:-.3px}.train-tracker-close{width:28px;height:28px;border:1px solid #dfe7ef;border-radius:50%;background:#f7f9fc;color:#52677f;font-size:19px;line-height:1}.train-tracker-label{display:block;margin:10px 0 5px;color:#516982;font-size:9px;font-weight:800;letter-spacing:.35px}.train-tracker-select,.train-tracker-key-row input{width:100%;height:38px;padding:0 10px;border:1px solid #dce5ef;border-radius:10px;background:#f7f9fc;color:#243b58;font:700 11px Inter,ui-sans-serif,system-ui,sans-serif;outline:none}.train-tracker-config{margin-top:11px;padding:10px;border:1px solid #e6ecf2;border-radius:13px;background:#f8fafc}.train-tracker-key-row{display:flex;gap:6px}.train-tracker-key-row input{min-width:0;flex:1;font-weight:600}.train-tracker-key-row button,.train-tracker-start,.train-tracker-stop{min-height:36px;padding:0 10px;border:0;border-radius:10px;background:#2d6cba;color:#fff;font-size:10px;font-weight:800;white-space:nowrap}.train-tracker-config small{display:block;margin:6px 0;color:#718198;font-size:9px}.train-tracker-config a{color:#315f9d;font-size:9px;font-weight:700;text-decoration:none}.train-tracker-config a:hover{text-decoration:underline}.train-tracker-actions{display:flex;gap:7px;margin-top:11px}.train-tracker-actions button[hidden]{display:none}.train-tracker-stop{background:#e8edf2;color:#43576e}.train-tracker-status{min-height:17px;margin:9px 0 0;color:#4b617a;font-size:10px;font-weight:720}.train-tracker-status.is-error{color:#ad3340}.train-tracker-status.is-good{color:#287453}.train-tracker-note{margin:8px 0 0;color:#738197;font-size:9px;line-height:1.45}.train-tracker-panel footer{margin-top:10px;padding-top:8px;border-top:1px solid #e6ecf2;color:#7a8798;font-size:8px;line-height:1.4}.dark-mode .train-tracker-panel{border-color:#344760;background:#101b2bed;color:#e3edf8}.dark-mode .train-tracker-header span,.dark-mode .train-tracker-label,.dark-mode .train-tracker-status,.dark-mode .train-tracker-note,.dark-mode .train-tracker-config small,.dark-mode .train-tracker-panel footer{color:#a7bad1}.dark-mode .train-tracker-close,.dark-mode .train-tracker-select,.dark-mode .train-tracker-key-row input,.dark-mode .train-tracker-config{border-color:#344760;background:#17263a;color:#e3edf8}.dark-mode .train-tracker-config a{color:#a8c6f5}.dark-mode .train-tracker-panel footer{border-color:#344760}@media(max-width:760px){.train-tracker-panel{right:10px;bottom:146px;width:min(340px,calc(100vw - 20px));max-height:calc(100% - 165px);padding:12px;border-radius:15px}.train-tracker-launch{right:10px}}';
+  document.head.appendChild(style);
+}
 function collectTrips(payload,lineName,lineMeta,DATA){
   const lineStations=(DATA.stations||[]).filter(feature=>feature?.properties?.line===lineName&&feature.geometry?.type==='Point');
   const byKey=new Map();
@@ -311,6 +326,7 @@ function collectTrips(payload,lineName,lineMeta,DATA){
 }
 
 export function mountTrainTracker({L,map,DATA,lineMeta}){
+  installStyles();
   const button=document.getElementById('trainTrackingLaunch'),mapWrap=document.querySelector('.map-wrap');
   if(!button||!mapWrap||!L?.Layer)return null;
   const eligible=Object.keys(LINE_IDS).filter(name=>lineMeta[name]&&!lineMeta[name].planned&&(DATA.lines||[]).some(feature=>feature.properties?.line===name));
