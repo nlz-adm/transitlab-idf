@@ -346,10 +346,10 @@ export function mountTrainTracker({L,map,DATA,lineMeta}){
     const option=document.createElement('option');option.value=name;option.textContent=name;lineSelect.appendChild(option);
   }
   if(eligible.includes('RER A'))lineSelect.value='RER A';
-  const layer=createModelLayer(L,map);
-  let active=false,refreshTimer=0,motionTimer=0,controller=null,disposed=false;
+  let layer=null,active=false,refreshTimer=0,motionTimer=0,controller=null,disposed=false;
+  function ensureLayer(){if(!layer)layer=createModelLayer(L,map);return layer}
   function showTrainPopup(event){
-    if(!active)return;
+    if(!active||!layer)return;
     const marker=layer.hit(event.containerPoint);if(!marker)return;
     const train=marker.train,progress=Math.max(0,Math.min(1,(Date.now()-train.start)/(train.end-train.start)));
     const remaining=Math.max(0,Math.round((train.end-Date.now())/60000));
@@ -364,7 +364,7 @@ export function mountTrainTracker({L,map,DATA,lineMeta}){
   function setStatus(message,type){status.textContent=message;status.classList.toggle('is-error',type==='error');status.classList.toggle('is-good',type==='good')}
   function stop(){
     active=false;clearTimeout(refreshTimer);clearInterval(motionTimer);refreshTimer=0;motionTimer=0;
-    controller?.abort();controller=null;layer.setTrains([]);startButton.hidden=false;stopButton.hidden=true;
+    controller?.abort();controller=null;layer?.setTrains([]);startButton.hidden=false;stopButton.hidden=true;
   }
   function schedule(){clearTimeout(refreshTimer);if(active&&!document.hidden)refreshTimer=setTimeout(refresh,REFRESH_MS)}
   async function refresh(){
@@ -383,12 +383,12 @@ export function mountTrainTracker({L,map,DATA,lineMeta}){
         throw new Error('PRIM a répondu avec le code '+response.status+'.');
       }
       const payload=await response.json(),trains=collectTrips(payload,line,lineMeta,DATA);
-      layer.setTrains(trains);
+      ensureLayer().setTrains(trains);
       const time=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit'}).format(new Date());
       setStatus(trains.length?trains.length+' rame(s) estimée(s) · mise à jour '+time:'Aucune rame exploitable pour le moment sur '+line+'. Couverture ou horaires disponibles variables.',trains.length?'good':'');
     }catch(error){
       if(error?.name==='AbortError')return;
-      layer.setTrains([]);
+      layer?.setTrains([]);
       const message=error instanceof TypeError?'Connexion PRIM impossible depuis le navigateur (réseau ou CORS). Un proxy serveur sera nécessaire.':(error?.message||'Échec de la requête PRIM.');
       setStatus(message,'error');
     }finally{
@@ -398,8 +398,8 @@ export function mountTrainTracker({L,map,DATA,lineMeta}){
   function start(){
     if(!eligible.length){setStatus('Aucune ligne ferroviaire éligible dans le réseau chargé.','error');return}
     if(!storedKey()){setStatus('Enregistre d’abord une clé API PRIM.','error');keyInput.focus();return}
-    active=true;startButton.hidden=true;stopButton.hidden=false;setStatus('Connexion à PRIM…');
-    clearInterval(motionTimer);motionTimer=setInterval(()=>{if(!document.hidden)layer.redraw()},MOTION_MS);refresh();
+    active=true;ensureLayer();startButton.hidden=true;stopButton.hidden=false;setStatus('Connexion à PRIM…');
+    clearInterval(motionTimer);motionTimer=setInterval(()=>{if(!document.hidden)layer?.redraw()},MOTION_MS);refresh();
   }
   saveKey.addEventListener('click',()=>{
     const value=keyInput.value.trim();if(!value){setStatus('Saisis une clé PRIM avant de l’enregistrer.','error');keyInput.focus();return}
@@ -417,5 +417,5 @@ export function mountTrainTracker({L,map,DATA,lineMeta}){
     if(document.hidden){clearTimeout(refreshTimer);controller?.abort();layer.redraw()}
     else refresh();
   });
-  return {toggle(){button.click()},stop(){stop();disposed=true;map.off('click',showTrainPopup);panel.remove();layer.remove()}};
+  return {toggle(){button.click()},stop(){stop();disposed=true;map.off('click',showTrainPopup);panel.remove();layer?.remove()}};
 }
