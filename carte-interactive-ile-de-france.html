@@ -76,8 +76,8 @@ body{background:#e8edf2;color:var(--tl-ink);font-family:Inter,-apple-system,Blin
 .basemap-settings summary{color:#4b6079;font-size:10px}
 .data-note{max-height:66px;overflow:auto;padding:9px 13px;border-top:1px solid #e6ecf2;background:#f5f8fb;color:#8090a2;font-size:8px;line-height:1.4}
 .data-note a{color:#315da5}
-.map-badge{left:390px;top:89px;padding:8px 12px;border:1px solid #ffffffd9;border-radius:13px;background:#ffffffdb;box-shadow:0 6px 20px #142c4618;color:#5e7188;font-size:10px;backdrop-filter:blur(16px)}
-.map-badge strong{color:#263d5a}
+.map-badge{left:390px;top:89px;display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #ffffffd9;border-radius:14px;background:#ffffffdb;box-shadow:0 6px 20px #142c4618;color:#5e7188;font-size:9px;letter-spacing:.55px;backdrop-filter:blur(16px)}
+.map-badge strong{color:#263d5a;font-size:10px;letter-spacing:.8px}.map-badge span{padding:4px 7px;border-radius:999px;background:#edf3f7;color:#55718a;font-size:8px;font-weight:800;letter-spacing:.4px}.map-badge i{width:3px;height:3px;border-radius:50%;background:#a6b6c4}.map-badge small{color:#75889a;font-size:8px;font-weight:750;letter-spacing:.7px}
 .leaflet-control-zoom,.leaflet-control-layers,.leaflet-bar{border:1px solid #ffffffd6!important;border-radius:13px!important;overflow:hidden;box-shadow:0 5px 18px #10294424!important}
 .leaflet-control-zoom a,.leaflet-control-layers,.leaflet-bar a{background:#ffffffed!important;border-color:#e3eaf1!important;color:#29425f!important}
 .leaflet-control-zoom a{width:34px!important;height:34px!important;line-height:34px!important}
@@ -90,7 +90,7 @@ body{background:#e8edf2;color:var(--tl-ink);font-family:Inter,-apple-system,Blin
 .leaflet-tooltip{border:1px solid #fff;border-radius:8px;box-shadow:0 4px 12px #142c4622}
 .custom-stop-icon,.route-badge{box-shadow:0 2px 8px #122a4633}
 .mobile-panel-button{display:none}
-.maplibregl-canvas{outline:0}
+.maplibregl-canvas{outline:0}.dept-label{background:transparent!important;border:0!important;white-space:nowrap;pointer-events:none}.dept-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px 5px 5px;border:1px solid #ffffffeb;border-radius:999px;background:#ffffffed;box-shadow:0 4px 13px #122a4624;color:#2d4966;text-shadow:none!important}.dept-chip b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:50%;background:#315fc0;color:#fff;font-size:9px;font-weight:850;letter-spacing:0}.dept-chip small{color:#425a72;font-size:8px;font-weight:800;letter-spacing:.48px}.dark-mode .dept-chip{background:#101b2bed;border-color:#344760;color:#dce7f4}.dark-mode .dept-chip b{background:#4975d0}.dark-mode .dept-chip small{color:#dce7f4}
 @media(max-width:760px){
 .topbar{inset:10px 10px auto;height:54px;gap:7px}
 .heading{gap:7px;padding:6px 8px;border-radius:15px}
@@ -107,7 +107,7 @@ body{background:#e8edf2;color:var(--tl-ink);font-family:Inter,-apple-system,Blin
 .side-scroll{padding:14px}
 .mobile-panel-button{display:block;position:absolute;left:12px;top:72px;z-index:600;padding:9px 12px;border:1px solid #ffffffd9;border-radius:12px;background:#ffffffed;color:#263e5a;font-size:10px;font-weight:750;box-shadow:0 6px 18px #142c4624;backdrop-filter:blur(16px)}
 .sidebar.open~.mobile-panel-button{left:min(352px,calc(100vw - 48px))}
-.map-badge{left:12px;top:121px;padding:7px 10px;font-size:9px}
+.map-badge{left:12px;top:121px;gap:6px;padding:7px 9px;font-size:8px}.map-badge small{display:none}.map-badge span{font-size:7px;padding:3px 6px}
 .leaflet-control-layers{margin-top:68px!important}
 .leaflet-bottom.leaflet-left{bottom:8px}
 }
@@ -127,7 +127,7 @@ body{background:#e8edf2;color:var(--tl-ink);font-family:Inter,-apple-system,Blin
 .dark-mode .divider,.dark-mode .data-note{border-color:#2a3a50}
 .dark-mode .data-note{background:#0d1726}
 .dark-mode .drawing-note.visible{background:#172947;border-color:#2c4774;color:#c2d6fb}
-.dark-mode .map-badge{background:#101b2beF;border-color:#344760;color:#b6c6d9}
+.dark-mode .map-badge{background:#101b2beF;border-color:#344760;color:#b6c6d9}.dark-mode .map-badge span{background:#1b2b41;color:#b6c6d9}.dark-mode .map-badge small{color:#9aabc0}
 .dark-mode .leaflet-control-zoom a,.dark-mode .leaflet-control-layers,.dark-mode .leaflet-bar a{background:#142237f2!important;border-color:#344760!important;color:#dce7f4!important}
 .dark-mode .leaflet-control-attribution{background:#101b2be8!important;color:#9aabc0!important}
 .dark-mode .leaflet-control-attribution a{color:#9ab8ed!important}
@@ -206,13 +206,13 @@ body{background:#e8edf2;color:var(--tl-ink);font-family:Inter,-apple-system,Blin
 <div class="data-note">Fond vectoriel : OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors. Réseau en service : Île-de-France Mobilités · Licence Ouverte 2.0. Gares GPE : Société des grands projets. Tracés GPE : Métropole du Grand Paris. Densité : population municipale INSEE 2022, puis population IRIS INSEE 2022 rapportée aux contours IGN / INSEE 2024 au zoom rapproché. Les IRIS sont des mailles statistiques qui ne correspondent pas toujours aux quartiers vécus. Établissements : répertoires publics éducation nationale et enseignement supérieur. Les pointillés signalent un projet ; calendriers annoncés par la SGP. Hydrographie : © OpenStreetMap contributors. Les lignes, les arrêts et les aperçus restent utilisables hors connexion, le fond de plan nécessite Internet.</div>
 </aside>
 <button class="mobile-panel-button" id="panelButton">☰ Lignes et tracé</button>
-<div class="map-wrap"><div id="map" class="map" role="application" aria-label="Carte interactive de l’Île-de-France"></div><div class="map-badge"><strong>Île-de-France</strong> · réseau en service et projets GPE</div><div class="population-legend" id="populationLegend" hidden><div class="population-legend-title">Densité de population</div><div class="population-legend-subtitle">Habitants par km² · population municipale 2022</div><div class="population-scale" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="population-scale-labels"><span>0</span><span>20k+</span></div><div class="population-legend-note">La densité passe aux mailles IRIS au zoom rapproché.</div></div><div class="education-selection" id="educationSelection" hidden aria-live="polite"><button class="education-selection-close" id="educationSelectionClose" type="button" aria-label="Fermer la fiche">×</button><div id="educationSelectionBody"></div></div></div></div>
+<div class="map-wrap"><div id="map" class="map" role="application" aria-label="Carte interactive de l’Île-de-France"></div><div class="map-badge"><strong>ÎLE-DE-FRANCE</strong><span>8 DÉPARTEMENTS</span><i></i><small>RÉSEAU &amp; PROJETS</small></div><div class="population-legend" id="populationLegend" hidden><div class="population-legend-title">Densité de population</div><div class="population-legend-subtitle">Habitants par km² · population municipale 2022</div><div class="population-scale" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="population-scale-labels"><span>0</span><span>20k+</span></div><div class="population-legend-note">La densité passe aux mailles IRIS au zoom rapproché.</div></div><div class="education-selection" id="educationSelection" hidden aria-live="polite"><button class="education-selection-close" id="educationSelectionClose" type="button" aria-label="Fermer la fiche">×</button><div id="educationSelectionBody"></div></div></div></div>
 <div class="plan-modal" id="planModal" hidden role="dialog" aria-modal="true" aria-labelledby="planModalTitle"><div class="plan-dialog"><header class="plan-head"><div><h2 id="planModalTitle">Plan schématique</h2><p id="planModalSubtitle">Ligne personnalisée</p></div><button class="plan-close" id="planClose" type="button" aria-label="Fermer le plan">×</button></header><div class="plan-preview" id="planPreview" role="img" aria-label="Plan schématique de la ligne personnalisée"></div><footer class="plan-foot"><span>Modèle inspiré du plan RER C · logos officiels = correspondances</span><div class="plan-actions"><button class="button small" id="planPrint" type="button">Imprimer</button><button class="button small" id="planPdfDownload" type="button">Télécharger PDF</button><button class="button small primary" id="planDownload" type="button">Télécharger SVG</button></div></footer></div></div>
 </div>
 </div>
 <div class="trace-preview-modal" id="tracePreviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="tracePreviewTitle"><div class="trace-preview-dialog"><header class="trace-preview-head"><div><h2 id="tracePreviewTitle">Aperçu du tracé</h2><p id="tracePreviewSubtitle">Ligne personnalisée</p></div><button class="trace-preview-close" id="tracePreviewClose" type="button" aria-label="Fermer l’aperçu">×</button></header><div class="trace-preview-content" id="tracePreviewContent" role="img" aria-label="Aperçu du tracé cartographique"></div><footer class="trace-preview-foot"><span>Vérifie le placement des stations, noms et correspondances avant l’export.</span><div class="trace-preview-actions"><button class="button small" id="tracePreviewCancel" type="button">Fermer</button><button class="button small primary" id="tracePreviewDownload" type="button">Télécharger PNG</button></div></footer></div></div>
 <script src="assets/leaflet.js" defer></script>
-<script type="module" src="assets/map-boot.js?v=idf-modern-map-20261217-v1" defer></script>
+<script type="module" src="assets/map-boot.js?v=idf-network-focus-20261217-v1" defer></script>
 </body>
 </html>
 
