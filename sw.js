@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transitlab-idf-network-focus-20261217-v5';
+const CACHE_NAME = 'transitlab-idf-network-focus-20261217-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',
