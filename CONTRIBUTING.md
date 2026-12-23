@@ -4,6 +4,16 @@ Une gare mal placée, une légende difficile à lire ou une idée pour l’édit
 
 [Code de conduite](CODE_OF_CONDUCT.md) · [Signaler une faille](SECURITY.md) · [Sources des données](docs/DATA_SOURCES.md) · [Historique](CHANGELOG.md)
 
+## Faire une première contribution
+
+| Si vous aimez… | Par où commencer | Quel retour laisser |
+| --- | --- | --- |
+| Les transports franciliens | [Vérifier le nom d’Arcueil-Cachan sur le RER B](https://github.com/nlz-adm/transitlab-idf/issues/13) | Un libellé précis, le lien et la date d’une source officielle. |
+| L’accessibilité | [Essayer l’import au clavier](https://github.com/nlz-adm/transitlab-idf/issues/12) | Le navigateur utilisé et l’étape à laquelle le focus se perd, ou une petite correction testée. |
+| Les cartes et les fichiers | [Tester un export avec embranchement](https://github.com/nlz-adm/transitlab-idf/issues/14) à partir du [tramway fictif](examples/README.md) | La commande utilisée et les informations attendues dans le fichier. |
+
+Lisez les commentaires et vérifiez que le sujet est encore ouvert. Si quelqu’un travaille déjà sur une correction, vous pouvez proposer de la tester dans un autre navigateur. Retrouvez les [autres tâches pour débuter](https://github.com/nlz-adm/transitlab-idf/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+
 ## Choisir le bon canal
 
 Consultez les [issues existantes](https://github.com/nlz-adm/transitlab-idf/issues?q=is%3Aissue) avant d’[ouvrir une demande](https://github.com/nlz-adm/transitlab-idf/issues/new/choose). Si le sujet existe déjà, ajoutez ce qui permet de le comprendre ou de le reproduire.
@@ -49,6 +59,7 @@ Pour la documentation, relisez le rendu Markdown et ouvrez les liens modifiés. 
 
 | Modification | Commande depuis la racine |
 | --- | --- |
+| [Comparaison des gares](examples/README.md#comparer-les-noms-et-positions-des-gares) | `node --test examples/compare-stations.test.cjs` |
 | Moteur JavaScript | `node --check assets/map-app.js` |
 | Densité et limites de la vue | `node tools/test-iris-map-logic.cjs` |
 | Jonctions, décalages et position des stations | `node tools/test-route-topology.cjs` |

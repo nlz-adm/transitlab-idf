@@ -29,7 +29,7 @@ La [carte déjà en ligne](https://github.com/nlz-adm/transitlab-idf/tree/3c2373
 
 ## Qualité des données · À chaque version
 
-- **Gares.** Rapprocher les 292 enregistrements qui diffèrent de l’export IDFM comparé en décembre. Distinguer renommage, déplacement et changement de desserte. Associer une source datée à chaque correction.
+- **Gares.** Examiner les 30 points qui restent à rapprocher après [comparaison à précision égale](DATA_SOURCES.md#réseau-embarqué-et-arrêts), en commençant par [Arcueil-Cachan](https://github.com/nlz-adm/transitlab-idf/issues/13). Distinguer renommage, déplacement et changement de desserte. Associer une source datée à chaque correction.
 - **Population.** Comparer les codes des 5 264 IRIS embarqués à ceux de la publication régionale de 5 265 objets. Documenter les écarts de millésime et les éventuelles zones sans population.
 - **Droits de réutilisation.** Retrouver les fichiers d’origine des gares et des établissements, les conditions des tracés métropolitains, des fonds de plan et des pictogrammes. Mettre à jour [l’inventaire](DATA_SOURCES.md) et les [mentions tierces](../THIRD_PARTY_NOTICES.md).
 
@@ -48,6 +48,6 @@ La [branche expérimentale](https://github.com/nlz-adm/transitlab-idf/tree/codex
 
 ## Participer
 
-Pour une première contribution, vous pouvez documenter un changement de nom de gare avec une source datée, décrire la navigation au clavier ou fournir un exemple de ligne fictive qui perd une information à l’import. [Ouvrez une demande](https://github.com/nlz-adm/transitlab-idf/issues/new/choose) ou complétez une issue existante.
+Les [premières contributions](../CONTRIBUTING.md#faire-une-première-contribution) portent sur le nom d’une gare, la navigation au clavier et les exports. Les [exemples](../examples/README.md) permettent d’essayer la carte sans données personnelles et de comparer un réseau à un export IDFM.
 
 Lors de chaque publication, déplacer les travaux livrés dans l’[historique](../CHANGELOG.md), puis réexaminer les priorités à partir des problèmes reproduits et des retours des utilisateurs.

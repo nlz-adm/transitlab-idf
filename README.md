@@ -10,6 +10,8 @@
 
 ## Créer une première ligne
 
+Vous préférez partir d’un exemple ? [Essayez le Tram des jardins](examples/README.md), un trajet fictif de trois arrêts à importer près de la place d’Italie. Vous pourrez renommer un arrêt et générer un plan.
+
 Pour essayer l’éditeur, imaginez un tramway qui relie deux gares en passant par un quartier de votre choix.
 
 1. Recherchez la première gare dans **Station ou lieu important**. Sur mobile, ouvrez **Lignes et tracé** pour accéder aux outils.
@@ -76,6 +78,10 @@ La [licence MIT](LICENSE) couvre le code original de TransitLab. Pour réutilise
 L’inventaire précise aussi les limites de provenance des stations, des communes, des lieux et des établissements. La carte embarque [Leaflet 1.9.4](THIRD_PARTY_NOTICES.md) sous licence BSD à deux clauses.
 
 ## Contribuer
+
+[Vérifier une gare sans coder](https://github.com/nlz-adm/transitlab-idf/issues/13) · [Améliorer l’import au clavier](https://github.com/nlz-adm/transitlab-idf/issues/12) · [Aider sur les exports](https://github.com/nlz-adm/transitlab-idf/issues/14)
+
+Consultez les [tâches ouvertes pour débuter](https://github.com/nlz-adm/transitlab-idf/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) ou [réutilisez le comparateur de gares](examples/README.md#comparer-les-noms-et-positions-des-gares) dans un projet cartographique.
 
 Pour signaler un bug, corriger une donnée ou proposer une amélioration, [choisissez un formulaire](https://github.com/nlz-adm/transitlab-idf/issues/new/choose). Une ligne, une gare et une description de ce que vous voyez suffisent pour commencer.
 
