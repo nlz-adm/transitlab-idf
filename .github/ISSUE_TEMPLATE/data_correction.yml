@@ -1,0 +1,50 @@
+name: "Corriger une donnée cartographique"
+description: "Indiquer une erreur de station, de tracé, de couche, de calendrier ou de crédit."
+title: "[Donnée] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ce formulaire est public. Retirez les clés, les données personnelles et les trajets privés. Pour une faille, suivez la [procédure de sécurité](https://github.com/nlz-adm/transitlab-idf/blob/main/SECURITY.md).
+  - type: dropdown
+    id: couche
+    attributes:
+      label: "Couche concernée"
+      options:
+        - "Réseau en service et correspondances"
+        - "Grand Paris Express"
+        - "Population, IRIS ou communes"
+        - "Hydrographie"
+        - "Établissements, emplois et lieux"
+        - "Fond de plan"
+        - "Attribution ou licence"
+        - "Autre ou incertain"
+    validations:
+      required: true
+  - type: input
+    id: localisation
+    attributes:
+      label: "Élément à retrouver"
+      description: "Donnez le nom, la ligne, la commune ou un identifiant public."
+      placeholder: "Ligne 15, section sud, gare concernée"
+    validations:
+      required: true
+  - type: textarea
+    id: constat
+    attributes:
+      label: "Quelle information figure actuellement sur la carte ou dans le dépôt ?"
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: "Quelle correction suggérez-vous ?"
+      description: "Précisez si le changement est déjà en vigueur, prévu ou encore à vérifier."
+    validations:
+      required: true
+  - type: textarea
+    id: preuve
+    attributes:
+      label: "Source et date de référence"
+      description: "Si possible, indiquez la fiche du producteur, le millésime et la licence. Voir [l’inventaire des données](https://github.com/nlz-adm/transitlab-idf/blob/main/docs/DATA_SOURCES.md)."
+      placeholder: "Un lien public suffit. Retirez les paramètres privés des URL."

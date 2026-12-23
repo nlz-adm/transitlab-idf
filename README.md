@@ -77,21 +77,12 @@ L’inventaire précise aussi les limites de provenance des stations, des commun
 
 ## Contribuer
 
-- [Signalez un problème](https://github.com/nlz-adm/transitlab-idf/issues/new) en précisant la ligne, la gare ou la commune, le navigateur, les étapes et le résultat attendu. Pour un défaut de rendu, joignez une capture avec le niveau de zoom.
-- Pour corriger une donnée, indiquez le lien du producteur, le millésime et les conditions de réutilisation. Si le fichier est généré, précisez aussi le script concerné.
-- Pour proposer du code, créez une branche dans votre copie du dépôt et ouvrez une [pull request vers `main`](https://github.com/nlz-adm/transitlab-idf/compare). Décrivez le changement et les contrôles effectués.
+Pour signaler un bug, corriger une donnée ou proposer une amélioration, [choisissez un formulaire](https://github.com/nlz-adm/transitlab-idf/issues/new/choose). Une ligne, une gare et une description de ce que vous voyez suffisent pour commencer.
 
-Depuis la racine du dépôt, ces contrôles ciblés utilisent Node.js et Python 3.
+Le [guide de contribution](CONTRIBUTING.md) explique où intervenir, quels contrôles exécuter et comment proposer une pull request. Pour les données, joignez si possible une référence du producteur et son millésime.
 
-```sh
-node tools/test-iris-map-logic.cjs
-node tools/test-route-topology.cjs
-node tools/test-route-overlap-audit.cjs
-python tools/validate-iris-density.py
-```
-
-Les contrôles dans Chromium nécessitent aussi Playwright et un serveur local. Le [workflow de validation](.github/workflows/validate-iris-density.yml) détaille leur configuration.
+[Code de conduite](CODE_OF_CONDUCT.md) · [Signaler une vulnérabilité en privé](SECURITY.md) · [Historique des changements](CHANGELOG.md)
 
 ## Feuille de route
 
-Les prochaines priorités proposées sont de retrouver les fichiers sources et les droits des couches encore incertaines, de publier les consignes de contribution et de signalement privé, puis de séparer les validations en lecture seule des mises à jour automatiques des tracés. Un historique des versions permettra de suivre les évolutions de la carte et des données.
+Les prochaines priorités proposées sont de séparer les validations en lecture seule des mises à jour automatiques des tracés, de compléter les références des données encore incertaines et de préparer des notes pour les prochaines versions.
