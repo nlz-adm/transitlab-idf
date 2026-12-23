@@ -1,8 +1,0 @@
-{
-  "name": "transitlab-idf",
-  "private": true,
-  "description": "Outils de contrôle de la carte TransitLab Île-de-France",
-  "devDependencies": {
-    "playwright": "1.66.1"
-  }
-}

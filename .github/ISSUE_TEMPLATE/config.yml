@@ -1,8 +1,0 @@
-blank_issues_enabled: true
-contact_links:
-  - name: "Signaler une vulnérabilité en privé"
-    url: "https://github.com/nlz-adm/transitlab-idf/blob/main/SECURITY.md"
-    about: "Consultez la procédure avant de transmettre des informations sensibles."
-  - name: "Consulter les sources et les licences"
-    url: "https://github.com/nlz-adm/transitlab-idf/blob/main/docs/DATA_SOURCES.md"
-    about: "Retrouvez la provenance des couches et les références encore à confirmer."

@@ -1,96 +1,40 @@
-# TransitLab Île-de-France
+# TransitLab Île-de-France · v0.1.0
 
-**Explorez le réseau ferré francilien et dessinez vos propres lignes.** TransitLab permet de superposer un projet au réseau existant, de repérer ses correspondances et de partager un tracé ou un plan schématique.
+**Édition autonome** · Explorez le réseau ferré francilien et dessinez une ligne sur votre ordinateur.
 
-[**Ouvrir la carte interactive**](https://nlz-adm.github.io/transitlab-idf/carte-interactive-ile-de-france.html) · [Créer une première ligne](#créer-une-première-ligne) · [Lancer en local](#lancer-en-local) · [Contribuer](#contribuer) · [Feuille de route](docs/ROADMAP.md)
+## Ouvrir la carte
 
-[![Carte de Paris et de sa banlieue avec les lignes ferrées, les correspondances et le panneau de sélection à gauche](docs/images/transitlab-idf.jpg)](https://nlz-adm.github.io/transitlab-idf/carte-interactive-ile-de-france.html)
+1. [Téléchargez le ZIP de la version](https://github.com/nlz-adm/transitlab-idf/archive/refs/tags/v0.1.0.zip).
+2. Extrayez **tout** le dossier. Sous Windows, faites un clic droit sur le ZIP et choisissez **Extraire tout**.
+3. Double-cliquez sur **index.html**. Utilisez un navigateur récent avec JavaScript activé.
 
-*Vue de la carte publique en décembre 2026. Le panneau de gauche distingue les lignes en service des projets du Grand Paris Express.*
+Les scripts, styles et données sont inclus. La carte fonctionne sans clé API et sans connexion. Les liens vers les sources et GitHub nécessitent Internet.
 
-## Créer une première ligne
+## Essayer en deux minutes
 
-Vous préférez partir d’un exemple ? [Essayez le Tram des jardins](examples/README.md), un trajet fictif de trois arrêts à importer près de la place d’Italie. Vous pourrez renommer un arrêt et générer un plan.
+- Dans **Réseau**, choisissez **Métro 1**. Le plan se centre sur la ligne. **Tout afficher** rétablit le réseau.
+- Recherchez **Châtelet** et sélectionnez la desserte du métro 1. Cliquez sur **Ajouter à ma ligne**.
+- Dans **Ma ligne**, choisissez **Tracer la ligne**. Recherchez **Bastille**, sélectionnez la desserte souhaitée, puis cliquez sur **Terminer**. Vous pouvez aussi cliquer directement sur la carte.
+- Renommez les arrêts, changez leur ordre ou leur couleur de ligne. **Cadrer** montre le projet entier.
+- Téléchargez le **GeoJSON** pour le rouvrir ou le **plan SVG** pour partager un schéma sans fond de carte.
 
-Pour essayer l’éditeur, imaginez un tramway qui relie deux gares en passant par un quartier de votre choix.
+Pour partir d’un exemple fictif, choisissez **Ma ligne → Importer** et ouvrez [Tram des jardins](examples/tram-des-jardins.geojson). L’import remplace le projet courant après confirmation s’il contient des arrêts.
 
-1. Recherchez la première gare dans **Station ou lieu important**. Sur mobile, ouvrez **Lignes et tracé** pour accéder aux outils.
-2. Dans **Créer une ligne**, choisissez **Tramway**, donnez un nom à la ligne et choisissez sa couleur.
-3. Cliquez sur **Commencer le tracé**. Utilisez **Raccorder une gare existante** pour placer le premier arrêt précisément sur la gare.
-4. Cliquez sur la carte pour ajouter un arrêt intermédiaire. Vous pouvez le déplacer, puis raccorder la seconde gare et cliquer sur **Terminer le tracé**.
-5. Choisissez **Télécharger GeoJSON** pour partager la géométrie et les points de la ligne, **Prévisualiser le tracé** pour obtenir une image PNG ou **Générer le plan** pour imprimer et exporter en SVG ou PDF.
+## Ce que contient cette édition
 
-Le navigateur conserve les lignes personnalisées dans son stockage local. Pour transférer les tracés principaux avec les noms des arrêts, choisissez **Exporter toutes les lignes** puis **Importer GeoJSON** dans le navigateur de destination. Seules les lignes d’au moins deux arrêts sont exportées. **Conservez la copie locale des projets avec embranchements.** Les exports actuels ne conservent pas les branches. L’import GeoJSON accepte les entités `LineString` comportant au moins deux coordonnées valides, seules ou dans une `FeatureCollection`. Chaque sommet importé devient un arrêt.
+La carte présente 1 676 tronçons classés sous 56 libellés, 1 287 fiches de gare par ligne, des repères communaux et des cours d’eau. Les arrêts desservis par plusieurs lignes peuvent avoir plusieurs fiches ou positions. Les tracés et les gares proviennent de deux mises à jour distinctes. Les lignes superposées peuvent se masquer. Les repères géographiques sont approximatifs. Cette carte ne renseigne ni sur les horaires ni sur les perturbations.
 
-## Explorer le territoire
+Cette édition conserve **une ligne simple à la fois**. La distance additionne les segments directs entre les points. Une sauvegarde locale est tentée dans ce navigateur pour cette édition. Elle peut disparaître si vous déplacez le dossier ou changez de navigateur. **Exportez votre projet avant de fermer ou de remplacer la ligne.** Les sauvegardes du site public restent séparées.
 
-| Pour… | Utilisez… |
-| --- | --- |
-| Comparer deux dessertes | Les filtres par ligne ou par mode, les noms de stations et les points de correspondance. |
-| Situer les projets du Grand Paris Express | Le groupe des lignes 15 à 18 et leurs tracés en pointillés. |
-| Examiner les quartiers traversés | La densité de population par commune, puis par maille statistique IRIS en zoomant. |
-| Repérer les pôles à desservir | Les couches des emplois, établissements scolaires, grandes gares et aéroports. |
-| Lire le tracé dans son environnement | Les limites communales, les cours d’eau et les plans d’eau. |
+Le format accepté est une entité GeoJSON `LineString` ou une `FeatureCollection` contenant uniquement cette entité. De 2 à 200 points, fichier de 1 Mo maximum. Coordonnées en longitude puis latitude, de 0° à 5° E et de 47° à 51° N. Chaque sommet devient un arrêt. Les champs repris sont `name`, `mode`, `color` et `stopNames`. Conservez l’original si votre projet comporte d’autres champs, des correspondances détaillées, des zones tarifaires ou des branches. Aucun import automatique depuis le site.
 
-TransitLab est un projet indépendant de cartographie et de prospective. Les dates affichées pour les projets peuvent évoluer. Les lignes dessinées dans l’éditeur sont des hypothèses de desserte.
+## Réutiliser et vérifier
 
-## Lancer en local
+- [Données, versions, crédits et licences](docs/DATA_SOURCES.md)
+- [Licence MIT du code original](LICENSE) et [notice de Leaflet](THIRD_PARTY_NOTICES.md)
+- [Historique de cette édition](CHANGELOG.md)
+- [Signaler un problème](https://github.com/nlz-adm/transitlab-idf/issues/new/choose) en précisant « édition autonome v0.1.0 » et le navigateur utilisé.
 
-Avec Git et Node.js installés, exécutez ces commandes dans un terminal. Le serveur fourni utilise les modules intégrés de Node.js. Aucune compilation ni installation de paquets n’est nécessaire pour ouvrir la carte.
+Pour les développeurs, `node tools/check.cjs` vérifie les fichiers, les données et le format du projet avec Node.js 22 ou plus récent. La carte elle-même ne demande aucune installation.
 
-```sh
-git clone https://github.com/nlz-adm/transitlab-idf.git
-cd transitlab-idf
-node tools/dev-static-server.cjs
-```
-
-Ouvrez [la carte locale](http://127.0.0.1:4173/) ou [la page d’accueil](http://127.0.0.1:4173/index.html). Pour arrêter le serveur, utilisez **Ctrl+C**.
-
-Le fond de plan charge des tuiles en ligne. La carte utilise onyourmap par défaut et propose une clé TomTom facultative dans le panneau latéral. Le cache du navigateur permet de réutiliser certaines ressources déjà consultées. Une connexion reste nécessaire pour récupérer les tuiles et les données absentes du cache.
-
-## Architecture
-
-Le site statique est publié sur GitHub Pages. Le navigateur charge l’interface, puis le moteur Leaflet et les données du réseau. Les couches plus volumineuses se chargent à la demande.
-
-| Composant | Rôle |
-| --- | --- |
-| [Accueil](index.html) et [carte](carte-interactive-ile-de-france.html) | Présentation du projet et interface de l’éditeur. |
-| [Démarrage](assets/map-boot.js) et [moteur](assets/map-app.js) | Chargement différé, rendu, recherche, édition et exports. |
-| [Worker](assets/line-index-worker.js) | Indexation des tronçons partagés en arrière-plan. |
-| [Catalogue](assets/data-catalog.json) et [index IRIS](assets/population-iris-index.json) | Description des couches et localisation des fichiers de population par département. |
-| [Service worker](sw.js) et [manifeste](manifest.json) | Cache des ressources du site et paramètres de l’application web. |
-| [Outils](tools/) | Préparation des données, validation géographique et contrôles du rendu. |
-
-Le [rafraîchissement hebdomadaire](.github/workflows/refresh-official-rail-traces.yml) récupère les tracés ferroviaires d’Île-de-France Mobilités. La carte privilégie ces géométries et conserve les tracés embarqués pour les lignes qui en sont absentes.
-
-## Données, licences et crédits
-
-La [licence MIT](LICENSE) couvre le code original de TransitLab. Pour réutiliser la carte ou une de ses couches, consultez les [sources de données](docs/DATA_SOURCES.md) et les [mentions des composants tiers](THIRD_PARTY_NOTICES.md).
-
-| Couche | Source et conditions |
-| --- | --- |
-| [Tracés ferroviaires officiels](docs/DATA_SOURCES.md#tracés-ferroviaires) | Île-de-France Mobilités, mise à jour du 21 octobre 2026 · Licence Ouverte 2.0 |
-| [Densité par IRIS](docs/DATA_SOURCES.md#population-par-iris) | Source : Insee, recensement 2022 publié le 16 octobre 2025. Contours…IRIS® © Insee – IGN, édition 2024 · Licence Ouverte 2.0 |
-| [Hydrographie](docs/DATA_SOURCES.md#hydrographie) | © [les contributeurs d’OpenStreetMap](https://www.openstreetmap.org/copyright) · ODbL 1.0 |
-| [Grand Paris Express](docs/DATA_SOURCES.md#grand-paris-express) | Tracés de la Métropole du Grand Paris, gares et calendriers attribués à la Société des grands projets. Conditions à confirmer. |
-| [Fonds de plan](docs/DATA_SOURCES.md#fonds-de-plan) | © onyourmap et © TomTom. Les conditions dépendent du service et de l’usage. |
-
-L’inventaire précise aussi les limites de provenance des stations, des communes, des lieux et des établissements. La carte embarque [Leaflet 1.9.4](THIRD_PARTY_NOTICES.md) sous licence BSD à deux clauses.
-
-## Contribuer
-
-[Vérifier une gare sans coder](https://github.com/nlz-adm/transitlab-idf/issues/13) · [Améliorer l’import au clavier](https://github.com/nlz-adm/transitlab-idf/issues/12) · [Aider sur les exports](https://github.com/nlz-adm/transitlab-idf/issues/14)
-
-Consultez les [tâches ouvertes pour débuter](https://github.com/nlz-adm/transitlab-idf/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) ou [réutilisez le comparateur de gares](examples/README.md#comparer-les-noms-et-positions-des-gares) dans un projet cartographique.
-
-Pour signaler un bug, corriger une donnée ou proposer une amélioration, [choisissez un formulaire](https://github.com/nlz-adm/transitlab-idf/issues/new/choose). Une ligne, une gare et une description de ce que vous voyez suffisent pour commencer.
-
-Le [guide de contribution](CONTRIBUTING.md) explique où intervenir, quels contrôles exécuter et comment proposer une pull request. Pour les données, joignez si possible une référence du producteur et son millésime.
-
-[Code de conduite](CODE_OF_CONDUCT.md) · [Signaler une vulnérabilité en privé](SECURITY.md) · [Historique des changements](CHANGELOG.md)
-
-## Versions et feuille de route
-
-Les [notes de v0.1.0 en préparation](docs/releases/v0.1.0.md) décrivent la carte actuelle et les limites des exports. La [feuille de route](docs/ROADMAP.md) présente la sauvegarde des projets, la qualité des données et les expérimentations 3D.
-
-[Versions publiées sur GitHub](https://github.com/nlz-adm/transitlab-idf/releases) · [Préparer une publication](docs/RELEASING.md)
+TransitLab est un projet indépendant. Aucun producteur de données ne cautionne cette édition.
