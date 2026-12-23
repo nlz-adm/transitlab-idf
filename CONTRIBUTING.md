@@ -60,10 +60,10 @@ Selon l’installation, utilisez `python3` ou `py -3` à la place de `python`. L
 
 ### Rendu et interactions dans Chromium
 
-Laissez le serveur tourner sur le port 4173. Dans le second terminal, installez Playwright et Chromium pour les contrôles visuels. Le dépôt ne fixe pas encore la version de Playwright. Indiquez la version obtenue dans votre pull request si elle influence le résultat.
+Laissez le serveur tourner sur le port 4173. Dans le second terminal, installez Playwright et Chromium pour les contrôles visuels. Si votre copie contient `package-lock.json`, utilisez la version verrouillée comme dans la [CI proposée dans la PR nº 11](https://github.com/nlz-adm/transitlab-idf/pull/11). Sur une révision antérieure sans ce fichier, remplacez la première commande par `npm install --no-save --package-lock=false --ignore-scripts playwright@1.66.1`.
 
 ```sh
-npm install --no-save --package-lock=false playwright
+npm ci --ignore-scripts
 npx playwright install chromium
 node tools/test-route-rendering.mjs
 ```

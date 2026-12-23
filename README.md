@@ -85,4 +85,4 @@ Le [guide de contribution](CONTRIBUTING.md) explique où intervenir, quels contr
 
 ## Feuille de route
 
-Les prochaines priorités proposées sont de séparer les validations en lecture seule des mises à jour automatiques des tracés, de compléter les références des données encore incertaines et de préparer des notes pour les prochaines versions.
+La [PR nº 11](https://github.com/nlz-adm/transitlab-idf/pull/11) sépare les validations en lecture seule de la publication des tracés. Les autres priorités sont de compléter les références des données encore incertaines et de préparer les notes des prochaines versions.
