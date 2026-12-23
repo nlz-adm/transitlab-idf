@@ -36,7 +36,9 @@ Un rafraîchissement hebdomadaire des tracés peut rester dans l’historique de
 
 ## Utiliser GitHub Releases
 
-Dans [Nouvelle version](https://github.com/nlz-adm/transitlab-idf/releases/new), choisir le tag et la révision cible, puis renseigner le titre et les notes. Pour un essai, cocher **Set as a pre-release**. Utiliser **Save draft** pour conserver le brouillon avant publication.
+Ouvrir [GitHub Releases](https://github.com/nlz-adm/transitlab-idf/releases) avec un compte disposant des droits d’écriture. Si un brouillon existe déjà, ouvrir sa page de modification et comparer son contenu aux notes du dépôt. Les deux copies ne se synchronisent pas automatiquement.
+
+Pour une nouvelle version sans brouillon, choisir [Nouvelle version](https://github.com/nlz-adm/transitlab-idf/releases/new), préciser le tag et la révision cible, puis renseigner le titre et les notes. Pour un essai, sélectionner **Pre-release**. Utiliser **Save draft** pour conserver le brouillon. Si le tag est nouveau, GitHub le créera lors de la publication.
 
 La [configuration des notes automatiques](../.github/release.yml) regroupe les PR fusionnées selon leurs étiquettes. La dernière rubrique récupère les PR sans catégorie. **Generate release notes** fournit un point de départ. Ajouter les changements directs de données, les migrations et les limites qui ne figurent pas dans les PR. Conserver une copie du texte rédigé avant de générer des notes.
 
