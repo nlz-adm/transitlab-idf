@@ -2,7 +2,7 @@
 
 **Explorez le réseau ferré francilien et dessinez vos propres lignes.** TransitLab permet de superposer un projet au réseau existant, de repérer ses correspondances et de partager un tracé ou un plan schématique.
 
-[**Ouvrir la carte interactive**](https://nlz-adm.github.io/transitlab-idf/carte-interactive-ile-de-france.html) · [Créer une première ligne](#créer-une-première-ligne) · [Lancer en local](#lancer-en-local) · [Contribuer](#contribuer)
+[**Ouvrir la carte interactive**](https://nlz-adm.github.io/transitlab-idf/carte-interactive-ile-de-france.html) · [Créer une première ligne](#créer-une-première-ligne) · [Lancer en local](#lancer-en-local) · [Contribuer](#contribuer) · [Feuille de route](docs/ROADMAP.md)
 
 [![Carte de Paris et de sa banlieue avec les lignes ferrées, les correspondances et le panneau de sélection à gauche](docs/images/transitlab-idf.jpg)](https://nlz-adm.github.io/transitlab-idf/carte-interactive-ile-de-france.html)
 
@@ -16,9 +16,9 @@ Pour essayer l’éditeur, imaginez un tramway qui relie deux gares en passant p
 2. Dans **Créer une ligne**, choisissez **Tramway**, donnez un nom à la ligne et choisissez sa couleur.
 3. Cliquez sur **Commencer le tracé**. Utilisez **Raccorder une gare existante** pour placer le premier arrêt précisément sur la gare.
 4. Cliquez sur la carte pour ajouter un arrêt intermédiaire. Vous pouvez le déplacer, puis raccorder la seconde gare et cliquer sur **Terminer le tracé**.
-5. Choisissez **Télécharger GeoJSON** pour reprendre le projet ailleurs, **Prévisualiser le tracé** pour obtenir une image PNG ou **Générer le plan** pour imprimer et exporter en SVG ou PDF.
+5. Choisissez **Télécharger GeoJSON** pour partager la géométrie et les points de la ligne, **Prévisualiser le tracé** pour obtenir une image PNG ou **Générer le plan** pour imprimer et exporter en SVG ou PDF.
 
-Le navigateur conserve les lignes personnalisées dans son stockage local. **Exportez vos lignes avant de changer de navigateur ou d’effacer les données du site.** L’import GeoJSON accepte les entités `LineString` comportant au moins deux coordonnées valides, seules ou dans une `FeatureCollection`. Chaque sommet importé devient un arrêt.
+Le navigateur conserve les lignes personnalisées dans son stockage local. Pour transférer les tracés principaux avec les noms des arrêts, choisissez **Exporter toutes les lignes** puis **Importer GeoJSON** dans le navigateur de destination. Seules les lignes d’au moins deux arrêts sont exportées. **Conservez la copie locale des projets avec embranchements.** Les exports actuels ne conservent pas les branches. L’import GeoJSON accepte les entités `LineString` comportant au moins deux coordonnées valides, seules ou dans une `FeatureCollection`. Chaque sommet importé devient un arrêt.
 
 ## Explorer le territoire
 
@@ -83,6 +83,8 @@ Le [guide de contribution](CONTRIBUTING.md) explique où intervenir, quels contr
 
 [Code de conduite](CODE_OF_CONDUCT.md) · [Signaler une vulnérabilité en privé](SECURITY.md) · [Historique des changements](CHANGELOG.md)
 
-## Feuille de route
+## Versions et feuille de route
 
-La [PR nº 11](https://github.com/nlz-adm/transitlab-idf/pull/11) sépare les validations en lecture seule de la publication des tracés. Les autres priorités sont de compléter les références des données encore incertaines et de préparer les notes des prochaines versions.
+Les [notes de v0.1.0 en préparation](docs/releases/v0.1.0.md) décrivent la carte actuelle et les limites des exports. La [feuille de route](docs/ROADMAP.md) présente la sauvegarde des projets, la qualité des données et les expérimentations 3D.
+
+[Versions publiées sur GitHub](https://github.com/nlz-adm/transitlab-idf/releases) · [Préparer une publication](docs/RELEASING.md)

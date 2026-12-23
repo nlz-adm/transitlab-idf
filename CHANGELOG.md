@@ -2,9 +2,18 @@
 
 Sélection de changements intégrés à [`main`](https://github.com/nlz-adm/transitlab-idf/commits/main/), classés par date décroissante en UTC. Les dates correspondent aux commits ou aux fusions. Au 23 décembre 2026, le dépôt ne comptait encore aucune [publication dans GitHub Releases](https://github.com/nlz-adm/transitlab-idf/releases).
 
-## Documentation en préparation
+## En préparation
+
+### v0.1.0 · Première version de référence
+
+[Notes proposées](docs/releases/v0.1.0.md) · [Feuille de route](docs/ROADMAP.md) · [Procédure de publication](docs/RELEASING.md)
+
+Le périmètre proposé couvre la carte du réseau, l’éditeur de lignes et les exports. Les embranchements restent dans le stockage local et ne sont pas inclus dans les GeoJSON. Les travaux 3D et le suivi estimé des rames restent en expérimentation.
+
+### Propositions en revue
 
 - [Documentation et participation · PR nº 10](https://github.com/nlz-adm/transitlab-idf/pull/10) — nouvelle présentation illustrée, inventaire des sources, mentions tierces, guides de contribution, de sécurité et de conduite, formulaires GitHub et modèle de pull request.
+- [Sécurité et CI · PR nº 11](https://github.com/nlz-adm/transitlab-idf/pull/11) — contrôles des contributions en lecture seule et publication séparée des tracés IDFM.
 
 ## Décembre 2026
 
