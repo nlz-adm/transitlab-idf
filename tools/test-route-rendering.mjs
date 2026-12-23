@@ -49,13 +49,15 @@ try {
   }
   await page.waitForTimeout(500);
 
+  // Mode buttons use PNGs. The editor previews the generated badge for the
+  // next custom line, with a different default code and colour for each mode.
   const expected = [
-    ['Metro', 'mode-metro.png'],
-    ['RER', 'rer.png'],
-    ['Transilien', 'transilien.png'],
-    ['Tramway', 'tram.png'],
+    ['Metro', 'mode-metro.png', '19', '#ec0016'],
+    ['RER', 'rer.png', 'F', '#8b2c83'],
+    ['Transilien', 'transilien.png', 'X', '#4777b8'],
+    ['Tramway', 'tram.png', 'T15', '#008b78'],
   ];
-  for (const [mode, filename] of expected) {
+  for (const [mode, filename, code, color] of expected) {
     const button = page.locator('#customModePicker [data-mode="' + mode + '"]');
     await button.click();
     const state = await page.evaluate(() => ({
@@ -66,10 +68,16 @@ try {
     if (state.mode !== mode || state.selected !== mode) throw new Error('Mode picker failed to select ' + mode + ': ' + JSON.stringify(state));
     const iconLoaded = await button.locator('img').evaluate((img, expectedFile) => img.complete && img.naturalWidth > 0 && img.getAttribute('src').endsWith(expectedFile), filename);
     if (!iconLoaded) throw new Error('Missing or incorrect transport icon for ' + mode);
-    await page.waitForFunction(expectedFile => {
+    await page.waitForFunction(({ code, color }) => {
       const image = document.getElementById('customLogoPreviewImage');
-      return !!image && image.complete && image.naturalWidth > 0 && image.getAttribute('src').endsWith(expectedFile);
-    }, filename, { timeout: 5000 }).catch(() => { throw new Error('Mode preview icon did not load for ' + mode); });
+      if (!image?.complete || !image.naturalWidth || !image.src.startsWith('data:image/svg+xml')) return false;
+      const svg = decodeURIComponent(image.src.slice(image.src.indexOf(',') + 1));
+      const badge = new DOMParser().parseFromString(svg, 'image/svg+xml');
+      return badge.querySelector('text')?.textContent === code &&
+        !!badge.querySelector('[fill="' + color + '"]');
+    }, { code, color }, { timeout: 5000 }).catch(error => {
+      throw new Error('Expected line badge ' + code + ' for ' + mode + ' (' + color + '): ' + error.message);
+    });
   }
 
   await page.evaluate(() => {
