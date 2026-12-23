@@ -236,6 +236,7 @@ function offsetRailPointOnSegment(name,coord,a,b,zoom,spacing=5){return offsetRa
 function offsetRailStation(name,coord,zoom){if(isRailVertexPinned(name,coord))return coord.slice();const edges=sharedTrackVertices.get(railCoordKey(coord))||[];if(!edges.length)return coord.slice();let best=null,bestAmount=0;for(const edge of edges){if(!edge.offsets.has(name))continue;const amount=Math.abs(edge.offsets.get(name));if(amount>bestAmount){best=edge;bestAmount=amount}}if(!best)return coord.slice();const normal=railNormal(best,zoom),point=map.project([coord[1],coord[0]],zoom),shifted=map.unproject(L.point(point.x+normal[0]*best.offsets.get(name)*5,point.y+normal[1]*best.offsets.get(name)*5),zoom);return[shifted.lng,shifted.lat]}
 const map=L.map('map',{zoomControl:true,preferCanvas:true,renderer:L.canvas({padding:.2})}).setView([48.79,2.43],9);if(new URLSearchParams(location.search).has('test')){window.__transitLabMap=map;window.__transitLabTest=true;window.transitLab={get userLines(){return userLines},get activeId(){return activeId},customLineOfficialLogoUrl,refreshCustomLineLogo,customLineCode,customLineMode,linesMiniPngForLine}}map.createPane('population-density');map.getPane('population-density').style.zIndex=350;map.createPane('hydrography');map.getPane('hydrography').style.zIndex=365;map.createPane('gpe-stations');map.getPane('gpe-stations').style.zIndex=620;map.attributionControl.setPrefix('Leaflet 1.9.4');map.attributionControl.addAttribution('Hydrographie © OpenStreetMap contributors');
 // Seule l’adresse publique du Worker est configurée dans la page.
+let communesLayer=null,communeGeometryFeatures=null,communeGeometryPromise=null;const deptLayer=L.geoJSON({type:'FeatureCollection',features:DATA.departments},{style:{color:'#9aa5b1',weight:1.2,opacity:.72,fillOpacity:0,interactive:false}}).addTo(map);const layerControl=L.control.layers({}, {'Limites des départements':deptLayer},{position:'topright',collapsed:true}).addTo(map);
 const apiOrigin=document.querySelector('meta[name="transitlab-api"]')?.content.trim()||'';
 const apiBase=/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(apiOrigin)?apiOrigin:'';
 const apiMessage=document.getElementById('apiState');
@@ -252,7 +253,7 @@ apiReady.then(state=>{
  const layer=L.tileLayer(tileTemplate,{minZoom:8,maxZoom:19,attribution:'© TomTom',crossOrigin:true,className:'basemap-tiles'});
  let errors=0;
  layer.on('tileerror',()=>{if(++errors===4)apiMessage.textContent='Fond TomTom temporairement indisponible.'});
- layer.addTo(map);
+ layerControl.addOverlay(layer,'Fond de plan');layer.addTo(map);
 });
 function stationDetails(title,features){
  const box=document.createElement('div');
