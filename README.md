@@ -63,18 +63,17 @@ Le [rafraîchissement hebdomadaire](.github/workflows/refresh-official-rail-trac
 
 ## Données, licences et crédits
 
-La [licence MIT](LICENSE) couvre le code original de TransitLab. Les données, fonds de plan, logos et bibliothèques conservent leurs conditions propres.
+La [licence MIT](LICENSE) couvre le code original de TransitLab. Pour réutiliser la carte ou une de ses couches, consultez les [sources de données](docs/DATA_SOURCES.md) et les [mentions des composants tiers](THIRD_PARTY_NOTICES.md).
 
-| Couche | Origine et conditions connues |
+| Couche | Source et conditions |
 | --- | --- |
-| Tracés ferroviaires | Île-de-France Mobilités, [Tracés du réseau de transport ferré d’Île-de-France](https://prim.iledefrance-mobilites.fr/fr/jeux-de-donnees/traces-du-reseau-ferre-idf), Licence Ouverte 2.0. [Normalisation des géométries](tools/refresh_official_rail_traces.py). |
-| Grand Paris Express | Gares et calendriers attribués à la Société des grands projets, tracés à la Métropole du Grand Paris. Références et licences des extraits à confirmer. |
-| Population | Insee, population 2022 et contours IRIS 2024 IGN/Insee. [Jointure par code IRIS, simplification et découpage par département](tools/prepare-iris-density.py). Licences des fichiers sources à confirmer. |
-| Hydrographie | © contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL. [Simplification et compression](tools/prepare-hydrography.py). |
-| Enseignement et autres lieux | Répertoires de l’Éducation nationale et de l’enseignement supérieur pour les établissements. Provenance détaillée et licences des établissements, pôles d’emploi, aéroports et autres repères à compléter. |
-| Fond de plan | © onyourmap et © TomTom. Les conditions du fournisseur s’appliquent aux tuiles. |
+| [Tracés ferroviaires officiels](docs/DATA_SOURCES.md#tracés-ferroviaires) | Île-de-France Mobilités, mise à jour du 21 octobre 2026 · Licence Ouverte 2.0 |
+| [Densité par IRIS](docs/DATA_SOURCES.md#population-par-iris) | Source : Insee, recensement 2022 publié le 16 octobre 2025. Contours…IRIS® © Insee – IGN, édition 2024 · Licence Ouverte 2.0 |
+| [Hydrographie](docs/DATA_SOURCES.md#hydrographie) | © [les contributeurs d’OpenStreetMap](https://www.openstreetmap.org/copyright) · ODbL 1.0 |
+| [Grand Paris Express](docs/DATA_SOURCES.md#grand-paris-express) | Tracés de la Métropole du Grand Paris, gares et calendriers attribués à la Société des grands projets. Conditions à confirmer. |
+| [Fonds de plan](docs/DATA_SOURCES.md#fonds-de-plan) | © onyourmap et © TomTom. Les conditions dépendent du service et de l’usage. |
 
-La carte embarque [Leaflet 1.9.4](assets/leaflet.js) sous [licence BSD à deux clauses](https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE). Les droits de réutilisation des logos de lignes restent à documenter.
+L’inventaire précise aussi les limites de provenance des stations, des communes, des lieux et des établissements. La carte embarque [Leaflet 1.9.4](THIRD_PARTY_NOTICES.md) sous licence BSD à deux clauses.
 
 ## Contribuer
 
@@ -95,4 +94,4 @@ Les contrôles dans Chromium nécessitent aussi Playwright et un serveur local. 
 
 ## Feuille de route
 
-Les prochaines priorités proposées sont de compléter les références des données et des composants tiers, de publier les consignes de contribution et de signalement privé, puis de séparer les validations en lecture seule des mises à jour automatiques des tracés. Un historique des versions permettra de suivre les évolutions de la carte et des données.
+Les prochaines priorités proposées sont de retrouver les fichiers sources et les droits des couches encore incertaines, de publier les consignes de contribution et de signalement privé, puis de séparer les validations en lecture seule des mises à jour automatiques des tracés. Un historique des versions permettra de suivre les évolutions de la carte et des données.
