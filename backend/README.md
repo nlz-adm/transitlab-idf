@@ -1,0 +1,20 @@
+# API de TransitLab sur Cloudflare Workers
+
+Le site reste sur GitHub Pages. Seule l’adresse publique du Worker figure dans la balise meta transitlab-api. Les visiteurs n’ont rien à saisir.
+
+## Mise en service
+
+1. Depuis le dossier backend avec Node.js 22 récent ou 24, lancer `node --test worker.test.mjs`, puis `npx wrangler@4 login`. Vérifier le compte avec `npx wrangler@4 whoami`. Vérifier la disponibilité du nom et des identifiants de limite 90101 et 90102 avant le premier déploiement.
+2. Exécuter `npx wrangler@4 deploy`. Noter l’adresse HTTPS workers.dev sans barre finale. Les routes payantes sont inactives sans leurs secrets.
+3. Dans le tableau de bord Cloudflare, ouvrir **Workers & Pages → transitlab-idf-api → Settings → Variables and Secrets**. Choisir le type **Secret** pour chaque valeur. Autre possibilité, utiliser les invites masquées de `npx wrangler@4 secret put TOMTOM_API_KEY` et `npx wrangler@4 secret put PRIM_API_KEY`. Chaque service est indépendant. Restreindre les clés aux produits nécessaires et fixer des plafonds chez les fournisseurs.
+4. Mettre l’adresse publique dans la valeur content de la balise transitlab-api de carte-interactive-ile-de-france.html. Vérifier les tuiles et une gare depuis l’origine autorisée avant mise en production. Sans Worker actif, le réseau local reste affiché sans fond commercial. Aucune ancienne clé du navigateur n’est lue ni transférée.
+5. Pour changer de clé, remplacer le secret côté Cloudflare. Révoquer les anciennes clés exposées que vous contrôlez. La suppression du code client ne les efface ni de l’historique Git ni des navigateurs.
+
+## Contrat et limites
+
+- GET /v1/status signale la présence des secrets, sans vérifier les abonnements.
+- GET /v1/tiles/{z}/{x}/{y}.png utilise [TomTom Map Display](https://developer.tomtom.com/map-display-api/documentation/raster/tile). Vérifier que le contrat permet l’usage via serveur et les exports.
+- GET /v1/passages/{zone} interroge [PRIM Prochains passages, requête unitaire](https://prim.iledefrance-mobilites.fr/fr/apis/idfm-ivtr-requete_unitaire) sous Licence Mobilité, sur demande. Huit passages maximum, toutes lignes de la zone. Aucun suivi GPS. Vérifier les conditions de diffusion du compte avant activation.
+- [Gares et stations par ligne](https://prim.iledefrance-mobilites.fr/fr/jeux-de-donnees/emplacement-des-gares-idf), Île-de-France Mobilités, mise à jour du 21 décembre 2026, Licence Ouverte 2.0. Depuis la racine, `node tools/build-prim-index.cjs gares.geojson` génère l’index public à partir de l’export IDFM. Correspondance exacte par ligne, nom et coordonnées à six décimales. Priorité à la zone d’arrêt puis à la zone de correspondance. Redéployer après modification.
+- Origine autorisée https://nlz-adm.github.io, partagée par les sites de ce compte. CORS ne constitue pas une authentification. Une requête hors navigateur peut imiter cette origine. Destinations fixes, aucun paramètre libre, délai de huit secondes, réponses sans stockage et limites par IP et par centre Cloudflare de 300 tuiles et 15 demandes de passages par minute. Ces seuils indicatifs ne garantissent pas un plafond global de facturation. Ne pas journaliser les requêtes sortantes.
+- [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/) et [limites Cloudflare](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).

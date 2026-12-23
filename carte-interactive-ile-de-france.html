@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<meta name="transitlab-api" content="">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Carte interactive du réseau de transports en Île-de-France : lignes, stations, correspondances et création de lignes personnalisées.">
@@ -87,14 +88,12 @@
 <div class="status" id="saveStatus" aria-live="polite"></div>
 <div class="divider"></div>
 <details class="basemap-settings" id="basemapSettings">
-<summary>Fond de plan · clé TomTom</summary>
-<div class="connect-row" style="margin-top:7px"><input class="field" id="tomtomKeyInput" placeholder="Clé API TomTom…" autocomplete="off" spellcheck="false" aria-label="Clé API TomTom"><button class="button small" id="tomtomKeyButton" type="button">Utiliser</button></div>
-<div class="hint">Sans clé, le fond utilise le service onyourmap (peut être limité). Avec une clé gratuite <a href="https://developer.tomtom.com/" target="_blank" rel="noopener">developer.tomtom.com</a> (Map Display API · Raster Tiles, 200 000 requêtes/mois), le fond bascule sur les tuiles TomTom. La clé reste dans ce navigateur.</div>
-<div class="hint" id="tomtomKeyState"></div>
+<summary>Services de la carte</summary>
+<div class="hint" id="apiState" role="status">Vérification des services…</div>
 </details>
 </section>
 </div>
-<div class="data-note">Fond de plan : © onyourmap © TomTom 2026 (tuiles en ligne). Réseau en service : Île-de-France Mobilités · Licence Ouverte 2.0. Gares GPE : Société des grands projets. Tracés GPE : Métropole du Grand Paris. Densité : population municipale INSEE 2022, puis population IRIS INSEE 2022 rapportée aux contours IGN / INSEE 2024 au zoom rapproché. Les IRIS sont des mailles statistiques qui ne correspondent pas toujours aux quartiers vécus. Établissements : répertoires publics éducation nationale et enseignement supérieur. Les pointillés signalent un projet ; calendriers annoncés par la SGP. Hydrographie : © OpenStreetMap contributors. Les lignes, les arrêts et les aperçus restent utilisables hors connexion, le fond de plan nécessite Internet.</div>
+<div class="data-note">Fond de plan : © TomTom (si activé). Réseau en service : Île-de-France Mobilités · Licence Ouverte 2.0. Gares GPE : Société des grands projets. Tracés GPE : Métropole du Grand Paris. Densité : population municipale INSEE 2022, puis population IRIS INSEE 2022 rapportée aux contours IGN / INSEE 2024 au zoom rapproché. Les IRIS sont des mailles statistiques qui ne correspondent pas toujours aux quartiers vécus. Établissements : répertoires publics éducation nationale et enseignement supérieur. Les pointillés signalent un projet ; calendriers annoncés par la SGP. Hydrographie : © OpenStreetMap contributors. Les lignes, les arrêts et les aperçus restent utilisables hors connexion, le fond de plan nécessite Internet.</div>
 </aside>
 <button class="mobile-panel-button" id="panelButton">☰ Lignes et tracé</button>
 <div class="map-wrap"><div id="map" class="map" role="application" aria-label="Carte interactive de l’Île-de-France"></div><div class="map-badge"><strong>Île-de-France</strong> · réseau en service et projets GPE</div><div class="population-legend" id="populationLegend" hidden><div class="population-legend-title">Densité de population</div><div class="population-legend-subtitle">Habitants par km² · population municipale 2022</div><div class="population-scale" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="population-scale-labels"><span>0</span><span>20k+</span></div><div class="population-legend-note">La densité passe aux mailles IRIS au zoom rapproché.</div></div><div class="education-selection" id="educationSelection" hidden aria-live="polite"><button class="education-selection-close" id="educationSelectionClose" type="button" aria-label="Fermer la fiche">×</button><div id="educationSelectionBody"></div></div></div></div>
@@ -103,7 +102,6 @@
 </div>
 <div class="trace-preview-modal" id="tracePreviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="tracePreviewTitle"><div class="trace-preview-dialog"><header class="trace-preview-head"><div><h2 id="tracePreviewTitle">Aperçu du tracé</h2><p id="tracePreviewSubtitle">Ligne personnalisée</p></div><button class="trace-preview-close" id="tracePreviewClose" type="button" aria-label="Fermer l’aperçu">×</button></header><div class="trace-preview-content" id="tracePreviewContent" role="img" aria-label="Aperçu du tracé cartographique"></div><footer class="trace-preview-foot"><span>Vérifie le placement des stations, noms et correspondances avant l’export.</span><div class="trace-preview-actions"><button class="button small" id="tracePreviewCancel" type="button">Fermer</button><button class="button small primary" id="tracePreviewDownload" type="button">Télécharger PNG</button></div></footer></div></div>
 <script src="assets/leaflet.js" defer></script>
-<script type="module" src="assets/map-boot.js?v=idf-custom-transport-20261026-trace-20261029-b11" defer></script>
+<script type="module" src="assets/map-boot.js?v=idf-custom-transport-20261026-api-v1" defer></script>
 </body>
 </html>
-
