@@ -10,13 +10,9 @@ Sélection de changements intégrés à [`main`](https://github.com/nlz-adm/tran
 
 Le périmètre proposé couvre la carte du réseau, l’éditeur de lignes et les exports. Les embranchements restent dans le stockage local et ne sont pas inclus dans les GeoJSON. Les travaux 3D et le suivi estimé des rames restent en expérimentation.
 
-### Propositions en revue
-
-- [Documentation et participation · PR nº 10](https://github.com/nlz-adm/transitlab-idf/pull/10) — nouvelle présentation illustrée, inventaire des sources, mentions tierces, guides de contribution, de sécurité et de conduite, formulaires GitHub et modèle de pull request.
-- [Sécurité et CI · PR nº 11](https://github.com/nlz-adm/transitlab-idf/pull/11) — contrôles des contributions en lecture seule et publication séparée des tracés IDFM.
-
 ## Décembre 2026
 
+- **23 décembre** — [Guide de contribution, documentation et exemples](https://github.com/nlz-adm/transitlab-idf/pull/10), [contrôles en lecture seule et publication séparée des tracés IDFM](https://github.com/nlz-adm/transitlab-idf/pull/11). Le [rafraîchissement automatique](https://github.com/nlz-adm/transitlab-idf/commit/0bb6ababfe6e577e5f8959cf368ec5260228bb29) a modifié l’ordre des segments sans changer les géométries ni les attributs.
 - **21 décembre** — [Mise à jour des géométries ferroviaires](https://github.com/nlz-adm/transitlab-idf/commit/3c23736c789e1dbfb5a5b489bbed85fb8039e38e) à partir de la publication d’Île-de-France Mobilités. La [fiche des tracés](docs/DATA_SOURCES.md#tracés-ferroviaires) distingue la date du fichier dans le dépôt de celle des données du producteur.
 
 ## Novembre 2026

@@ -55,7 +55,7 @@ Si vous modifiez une couche générée, cherchez d’abord son script dans `tool
 
 ## Choisir les contrôles adaptés
 
-Pour la documentation, relisez le rendu Markdown et ouvrez les liens modifiés. Pour le code ou les données, choisissez les contrôles qui couvrent la modification. Les scripts Node ci-dessous utilisent les modules intégrés. Le validateur Python utilise la bibliothèque standard. Pour reproduire l’environnement des contrôles dans Chromium, privilégiez Node.js 22. Utilisez Python 3 pour les données IRIS.
+Pour la documentation, relisez le rendu Markdown et ouvrez les liens modifiés. Pour le code ou les données, choisissez les contrôles qui couvrent la modification. Les scripts Node ci-dessous utilisent les modules intégrés. Les validateurs Python utilisent la bibliothèque standard. Pour reproduire l’environnement des contrôles dans Chromium, privilégiez Node.js 22. Utilisez Python 3 pour les données IRIS.
 
 | Modification | Commande depuis la racine |
 | --- | --- |
@@ -65,13 +65,14 @@ Pour la documentation, relisez le rendu Markdown et ouvrez les liens modifiés. 
 | Jonctions, décalages et position des stations | `node tools/test-route-topology.cjs` |
 | Détection de chevauchements sur des exemples construits | `node tools/test-route-overlap-audit.cjs` |
 | Examen des tracés embarqués | `node tools/audit-route-overlaps.cjs` |
+| Tracés ferroviaires officiels | `python tools/validate-official-rail-traces.py` |
 | Données IRIS, fichiers gzip, codes et limites géographiques | `python tools/validate-iris-density.py` |
 
 Selon l’installation, utilisez `python3` ou `py -3` à la place de `python`. L’audit de chevauchements signale des tronçons à examiner. Des lignes peuvent légitimement partager un même axe.
 
 ### Rendu et interactions dans Chromium
 
-Laissez le serveur tourner sur le port 4173. Dans le second terminal, installez Playwright et Chromium pour les contrôles visuels. Si votre copie contient `package-lock.json`, utilisez la version verrouillée comme dans la [CI proposée dans la PR nº 11](https://github.com/nlz-adm/transitlab-idf/pull/11). Sur une révision antérieure sans ce fichier, remplacez la première commande par `npm install --no-save --package-lock=false --ignore-scripts playwright@1.66.1`.
+Laissez le serveur tourner sur le port 4173. Dans le second terminal, utilisez le [fichier de verrouillage](package-lock.json) pour installer la même version de Playwright que la [CI](docs/CI.md). La commande `npm ci` remplace le contenu de `node_modules`.
 
 ```sh
 npm ci --ignore-scripts
