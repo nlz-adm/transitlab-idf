@@ -234,11 +234,11 @@ function offsetRailChain(coords,name,zoom,spacing=5,origins=null){
 function offsetRailFeature(feature,name,zoom,spacing=5){let cache=shiftedFeatureCache.get(feature);if(!cache){cache=new Map();shiftedFeatureCache.set(feature,cache)}const cacheKey=name+'|'+zoom.toFixed(2)+'|'+spacing;if(cache.has(cacheKey)){const cached=cache.get(cacheKey);cache.delete(cacheKey);cache.set(cacheKey,cached);return cached}const geometry=feature.geometry,origins=feature.__convergedOrigins||null,coordinates=geometry.type==='MultiLineString'?geometry.coordinates.map((part,index)=>offsetRailChain(part,name,zoom,spacing,origins?origins[index]:null)):offsetRailChain(geometry.coordinates,name,zoom,spacing,origins),shifted={...feature,geometry:{...geometry,coordinates}};cache.set(cacheKey,shifted);while(cache.size>2)cache.delete(cache.keys().next().value);return shifted}
 function offsetRailPointOnSegment(name,coord,a,b,zoom,spacing=5){return offsetRailCoordinate(coord,name,zoom,spacing,[[a,b]])}
 function offsetRailStation(name,coord,zoom){if(isRailVertexPinned(name,coord))return coord.slice();const edges=sharedTrackVertices.get(railCoordKey(coord))||[];if(!edges.length)return coord.slice();let best=null,bestAmount=0;for(const edge of edges){if(!edge.offsets.has(name))continue;const amount=Math.abs(edge.offsets.get(name));if(amount>bestAmount){best=edge;bestAmount=amount}}if(!best)return coord.slice();const normal=railNormal(best,zoom),point=map.project([coord[1],coord[0]],zoom),shifted=map.unproject(L.point(point.x+normal[0]*best.offsets.get(name)*5,point.y+normal[1]*best.offsets.get(name)*5),zoom);return[shifted.lng,shifted.lat]}
-const map=L.map('map',{zoomControl:true,preferCanvas:true,renderer:L.canvas({padding:.2})}).setView([48.79,2.43],9);if(new URLSearchParams(location.search).has('test')){window.__transitLabMap=map;window.__transitLabTest=true;window.transitLab={get userLines(){return userLines},get activeId(){return activeId},customLineOfficialLogoUrl,refreshCustomLineLogo,customLineCode,customLineMode,linesMiniPngForLine}}map.createPane('population-density');map.getPane('population-density').style.zIndex=350;map.createPane('hydrography');map.getPane('hydrography').style.zIndex=365;map.createPane('gpe-stations');map.getPane('gpe-stations').style.zIndex=620;map.attributionControl.setPrefix('Leaflet 1.9.4');map.attributionControl.addAttribution('Hydrographie © OpenStreetMap contributors');
+const map=L.map('map',{zoomControl:true,preferCanvas:true,renderer:L.canvas({padding:.2})}).setView([48.79,2.43],9);if(new URLSearchParams(location.search).has('test')){window.__transitLabMap=map;window.__transitLabTest=true;window.transitLab={get userLines(){return userLines},get activeId(){return activeId},customLineOfficialLogoUrl,refreshCustomLineLogo,customLineCode,customLineMode,linesMiniPngForLine}}map.createPane('population-density');map.getPane('population-density').style.zIndex=350;map.createPane('hydrography');map.getPane('hydrography').style.zIndex=365;map.createPane('gpe-stations');map.getPane('gpe-stations').style.zIndex=620;map.attributionControl.setPrefix('Leaflet 1.9.4');map.attributionControl.addAttribution('Hydrographie © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>');
 // Seule l’adresse publique du Worker est configurée dans la page.
 let communesLayer=null,communeGeometryFeatures=null,communeGeometryPromise=null;const deptLayer=L.geoJSON({type:'FeatureCollection',features:DATA.departments},{style:{color:'#9aa5b1',weight:1.2,opacity:.72,fillOpacity:0,interactive:false}}).addTo(map);const layerControl=L.control.layers({}, {'Limites des départements':deptLayer},{position:'topright',collapsed:true}).addTo(map);
 const apiOrigin=document.querySelector('meta[name="transitlab-api"]')?.content.trim()||'';
-const apiBase=/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(apiOrigin)?apiOrigin:'';
+const apiBase=location.origin==='https://nlz-adm.github.io' && /^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(apiOrigin)?apiOrigin:'';
 const apiMessage=document.getElementById('apiState');
 const apiReady=apiBase?fetch(apiBase+'/v1/status',{credentials:'omit',signal:AbortSignal.timeout(6000)})
  .then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
@@ -246,8 +246,19 @@ let stationIndex;
 let tilesReady=false;
 const tileTemplate=apiBase+'/v1/tiles/{z}/{x}/{y}.png';
 apiReady.then(state=>{
- if(!state){apiMessage.textContent='Services indisponibles. Le réseau local reste consultable.';return;}
- apiMessage.textContent=(state.tiles?'Fond TomTom activé.':'Fond TomTom non configuré.')+' '+(state.passages?'Passages sur les fiches des gares compatibles.':'Passages non configurés.');
+ if(!state?.tiles){
+  // Fond vectoriel fourni par le site, sous les lignes et les zones statistiques.
+  map.createPane('base-locale').style.zIndex=300;
+  loadCommuneGeometry().then(features=>{
+   const borders=L.geoJSON({type:'FeatureCollection',features},{
+    pane:'base-locale',interactive:false,
+    style:{color:'#95a9a0',weight:.75,opacity:.43,fill:false}
+   });
+   layerControl.addOverlay(borders,'Fond local');borders.addTo(map);
+  }).catch(()=>{ /* Les départements et le réseau restent disponibles. */ });
+ }
+ if(!state){apiMessage.textContent='Fond local activé. Les services en ligne sont indisponibles.';return;}
+ apiMessage.textContent=(state.tiles?'Fond TomTom activé.':'Fond local activé.')+' '+(state.passages?'Passages sur les fiches des gares compatibles.':'Passages momentanément indisponibles.');
  if(!state.tiles)return;
  tilesReady=true;
  const layer=L.tileLayer(tileTemplate,{minZoom:8,maxZoom:19,attribution:'© TomTom',crossOrigin:true,className:'basemap-tiles'});
@@ -258,36 +269,71 @@ apiReady.then(state=>{
 function stationDetails(title,features){
  const box=document.createElement('div');
  box.innerHTML=title;
- if(!apiBase)return box;
+ if(!apiBase || !features.some(f=>!f.properties.planned))return box;
  const load=document.createElement('button');
  load.className='button small';load.type='button';load.textContent='Prochains passages';
  const info=document.createElement('div');info.setAttribute('role','status');
- box.append(document.createElement('br'),load,info);
- load.onclick=async()=>{
-  load.disabled=true;info.textContent='Chargement…';
-  try{
-   if(!(await apiReady)?.passages){info.textContent='Service non configuré.';return;}
-   stationIndex??=await fetch('assets/prim-stations.json?v=1').then(r=>r.json());
-   const ids=new Set();
-   for(const f of features){
-    if(f.properties.planned)continue;
-    const [x,y]=f.geometry.coordinates;
-    const key=JSON.stringify([f.properties.line,f.properties.name,+x.toFixed(6),+y.toFixed(6)]);
-    if(stationIndex[key])ids.add(stationIndex[key]);
+ const zones=document.createElement('select');
+ zones.setAttribute('aria-label','Zone de départ');zones.hidden=true;
+ box.append(document.createElement('br'),zones,load,info);
+ function refreshPopup(){
+  const popup=box.closest('.leaflet-popup');
+  if(!popup)return;
+  map.eachLayer(layer=>{
+   if(layer instanceof L.Popup && layer.getElement()===popup){
+    if(typeof layer.getContent()==='function')layer.setContent(box);else layer.update();
    }
-   if(ids.size!==1){info.textContent='Sélectionnez un arrêt identifiable sur une seule ligne.';return;}
-   const response=await fetch(apiBase+'/v1/passages/'+[...ids][0],{credentials:'omit',signal:AbortSignal.timeout(10000)});
+  });
+ }
+ function show(text){
+  info.textContent=text;
+  refreshPopup();
+ }
+ let activeZone='';
+ zones.onchange=()=>{activeZone=zones.value;show('');};
+ load.onclick=async()=>{
+  load.disabled=zones.disabled=true;show('Chargement…');
+  try{
+   if(!(await apiReady)?.passages){show('Service de passages indisponible.');return;}
+   if(!activeZone){
+    if(!stationIndex){
+     const result=await fetch('assets/prim-stations.json?v=1');
+     if(!result.ok)throw Error();
+     stationIndex=await result.json();
+    }
+    const ids=new Map();
+    for(const f of features){
+     if(f.properties.planned)continue;
+     const [x,y]=f.geometry.coordinates;
+     const key=JSON.stringify([f.properties.line,f.properties.name,+x.toFixed(6),+y.toFixed(6)]);
+     const id=stationIndex[key];
+     if(!id)continue;
+     if(!ids.has(id))ids.set(id,new Set());
+     ids.get(id).add(f.properties.line);
+    }
+    if(!ids.size){show('Aucune zone PRIM identifiée pour cet arrêt.');return;}
+    for(const [id,names] of ids)zones.add(new Option([...names].join(' · '),String(id)));
+    zones.hidden=ids.size<2;
+    activeZone=zones.value;
+    if(ids.size>1){show('Choisissez une zone puis demandez les passages.');return;}
+   }
+   const response=await fetch(apiBase+'/v1/passages/'+activeZone,{credentials:'omit',signal:AbortSignal.timeout(10000)});
+   if(response.status===429){show('Limite atteinte. Réessayez dans une minute.');return;}
    if(!response.ok)throw Error();
    const {departures}=await response.json();
-   info.textContent=departures.length?'Toutes lignes de la zone':'Aucun passage annoncé.';
+   show(departures.length?'Toutes lignes de la zone':'Aucun passage annoncé.');
    for(const item of departures){
     const row=document.createElement('div');
     row.textContent=new Date(item.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})+' · '+(item.destination||'Destination inconnue')+(item.expected?'':' (théorique)');
     info.append(row);
    }
    const credit=document.createElement('small');credit.textContent='Île-de-France Mobilités · PRIM';info.append(credit);
-  }catch{info.textContent='Passages indisponibles. Réessayez plus tard.';}
-  finally{load.disabled=false;}
+   load.textContent='Actualiser les passages';
+  }catch{show('Passages indisponibles. Réessayez plus tard.');}
+  finally{
+   load.disabled=zones.disabled=false;
+   refreshPopup();
+  }
  };
  return box;
 }
@@ -319,7 +365,7 @@ function updateTownLabels(){
  townLabels.clearLayers();
   if(!citiesVisible)return;
   const zoom=map.getZoom();
-  if(zoom<11)return;
+  if(zoom<(tilesReady?11:10))return;
   const bounds=map.getBounds(),candidates=[];
  for(const f of DATA.communes){
   const name=f.properties.nom,rank=mainTownRank.has(name)?mainTownRank.get(name):1000;
@@ -700,7 +746,7 @@ const active=Object.keys(poiToggles).filter(category=>poiToggles[category]?.chec
 if(mapElement)mapElement.classList.toggle('poi-focus',active.length>0);
 const summary=document.getElementById('poiActiveSummary');
 if(summary)summary.textContent=active.length?'Affichés : '+active.map(category=>poiPluralNames[category].toLowerCase()).join(' · '):'Aucun lieu affiché : le fond reste seul.'}for(const category of Object.keys(poiToggles))poiToggles[category].addEventListener('change',updatePoiLayers);updatePoiLayers();let educationLayer=null;const educationToggle=document.getElementById('educationToggle'),educationMarkers=[],educationSelection=document.getElementById('educationSelection'),educationSelectionBody=document.getElementById('educationSelectionBody');function showEducationSelection(place){educationSelectionBody.innerHTML='<div class="education-selection-title">'+escapeHtml(place.name)+'</div><div class="education-selection-meta">'+educationTypeLabel(place.type)+' · '+escapeHtml(place.city||'Île-de-France')+'</div><div class="education-selection-detail">Effectif / capacité repère : <strong>'+Number(place.capacity||0).toLocaleString('fr-FR')+'</strong><br><small>Donnée : '+escapeHtml(String(place.sourceYear||'répertoire public'))+'</small></div>';educationSelection.hidden=false}document.getElementById('educationSelectionClose').addEventListener('click',()=>{educationSelection.hidden=true});function educationGlyph(type){return type==='universite'?'U':type==='lycee'?'L':'C'}function educationTypeLabel(type){return type==='universite'?'Université / école supérieure':type==='lycee'?'Lycée':'Collège'}function educationVisibleAtZoom(place,zoom){if(zoom<10.5)return false;if(zoom<12)return place.type==='universite'||place.capacity>=1000;return true}function ensureEducationLayer(){if(educationLayer)return educationLayer;educationLayer=L.layerGroup();for(const place of DATA.educationPlaces||[]){const type=place.type||'college',marker=L.marker([place.lat,place.lng],{interactive:true,keyboard:true,icon:L.divIcon({className:'education-icon-wrap',html:'<span class="education-icon '+type+'">'+educationGlyph(type)+'</span>',iconSize:[20,20],iconAnchor:[10,10]}),title:place.name});const educationPopup='<div class="education-popup-title">'+escapeHtml(place.name)+'</div><div class="education-popup-meta">'+educationTypeLabel(type)+' · '+escapeHtml(place.city||'Île-de-France')+'</div><br>Capacité / effectif repère : <strong>'+Number(place.capacity||0).toLocaleString('fr-FR')+'</strong><br><small>Source : '+escapeHtml(String(place.sourceYear||'répertoire public'))+'</small>';marker.bindTooltip(escapeHtml(place.name)+' · '+educationTypeLabel(type),{direction:'top',offset:[0,-9],className:'education-label'});marker.bindPopup(educationPopup,{closeButton:true,autoPan:true,maxWidth:280});marker.on('click',event=>{if(event.originalEvent)L.DomEvent.stopPropagation(event.originalEvent);showEducationSelection(place);marker.openPopup()});educationLayer.addLayer(marker);educationMarkers.push({place,marker})}return educationLayer}map.getContainer().addEventListener('click',event=>{const icon=event.target.closest?.('.education-icon-wrap');if(!icon)return;const record=educationMarkers.find(item=>item.marker.getElement()===icon);if(record){showEducationSelection(record.place);record.marker.openPopup()}},true);function updateEducationVisibility(){const enabled=educationToggle.checked,zoom=map.getZoom();if(enabled&&!optionalReady){ensureOptionalData().then(updateEducationVisibility).catch(error=>setStatus('Données des établissements indisponibles : '+error.message,true));return}if(enabled){const layer=ensureEducationLayer();if(!map.hasLayer(layer))layer.addTo(map)}else if(educationLayer&&map.hasLayer(educationLayer))map.removeLayer(educationLayer);for(const record of educationMarkers){const visible=enabled&&educationVisibleAtZoom(record.place,zoom);record.marker.setOpacity(visible?1:0);const element=record.marker.getElement();if(element)element.style.pointerEvents=visible?'auto':'none'}}educationToggle.addEventListener('change',updateEducationVisibility);map.on('zoomend moveend',updateEducationVisibility);updateEducationVisibility();document.getElementById('searchButton').addEventListener('click',searchStation);document.getElementById('stationSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchStation()});
-function searchStation(){const q=document.getElementById('stationSearch').value.trim().toLocaleLowerCase('fr');if(!q)return;const f=uniqueStations.find(x=>x.properties.name.toLocaleLowerCase('fr')===q)||uniqueStations.find(x=>x.properties.name.toLocaleLowerCase('fr').includes(q));if(f){const c=f.geometry.coordinates;map.flyTo([c[1],c[0]],15,{duration:.65});L.popup().setLatLng([c[1],c[0]]).setContent('<strong>'+escapeHtml(f.properties.name)+'</strong><br>'+escapeHtml(f.properties.line)).openOn(map);return}const place=(DATA.pois||[]).find(x=>x.name.toLocaleLowerCase('fr')===q)||(DATA.pois||[]).find(x=>x.name.toLocaleLowerCase('fr').includes(q));if(place){const toggle=poiToggles[place.category];if(toggle&&!toggle.checked){toggle.checked=true;toggle.dispatchEvent(new Event('change'))}map.flyTo([place.lat,place.lng],15,{duration:.65});L.popup().setLatLng([place.lat,place.lng]).setContent('<strong>'+escapeHtml(place.name)+'</strong><br>'+escapeHtml(poiNames[place.category])+' · '+escapeHtml(place.city)).openOn(map);return}if(!optionalReady){ensureOptionalData().then(searchStation);return}const education=(DATA.educationPlaces||[]).find(x=>x.name.toLocaleLowerCase('fr')===q)||(DATA.educationPlaces||[]).find(x=>x.name.toLocaleLowerCase('fr').includes(q));if(education){if(!educationToggle.checked){educationToggle.checked=true;educationToggle.dispatchEvent(new Event('change'))}map.flyTo([education.lat,education.lng],15,{duration:.65});L.popup().setLatLng([education.lat,education.lng]).setContent('<div class="education-popup-title">'+escapeHtml(education.name)+'</div><div class="education-popup-meta">'+educationTypeLabel(education.type)+' · '+escapeHtml(education.city||'Île-de-France')+'</div>').openOn(map);return}setStatus('Station, lieu ou établissement introuvable.',true)}
+function searchStation(){const q=document.getElementById('stationSearch').value.trim().toLocaleLowerCase('fr');if(!q)return;const f=uniqueStations.find(x=>x.properties.name.toLocaleLowerCase('fr')===q)||uniqueStations.find(x=>x.properties.name.toLocaleLowerCase('fr').includes(q));if(f){const c=f.geometry.coordinates;map.flyTo([c[1],c[0]],15,{duration:.65});L.popup().setLatLng([c[1],c[0]]).setContent(stationDetails('<strong>'+escapeHtml(f.properties.name)+'</strong>',DATA.stations.filter(other=>other.properties.name===f.properties.name && stationClusterKeyForPoint(...other.geometry.coordinates)===stationClusterKeyForPoint(...c)))).openOn(map);return}const place=(DATA.pois||[]).find(x=>x.name.toLocaleLowerCase('fr')===q)||(DATA.pois||[]).find(x=>x.name.toLocaleLowerCase('fr').includes(q));if(place){const toggle=poiToggles[place.category];if(toggle&&!toggle.checked){toggle.checked=true;toggle.dispatchEvent(new Event('change'))}map.flyTo([place.lat,place.lng],15,{duration:.65});L.popup().setLatLng([place.lat,place.lng]).setContent('<strong>'+escapeHtml(place.name)+'</strong><br>'+escapeHtml(poiNames[place.category])+' · '+escapeHtml(place.city)).openOn(map);return}if(!optionalReady){ensureOptionalData().then(searchStation);return}const education=(DATA.educationPlaces||[]).find(x=>x.name.toLocaleLowerCase('fr')===q)||(DATA.educationPlaces||[]).find(x=>x.name.toLocaleLowerCase('fr').includes(q));if(education){if(!educationToggle.checked){educationToggle.checked=true;educationToggle.dispatchEvent(new Event('change'))}map.flyTo([education.lat,education.lng],15,{duration:.65});L.popup().setLatLng([education.lat,education.lng]).setContent('<div class="education-popup-title">'+escapeHtml(education.name)+'</div><div class="education-popup-meta">'+educationTypeLabel(education.type)+' · '+escapeHtml(education.city||'Île-de-France')+'</div>').openOn(map);return}setStatus('Station, lieu ou établissement introuvable.',true)}
 document.getElementById('stationsToggle').addEventListener('change',e=>{stationsVisible=e.target.checked;for(const name of lineNames){const layer=routeLayers[name],stopLayer=stationLayersByLine[name];if(stationsVisible&&stationDisplayMode()!=='logos'&&map.hasLayer(layer))stopLayer.addTo(layer);else layer.removeLayer(stopLayer)}if(stationsVisible)redrawVisibleRouteStations();renderCustom()});
 
 let activeId=userLines[0]?.id||null,drawing=false,activeBranchId=null;map.createPane('custom-lines');map.getPane('custom-lines').style.zIndex=590;const customLayer=L.layerGroup().addTo(map);let customMarkers=[];

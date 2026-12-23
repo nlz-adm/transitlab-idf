@@ -37,11 +37,18 @@
   var linesLayer = L.layerGroup().addTo(map);
   var stationsLayer = L.layerGroup().addTo(map);
   var deptLayer = L.layerGroup().addTo(map);
-  var fondOYMAP = L.tileLayer('https://t{s}-ratp-prod3.onyourmap.com/oym3/map/tile/ratp/{z}/{x}/{y}?appKey=RATP3AAGRAGRGN022445245O1&Referer=http://www.ratp.fr', {
-    subdomains: '1234', minZoom: 8, maxZoom: 19, crossOrigin: true,
-    attribution: '© onyourmap © TomTom 2026'
-  }).addTo(map);
-  L.control.layers({}, { 'Fond onyourmap © TomTom 2026': fondOYMAP }, { position: 'topleft', collapsed: true }).addTo(map);
+  const layers = L.control.layers({}, { 'Limites des départements': deptLayer }, { position: 'topleft', collapsed: true }).addTo(map);
+  // Même service public que la carte complète. Le fond local reste disponible sans abonnement.
+  var api = 'https://transitlab-idf-api.transitlab-idf.workers.dev';
+  if (location.origin === 'https://nlz-adm.github.io') {
+    fetch(api + '/v1/status', {credentials:'omit',signal:AbortSignal.timeout(6000)})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(s){
+        if (s && s.tiles) layers.addOverlay(L.tileLayer(api + '/v1/tiles/{z}/{x}/{y}.png', {
+          minZoom: 8, maxZoom: 19, crossOrigin: true, attribution: '© TomTom'
+        }).addTo(map),'Fond TomTom');
+      }).catch(function(){ /* Fond local */ });
+  }
 
   var byLine = {};   // line name -> { color, layer }
   var listEl = document.getElementById('lines');

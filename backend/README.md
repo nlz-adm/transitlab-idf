@@ -1,13 +1,27 @@
 # API de TransitLab sur Cloudflare Workers
 
-Le site reste sur GitHub Pages. Seule l’adresse publique du Worker figure dans la balise meta transitlab-api. Les visiteurs n’ont rien à saisir.
+Le site reste sur GitHub Pages. L’adresse publique de l’API est `https://transitlab-idf-api.transitlab-idf.workers.dev`. Les visiteurs n’ont rien à saisir. L’origine de production autorisée est `https://nlz-adm.github.io`. Les appels venant d’autres origines ou sans origine, dont une ouverture directe dans la barre d’adresse, reçoivent un refus HTTP 403.
 
-## Mise en service
+### Activer PRIM sur le Worker déployé
 
-1. Depuis le dossier backend avec Node.js 22 récent ou 24, lancer `node --test worker.test.mjs`, puis `npx wrangler@4 login`. Vérifier le compte avec `npx wrangler@4 whoami`. Vérifier la disponibilité du nom et des identifiants de limite 90101 et 90102 avant le premier déploiement.
+Dans **Workers & Pages → transitlab-idf-api → Settings → Variables and Secrets**, ajouter un **Secret** nommé `PRIM_API_KEY` et déployer. Utiliser une clé autorisée pour les requêtes unitaires de prochains passages. TomTom est facultatif. Ne jamais copier un secret dans GitHub, une capture ou un fichier de la carte.
+
+Tester depuis PowerShell avec la même origine que le site.
+
+```powershell
+$origin = @{ Origin = 'https://nlz-adm.github.io' }
+Invoke-RestMethod -Headers $origin -Uri 'https://transitlab-idf-api.transitlab-idf.workers.dev/v1/status'
+Invoke-RestMethod -Headers $origin -Uri 'https://transitlab-idf-api.transitlab-idf.workers.dev/v1/passages/42587'
+```
+
+Le premier appel indique les services configurés. Le second teste Châtelet (métro). Une liste vide peut indiquer qu’il n’y a pas de départ annoncé. Une réponse 503 indique un service non configuré, 429 une limite atteinte, 502 un échec du fournisseur ou une réponse inattendue.
+
+## Redéployer ou créer une autre instance
+
+1. Depuis le dossier backend avec Node.js 22 récent ou 24, lancer `node --test worker.test.mjs client.test.mjs`, puis `npx wrangler@4 login`. Vérifier le compte avec `npx wrangler@4 whoami`. Vérifier la disponibilité du nom et des identifiants de limite 90101 et 90102 avant le premier déploiement.
 2. Exécuter `npx wrangler@4 deploy`. Noter l’adresse HTTPS workers.dev sans barre finale. Les routes payantes sont inactives sans leurs secrets.
 3. Dans le tableau de bord Cloudflare, ouvrir **Workers & Pages → transitlab-idf-api → Settings → Variables and Secrets**. Choisir le type **Secret** pour chaque valeur. Autre possibilité, utiliser les invites masquées de `npx wrangler@4 secret put TOMTOM_API_KEY` et `npx wrangler@4 secret put PRIM_API_KEY`. Chaque service est indépendant. Restreindre les clés aux produits nécessaires et fixer des plafonds chez les fournisseurs.
-4. Mettre l’adresse publique dans la valeur content de la balise transitlab-api de carte-interactive-ile-de-france.html. Vérifier les tuiles et une gare depuis l’origine autorisée avant mise en production. Sans Worker actif, le réseau local reste affiché sans fond commercial. Aucune ancienne clé du navigateur n’est lue ni transférée.
+4. Mettre l’adresse publique dans la valeur content de la balise transitlab-api de carte-interactive-ile-de-france.html et adapter l’adresse de carte-idf-propre.html. En cas de changement de domaine, ajuster également SITE_ORIGIN et les deux contrôles d’origine dans les cartes. Vérifier les tuiles et une gare depuis l’origine autorisée avant mise en production. Sans Worker actif, le réseau local reste affiché sans fond commercial. Aucune ancienne clé du navigateur n’est lue ni transférée.
 5. Pour changer de clé, remplacer le secret côté Cloudflare. Révoquer les anciennes clés exposées que vous contrôlez. La suppression du code client ne les efface ni de l’historique Git ni des navigateurs.
 
 ## Contrat et limites
