@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tram des jardins",
+        "mode": "Tramway",
+        "color": "#087E72",
+        "stopNames": ["Les Glycines", "Square des Lucioles", "Jardin des Brumes"]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [2.349, 48.829],
+          [2.355, 48.832],
+          [2.362, 48.834]
+        ]
+      }
+    }
+  ]
+}
