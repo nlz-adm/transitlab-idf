@@ -1,0 +1,31 @@
+{
+  "name": "transitlab-idf-api",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "SITE_ORIGIN": "https://nlz-adm.github.io"
+  },
+  "ratelimits": [
+    {
+      "name": "TILES",
+      "namespace_id": "90101",
+      "simple": {
+        "limit": 300,
+        "period": 60
+      }
+    },
+    {
+      "name": "PASSAGES",
+      "namespace_id": "90102",
+      "simple": {
+        "limit": 15,
+        "period": 60
+      }
+    }
+  ]
+}

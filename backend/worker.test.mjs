@@ -1,0 +1,84 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from './worker.mjs';
+import index from '../assets/prim-stations.json' with {type:'json'};
+const origin='https://nlz-adm.github.io', secret='fake-unit-test-private';
+const allow={limit:async()=>({success:true})};
+const env={SITE_ORIGIN:origin,TOMTOM_API_KEY:secret,PRIM_API_KEY:secret,TILES:allow,PASSAGES:allow};
+const tile='/v1/tiles/12/2074/1409.png', id=Object.values(index)[0], stop='/v1/passages/'+id;
+const run=(path,config={},site=origin,method='GET')=>worker.fetch(new Request('https://api.example'+path,{
+ method,headers:{Origin:site,'CF-Connecting-IP':'192.0.2.1'}}),{...env,...config});
+test('Contrôles avant tout appel payant',async t=>{
+ const mock=t.mock.method(globalThis,'fetch',async()=>{throw Error()});
+ for(const [request,code] of [[run(tile,{},'https://example.org'),403],[run(tile,{},origin,'POST'),405],
+ [run('/v1/tiles/12/1/1.png'),400],[run(tile+'?url=https://example.org'),400],
+ [run('/v1/passages/999999999'),404],[run(stop,{PRIM_API_KEY:''}),503],[run(tile,{TILES:null}),503],
+ [run(stop,{PASSAGES:{limit:async()=>({success:false})}}),429]])assert.equal((await request).status,code);
+ assert.deepEqual(await (await run('/v1/status')).json(),{tiles:true,passages:true});
+ assert.equal(mock.mock.callCount(),0);
+});
+test('TomTom limité à une tuile PNG',async t=>{
+ const mock=t.mock.method(globalThis,'fetch',async()=>new Response(new Uint8Array([137,80,78,71]),{headers:{'Content-Type':'image/png','X-Private':secret}}));
+ const response=await run(tile);
+ assert.equal(response.status,200);
+ assert.equal(response.headers.get('X-Private'),null);
+ assert.equal(response.headers.get('access-control-allow-origin'),origin);
+ const [url,opt]=mock.mock.calls[0].arguments;
+ assert.equal(url.host,'api.tomtom.com');assert.equal(url.searchParams.get('key'),secret);
+ assert.equal(opt.redirect,'manual');
+});
+test('PRIM filtre les données brutes et les passages annulés',async t=>{
+ t.mock.method(Date,'now',()=>Date.parse('2026-12-23T12:10:00Z'));
+ const visit=state=>({MonitoredVehicleJourney:{DestinationName:[{value:'Paris'}],MonitoredCall:{DepartureStatus:state,ExpectedDepartureTime:'2026-12-23T12:15:00Z'}}});
+ const mock=t.mock.method(globalThis,'fetch',async()=>Response.json({debug:secret,Siri:{ServiceDelivery:{StopMonitoringDelivery:[{MonitoredStopVisit:[visit('cancelled'),visit('onTime')]}]}}}));
+ const res=await run(stop);
+ assert.deepEqual(await res.json(),{departures:[{at:'2026-12-23T12:15:00.000Z',expected:true,destination:'Paris'}]});
+ const [url,opt]=mock.mock.calls[0].arguments;
+ assert.equal(url.host,'prim.iledefrance-mobilites.fr');assert.equal(opt.headers.apikey,secret);
+ assert.equal(url.searchParams.get('MonitoringRef'),'STIF:StopArea:SP:'+id+':');
+});
+test('Pas de fuite en cas de panne',async t=>{
+ t.mock.method(globalThis,'fetch',async()=>{throw Error(secret)});
+ for(const path of [tile,stop])assert.deepEqual(await (await run(path)).json(),{error:502});
+});
+
+test('TomTom accepte le nom de secret existant sans modifier les secrets de PRIM', async t=>{
+ const mock=t.mock.method(globalThis,'fetch',async()=>new Response(null,{status:403}));
+ const config={TOMTOM_API_KEY:undefined,TomTom:'  example-map-key  ',PRIM_API_KEY:'other'};
+ assert.deepEqual(await (await run('/v1/status',config)).json(),{tiles:true,passages:true});
+ await run(tile,config);
+ assert.equal(mock.mock.calls[0].arguments[0].searchParams.get('key'),'example-map-key');
+ await run(stop,config);
+ assert.equal(mock.mock.calls[1].arguments[1].headers.apikey,'other');
+});
+test('Les erreurs de fournisseur sont résumées sans relayer de contenu sensible',async t=>{
+ let status=401;
+ t.mock.method(globalThis,'fetch',async()=>new Response(secret,{status,headers:{'X-Secret':secret}}));
+ for(const [code,reason] of [[401,'authentication'],[403,'access'],[500,'upstream']]){
+  status=code;
+  const r=await run(stop);
+  assert.equal(r.headers.get('X-Secret'),null);
+  assert.deepEqual(await r.json(),{error:502,reason});
+ }
+});
+test('Refus des redirections sans second appel ni en-tête de destination',async t=>{
+ const mock=t.mock.method(globalThis,'fetch',async()=>Response.redirect('https://example.org/'+secret,302));
+ for(const path of [tile,stop]){
+  const r=await run(path);
+  assert.equal(r.headers.get('Location'),null);
+  assert.deepEqual(await r.json(),{error:502,reason:'redirect'});
+ }
+ assert.equal(mock.mock.callCount(),2);
+ for(const call of mock.mock.calls)assert.equal(call.arguments[1].redirect,'manual');
+});
+test('PRIM filtre les horaires passés avant de sélectionner les huit prochains départs',async t=>{
+ const now=Date.parse('2026-12-23T12:00:00Z');
+ t.mock.method(Date,'now',()=>now);
+ const list=[12,10,7,5,4,3,2,1,-1,-2,-3,8,6,9,11].map(minute=>({
+  MonitoredVehicleJourney:{MonitoredCall:{AimedDepartureTime:new Date(now+minute*60000).toISOString()}}
+ }));
+ t.mock.method(globalThis,'fetch',async()=>Response.json({Siri:{ServiceDelivery:{StopMonitoringDelivery:[{MonitoredStopVisit:list}]}}}));
+ const {departures}=await (await run(stop)).json();
+ assert.deepEqual(departures.map(v=>(Date.parse(v.at)-now)/60000),[1,2,3,4,5,6,7,8]);
+ assert.ok(departures.every(v=>!v.expected));
+});

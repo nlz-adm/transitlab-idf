@@ -46,11 +46,11 @@ node tools/dev-static-server.cjs
 
 Ouvrez [la carte locale](http://127.0.0.1:4173/) ou [la page d’accueil](http://127.0.0.1:4173/index.html). Pour arrêter le serveur, utilisez **Ctrl+C**.
 
-Le fond de plan charge des tuiles en ligne. La carte utilise onyourmap par défaut et propose une clé TomTom facultative dans le panneau latéral. Le cache du navigateur permet de réutiliser certaines ressources déjà consultées. Une connexion reste nécessaire pour récupérer les tuiles et les données absentes du cache.
+Le fond local affiche les limites et les cours d’eau à partir des fichiers du site. Sur GitHub Pages, choisissez une gare puis **Prochains passages** pour consulter les horaires si le service PRIM est disponible. Les services distants passent par le [Worker Cloudflare](backend/README.md). Les visiteurs n’ont aucune clé à saisir. Le serveur local n’utilise pas les identifiants de production.
 
 ## Architecture
 
-Le site statique est publié sur GitHub Pages. Le navigateur charge l’interface, puis le moteur Leaflet et les données du réseau. Les couches plus volumineuses se chargent à la demande.
+Le site statique est publié sur GitHub Pages. Un Worker Cloudflare séparé interroge PRIM et, si configuré, TomTom. Le navigateur charge l’interface, puis le moteur Leaflet et les données du réseau. Les couches plus volumineuses se chargent à la demande.
 
 | Composant | Rôle |
 | --- | --- |
@@ -73,7 +73,7 @@ La [licence MIT](LICENSE) couvre le code original de TransitLab. Pour réutilise
 | [Densité par IRIS](docs/DATA_SOURCES.md#population-par-iris) | Source : Insee, recensement 2022 publié le 16 octobre 2025. Contours…IRIS® © Insee – IGN, édition 2024 · Licence Ouverte 2.0 |
 | [Hydrographie](docs/DATA_SOURCES.md#hydrographie) | © [les contributeurs d’OpenStreetMap](https://www.openstreetmap.org/copyright) · ODbL 1.0 |
 | [Grand Paris Express](docs/DATA_SOURCES.md#grand-paris-express) | Tracés de la Métropole du Grand Paris, gares et calendriers attribués à la Société des grands projets. Conditions à confirmer. |
-| [Fonds de plan](docs/DATA_SOURCES.md#fonds-de-plan) | © onyourmap et © TomTom. Les conditions dépendent du service et de l’usage. |
+| [Fonds de plan](docs/DATA_SOURCES.md#fonds-de-plan) | Limites et cours d’eau locaux. Tuiles © TomTom sur activation du service. |
 
 L’inventaire précise aussi les limites de provenance des stations, des communes, des lieux et des établissements. La carte embarque [Leaflet 1.9.4](THIRD_PARTY_NOTICES.md) sous licence BSD à deux clauses.
 

@@ -110,8 +110,14 @@ Les [données facultatives](../assets/network-optional.json) ont changé le **17
 
 ## Fonds de plan
 
-- **Tuiles distantes** — La [carte](../assets/map-app.js) affiche par défaut le crédit « © onyourmap © TomTom 2026 ». Une clé personnelle active l’[API Map Display de TomTom](https://docs.tomtom.com/map-display-api/documentation/tomtom-maps/v1/raster/map-tile) avec le crédit « © TomTom ». Les tuiles sont demandées lors de la consultation et de la composition de l’aperçu. Leur date dépend du service. Les conditions exactes du service onyourmap et les droits d’export ou de republication sont à confirmer. Voir les [conditions de TomTom](https://docs.tomtom.com/legal/terms-and-conditions) pour le service direct.
+- **Tuiles distantes** — En option, le [Worker](../backend/README.md) fournit le fond © TomTom via [Map Display](https://developer.tomtom.com/map-display-api/documentation/raster/tile). Les clés résident côté serveur. Les tuiles sont demandées pour la carte et les aperçus quand ce service est activé. Vérifier les [conditions de TomTom](https://docs.tomtom.com/legal/terms-and-conditions) avant activation et redistribution des exports.
 - **Image historique** — [ign-idf-fast.webp](../assets/ign-idf-fast.webp), déposée le 17 octobre 2026. La [première version de la carte](https://github.com/nlz-adm/transitlab-idf/blob/9b2f2180bb89e9ec46f94a0e0d21e4f72c95af31/carte-interactive-ile-de-france.html) crédite « © IGN ». Le produit, le millésime et les droits de reproduction de cette image restent à identifier. Elle ne sert pas de fond par défaut à la carte actuelle.
+
+## Prochains passages
+
+Île-de-France Mobilités · [Prochains passages, requête unitaire](https://prim.iledefrance-mobilites.fr/fr/apis/idfm-ivtr-requete_unitaire) · Licence Mobilité. Consultation à la demande en ligne, sans enregistrement des réponses dans le cache du site. Les heures de départ ou, si absentes, d’arrivée sont affichées en heure de Paris. Les valeurs théoriques sont signalées. La zone peut regrouper plusieurs lignes et directions.
+
+L’[index des zones](../assets/prim-stations.json) est dérivé de la [liste des gares par ligne](https://prim.iledefrance-mobilites.fr/fr/jeux-de-donnees/emplacement-des-gares-idf), Île-de-France Mobilités, mise à jour du 21 décembre 2026, Licence Ouverte 2.0. Le [générateur](../tools/build-prim-index.cjs) associe 1 162 fiches à 1 005 identifiants de zone via la ligne, le nom et les coordonnées arrondies à six décimales.
 
 ## Documenter une mise à jour
 

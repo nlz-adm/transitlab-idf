@@ -24,3 +24,8 @@ dist/
 screenshots/
 tools/*.tmp.*
 tools/*.diff
+
+
+.dev.vars
+.dev.vars.*
+.wrangler/
