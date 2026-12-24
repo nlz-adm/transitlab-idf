@@ -1,6 +1,6 @@
 # Atelier de lignes · bêta indépendante
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=2)
 
 ## Prendre en main l’atelier
 
@@ -19,7 +19,49 @@ L’exemple du métro 1 illustre une variante fictive entre Château de Vincenne
 - **Desserte** — Une correspondance potentielle est relevée à moins de 10 m d’un point de gare regroupé, hors ligne prolongée. Ce seuil technique et la comparaison de la part de population déjà desservie à 50 % sont des choix exploratoires. Les obstacles, entrées et itinéraires piétons réels ne sont pas modélisés.
 - **Contexte social et économique** — Les statistiques concernent les communes des arrêts, Paris entière pour les arrondissements. Les emplois ne sont pas additionnés à la population. Les recommandations invitent à étudier les flux dans la commune comptant le plus d’emplois salariés et les besoins des ménages modestes là où le taux de pauvreté observé est le plus élevé parmi les communes traversées aux arrêts. Une valeur indisponible reste inconnue. Il n’existe aucune pénalité liée au taux de pauvreté.
 
-Cette pré-étude géographique ne valide ni la constructibilité ni la rentabilité. Le retrait-gonflement des argiles concerne la surface et ne décrit pas la géologie d’un tunnel. Les secteurs parisiens sont informatifs. Consulter l’[Inspection générale des carrières](https://www.paris.fr/pages/tout-savoir-sur-les-sous-sols-2317/), compléter par les études de terrain et les sondages adaptés, et comparer plusieurs variantes à une situation sans projet. Il manque notamment les flux, les temps de trajet, les coûts, la capacité, les impacts environnementaux et la concertation pour mener une [évaluation de projet de transport](https://www.ecologie.gouv.fr/sites/default/files/publications/Note%20technique%20270614.pdf).
+Cette pré-étude géographique ne valide ni la constructibilité ni la rentabilité. Le retrait-gonflement des argiles concerne la surface et ne décrit pas la géologie d’un tunnel. Les secteurs parisiens sont informatifs. Consulter l’[Inspection générale des carrières](https://www.paris.fr/pages/tout-savoir-sur-les-sous-sols-2317/), compléter par les études de terrain et les sondages adaptés, et comparer plusieurs variantes à une situation sans projet. Il manque notamment les flux, les temps de trajet, le chiffrage détaillé, la capacité, les impacts environnementaux et la concertation pour mener une [évaluation de projet de transport](https://www.ecologie.gouv.fr/sites/default/files/publications/Note%20technique%20270614.pdf).
+
+## Coût des travaux
+
+Dans **Modifier les hypothèses**, les hypothèses changent immédiatement les chiffres. Elles restent propres au projet dans l’onglet jusqu’au rechargement. Le bouton de réinitialisation remet les valeurs ci-dessous. Les fourchettes représentent des tests de sensibilité, sans probabilité associée.
+
+Le budget HT est la somme du coût de ligne (distance directe en kilomètres × coefficient de longueur × montant par kilomètre) et du coût des points d’arrêt (nombre de sites distincts × montant unitaire). Pour une extension, le départ est exclu. Une correspondance suppose des installations nouvelles pour le projet. Par défaut, la distance est majorée de 10 % pour tester un chemin moins direct et le budget varie de ±35 %. Les valeurs sont arrondies après calcul.
+
+| Hypothèses TransitLab, M€ HT par km + M€ HT par arrêt | Surface | Aérien | Souterrain |
+| --- | --- | --- | --- |
+| Tramway | 32 + 4 | 65 + 14 | 130 + 42 |
+| Métro | 50 + 18 | 85 + 32 | 175 + 75 |
+| RER et Transilien | 55 + 24 | 100 + 45 | 210 + 105 |
+
+Ces hypothèses de démonstration sont des choix de modélisation non étalonnés, sans année de prix commune. Les remplacer par des valeurs documentées à périmètre et date de prix constants pour une étude de projet. Le scénario mixte applique le prix de chaque tronçon à son arrivée et rattache un éventuel point de départ neuf au premier tronçon. Les transitions, adaptations du réseau existant, ouvrages exceptionnels, acquisitions, dépôts, matériel roulant, exploitation et inflation restent hors calcul. Un pont local est représenté grossièrement par une section aérienne entre deux arrêts. Le coût des solutions uniformes est affiché même si elles s’avèrent impraticables.
+
+Les projets franciliens aident à interpréter les ordres de grandeur. Les périmètres et bases de prix diffèrent, ce qui empêche d’en déduire un barème universel.
+
+- [Avant-projet T10, p. 19](https://www.iledefrance-mobilites.fr/medias/portail-idfm-projets/df9f1118-a342-4bf5-b23d-ecb0bd27257d_avp_synthese_20170301_vfinale.pdf#page=19) — 351 M€ HT d’infrastructure aux conditions de décembre 2011, aménagements urbains compris.
+- [Métro 11, financement](https://www.iledefrance-mobilites.fr/le-reseau/projets/metro11-prolongement-rosny-bois-perrier/m11-financement-et-acteurs) — 1 084 M€ en valeur 2014 pour l’infrastructure du prolongement. La [RATP](https://www.ratp.fr/prolongement-metro-ligne-11) décrit 6 km incluant un viaduc.
+- [Ligne 18, marché de génie civil](https://www.grandparisexpress.fr/actualites/attribution-deuxieme-marche-genie-civil-ligne-18) — 193 M€ HT pour le seul génie civil du viaduc annoncé en 2020.
+- L’exemple de l’atelier ne reproduit ni le tracé ni le budget du projet de ligne 1. Consulter [la présentation d’Île-de-France Mobilités sur les différentes bases de prix](https://www.iledefrance-mobilites.fr/le-reseau/projets/metro1-valdefontenay/questions/les-montants-de-171-et-25-milliards-deuros-corresp).
+
+## Voyages potentiels
+
+La [mobilité quotidienne de l’EGT H2020, Omnil, p. 10](https://omnil.fr/medias/omnil/21d02748-73a2-4f4a-b30d-52a5f9c2658e_2023_resultats_detailles_egt_h2020.pdf#page=10) donne, en transports collectifs un jour de semaine, 1,36 déplacement par résident de 6 ans ou plus à Paris, 0,89 en petite couronne et 0,53 en grande couronne. Cette moyenne historique est appliquée à la population de chaque IRIS dans le rayon choisi. Les allers et retours sont déjà compris.
+
+Le calcul multiplie la population proche par la proportion supposée de 6 ans et plus (93 %), la mobilité de sa zone et la part captée par la ligne (30 % ou 20 % pour le tramway). Cette part est divisée par deux près d’une gare existante. Les scénarios bas et haut multiplient la captation centrale par 0,5 et 1,5, plafonnée à 100 %. Seules les moyennes de mobilité proviennent de l’enquête. Tous les autres coefficients sont des hypothèses modifiables. Les flux extérieurs éventuels, y compris les correspondances, sont ajoutés tels que saisis à chaque scénario, par défaut zéro. Éviter de saisir des voyages déjà comptés pour les résidents.
+
+Il s’agit de voyages potentiels dans les deux sens et non de voyageurs uniques. Le modèle ne simule ni les origines et destinations, ni l’offre, ni les reports d’itinéraires. Une couverture inférieure à 95 %, une zone inconnue ou un arrêt étudié hors couverture suspendent le calcul.
+
+## Terrain et mode d’insertion
+
+Le profil du sol repose sur le [RGE ALTI® © IGN](https://www.data.gouv.fr/datasets/rge-alti-r), Licence Ouverte 2.0. Les quatre bandes relief-0 à relief-3 sont issues de la [grille du service IGN](https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&STYLES=&CRS=EPSG:4326&BBOX=48.10,1.42,49.26,3.58&WIDTH=1440&HEIGHT=1160&FORMAT=image%2Fx-bil%3Bbits%3D32) extraite le 24 décembre 2026 à un pas d’environ 110 m, limitée aux communes franciliennes et arrondie au mètre. Les altitudes sont interpolées à intervalles de 100 m maximum. Les variations maximales sont mesurées sur une fenêtre d’au moins 250 m. Les profils graphiques utilisent des échelles verticales propres à chaque tronçon. Seules les intersections du segment direct avec les axes de rivières et canaux figurant dans l’[hydrographie OpenStreetMap](DATA_SOURCES.md) sont recherchées.
+
+Les règles exploratoires suivantes ne sont pas des normes ferroviaires.
+
+1. Un profil incomplet, une hydrographie indisponible ou moins de 90 % de points renseignés en densité suspendent la recommandation sur le tronçon.
+2. Un secteur est traité comme dense si au moins la moitié des points renseignés atteignent 10 000 habitants/km². La densité résidentielle est un indice imparfait de l’espace disponible.
+3. En présence d’eau, tester un pont en secteur moins dense ou pour le tramway. En zone dense, tester un tunnel pour le métro et le train, et pour un tramway si la variation de pente du sol atteint 4 % sans franchissement.
+4. Si la pente du terrain atteint 4 % ailleurs, explorer un viaduc lorsque le sol descend de plus de 8 m sous la droite entre les altitudes des deux arrêts, sinon examiner un passage sous le relief. En l’absence de ces contraintes, explorer la surface. Les sections trop courtes pour juger la pente restent à arbitrer si aucun autre critère ne s’applique.
+
+Le choix proposé demande une vérification des emprises, rampes, franchissements, niveaux des gares, nuisances, conditions d’exploitation et continuité entre tronçons. Les argiles, anciennes carrières et zones de gypse déclenchent des alertes complémentaires sans déduire une solution constructive de la seule géologie de surface.
 
 ## Sources et réutilisation
 
@@ -38,7 +80,7 @@ Le réseau, les limites communales et la [population IRIS](DATA_SOURCES.md#popul
 
 L’entrée beta/index.html et le module assets/beta-map.js sont des copies adaptées de la carte au commit 77013d3. Les commandes et calculs de la bêta sont séparés dans les modules beta-atelier, beta-report, beta-study et beta-study-worker. Aucune inscription de service worker, clé utilisateur ou requête PRIM. Les données sont chargées depuis le site et le traitement se fait dans le navigateur.
 
-Pour reconstruire les quatre fichiers, déposer dans un dossier sources les fichiers suivants. Les liens de l’Insee et de Paris peuvent évoluer au fil des mises à jour.
+Pour reconstruire les quatre fichiers de la première version, déposer dans un dossier sources les fichiers suivants. Les liens de l’Insee et de Paris peuvent évoluer au fil des mises à jour.
 
 - [argile.pmtiles](https://static.data.gouv.fr/resources/carte-des-risques-retrait-gonflement-des-argiles-2026/20260401-081931/argile-2026.pmtiles)
 - [cmp.zip](https://www.insee.fr/fr/statistiques/fichier/2521169/comparateur_csv.zip)
@@ -52,5 +94,7 @@ uv run --no-project --python 3.13 --with numpy --with shapely --with rasterio --
 node --test tools/test-beta.mjs
 python -m http.server 8000 --bind 127.0.0.1
 ```
+
+Pour régénérer le relief, enregistrer la grille IGN liée ci-dessus sous sources/ile-relief.bil puis exécuter `uv run --no-project --python 3.13 --with numpy --with rasterio python tools/prepare-beta-relief.py sources/ile-relief.bil .` avant les tests. Les bandes d’altitudes sont encodées par différences horizontales modulo 256, avec zéro comme valeur absente après décodage.
 
 Ouvrir [la bêta locale](http://127.0.0.1:8000/beta/). Chaque fichier texte contient du JSON compressé avec gzip puis encodé en base64. Les deux jeux parisiens dérivés sont disponibles intégralement dans [le répertoire de données](../assets/etudes/) sous ODbL.

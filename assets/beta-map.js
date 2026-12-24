@@ -1,4 +1,4 @@
-import {installAtelier, restoreOrigin} from './beta-atelier.js?v=1';
+import {installAtelier, restoreOrigin} from './beta-atelier.js?v=2';
 (() => {
 'use strict';
 let atelier;
