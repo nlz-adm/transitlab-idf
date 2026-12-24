@@ -128,7 +128,8 @@ const names=new Map([
   ['parissaintlazare','garesaintlazare'],['parisest','garedelest'],
   ['creteilpointedulac','pointedulac'],['portedauphineavenuefoch','portedauphine'],
   ['pontdugariglianohopitaleuropeengpompidou','pontdugarigliano'],
-  ['gargessarcellesrer','gargessarcelles']
+  ['gargessarcellesrer','gargessarcelles'],['hopitalmontfer','hopitaldemontfermeil'],
+  ['parismontparnasse','garemontparnasse']
 ]);
 function normalize(name){
   const key=name.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/\([^)]*\)/g,'').replace(/[^a-z0-9]/g,'');
@@ -220,6 +221,56 @@ export function applyFeed(trips,journeys,seen){
       for(const p of points.values())used.add(p.event);
     }
   }
+  // Certains services cadencés publient les attentes quai par quai sans
+  // heure théorique. Chercher une séquence de décalages concordants, avec
+  // une marge de 20 s entre les deux meilleures courses encore libres.
+  // Départager deux créneaux par les autres passages déjà attribués, sans
+  // dépasser une rame sur le même quai ni dupliquer une annonce voisine.
+  const groups=new Map();
+  for(const [id,dest,events] of journeys){
+    const target=normalize(dest);
+    if(!target)continue;
+    for(const [stop,a,d,aa,ad] of events){
+      const ref=d||a,event=id+'/'+stop+'/'+ref;
+      if(used.has(event)||!Number.isFinite(ref)||ref<seen-150||ref>seen+900||a&&d&&a>d||aa||ad)continue;
+      const options=[],known=[];
+      for(const row of index.get(stop)||[]){
+        const {trip,i,c,terminal}=row;
+        if(trip.pattern.id!==id||terminal!==target)continue;
+        const shift=ref-trip.start-(d?c.d:c.a);
+        if(trip.fix?.seen===seen)known.push({planned:ref-shift,time:d?trip.fix.rows[i].d:trip.fix.rows[i].a});
+        else options.push({trip,i,shift,gap:Math.abs(shift)});
+      }
+      options.sort((a,b)=>a.gap-b.gap);
+      const pick=options[0];
+      if(!pick||pick.gap>240||pick.trip.fix?.seen>=seen||options[1]&&options[1].gap-pick.gap<20)continue;
+      const {trip,i,shift,gap}=pick;
+      if(known.some(k=>(ref-shift-k.planned)*(ref-k.time)<=0||Math.abs(ref-k.time)<55))continue;
+      if(!groups.has(trip))groups.set(trip,new Map());
+      groups.get(trip).set(event,[i,{a,d,event,shift,gap}]);
+    }
+  }
+  for(const [trip,events] of groups){
+    const calls=trip.pattern.calls,rows=[...events.values()].sort(([i],[j])=>i-j);
+    let best=[],ambiguous=false;
+    for(const [,p] of rows){
+      const group=rows.filter(([,q])=>q.shift>=p.shift&&q.shift<=p.shift+45);
+      if(group.length<2||group.length<best.length||new Set(group.map(([k])=>calls[k].stop)).size!==group.length)continue;
+      if(!group.some(([,q])=>(q.d||q.a)>=seen))continue;
+      if(group.some(([,q],k)=>k&&(q.a||q.d)<=(group[k-1][1].d||group[k-1][1].a)))continue;
+      if(group.length===best.length){
+        if(!group.some(entry=>best.includes(entry)))ambiguous=true;
+        continue;
+      }
+      best=group;ambiguous=false;
+    }
+    if(!best.length||ambiguous||best.some(([,p])=>used.has(p.event)))continue;
+    const fix=timeline(trip,new Map(best),seen,seen+165);
+    if(fix){
+      trip.fix=fix;
+      for(const [,p] of best)used.add(p.event);
+    }
+  }
 }
 export function match(trips,zone,departures,now){
   const proposals=new Map();
@@ -260,7 +311,9 @@ export function match(trips,zone,departures,now){
 export function articulation(v,count,size,zoom){
   const route=v.trip.pattern.route;
   const unit=Math.min(8,156543.03392*Math.cos(v.lat*Math.PI/180)/2**zoom);
-  const step=size/count*unit;
+  const lengths=Array.isArray(count)?count:Array(count).fill(1);
+  const total=lengths.reduce((sum,n)=>sum+n,0);
+  const step=size*unit/total;
   function sample(m){
     const clamped=Math.max(0,Math.min(m,route.at(-1).m));
     const p=location(route,clamped);
@@ -268,9 +321,12 @@ export function articulation(v,count,size,zoom){
             y:((v.lat-p.lat)*111000+(m-clamped)*Math.sin(p.angle))/unit};
   }
   const joints=[];
-  for(let i=0;i<=count;i++){
-    const m=v.m+(i-count/2)*step;
-    const a=sample(m-step*.22),b=sample(m),c=sample(m+step*.22);
+  let distance=-total/2;
+  for(let i=0;i<=lengths.length;i++){
+    const m=v.m+distance*step;
+    const radius=(lengths[i]||lengths[i-1])*step*.22;
+    const a=sample(m-radius),b=sample(m),c=sample(m+radius);
+    distance+=lengths[i]||0;
     joints.push({x:(a.x+2*b.x+c.x)/4,y:(a.y+2*b.y+c.y)/4});
   }
   return joints;

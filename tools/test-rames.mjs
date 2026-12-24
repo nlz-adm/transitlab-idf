@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs/promises';
 import {clock,epoch,hhmm,applyFeed,articulation,position,prepare,services,match,decode} from '../assets/rail-motion.js';
-import {fleet} from '../assets/rail-models.js';
+import {fleet,paint} from '../assets/rail-models.js';
 const day=clock(Date.parse('2026-12-24T11:00:00Z')).day;
 const network=prepare({
   paths:[[235000,4885000,0,500,500,0,500,0]],
@@ -127,4 +127,59 @@ test('Paris Gare du Nord et Gare du Nord correspondent sans fusionner les destin
   const other={...t,fix:null,pattern:{...t.pattern,terminal:'Gare du Nord annexe'}};
   applyFeed([other],[['C01371','Paris Gare du Nord',[[101,0,s+121,0,s+120]]]],s);
   assert.equal(other.fix,null);
+});
+
+test('Un écart au-delà de 100 s exige des annonces concordantes, récentes et distinctes',()=>{
+  const t=trip(),s=t.start;
+  const feed=(x,y)=>[['C01371','Arrivée',[[100,0,s+x,0,0]]],['C01371','Arrivée',[[101,0,s+120+y,0,0]]]];
+  for(const rows of [feed(135,135).slice(0,1),feed(135,200),feed(241,245),feed(135,135).map(j=>[j[0],'Autre',j[2]])]){
+    applyFeed([t],rows,s+150);
+    assert.equal(t.fix,undefined);
+  }
+  applyFeed([t],feed(135,143),s+300);
+  assert.equal(t.fix,undefined);
+  applyFeed([t],feed(135,143),s+150);
+  assert.equal(position(t,s+155).observations,2);
+  assert.equal(t.fix.rows[1].d,s+263);
+  assert.equal(position(t,s+316),null);
+});
+test('Ne pas départager deux courses équidistantes ni doubler une rame déjà annoncée',()=>{
+  const t=trip(),s=t.start,x={...t,start:s+280,end:s+480};
+  const calls=n=>['C01371','Arrivée',[[100,0,s+n,0,0],[101,0,s+120+n,0,0]]];
+  applyFeed([t,x],[calls(140)],s+145);
+  assert.ok(!t.fix&&!x.fix);
+  applyFeed([t,x],[calls(180),calls(225)],s+145);
+  assert.ok(!t.fix&&x.fix);
+});
+test('Deux séquences concurrentes de même poids restent ambiguës',()=>{
+  const t=trip(),s=t.start;
+  applyFeed([t],[115,210].map(n=>['C01371','Arrivée',[[100,0,s+n,0,0],[101,0,s+120+n,0,0]]]),s+100);
+  assert.equal(t.fix,undefined);
+});
+
+test('Compositions par ligne, couplages et alternance des niveaux',()=>{
+  for(const [line,count] of Object.entries({'TRAM 1':5,'TRAM 2':10,'TRAM 3A':7,'TRAM 9':7,'TRAM 12':8,
+    'METRO 7BIS':4,'METRO 14':8,'RER D':7,'RER E':6})){
+    assert.equal(fleet(line).cars,count,line);
+  }
+  assert.equal(fleet('TRAM 2').units,2);
+  assert.equal(fleet('TRAM 12').units,2);
+  assert.equal(fleet('TRAM 5').tyres,true);
+  assert.deepEqual(fleet('RER E').levels,[false,true,true,true,true,false]);
+});
+test('Les pivots respectent les longueurs de caisse et chaque projection est finie',async()=>{
+  const t=trip(),p=position(t,t.start+160);
+  const links=articulation(p,[1,3],50,18);
+  const len=i=>Math.hypot(links[i+1].x-links[i].x,links[i+1].y-links[i].y);
+  assert.ok(Math.abs(len(1)/len(0)-3)<.001);
+  const {lines}=JSON.parse(await fs.readFile(new URL('../assets/horaires/index.json',import.meta.url)));
+  const ctx={save(){},restore(){},translate(){},scale(){},beginPath(){},closePath(){},fill(){},stroke(){},
+    lineTo(x,y){assert.ok(Number.isFinite(x)&&Number.isFinite(y))}};
+  for(const {line} of lines){
+    const model=fleet(line);
+    assert.ok(model.lengths.every(n=>n>0));
+    paint(ctx,model,'#abc',0,0,110,.4,.68,articulation(p,model.lengths,110,15));
+    paint(ctx,model,'#abc',0,0,900,-2.3,.27);
+    paint(ctx,model,'#abc',0,0,5000,1.1,.19,null,true);
+  }
 });

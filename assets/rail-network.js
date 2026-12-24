@@ -1,5 +1,5 @@
 // Le décodage et la recherche des courses des quatre modes restent hors du fil de rendu.
-import {clock,prepare,services,position,decode,applyFeed} from './rail-motion.js?v=6';
+import {clock,prepare,services,position,decode,applyFeed} from './rail-motion.js?v=7';
 const lines=[],local=new URL('horaires/',import.meta.url).href;
 let day,feed,timer,paused=false,total=0,done=0,failed=0;
 function update(line){

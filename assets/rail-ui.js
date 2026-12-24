@@ -1,5 +1,5 @@
-import {clock,epoch,hhmm,prepare,services,match,position,decode,articulation,applyFeed} from './rail-motion.js?v=6';
-import {fleet,paint} from './rail-models.js?v=5';
+import {clock,epoch,hhmm,prepare,services,match,position,decode,articulation,applyFeed} from './rail-motion.js?v=7';
+import {fleet,paint} from './rail-models.js?v=7';
 const icons={
  train:'M6 17h12a2 2 0 0 0 2-2V6c0-4-16-4-16 0v9a2 2 0 0 0 2 2ZM4 11h16M8 14h.1M16 14h.1M8 17l-3 4m11-4 3 4M12 4v7',
  close:'M6 6l12 12M6 18 18 6',minus:'M5 12h14',plus:'M5 12h14M12 5v14',
@@ -35,8 +35,17 @@ export function install({map,apiBase,apiReady}){
       </div>
       <div class="rail-single">
       <div class="rail-row"><select class="rail-line" aria-label="Ligne à suivre"></select>${button('fit','Voir toute la ligne','fit')}</div>
-      <div class="rail-preview"><canvas tabindex="0" aria-label="Modèle indicatif. Faire pivoter avec les flèches ou par glissement"></canvas>
-        <span data-id="type"></span><small>Modèle indicatif · 360°</small></div>
+      <div class="rail-preview"><canvas tabindex="0" aria-label="Modèle de référence. Faire pivoter avec les flèches ou par glissement"></canvas>
+        <span data-id="type"></span><small>Série de référence</small>${button('enlarge','Agrandir le modèle 3D','fit')}</div>
+      <dialog class="rail-studio" aria-labelledby="rail-model-name">
+        <header><div><strong data-id="service"></strong><h2 id="rail-model-name"></h2></div>
+          ${button('dismiss','Fermer le modèle','close')}</header>
+        <canvas tabindex="0" aria-label="Tourner et incliner la rame par glissement ou avec les quatre flèches"></canvas>
+        <div class="rail-row"><button data-id="cab" aria-pressed="true">Cabine</button><button data-id="whole" aria-pressed="false">Rame entière</button>
+          ${button('resetView','Réinitialiser la vue','focus')}</div>
+        <p>Glisse ou utilise les flèches pour tourner et incliner la rame.</p>
+        <small>Modèle de référence de la ligne. Les passages PRIM ne précisent pas quelle rame assure ce trajet.</small>
+      </dialog>
       <div class="rail-stats"><span data-id="count"></span><span data-id="hour"></span></div>
       <div class="rail-info" role="status"><strong data-id="dest"></strong><span data-id="nextStop"></span><span class="rail-status"></span></div>
       <div class="rail-row rail-tools">${button('prev','Rame précédente','back')}<button class="rail-main" data-id="focus">${icon('focus')} Suivre la rame</button>${button('next','Rame suivante','next')}</div>
@@ -80,20 +89,63 @@ export function install({map,apiBase,apiReady}){
     id('now').setAttribute('aria-pressed',String(!sim));
     id('demo').setAttribute('aria-pressed',String(sim));
   }
-  function drawPreview(){
-    const w=preview.clientWidth,h=preview.clientHeight;
+  const studio=el('.rail-studio'),large=studio.querySelector('canvas');
+  let detailAngle=.86,pitch=.26,close=true;
+  function render(target,rotation,incline,near){
+    const w=target.clientWidth,h=target.clientHeight;
     if(!model||!w||!h)return;
-    preview.width=w*2;preview.height=h*2;
-    const c=preview.getContext('2d');c.scale(2,2);
-    const size=Math.min(w*.90,(h-12)/(.28*Math.abs(Math.sin(angle))+.21),model.cars===1?98:260);
-    paint(c,model,color,w/2,h*.45,size,angle,.30);
+    const dpr=Math.min(devicePixelRatio||1,2);
+    target.width=Math.round(w*dpr);target.height=Math.round(h*dpr);
+    const c=target.getContext('2d');c.scale(dpr,dpr);
+    const pane=target===large;
+    const length=near?Math.min(model.total,Math.min(model.lengths.at(-1),9)+2):model.total;
+    const wide=length*Math.abs(Math.cos(rotation))+model.width*Math.abs(Math.sin(rotation));
+    const high=(length*Math.abs(Math.sin(rotation))+model.width*Math.abs(Math.cos(rotation)))*incline+model.height+2;
+    const k=Math.min(w*.90/wide,h*(pane?.87:.73)/high);
+    paint(c,model,color,w/2,h*(pane?.53:.46),model.total*k,rotation,incline,null,near);
   }
-  let drag;
-  preview.onpointerdown=e=>{drag=[e.clientX,angle];preview.setPointerCapture(e.pointerId)};
-  preview.onpointermove=e=>{if(drag){angle=drag[1]+(e.clientX-drag[0])*.023;drawPreview()}};
-  preview.onlostpointercapture=()=>drag=null;
-  preview.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();angle+=e.key==='ArrowRight'?.2:-.2;drawPreview()}};
-  new ResizeObserver(drawPreview).observe(preview);
+  function drawPreview(){render(preview,angle,.24,false)}
+  function showModel(){
+    if(!studio.open)return;
+    id('cab').setAttribute('aria-pressed',String(close));
+    id('whole').setAttribute('aria-pressed',String(!close));
+    render(large,detailAngle,pitch,close);
+  }
+  function camera(near){
+    close=near;detailAngle=near?.92:.28;pitch=near?.23:.24;showModel();
+  }
+  id('enlarge').onclick=()=>{
+    if(!model)return;
+    text(el('#rail-model-name'),model.name);
+    const count=model.units===2?'2 × '+model.perUnit:model.cars;
+    text(id('service'),label(line.line)+(model.tyres?' · '+(count-2)+' modules voyageurs et 2 cabines':model.cars>1?' · '+count+(model.tram?' sections':' voitures'):''));
+    studio.showModal();camera(model.cars>1);large.focus({preventScroll:true});
+  };
+  id('dismiss').onclick=()=>studio.close();
+  id('cab').onclick=()=>camera(true);
+  id('whole').onclick=()=>camera(false);
+  id('resetView').onclick=()=>camera(close);
+  for(const target of [preview,large]){
+    const pane=target===large;
+    let drag;
+    function turn(dx,dy){
+      if(pane){
+        detailAngle+=dx;pitch=Math.max(.035,Math.min(.78,pitch+dy));showModel();
+      }else{angle+=dx;drawPreview()}
+    }
+    target.onpointerdown=e=>{drag=e;target.setPointerCapture(e.pointerId)};
+    target.onpointermove=e=>{
+      if(!drag||drag.pointerId!==e.pointerId)return;
+      turn((e.clientX-drag.clientX)*(pane?.012:.023),(drag.clientY-e.clientY)*.005);drag=e;
+    };
+    target.onlostpointercapture=()=>drag=null;
+    target.onkeydown=e=>{
+      const delta={ArrowLeft:[-.16,0],ArrowRight:[.16,0],ArrowUp:[0,.06],ArrowDown:[0,-.06]}[e.key];
+      if(!delta||!pane&&delta[1])return;
+      e.preventDefault();e.stopPropagation();turn(...delta);
+    };
+    new ResizeObserver(pane?showModel:drawPreview).observe(target);
+  }
   function padding(){
     const mobile=innerWidth<=760,w=map.getSize().x;
     return {paddingTopLeft:[32,36],paddingBottomRight:mobile?[32,Math.min(box.offsetHeight+40,map.getSize().y*.5)]:[Math.min(box.offsetWidth+44,w*.45),40]};
@@ -192,7 +244,7 @@ export function install({map,apiBase,apiReady}){
     for(const mode of modes){id(mode).textContent='…';id('n-'+mode).textContent=''}
     id('extent').onclick=()=>centerOn({lat:48.859,lng:2.35},11);
     id('extent').onclick();
-    worker=new Worker(new URL('./rail-network.js?v=6',import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./rail-network.js?v=7',import.meta.url),{type:'module'});
     worker.onmessage=({data:result})=>{
       if(!network||!worker)return;
       state=result;
@@ -334,7 +386,7 @@ export function install({map,apiBase,apiReady}){
     }
     for(let i=visible.length-1;i>=0;i--){
       const {x,y,angle,selected,live}=visible[i],size=Math.max(32,Math.min(106,34+(z-12)*14))+(selected?26:0);
-      const joints=articulation(visible[i],model.cars,size,z);
+      const joints=articulation(visible[i],model.lengths,size,z);
       ctx.save();ctx.translate(x,y);
       if(selected){
         ctx.beginPath();ctx.arc(0,0,size*.52,0,Math.PI*2);
