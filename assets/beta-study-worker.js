@@ -1,5 +1,5 @@
 import {unpackBand} from './beta-terrain.js?v=2';
-import {analyse,validate} from './beta-study.js?v=2';
+import {analyse,validate} from './beta-study.js?v=3';
 import {decode} from './rail-motion.js?v=9';
 
 const files=new Map();

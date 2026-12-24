@@ -106,7 +106,8 @@ test('Budget des variantes, réglages et stations non comptées deux fois',()=>{
   cfg.lengthFactor=100;
   const line=budget(1000,1,'tunnel',cfg);
   assert.equal(line.mid,250);
-  assert.equal(line.low,162.5);
+  assert(Math.abs(line.low-250*cfg.benchmarks.tunnel.low)<1e-6);
+  assert(line.low<162.5);
   assert.equal(line.high,337.5);
   const mixed=variants({length:3000,stops:[a,b],segments:[{b,size:1000},{b,size:2000}]},[{type:'air'},{type:'tunnel'}],cfg);
   assert.equal(mixed.mix.mid,85+350+2*32);
@@ -132,4 +133,52 @@ test('Calcul complet sur la variante de Vincennes, incluant la zone de recouvrem
   assert(result.trips.shared>0 && result.trips.fresh>0);
   assert(result.segments[0].terrain.heights.every(Number.isFinite));
   assert(demand(result,assumptions('Metro')).mid>0);
+});
+
+import {equivalent,trafficFit,references,validations} from '../assets/beta-calibration.js';
+import {observations} from '../assets/beta-observed.js';
+
+test('TP01 et coûts observés, sans transfert entre modes',()=>{
+  const cost=id=>Math.round(equivalent(references.find(r=>r.key===id)));
+  assert.equal(cost('T5'),277);
+  assert.equal(cost('T7'),470);
+  assert.equal(cost('M13'),246);
+  const tram=assumptions('Tramway');
+  assert.deepEqual(Object.keys(tram.benchmarks),['surface']);
+  assert.deepEqual(Object.keys(assumptions('Metro').benchmarks),['tunnel']);
+  for(const name of ['RER','Transilien']) assert.deepEqual(assumptions(name).benchmarks,{});
+  tram.lengthFactor=100;
+  const fit=tram.benchmarks.surface;
+  assert.equal(fit.tests.length,3);
+  assert(fit.priorError<fit.error && fit.factor===1);
+  assert(budget(1000,1,'surface',tram).high>36*1.5);
+  assert.equal(budget(1000,1,'air',tram).high,79*1.35);
+});
+test('Regroupement par ligne, aucune phase de la ligne testée dans la médiane',()=>{
+  assert.equal(observations.length,17);
+  assert(observations.every(o=>o.days>=250 && o.days<=261 && o.key!=='T1'));
+  for(const mode of ['Metro','Tramway']) for(const radius of [500,800,1000]) {
+    const fit=trafficFit(mode,radius);
+    assert(fit.min<1 && fit.max>1);
+    for(const t of fit.tests) {
+      const remaining=fit.tests.filter(o=>o.group!==t.group).map(o=>o.target/o.base).sort((a,b)=>a-b);
+      const n=remaining.length;
+      const ratio=(remaining[Math.floor((n-1)/2)]+remaining[Math.floor(n/2)])/2;
+      assert.equal(t.predicted,t.base*ratio);
+    }
+  }
+  assert.equal(Math.round(100*trafficFit('Metro',800).error),25);
+  assert.equal(Math.round(100*trafficFit('Tramway',800).error),14);
+});
+test('Les validations et les scénarios de voyages restent distincts',()=>{
+  const study={trips:{fresh:12000,shared:10000},stops:[a,b],coverage:1};
+  const fit=trafficFit('Metro',800),cfg=assumptions('Metro');
+  const x=validations(study,fit,cfg);
+  assert.equal(Math.round(x.mid),Math.round(17000*fit.ratio));
+  cfg.other=10000;
+  assert.equal(validations(study,fit,cfg).mid,x.mid);
+  cfg.intensity=50;
+  assert.equal(validations(study,fit,cfg).mid,x.mid/2);
+  assert.equal(validations({...study,coverage:.94},fit,cfg),null);
+  assert.equal(validations(study,trafficFit('RER',800),cfg),null);
 });

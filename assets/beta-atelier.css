@@ -86,3 +86,12 @@
 .profile svg{display:block;width:100%;background:var(--soft);color:var(--route);margin:6px 0}
 #report .profile p.precaution{font-weight:620}
 @media(max-width:760px){.figures{grid-template-columns:1fr}.simulator table{font-size:10px}.simulator th,.simulator td{padding:6px 1px}}
+
+#report .estimate p.benchmark{background:var(--tint);padding:8px 10px;border-radius:8px;color:var(--accent);font-weight:600}
+#report .evidence{padding-bottom:0}
+#report .evidence[open]{padding-bottom:8px}
+#report .evidence a{font-size:12px}
+#report .evidence .sourceRow{display:block;text-decoration:none;padding:7px 8px;border-radius:8px;margin-bottom:4px;background:var(--soft);font-weight:650}
+#report .sourceRow:hover{text-decoration:underline}
+#report .sourceRow span{font-weight:400}
+#report .evidence table{margin-bottom:10px}

@@ -1,17 +1,24 @@
+import {costFit} from './beta-calibration.js?v=3';
 export const types={surface:'Surface',air:'Aérien',tunnel:'Souterrain'};
 // Scénarios de travail en M€ HT, et non prix contractuels. Voir docs/BETA_ETUDES.md.
 export function assumptions(mode) {
   const rates=mode==='Tramway'?[[32,4],[65,14],[130,42]]:
     mode==='Metro'?[[50,18],[85,32],[175,75]]:[[55,24],[100,45],[210,105]];
-  return {rates:Object.fromEntries(Object.keys(types).map((k,i)=>[k,rates[i]])),
-    lengthFactor:110,spread:35,age:93,capture:mode==='Tramway'?20:30,overlap:50,other:0};
+  const settings={rates:{},lengthFactor:110,spread:35,age:93,capture:mode==='Tramway'?20:30,overlap:50,other:0,intensity:100,benchmarks:{}};
+  for(const [i,type] of Object.keys(types).entries()) {
+    const fit=costFit(mode,type,rates[i]);
+    settings.rates[type]=rates[i].map(price=>Math.round(price*(fit?.factor??1)*2)/2);
+    if(fit) settings.benchmarks[type]=fit;
+  }
+  return settings;
 }
 export function budget(length,stations,type,settings) {
   const [perKm,perStop]=settings.rates[type];
   const track=length/1000*settings.lengthFactor/100*perKm;
   const platforms=stations*perStop;
   const mid=track+platforms;
-  return {mid,track,platforms,low:mid*(1-settings.spread/100),high:mid*(1+settings.spread/100)};
+  const ref=settings.benchmarks?.[type];
+  return {mid,track,platforms,low:mid*Math.min(1-settings.spread/100,ref?.low??1),high:mid*Math.max(1+settings.spread/100,ref?.high??1)};
 }
 // Déplacements en transports collectifs par jour de semaine pour les 6 ans et plus, EGT H2020.
 export function mobility(code) {
