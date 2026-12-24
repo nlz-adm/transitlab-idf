@@ -328,6 +328,7 @@ export function install({map,apiBase,apiReady}){
   id('open').onclick=()=>{
     id('open').hidden=true;id('open').setAttribute('aria-expanded','true');box.hidden=false;
     container.classList.add('rail-active');container.append(canvas);
+    map.invalidateSize({animate:false});
     map.on(events);container.addEventListener('click',click,true);
     document.addEventListener('visibilitychange',visibility);
     sim=false;input.value='14:00';load();select.focus({preventScroll:true});
@@ -335,6 +336,7 @@ export function install({map,apiBase,apiReady}){
   id('close').onclick=()=>{
     stop();map.off(events);moving=false;canvas.remove();
     container.removeEventListener('click',click,true);container.classList.remove('rail-active');
+    map.invalidateSize({animate:false});
     document.removeEventListener('visibilitychange',visibility);
     id('open').hidden=false;id('open').setAttribute('aria-expanded','false');box.hidden=true;id('open').focus({preventScroll:true});
   };
