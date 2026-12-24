@@ -4,7 +4,8 @@ const rail=/^C(?:013(?:7\d|8\d|9[01])|016(?:79|84)|017(?:2[789]|3[016789]|4[0123
 const seconds=t=>Math.floor(Date.parse(t)/1000)||0;
 const ref=x=>x?.value??x;
 import platforms from './quais-idfm.json' with {type:'json'};
-function compact(j,now,coverage){
+const cityTrams=new Set(['C01389','C01390','C01391','C01679','C01684','C01794','C01774','C01795']);
+function compact(j,now,coverage,recent){
   const line=/^STIF:Line::(C\d{5}):?$/.exec(ref(j.LineRef))?.[1];
   if(!rail.test(line))return null;
   const item=coverage[line]??={received:0,tracked:0,stops:0,matched:0};
@@ -27,13 +28,22 @@ function compact(j,now,coverage){
     if(!(a||d)||(d||a)<now-480||(a||d)>now+1080)continue;
     list.push([(stop[1]==='Q'&&platforms[stop[2]]||Number(stop[2])),a,d,seconds(c.AimedArrivalTime),seconds(c.AimedDepartureTime)]);
   }
-  if(!list.length||!list.some(c=>(c[2]||c[1])>=now-30))return null;
+  if(!list.length)return null;
   const dest=ref(j.DestinationName?.[0])||ref(j.DirectionName?.[0]);
+  if(!list.some(c=>(c[2]||c[1])>=now-30)){
+    // Isoler les départs très récents. Seul le calcul du dernier tronçon
+    // peut en faire usage si l'avant-dernier quai est identifié.
+    if(cityTrams.has(line)&&typeof dest==='string'){
+      const calls=list.filter(([,a,d,aa,ad])=>d>=now-120&&!aa&&!ad);
+      if(calls.length)recent.push([line,dest.slice(0,100),calls]);
+    }
+    return null;
+  }
   return [line,typeof dest==='string'?dest.slice(0,100):'',list];
 }
 export async function collect(stream,now){
   let pending='',depth=0,inside=false,bytes=0,total=0;
-  const journeys=[],coverage={};
+  const journeys=[],coverage={},recent=[];
   const tokens=/"(?:[^"\\]|\\.)*"|"(?:[^"\\]|\\.)*$|[{}\]]/g;
   const decoder=new TextDecoder();
   for await(const chunk of stream){
@@ -57,7 +67,7 @@ export async function collect(stream,now){
           const part=pending.slice(start,cut);
           total++;
           if(!rail.test(/STIF:Line::(C\d{5}):?/.exec(part)?.[1]))continue;
-          const out=compact(JSON.parse(part),now,coverage);
+          const out=compact(JSON.parse(part),now,coverage,recent);
           if(out)journeys.push(out);
         }
         if(ch===']'&&!depth){inside=false;cut=tokens.lastIndex;break}
@@ -68,7 +78,7 @@ export async function collect(stream,now){
     }
   }
   if(inside||!total||!journeys.length)throw Error('vide');
-  return {at:now,journeys,coverage};
+  return {at:now,journeys,coverage,recent};
 }
 
 // Une instance nommée pour toutes les consultations, même depuis plusieurs régions.

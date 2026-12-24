@@ -143,7 +143,7 @@ function prediction(c,trip,a,d,aimedA,aimedD){
 }
 // L'index est local à une ligne. Le temps de calcul reste proportionnel au
 // nombre de courses proches du moment observé et non au produit des deux flux.
-export function applyFeed(trips,journeys,seen){
+export function applyFeed(trips,journeys,seen,recent=[]){
   const index=new Map(),best=new Map(),byStop=new Map(),used=new Set();
   for(const trip of trips){
     if(trip.end<seen-1000||trip.start>seen+1000)continue;
@@ -270,6 +270,47 @@ export function applyFeed(trips,journeys,seen){
       trip.fix=fix;
       for(const [,p] of best)used.add(p.event);
     }
+  }
+  // Certains tramways ne donnent pas d'arrivée au terminus. Dans ce cas
+  // on peut encore ancrer le dernier tronçon sur le quai précédent.
+  if(trips.some(t=>cityTrams.has(t.pattern.id))){
+    lastLeg(index,journeys,seen,used,recent);
+  }
+}
+const cityTrams=new Set(['C01389','C01390','C01391','C01679','C01684','C01794','C01774','C01795']);
+function lastLeg(index,journeys,seen,used,recent){
+  const proposals=new Map();
+  for(const [id,dest,events] of journeys.concat(recent)){
+    if(!cityTrams.has(id)||!dest)continue;
+    const target=normalize(dest);
+    for(const [stop,a,d,aa,ad] of events){
+      if(!Number.isFinite(d)||d<seen-120||d>seen+120||a>d||aa||ad)continue;
+      const event=id+'/'+stop+'/'+d;
+      if(used.has(event))continue;
+      const neighbors=(index.get(stop)||[]).filter(r=>r.trip.pattern.id===id&&r.terminal===target);
+      for(const row of neighbors){
+        const {trip,i,c}=row,calls=trip.pattern.calls;
+        if(trip.fix?.seen>=seen||i<1||i!==calls.length-2||trip.start>seen||trip.end<seen-120)continue;
+        const shift=d-trip.start-c.d,gap=Math.abs(shift);
+        if(gap>120||trip.end+shift<=seen||calls[i+1].a-c.d>210)continue;
+        // Aucun autre passage proche, même si sa course est déjà ajustée.
+        if(neighbors.some(r=>{
+          if(r===row)return false;
+          const time=r.trip.fix?.seen===seen?r.trip.fix.rows[r.i].d:r.trip.start+r.c.d;
+          return Math.abs(time-d)<Math.max(100,gap+55);
+        }))continue;
+        if(!proposals.has(trip))proposals.set(trip,new Map());
+        proposals.get(trip).set(event,{i,p:{a,d,event,shift,gap}});
+      }
+    }
+  }
+  for(const [trip,options] of proposals){
+    if(options.size!==1)continue;
+    const [{i,p}]=options.values();
+    if(used.has(p.event))continue;
+    const fix=timeline(trip,new Map([[i,p]]),seen,seen+165);
+    if(!fix)continue;
+    trip.fix=fix;used.add(p.event);
   }
 }
 export function match(trips,zone,departures,now){
