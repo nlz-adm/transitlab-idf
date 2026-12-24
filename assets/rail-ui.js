@@ -1,4 +1,4 @@
-import {clock,epoch,hhmm,prepare,services,match,position,decode,articulation,applyFeed} from './rail-motion.js?v=7';
+import {clock,epoch,hhmm,prepare,services,match,position,decode,articulation,applyFeed} from './rail-motion.js?v=9';
 import {fleet,paint,miniature,paintMini} from './rail-models.js?v=8';
 const icons={
  train:'M6 17h12a2 2 0 0 0 2-2V6c0-4-16-4-16 0v9a2 2 0 0 0 2 2ZM4 11h16M8 14h.1M16 14h.1M8 17l-3 4m11-4 3 4M12 4v7',
@@ -256,7 +256,7 @@ export function install({map,apiBase,apiReady}){
     for(const mode of modes){id(mode).textContent='…';id('n-'+mode).textContent=''}
     id('extent').onclick=()=>centerOn({lat:48.859,lng:2.35},11);
     id('extent').onclick();
-    worker=new Worker(new URL('./rail-network.js?v=7',import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./rail-network.js?v=9',import.meta.url),{type:'module'});
     worker.onmessage=({data:result})=>{
       if(!network||!worker)return;
       state=result;
@@ -349,7 +349,8 @@ export function install({map,apiBase,apiReady}){
     if(network)worker?.postMessage({feed});
     else if(data){
       const ids=new Set(data.patterns.map(p=>p.id));
-      applyFeed(trips,feed.journeys.filter(j=>ids.has(j[0])),feed.at);
+      const forLine=j=>ids.has(j[0]);
+      applyFeed(trips,feed.journeys.filter(forLine),feed.at,(feed.recent||[]).filter(forLine));
       lastSecond=-1;
     }
   }

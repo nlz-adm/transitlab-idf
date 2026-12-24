@@ -138,3 +138,17 @@ test('Le T9 fournit aussi des points de montée BP à comparer aux identifiants 
  const data=await collect(new Response(JSON.stringify({EstimatedVehicleJourney:[journey]})).body,Date.parse('2026-12-24T11:00:00Z')/1000);
  assert.equal(data.journeys[0][2][0][0],479008);
 });
+
+test('Les derniers départs de tram restent séparés des prévisions actives',async()=>{
+ const now=Date.parse('2026-12-24T11:00:00Z')/1000;
+ const stop={StopPointRef:{value:'STIF:StopPoint:Q:22104:'}};
+ const recent={...stop,ExpectedDepartureTime:new Date((now-80)*1000).toISOString()};
+ const journey={LineRef:{value:'STIF:Line::C01389:'},DestinationName:[{value:'Terminus'}],EstimatedCalls:{EstimatedCall:[
+    recent,{...recent,DepartureStatus:'cancelled'},{...recent,AimedDepartureTime:recent.ExpectedDepartureTime},
+    {...stop,ExpectedDepartureTime:new Date((now-121)*1000).toISOString()}]}};
+ const rows=[journey,{...journey,Monitored:false},{...journey,LineRef:{value:'STIF:Line::C01371:'}},
+    {...journey,EstimatedCalls:{EstimatedCall:[{...stop,ExpectedDepartureTime:new Date((now+60)*1000).toISOString()}]}}];
+ const data=await collect(new Response(JSON.stringify({EstimatedVehicleJourney:rows})).body,now);
+ assert.equal(data.journeys.length,1);
+ assert.deepEqual(data.recent,[['C01389','Terminus',[[22104,0,now-80,0,0]]]]);
+});

@@ -201,3 +201,39 @@ test('Miniatures et compositions détaillées conservent les mêmes séries',()=
   assert.deepEqual(miniature(fleet('RER E')).levels,[false,true,false]);
   assert.equal(miniature(fleet('METRO 14')).name,'MP 14');
 });
+
+test('Le départ du dernier quai avant le terminus corrige uniquement le bon tramway',()=>{
+  const t=trip(),s=t.start,seen=s+152;
+  t.pattern={...t.pattern,id:'C01389'};
+  const last=(d,terminal='Arrivée')=>['C01389',terminal,[[101,d,d,0,0]]];
+  const recent=[last(s+110)];
+  const other={...t,start:s+70,end:s+270};
+  applyFeed([t,other],[],seen,recent);
+  assert.ok(!t.fix&&!other.fix);
+  for(const rows of [[last(s+30)],[last(s+110,'Autre')],[...recent,last(s+122)]]){
+    applyFeed([t],[],seen,rows);
+    assert.ok(!t.fix);
+  }
+  applyFeed([t],[],seen,recent);
+  const p=position(t,seen);
+  assert.equal(p.live,true);
+  assert.equal(p.announced,false);
+  assert.equal(p.eta,s+190);
+  assert.equal(p.observations,1);
+  assert.equal(position(t,s+191),null);
+  const metro=trip();
+  applyFeed([metro],[],seen,recent);
+  assert.ok(!metro.fix);
+});
+test('Une annonce du T9 vers Orly ne peut pas corriger le sens Porte de Choisy',()=>{
+  const t=trip(),s=t.start;
+  t.pattern={...t.pattern,id:'C02317',terminal:'Porte de Choisy',
+    calls:t.pattern.calls.map((c,i)=>({...c,stop:[478981,478975,478979][i]}))};
+  const orly=['C02317','Orly - Gaston Viens',[[478976,s+118,s+139,s+100,s+120],[478974,s+219,0,s+200,0]]];
+  applyFeed([t],[orly],s+80);
+  assert.equal(position(t,s+85).live,false);
+  const choisy=['C02317','Porte de Choisy',[[478975,s+118,s+139,s+100,s+120],[478979,s+219,0,s+200,0]]];
+  applyFeed([t],[orly,choisy],s+90);
+  assert.equal(position(t,s+95).live,true);
+  assert.equal(position(t,s+95).eta,s+118);
+});
