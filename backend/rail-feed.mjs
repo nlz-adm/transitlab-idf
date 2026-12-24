@@ -16,12 +16,16 @@ function compact(j,now,coverage){
   const list=[];
   for(const c of calls){
     item.stops++;
-    const stop=/^STIF:(?:StopPoint|StopArea):(Q|SP|ZDE):(\d+):?$/.exec(ref(c.StopPointRef));
-    if(!stop||/cancel/i.test(c.DepartureStatus+' '+c.ArrivalStatus))continue;
+    const stop=/^STIF:(?:StopPoint|StopArea):(Q|SP|ZDE|BP):(\d+):?$/.exec(ref(c.StopPointRef));
+    if(/cancel/i.test(c.DepartureStatus+' '+c.ArrivalStatus)){item.cancelled=(item.cancelled||0)+1;continue}
+    if(!stop){
+      item.unknown=(item.unknown||0)+1;
+      continue;
+    }
     item.matched++;
     const a=seconds(c.ExpectedArrivalTime),d=seconds(c.ExpectedDepartureTime);
     if(!(a||d)||(d||a)<now-480||(a||d)>now+1080)continue;
-    list.push([(platforms[stop[2]]||Number(stop[2])),a,d,seconds(c.AimedArrivalTime),seconds(c.AimedDepartureTime)]);
+    list.push([(stop[1]==='Q'&&platforms[stop[2]]||Number(stop[2])),a,d,seconds(c.AimedArrivalTime),seconds(c.AimedDepartureTime)]);
   }
   if(!list.length||!list.some(c=>(c[2]||c[1])>=now-30))return null;
   const dest=ref(j.DestinationName?.[0])||ref(j.DirectionName?.[0]);
@@ -52,7 +56,7 @@ export async function collect(stream,now){
           cut=tokens.lastIndex;
           const part=pending.slice(start,cut);
           total++;
-          if(!/STIF:Line::C01[378]|STIF:Line::C0[02]|STIF:Line::C016/.test(part))continue;
+          if(!rail.test(/STIF:Line::(C\d{5}):?/.exec(part)?.[1]))continue;
           const out=compact(JSON.parse(part),now,coverage);
           if(out)journeys.push(out);
         }

@@ -97,3 +97,34 @@ test('Les pivots suivent le coude et les deux caisses ont des orientations disti
   assert.ok(Math.abs(j[1].y-j[0].y)>Math.abs(j[2].y-j[1].y));
   assert.ok(Math.abs(j[2].x-j[1].x)>Math.abs(j[1].x-j[0].x));
 });
+
+test('Deux passages compatibles sur des quais distincts récupèrent une course mélangée',()=>{
+  const t=trip(),s=t.start,other={...t,start:s+180,end:t.end+180};
+  // Une annonce regroupe des prévisions de deux départs différents.
+  // La seconde course est mieux couverte, la première a deux points concordants.
+  const calls=[[100,0,s+12,0,0],[101,0,s+130,0,0],
+    [100,0,s+180,0,0],[101,0,s+300,0,0],[102,s+380,0,0,0]];
+  applyFeed([t,other],[['C01371','Arrivée',calls]],s+15);
+  assert.equal(t.fix.points.size,2);
+  assert.equal(other.fix.points.size,3);
+  assert.equal(t.fix.rows[1].d,s+130);
+  const events=[...t.fix.points.values(),...other.fix.points.values()].map(p=>p.event);
+  assert.equal(new Set(events).size,events.length);
+});
+test('Un écart incohérent entre deux quais ne suffit pas pour une seconde affectation',()=>{
+  const t=trip(),s=t.start,other={...t,start:s+180,end:t.end+180};
+  const calls=[[100,0,s+11,0,0],[101,0,s+178,0,0],
+    [100,0,s+180,0,0],[101,0,s+300,0,0],[102,s+380,0,0,0]];
+  applyFeed([t,other],[['C01371','Arrivée',calls]],s+15);
+  assert.equal(t.fix,undefined);
+  assert.ok(other.fix);
+});
+test('Paris Gare du Nord et Gare du Nord correspondent sans fusionner les destinations voisines',()=>{
+  const t=trip(),s=t.start;
+  t.pattern={...t.pattern,terminal:'Gare du Nord'};
+  applyFeed([t],[['C01371','Paris Gare du Nord',[[101,0,s+121,0,s+120]]]],s);
+  assert.ok(t.fix);
+  const other={...t,fix:null,pattern:{...t.pattern,terminal:'Gare du Nord annexe'}};
+  applyFeed([other],[['C01371','Paris Gare du Nord',[[101,0,s+121,0,s+120]]]],s);
+  assert.equal(other.fix,null);
+});

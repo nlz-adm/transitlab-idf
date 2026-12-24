@@ -88,3 +88,4 @@
 .rail-stops summary{cursor:pointer;font-weight:650}
 .rail-stops div div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px solid #8494ae36;padding:6px 0}
 .rail-stops b{white-space:nowrap;font-size:10.5px}
+.rail-counts small{display:block;color:#07695e;font-weight:650;font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums}

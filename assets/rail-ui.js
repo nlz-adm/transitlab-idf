@@ -1,4 +1,4 @@
-import {clock,epoch,hhmm,prepare,services,match,position,decode,articulation,applyFeed} from './rail-motion.js?v=5';
+import {clock,epoch,hhmm,prepare,services,match,position,decode,articulation,applyFeed} from './rail-motion.js?v=6';
 import {fleet,paint} from './rail-models.js?v=5';
 const icons={
  train:'M6 17h12a2 2 0 0 0 2-2V6c0-4-16-4-16 0v9a2 2 0 0 0 2 2ZM4 11h16M8 14h.1M16 14h.1M8 17l-3 4m11-4 3 4M12 4v7',
@@ -28,10 +28,10 @@ export function install({map,apiBase,apiReady}){
       <div class="rail-row rail-switch"><button data-id="flat" aria-pressed="false">Réseau 2D</button><button data-id="three" aria-pressed="true">Rame 3D</button></div>
       <div class="rail-network">
         <div class="rail-row"><strong data-id="overview"></strong>${button('extent','Recentrer le réseau','fit')}</div>
-        <div class="rail-counts">${[['METRO','Métro'],['RER','RER'],['TRAM','Tram'],['TRAIN','Transilien']].map(([m,title])=>'<span>'+title+'<b data-id="'+m+'"></b></span>').join('')}</div>
+        <div class="rail-counts">${[['METRO','Métro'],['RER','RER'],['TRAM','Tram'],['TRAIN','Transilien']].map(([m,title])=>'<span>'+title+'<b data-id="'+m+'"></b><small data-id="n-'+m+'"></small></span>').join('')}</div>
         <div class="rail-info"><span data-id="details"></span><button class="rail-main" data-id="open3" hidden>Ouvrir en 3D</button></div>
         <p data-id="fresh"></p>
-        <div class="rail-key">Couleur de la ligne · Cercle vert dès le zoom rapproché pour les estimations ajustées</div>
+        <div class="rail-key">Chaque point reprend la couleur de sa ligne. Au zoom rapproché, le cercle vert signale une estimation ajustée par PRIM.</div>
       </div>
       <div class="rail-single">
       <div class="rail-row"><select class="rail-line" aria-label="Ligne à suivre"></select>${button('fit','Voir toute la ligne','fit')}</div>
@@ -189,26 +189,34 @@ export function install({map,apiBase,apiReady}){
     id('details').textContent='Sélectionne un point pour suivre sa course.';
     id('open3').hidden=true;
     id('fresh').textContent='';
-    for(const mode of modes)id(mode).textContent='…';
+    for(const mode of modes){id(mode).textContent='…';id('n-'+mode).textContent=''}
     id('extent').onclick=()=>centerOn({lat:48.859,lng:2.35},11);
     id('extent').onclick();
-    worker=new Worker(new URL('./rail-network.js?v=5',import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./rail-network.js?v=6',import.meta.url),{type:'module'});
     worker.onmessage=({data:result})=>{
       if(!network||!worker)return;
       state=result;
       const {markers,done,failed,total,now,at}=result;
       const counts=Object.fromEntries(modes.map(m=>[m,0]));
+      const adjusted={...counts};
       let live=0;
-      for(const row of markers){counts[row.line.split(' ')[0]]++;if(row.live)live++}
-      for(const mode of modes)text(id(mode),String(counts[mode]));
+      for(const row of markers){
+        const mode=row.line.split(' ')[0];
+        counts[mode]++;
+        if(row.live){live++;adjusted[mode]++}
+      }
+      for(const mode of modes){
+        text(id(mode),String(counts[mode]));
+        text(id('n-'+mode),adjusted[mode]+' PRIM');
+      }
       text(id('overview'),done<total?'Chargement · '+done+' / '+total:
-        markers.length+' rames · '+live+' ajustées par PRIM');
+        markers.length+' rames · '+(markers.length?Math.round(live*100/markers.length):0)+' % PRIM');
       const current=selectedMarker();
       if(marker&&!current)marker=null;
       id('open3').hidden=!current;
       text(id('details'),current?label(current.line)+' → '+current.terminal+' · '+(current.dwell?'À quai à '+current.station+' · départ dans '+wait(current.departure,now):current.next+' dans '+wait(current.eta,now))+
         (current.live?' · PRIM':' · théorique'):'Sélectionne un point pour afficher sa destination et le prochain arrêt.');
-      text(id('fresh'),(done-failed)+' / '+total+' lignes chargées'+(failed?' · '+failed+' indisponibles':'')+
+      text(id('fresh'),live+' ajustées · '+(markers.length-live)+' théoriques · '+(done-failed)+'/'+total+' lignes'+(failed?' · '+failed+' indisponibles':'')+
         (at&&now-at<165?' · PRIM à '+hhmm(at):' · horaires théoriques'));
     };
     worker.onerror=()=>{text(id('overview'),'Réseau indisponible. Rouvre le suivi.')};

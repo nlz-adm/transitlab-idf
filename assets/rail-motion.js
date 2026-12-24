@@ -121,7 +121,19 @@ export function position(trip,now){
   return {...location(route,m),m,trip,live:!!active,shift:eta-trip.start-next.a,dwell,prev,next,eta,departure,
     announced:!!active?.points.has(i+1),observations:active?.points.size||0};
 }
-const normalize=name=>name.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/\([^)]*\)/g,'').replace(/[^a-z0-9]/g,'');
+// Variantes observées dans les libellés PRIM et GTFS. Éviter les similitudes
+// partielles qui confondraient deux branches ou deux gares voisines.
+const names=new Map([
+  ['parisgaredunord','garedunord'],['parisgaredelyon','garedelyon'],
+  ['parissaintlazare','garesaintlazare'],['parisest','garedelest'],
+  ['creteilpointedulac','pointedulac'],['portedauphineavenuefoch','portedauphine'],
+  ['pontdugariglianohopitaleuropeengpompidou','pontdugarigliano'],
+  ['gargessarcellesrer','gargessarcelles']
+]);
+function normalize(name){
+  const key=name.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/\([^)]*\)/g,'').replace(/[^a-z0-9]/g,'');
+  return names.get(key)||key;
+}
 function prediction(c,trip,a,d,aimedA,aimedD){
   const ref=d||a,plan=trip.start+(d?c.d:c.a),aimed=d?aimedD:aimedA;
   const gap=Math.abs((aimed||ref)-plan);
@@ -131,7 +143,7 @@ function prediction(c,trip,a,d,aimedA,aimedD){
 // L'index est local à une ligne. Le temps de calcul reste proportionnel au
 // nombre de courses proches du moment observé et non au produit des deux flux.
 export function applyFeed(trips,journeys,seen){
-  const index=new Map(),best=new Map();
+  const index=new Map(),best=new Map(),byStop=new Map(),used=new Set();
   for(const trip of trips){
     if(trip.end<seen-1000||trip.start>seen+1000)continue;
     const {calls,terminal}=trip.pattern;
@@ -145,14 +157,27 @@ export function applyFeed(trips,journeys,seen){
   for(const [id,dest,events] of journeys){
     const target=normalize(dest),candidates=new Map();
     for(const [stop,a,d,aa,ad] of events){
+      const event=id+'/'+stop+'/'+(d||a);
+      const options=[];
       for(const row of index.get(stop)||[]){
         const {trip,i,c,terminal}=row;
         if(trip.pattern.id!==id)continue;
         const p=prediction(c,trip,a,d,aa,ad);
         if(!p)continue;
+        p.event=event;
+        if(target&&target===terminal)options.push({trip,i,p});
         if(!candidates.has(trip))candidates.set(trip,{trip,points:new Map(),same:target&&target===terminal});
         candidates.get(trip).points.set(i,p);
       }
+      // Les annonces à un quai ne sont pas toujours regroupées par rame.
+      // Garder uniquement une course nettement plus proche que la suivante.
+      options.sort((a,b)=>a.p.gap-b.p.gap);
+      const pick=options[0];
+      if(!pick||pick.p.gap>(pick.p.aimed?30:70)||options[1]&&options[1].p.gap-pick.p.gap<20)continue;
+      if(!byStop.has(pick.trip))byStop.set(pick.trip,new Map());
+      const stops=byStop.get(pick.trip);
+      const prior=stops.get(pick.i);
+      if(!prior||prior.gap>pick.p.gap)stops.set(pick.i,pick.p);
     }
     const ranked=[];
     for(const v of candidates.values()){
@@ -167,9 +192,33 @@ export function applyFeed(trips,journeys,seen){
     const winner=ranked[0],prior=best.get(winner.trip);
     if(!prior||prior.score>winner.score)best.set(winner.trip,winner);
   }
-  for(const {trip,points} of best.values()){
+  for(const {trip,points} of [...best.values()].sort((a,b)=>a.score-b.score)){
+    if([...points.values()].some(p=>used.has(p.event)))continue;
     const fix=timeline(trip,points,seen,seen+165);
-    if(fix&&(!trip.fix||trip.fix.seen<=seen))trip.fix=fix;
+    if(fix&&(!trip.fix||trip.fix.seen<=seen)){
+      trip.fix=fix;
+      for(const p of points.values())used.add(p.event);
+    }
+  }
+  for(const [trip,stops] of byStop){
+    if(trip.fix?.seen>=seen)continue;
+    const calls=trip.pattern.calls,rows=[...stops].filter(([,p])=>!used.has(p.event)).sort(([i],[j])=>i-j);
+    // Deux quais distincts doivent confirmer le même décalage. Un horaire
+    // de référence explicite peut identifier à lui seul un passage unique.
+    let chain=[];
+    for(const entry of rows){
+      const [,p]=entry;
+      const group=rows.filter(([,q])=>q.shift>=p.shift&&q.shift<=p.shift+30);
+      if(group.length<=chain.length||new Set(group.map(([k])=>calls[k].stop)).size!==group.length)continue;
+      if(group.every(([,q],k)=>!k||(q.d||q.a)>(group[k-1][1].d||group[k-1][1].a)))chain=group;
+    }
+    if(!chain.length||chain.length<2&&!chain[0][1].aimed)continue;
+    const points=new Map(chain);
+    const fix=timeline(trip,points,seen,seen+165);
+    if(fix){
+      trip.fix=fix;
+      for(const p of points.values())used.add(p.event);
+    }
   }
 }
 export function match(trips,zone,departures,now){

@@ -120,3 +120,21 @@ test('Un seul appel global partagé sur deux minutes, même après une erreur ou
  for(const response of [...responses,await run('/v1/reseau',config)])assert.deepEqual(await response.json(),{reason:'access'});
  assert.equal(mock.mock.callCount(),1);
 });
+
+test('Le filtrage initial accepte aussi le T11 et distingue les annulations',async()=>{
+ const call={StopPointRef:{value:'STIF:StopPoint:Q:22104:'},ExpectedArrivalTime:'2026-12-24T11:00:20Z'};
+ const journey={LineRef:{value:'STIF:Line::C01999:'},EstimatedCalls:{EstimatedCall:[
+    call,{...call,DepartureStatus:'cancelled'},{...call,StopPointRef:{value:'non reconnu'}}]}};
+ const data=await collect(new Response(JSON.stringify({EstimatedVehicleJourney:[journey]})).body,Date.parse('2026-12-24T11:00:00Z')/1000);
+ assert.equal(data.journeys[0][0],'C01999');
+ assert.equal(data.coverage.C01999.matched,1);
+ assert.equal(data.coverage.C01999.unknown,1);
+ assert.equal(data.coverage.C01999.cancelled,1);
+});
+
+test('Le T9 fournit aussi des points de montée BP à comparer aux identifiants GTFS',async()=>{
+ const call={StopPointRef:{value:'STIF:StopPoint:BP:479008:'},ExpectedArrivalTime:'2026-12-24T11:00:20Z'};
+ const journey={LineRef:{value:'STIF:Line::C02317:'},EstimatedCalls:{EstimatedCall:[call]}};
+ const data=await collect(new Response(JSON.stringify({EstimatedVehicleJourney:[journey]})).body,Date.parse('2026-12-24T11:00:00Z')/1000);
+ assert.equal(data.journeys[0][2][0][0],479008);
+});
