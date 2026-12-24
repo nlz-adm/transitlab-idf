@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transitlab-idf-custom-transport-20261026-rames-v6';
+const CACHE_NAME = 'transitlab-idf-custom-transport-20261026-rames-v7';
 const STATIC_ASSETS = [
   './',
   './index.html',

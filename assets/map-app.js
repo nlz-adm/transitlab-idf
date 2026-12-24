@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-if('serviceWorker' in navigator){navigator.serviceWorker.register(new URL('sw.js?v=idf-custom-transport-20261026-rames-v6',document.baseURI),{scope:new URL('./',document.baseURI).pathname}).catch(()=>{});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register(new URL('sw.js?v=idf-custom-transport-20261026-rames-v7',document.baseURI),{scope:new URL('./',document.baseURI).pathname}).catch(()=>{});}
 const DATA_CACHE_DB='transitlab-data-vnext',DATA_CACHE_STORE='json';
 function openDataCache(){if(!('indexedDB' in window))return Promise.reject(new Error('IndexedDB indisponible'));return new Promise((resolve,reject)=>{const request=indexedDB.open(DATA_CACHE_DB,1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(DATA_CACHE_STORE))request.result.createObjectStore(DATA_CACHE_STORE)};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error('Cache indisponible'))})}
 async function readCachedJson(key){try{const db=await openDataCache();return await new Promise((resolve,reject)=>{const request=db.transaction(DATA_CACHE_STORE,'readonly').objectStore(DATA_CACHE_STORE).get(key);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}catch{return undefined}}
@@ -1090,7 +1090,7 @@ document.getElementById('importFile').addEventListener('change',async e=>{const 
 document.getElementById('panelButton').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
 map.on('click',()=>{if(window.innerWidth<=760)document.getElementById('sidebar').classList.remove('open')});
 syncFields();
-import('./rail-ui.js?v=6').then(({install})=>install({map,apiBase,apiReady})).catch(()=>console.warn('Suivi des rames indisponible'));
+import('./rail-ui.js?v=7').then(({install})=>install({map,apiBase,apiReady})).catch(()=>console.warn('Suivi des rames indisponible'));
 setTimeout(()=>map.invalidateSize(),150);
 }).catch(error=>{console.error('TransitLab: chargement des données impossible',error)});
 })();
