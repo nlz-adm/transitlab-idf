@@ -104,3 +104,8 @@
 .rail-studio button[aria-pressed=true]{color:white;background:#102942}
 .rail-studio p{margin:12px 12px 3px}
 .rail-studio small{display:block;padding:0 12px;color:#52687b}
+
+@media(max-width:480px){
+  .rail-studio .rail-row{gap:4px;flex-wrap:wrap}
+  .rail-studio .rail-row button{font-size:12px;padding:6px 7px}
+}

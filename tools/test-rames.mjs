@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs/promises';
 import {clock,epoch,hhmm,applyFeed,articulation,position,prepare,services,match,decode} from '../assets/rail-motion.js';
-import {fleet,paint} from '../assets/rail-models.js';
+import {fleet,paint,miniature,paintMini} from '../assets/rail-models.js';
 const day=clock(Date.parse('2026-12-24T11:00:00Z')).day;
 const network=prepare({
   paths:[[235000,4885000,0,500,500,0,500,0]],
@@ -177,9 +177,27 @@ test('Les pivots respectent les longueurs de caisse et chaque projection est fin
     lineTo(x,y){assert.ok(Number.isFinite(x)&&Number.isFinite(y))}};
   for(const {line} of lines){
     const model=fleet(line);
+    const mini=miniature(model);
+    assert.equal(mini.name,model.name);
+    assert.equal(mini.units,model.units);
+    assert.equal(mini.lengths.length,mini.cars);
+    assert.ok(mini.cars<=5&&mini.cars<=model.cars);
     assert.ok(model.lengths.every(n=>n>0));
+    paintMini(ctx,mini,'#abc',0,0,40,.4,.68,articulation(p,mini.lengths,40,15));
+    paintMini(ctx,mini,'#abc',0,0,750,-1.7,.32);
     paint(ctx,model,'#abc',0,0,110,.4,.68,articulation(p,model.lengths,110,15));
     paint(ctx,model,'#abc',0,0,900,-2.3,.27);
     paint(ctx,model,'#abc',0,0,5000,1.1,.19,null,true);
   }
+});
+
+test('Miniatures et compositions détaillées conservent les mêmes séries',()=>{
+  const t9=fleet('TRAM 9'),dualis=miniature(fleet('TRAM 12'));
+  assert.equal(miniature(t9).name,'Citadis 405');
+  assert.equal(miniature(t9).cars,5);
+  assert.equal(t9.cars,7);
+  assert.equal(dualis.name,'Dualis');
+  assert.equal(dualis.units,2);
+  assert.deepEqual(miniature(fleet('RER E')).levels,[false,true,false]);
+  assert.equal(miniature(fleet('METRO 14')).name,'MP 14');
 });
