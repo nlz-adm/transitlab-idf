@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transitlab-idf-custom-transport-20261026-api-v1';
+const CACHE_NAME = 'transitlab-idf-custom-transport-20261026-rames-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -35,7 +35,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  const isData = /\/assets\/(network-data|network-optional|communes-fast)\.json$/.test(url.pathname);
+  const isData = url.pathname.includes('/assets/horaires/') || /\/assets\/(network-data|network-optional|communes-fast)\.json$/.test(url.pathname);
   if (isData) {
     event.respondWith(
       fetch(request).then((response) => {

@@ -26,6 +26,7 @@ Le premier appel indique les services configurés. Le second teste Châtelet (m�
 
 ## Contrat et limites
 
+- GET /v1/rames/{zone} sert le suivi facultatif sur la carte complète. Même liste de zones, même secret et même limite que pour les passages. Renvoie jusqu’à 80 annonces triées avec identifiant de ligne, destination, heure attendue, heure prévue si fournie et indicateur d’arrivée. La carte ne demande que deux zones toutes les 61 secondes pour la ligne ouverte, uniquement en mode actuel et dans un onglet visible. La limite du serveur reste partagée entre les deux routes PRIM.
 - GET /v1/status signale la présence des secrets, sans vérifier les abonnements.
 - GET /v1/tiles/{z}/{x}/{y}.png utilise [TomTom Map Display](https://developer.tomtom.com/map-display-api/documentation/raster/tile). Vérifier que le contrat permet l’usage via serveur et les exports.
 - GET /v1/passages/{zone} interroge [PRIM Prochains passages, requête unitaire](https://prim.iledefrance-mobilites.fr/fr/apis/idfm-ivtr-requete_unitaire) sous Licence Mobilité, sur demande. Huit passages à venir maximum, toutes lignes de la zone. Le Worker ignore les annulations et les heures déjà passées à la réception de la réponse. Aucun suivi GPS. Vérifier les conditions de diffusion du compte avant activation.

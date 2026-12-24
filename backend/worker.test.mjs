@@ -82,3 +82,18 @@ test('PRIM filtre les horaires passés avant de sélectionner les huit prochains
  assert.deepEqual(departures.map(v=>(Date.parse(v.at)-now)/60000),[1,2,3,4,5,6,7,8]);
  assert.ok(departures.every(v=>!v.expected));
 });
+test('Rames PRIM : ligne, destination et heures uniquement pour les passages suivis', async t=>{
+ const at='2036-01-02T18:20:00.000Z',aimedAt='2036-01-02T18:19:00.000Z';
+ const journey={LineRef:{value:'STIF:Line::C01371:'},DestinationName:[{value:'La Défense'}],
+   MonitoredCall:{ExpectedDepartureTime:at,AimedDepartureTime:aimedAt},private:secret};
+ const visits=[journey,{...journey,Monitored:false},{...journey,LineRef:{value:'?'}},
+   {...journey,MonitoredCall:{AimedDepartureTime:at}},
+   {...journey,MonitoredCall:{ExpectedDepartureTime:at,DepartureStatus:'cancelled'}}];
+ const mock=t.mock.method(globalThis,'fetch',async()=>Response.json({Siri:{ServiceDelivery:{StopMonitoringDelivery:[
+   {MonitoredStopVisit:visits.map(MonitoredVehicleJourney=>({MonitoredVehicleJourney}))}
+ ]}}}));
+ assert.equal((await run('/v1/rames/999999999')).status,404);
+ assert.equal((await run('/v1/rames/'+id,{PASSAGES:{limit:async()=>({success:false})}})).status,429);
+ assert.deepEqual(await (await run('/v1/rames/'+id)).json(),{departures:[{line:'C01371',at,aimedAt,arrival:false,destination:'La Défense'}]});
+ assert.equal(mock.mock.callCount(),1);
+});
