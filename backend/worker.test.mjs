@@ -97,3 +97,26 @@ test('Rames PRIM : ligne, destination et heures uniquement pour les passages sui
  assert.deepEqual(await (await run('/v1/rames/'+id)).json(),{departures:[{line:'C01371',at,aimedAt,arrival:false,destination:'La Défense'}]});
  assert.equal(mock.mock.callCount(),1);
 });
+
+import {collect,RailFeed} from './rail-feed.mjs';
+test('SIRI global découpé en petits blocs, plusieurs lignes et filtrage des champs',async()=>{
+ const sample={LineRef:{value:'STIF:Line::C01371:'},DestinationName:[{value:'La Défense'}],private:secret,
+  EstimatedCalls:{EstimatedCall:[{StopPointRef:{value:'STIF:StopPoint:Q:22104:'},ExpectedArrivalTime:'2026-12-24T11:00:20Z'}]}};
+ const str=JSON.stringify({deliveries:[{EstimatedVehicleJourney:[sample,{...sample,Monitored:false},{...sample,LineRef:{value:'STIF:Line::C00023:'}}]},{EstimatedVehicleJourney:[sample]}]});
+ const bytes=new TextEncoder().encode(str),now=Date.parse('2026-12-24T11:00:00Z')/1000;
+ const stream=new ReadableStream({start(c){for(let i=0;i<bytes.length;i+=7)c.enqueue(bytes.slice(i,i+7));c.close()}});
+ const data=await collect(stream,now);
+ assert.deepEqual(data.journeys,Array(2).fill(['C01371','La Défense',[[22104,now+20,0,0,0]]]));
+});
+test('Un seul appel global partagé sur deux minutes, même après une erreur ou une relance',async t=>{
+ const storage=new Map(),instance=new RailFeed({storage:{get:k=>storage.get(k),put:(k,v)=>storage.set(k,v)}},env);
+ const mock=t.mock.method(globalThis,'fetch',async()=>new Response(secret,{status:403}));
+ const config={RAIL:{get:()=>instance,idFromName:n=>n}};
+ assert.equal((await run('/v1/reseau?line=x',config)).status,400);
+ assert.equal((await run('/v1/reseau',config,'https://other.invalid')).status,403);
+ assert.equal((await run('/v1/reseau',{...config,PASSAGES:{limit:async()=>({success:false})}})).status,429);
+ const responses=await Promise.all([run('/v1/reseau',config),run('/v1/reseau',config)]);
+ instance.cache=null;
+ for(const response of [...responses,await run('/v1/reseau',config)])assert.deepEqual(await response.json(),{reason:'access'});
+ assert.equal(mock.mock.callCount(),1);
+});

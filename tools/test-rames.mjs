@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs/promises';
-import {clock,epoch,hhmm,position,prepare,services,match,decode} from '../assets/rail-motion.js';
+import {clock,epoch,hhmm,applyFeed,articulation,position,prepare,services,match,decode} from '../assets/rail-motion.js';
 import {fleet} from '../assets/rail-models.js';
 const day=clock(Date.parse('2026-12-24T11:00:00Z')).day;
 const network=prepare({
   paths:[[235000,4885000,0,500,500,0,500,0]],
-  stations:[['Gare',235000,4885000,12],['Milieu',235500,4885500,34],['Arrivée',236000,4885500,56]],
+  stations:[['Gare',235000,4885000,12,100],['Milieu',235500,4885500,34,101],['Arrivée',236000,4885500,56,102]],
   patterns:[['C01371',0,0,0,0,1,100,120,2,200,200]],
   periods:[[day]],runs:[[86340,0,0]]
 });
@@ -68,4 +68,32 @@ test('Vérification des lignes livrées, des modèles et de chaque séquence d�
       }
     }
   }
+});
+
+test('Deux annonces différentes déterminent le temps à quai et le parcours suivant',()=>{
+  const t=trip(),s=t.start;
+  applyFeed([t],[['C01371','Arrivée',[[101,s+110,s+155,s+100,s+120],[102,s+250,0,s+200,0]]]],s+105);
+  const docked=position(t,s+148);
+  assert.equal(docked.dwell,true);
+  assert.equal(docked.observations,2);
+  assert.equal(docked.departure,s+155);
+  assert.equal(docked.eta,s+250);
+  assert.equal(docked.lng,2.355);
+  assert.ok(Math.abs(position(t,s+202.5).lng-2.3575)<1e-6);
+  assert.equal(position(t,s+251),null);
+});
+test('Refuser les ambiguïtés et ne pas prolonger la vie du flux global',()=>{
+  const t=trip(),s=t.start;
+  const feed=[['C01371','Arrivée',[[101,s+120,s+150,s+100,s+120]]]];
+  applyFeed([t,trip()],feed,s);
+  assert.equal(t.fix,undefined);
+  applyFeed([t],feed,s);
+  assert.equal(position(t,s+166).live,false);
+});
+test('Les pivots suivent le coude et les deux caisses ont des orientations distinctes',()=>{
+  const t=trip(),v=position(t,t.start+60);
+  const j=articulation(v,2,90,15);
+  assert.equal(j.length,3);
+  assert.ok(Math.abs(j[1].y-j[0].y)>Math.abs(j[2].y-j[1].y));
+  assert.ok(Math.abs(j[2].x-j[1].x)>Math.abs(j[1].x-j[0].x));
 });

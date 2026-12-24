@@ -23,12 +23,13 @@ async function rows(name,accept,filter=()=>true){
 }
 const ids=new Map(read('official-rail-traces').features.map(({properties:p})=>['IDFM:'+p.sourceId,p.line]));
 const zones=Object.entries(read('prim-stations')).map(([k,id])=>[...JSON.parse(k),id]);
-function withZone([name,x,y],line){
+function withZone([name,x,y],line,id){
   // Les parent_station GTFS et zones d'arrêt PRIM utilisent des référentiels différents.
   const nearest=zones.filter(z=>z[0].toUpperCase()===line).map(z=>[Math.hypot((x-z[2]*1e5)*.73,(y-z[3]*1e5)*1.11),z[4]])
     .filter(([m])=>m<250).sort((a,b)=>a[0]-b[0]);
   const zone=nearest.length && !nearest.some(([m,id])=>id!==nearest[0][1]&&m-nearest[0][0]<65)?nearest[0][1]:0;
-  return [name,x,y,zone];
+  const code=Number(id.split(':').pop());
+  return [name,x,y,zone,Number.isSafeInteger(code)?code:0];
 }
 const lines=new Map(), services=new Map(), trips=new Map(), stops=new Map(), shapes=new Map();
 const day=d=>Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6))/86400000;
@@ -86,7 +87,7 @@ for(const {line,color,trips} of lines.values()){
         const pair=[a-x,b-y];x=a;y=b;return pair;
       });
     });
-    const calls=t.calls.flatMap(([,s,a,d])=>[intern(stations,s,()=>withZone(stops.get(s),line)),a-start,d-start]);
+    const calls=t.calls.flatMap(([,s,a,d])=>[intern(stations,s,()=>withZone(stops.get(s),line,s)),a-start,d-start]);
     const pattern=[t.id,path,...calls];
     runs.push([start,intern(periods,t.service,()=>[...services.get(t.service)].sort((a,b)=>a-b)),intern(patterns,pattern.join(','),()=>pattern)]);
   }

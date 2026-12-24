@@ -26,6 +26,7 @@ Le premier appel indique les services configurés. Le second teste Châtelet (m�
 
 ## Contrat et limites
 
+- GET /v1/reseau consulte le [flux global de PRIM](https://prim.iledefrance-mobilites.fr/jeux-de-donnees/idfm-ivtr-requete_globale) via l’objet partagé `RAIL`. Un seul objet SQLite sert tous les visiteurs, sur demande. Le verrou est enregistré avant l’appel, y compris si PRIM échoue. La lecture en flux conserve seulement les passages ferroviaires utiles entre −8 et +18 minutes. La dernière réponse filtrée remplace la précédente. Le point d’accès partage le contrôle d’origine et la limite par visiteur de PASSAGES. Conserver la migration `rail-v1` et les secrets lors du déploiement.
 - GET /v1/rames/{zone} sert le suivi facultatif sur la carte complète. Même liste de zones, même secret et même limite que pour les passages. Renvoie jusqu’à 80 annonces triées avec identifiant de ligne, destination, heure attendue, heure prévue si fournie et indicateur d’arrivée. La carte ne demande que deux zones toutes les 61 secondes pour la ligne ouverte, uniquement en mode actuel et dans un onglet visible. La limite du serveur reste partagée entre les deux routes PRIM.
 - GET /v1/status signale la présence des secrets, sans vérifier les abonnements.
 - GET /v1/tiles/{z}/{x}/{y}.png utilise [TomTom Map Display](https://developer.tomtom.com/map-display-api/documentation/raster/tile). Vérifier que le contrat permet l’usage via serveur et les exports.

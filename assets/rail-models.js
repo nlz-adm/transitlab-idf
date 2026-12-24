@@ -20,14 +20,18 @@ export function fleet(line){
 }
 
 // Projection orthographique de volumes articulés, X longitudinal, Y transversal, Z vertical.
-export function paint(ctx,model,color,x,y,width,heading,tilt=.68){
+export function paint(ctx,model,color,x,y,width,heading,tilt=.68,joints=null){
   const {cars,accent,length:l,height:h,double,old,tram,cabin}=model;
-  const c=Math.cos(heading),s=Math.sin(heading),up=Math.sqrt(1-tilt*tilt);
-  const side=c>=0?1:-1,end=s>=0?1:-1,w=cabin?1.12:.84;
+  const up=Math.sqrt(1-tilt*tilt),w=cabin?1.12:.84;
+  let c=Math.cos(heading),s=Math.sin(heading),side=c>=0?1:-1,end=s>=0?1:-1;
+  let ox=0,oy=0,origin=0,stretch=1;
   const scale=width/Math.max(7,cars*l);
   ctx.save();ctx.translate(x,y+h*up*scale*.43);ctx.scale(scale,scale);
   const weight=width<140?1.32:1;
-  const point=([a,b,z])=>[a*c-b*weight*s,(a*s+b*weight*c)*tilt-z*weight*up];
+  const point=([x,b,z])=>{
+    const a=(x-origin)*stretch;
+    return [ox+a*c-b*weight*s,oy+(a*s+b*weight*c)*tilt-z*weight*up];
+  };
   function face(fill,pts,stroke){
     ctx.beginPath();
     for(const p of pts)ctx.lineTo(...point(p));
@@ -42,9 +46,18 @@ export function paint(ctx,model,color,x,y,width,heading,tilt=.68){
     face(col,[[a,t,z],[b,t,z],[b,t,v],[a,t,v]],edge);
   }
   const dark='#142d43',glass='#163b54';
-  top(-cars*l/2,cars*l/2,w*1.14,-.12,'#10294152');
-  for(let k=0;k<cars;k++){
-    const i=end>0?k:cars-1-k;
+  if(!joints)top(-cars*l/2,cars*l/2,w*1.14,-.12,'#10294152');
+  const order=Array.from({length:cars},(_,i)=>i);
+  if(joints)order.sort((a,b)=>joints[a].y+joints[a+1].y-joints[b].y-joints[b+1].y);
+  else if(end<0)order.reverse();
+  for(const i of order){
+    if(joints){
+      const p=joints[i],q=joints[i+1],dx=q.x-p.x,dy=(q.y-p.y)/tilt;
+      const len=Math.max(.001,Math.hypot(dx,dy));
+      c=dx/len;s=dy/len;side=c>=0?1:-1;end=s>=0?1:-1;
+      ox=p.x/scale;oy=p.y/scale;origin=(i-cars/2)*l;stretch=len/(l*scale);
+      top(origin,origin+l,w*1.14,-.12,'#10294152');
+    }
     const a=(i-cars/2)*l+.085,b=a+l-.17,front=end>0?b:a;
     const nose=old?.07:tram?.46:.28;
     const left=i===0?a+nose:a,right=i===cars-1?b-nose:b;
@@ -72,6 +85,7 @@ export function paint(ctx,model,color,x,y,width,heading,tilt=.68){
       const X=t=>front+(cab-front)*(t-.23)/(h-.23);
       face(fill,[[X(z),-r,z],[X(z),r,z],[X(v),r,v],[X(v),-r,v]],edge);
     }
+    if(i===(end>0?cars-1:0)){
     wind(w,.23,h,accent,dark);
     wind(w-.06,.58,h-.08,'#0c2438');
     wind(w-.15,.83,h-.22,'#315777');
@@ -80,6 +94,7 @@ export function paint(ctx,model,color,x,y,width,heading,tilt=.68){
       const X=front+(cab-front)*.13;
       face(end>0?'#ffffdd':'#ff465b',[[X,d-.14,.37],[X,d+.14,.37],[X,d+.14,.56],[X,d-.14,.56]]);
     }
+    }else wind(w-.04,.24,h-.01,'#233a4b',dark);
     top(left,right,w,h,old?'#e1e6e9':'#f7fafb',dark);
     top(left+.21,right-.21,.64,h+.025,'#c7d8e2');
     top(mid-.56,mid+.56,.51,h+.08,'#8da7b7');
