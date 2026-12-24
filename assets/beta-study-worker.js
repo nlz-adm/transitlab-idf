@@ -1,4 +1,5 @@
-import {analyse,validate} from './beta-study.js?v=1';
+import {unpackBand} from './beta-terrain.js?v=2';
+import {analyse,validate} from './beta-study.js?v=2';
 import {decode} from './rail-motion.js?v=9';
 
 const files=new Map();
@@ -6,7 +7,10 @@ function read(path) {
   if(!files.has(path)) files.set(path, (async()=>{
     const r=await fetch(new URL(path,import.meta.url));
     if(!r.ok) throw Error(path);
-    if(path.endsWith('.txt')) return decode(await r.text());
+    if(path.endsWith('.txt')) {
+      const raw=await decode(await r.text());
+      return path.includes('/relief-')?unpackBand(raw):raw;
+    }
     if(!path.endsWith('.gz')) return r.json();
     const bytes=new Uint8Array(await r.arrayBuffer());
     if(bytes[0]!==31) return JSON.parse(new TextDecoder().decode(bytes));
@@ -20,14 +24,18 @@ self.onmessage=async({data})=>{
     validate(data);
     const {departments}=await read('./population-iris-index.json');
     const points=paths.flat();
-    const relevant=departments.filter(({bbox:[w,s,e,n]})=>points.some(({lat,lng})=>
-      lat>=s-.011 && lat<=n+.011 && lng>=w-.016 && lng<=e+.016));
-    const [argiles,carriere,gypse,communes,...regions]=await Promise.all([
+    const south=Math.min(...points.map(s=>s.lat))-.011, north=Math.max(...points.map(s=>s.lat))+.011;
+    const west=Math.min(...points.map(s=>s.lng))-.016, east=Math.max(...points.map(s=>s.lng))+.016;
+    const relevant=departments.filter(({bbox:[w,s,e,n]})=>north>=s && south<=n && east>=w && west<=e);
+    const [bands,hydro,argiles,carriere,gypse,communes,...regions]=await Promise.all([
+      Promise.all([0,1,2,3].map(i=>south<=49.26-i*.29 && north>=49.26-(i+1)*.29?
+        read('./etudes/relief-'+i+'.txt').catch(()=>null):null)),
+      read('./hydrography.geojson.gz').catch(()=>null),
       ...['argiles','carriere','gypse','communes'].map(name=>read('./etudes/'+name+'.txt')),
       ...relevant.map(d=>read('../'+d.url))
     ]);
     if(typeof argiles.grid==='string') argiles.grid=Uint8Array.from(atob(argiles.grid),c=>c.charCodeAt(0));
-    const result=analyse(data,{argiles,carriere,gypse,communes,features:regions.flatMap(r=>r.features)});
+    const result=analyse(data,{bands,water:hydro?.features,argiles,carriere,gypse,communes,features:regions.flatMap(r=>r.features)});
     self.postMessage({id,result});
   } catch(e) {
     self.postMessage({id,error:/^(Ajoute|Limite|Tracé|Choisis|Rayon)/.test(e.message)?e.message:

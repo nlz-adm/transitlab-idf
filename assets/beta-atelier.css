@@ -52,3 +52,37 @@
 #editor:has(#identity[hidden]) .custom-logo-preview{display:none}
 #editor .stop-row:has(input[readonly]){background:var(--tint);border-radius:8px}
 #editor .button:disabled{opacity:.5;cursor:default}
+
+.simulator{margin-top:12px}
+#report .estimate{padding:14px 12px 10px;border:1px solid var(--stroke);border-radius:15px;background:var(--soft);margin-bottom:10px}
+#report .eyebrow{font-size:10px;font-weight:750;letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
+#report .estimate h3{margin:2px 0;font-size:21px;letter-spacing:-.7px}
+#report .estimate p,#report .simulator details p{font-size:11.5px;line-height:1.45;margin:5px 0 10px}
+#report .estimate .foot{margin-bottom:0}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 7px}
+.figures>div{border-radius:10px;padding:9px 8px;background:var(--tint)}
+#report .figures strong{display:block;color:var(--accent);font-size:18px;letter-spacing:-.55px;line-height:1.4}
+#report .figures span{font-size:10.5px}
+.simulator table{width:100%;border-spacing:0;font-size:11px;font-variant-numeric:tabular-nums}
+.simulator th,.simulator td{padding:7px 3px;border-top:1px solid var(--stroke);text-align:right}
+.simulator th:first-child{text-align:left}
+.simulator thead{color:var(--quiet);font-size:10px}
+.simulator .preferred{color:var(--accent);background:var(--tint);font-weight:750}
+.simulator details{border:1px solid var(--stroke);border-radius:10px;margin-bottom:8px;padding:0 10px}
+.simulator summary{cursor:pointer;padding:11px 0;font-size:12px;font-weight:680}
+.simulator details[open] summary{margin-bottom:6px;border-bottom:1px solid var(--stroke)}
+.simulator form{padding:2px 0 10px}
+.simulator form strong{display:block;margin-top:12px}
+#atelier .simulator form label{display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:5px;margin:7px 0;font-weight:550}
+.simulator input{width:82px;padding:6px 4px;box-sizing:border-box;color:var(--ink);border:1px solid var(--stroke);background:var(--soft);border-radius:6px;text-align:right;font-size:12px}
+.simulator input:invalid{border-color:#d45722}
+.priceGroup{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#report .priceGroup>span{display:none}
+#atelier .priceGroup label{flex-direction:column;align-items:stretch}
+.priceGroup input{width:100%}
+.profile{padding:4px 0 4px 9px;border-left:3px solid var(--route);margin:10px 0}
+.profile button{display:block;width:100%;color:var(--accent);background:none;border:none;text-align:left;padding:0 0 6px;font-weight:670;font-size:12px}
+.profile button:hover{text-decoration:underline}
+.profile svg{display:block;width:100%;background:var(--soft);color:var(--route);margin:6px 0}
+#report .profile p.precaution{font-weight:620}
+@media(max-width:760px){.figures{grid-template-columns:1fr}.simulator table{font-size:10px}.simulator th,.simulator td{padding:6px 1px}}

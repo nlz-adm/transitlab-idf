@@ -69,3 +69,67 @@ test('Refus explicite des tracés vides, dégénérés ou trop grands',()=>{
   assert.throws(()=>study({paths:[[a,a]]}));
   assert.throws(()=>study({paths:[Array(161).fill(a)]}));
 });
+
+import {profile,unpackBand,crossings,insertion,elevation} from '../assets/beta-terrain.js';
+import {assumptions,budget,variants,demand,mobility} from '../assets/beta-scenarios.js';
+
+const bands=[0,1,2,3].map(n=>unpackBand(layer('relief-'+n)));
+const water=JSON.parse(gunzipSync(read('assets/hydrography.geojson.gz'))).features;
+const t={grade:1,heights:[28,28,30],coverage:1,water:[],dense:.2};
+
+test('Relief IGN, interpolation entre bandes et détection de la Seine',()=>{
+  const z=elevation(bands,2.351,48.855);
+  assert(z>25 && z<60);
+  assert(elevation(bands,2.34,48.68)>0);
+  assert.equal(elevation(bands,4,48.855),null);
+  const x={lat:48.845,lng:2.345},y={lat:48.87,lng:2.345};
+  assert(crossings(water,x,y).some(n=>/seine/i.test(n)));
+  const part=profile({a:x,b:y,size:2780},()=>({density:19400}),{water,bands});
+  assert.equal(part.dense,1);
+  assert(part.grade>0 && part.heights.every(Number.isFinite));
+});
+test('L’insertion dépend du mode, des pentes, des densités et de l’eau',()=>{
+  const choose=(props,mode='Metro')=>insertion({terrain:{...t,...props}},mode).type;
+  assert.equal(choose({}),'surface');
+  assert.equal(choose({dense:.85}),'tunnel');
+  assert.equal(choose({dense:.85},'Tramway'),'surface');
+  assert.equal(choose({water:['La Marne']}),'air');
+  assert.equal(choose({grade:5,heights:[30,10,31]}),'air');
+  assert.equal(choose({grade:5,heights:[30,60,31]}),'tunnel');
+  assert.equal(choose({water:null}),null);
+  assert.equal(choose({heights:[null,50]}),null);
+  assert.equal(choose({coverage:.5}),null);
+  assert(insertion({terrain:t,quarry:true,peak:3},'RER').warnings.length===2);
+});
+test('Budget des variantes, réglages et stations non comptées deux fois',()=>{
+  const cfg=assumptions('Metro');
+  cfg.lengthFactor=100;
+  const line=budget(1000,1,'tunnel',cfg);
+  assert.equal(line.mid,250);
+  assert.equal(line.low,162.5);
+  assert.equal(line.high,337.5);
+  const mixed=variants({length:3000,stops:[a,b],segments:[{b,size:1000},{b,size:2000}]},[{type:'air'},{type:'tunnel'}],cfg);
+  assert.equal(mixed.mix.mid,85+350+2*32);
+  assert.equal(mixed.tunnel.mid,675);
+  const incomplete=variants({length:1000,stops:[a],segments:[{b:a,size:1000}]},[{type:null}],cfg);
+  assert(!incomplete.mix);
+});
+test('Demande par zone, captation et absence de données',()=>{
+  assert.equal(mobility('75105'),1.36);
+  assert.equal(mobility('94033'),.89);
+  assert.equal(mobility('91001'),.53);
+  const cfg=assumptions('RER');
+  const input={trips:{fresh:500,shared:200},coverage:1,unlocated:0};
+  cfg.age=100;
+  assert.deepEqual(demand(input,cfg),{low:90,mid:180,high:270});
+  cfg.capture=100;cfg.other=100;cfg.overlap=0;
+  assert.equal(demand(input,cfg).high,600);
+  assert.equal(demand({...input,coverage:.94},cfg),null);
+  assert.equal(demand({...input,unlocated:1},cfg),null);
+});
+test('Calcul complet sur la variante de Vincennes, incluant la zone de recouvrement',()=>{
+  const result=analyse({...base,stations:[{...a,lines:['METRO 1']}]},{...data,bands,water});
+  assert(result.trips.shared>0 && result.trips.fresh>0);
+  assert(result.segments[0].terrain.heights.every(Number.isFinite));
+  assert(demand(result,assumptions('Metro')).mid>0);
+});

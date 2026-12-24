@@ -1,3 +1,4 @@
+import {scenarios} from './beta-estimates.js?v=2';
 const fmt=n=>n.toLocaleString('fr-FR');
 const km=m=>(m/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' km';
 const residents=n=>n===null?'n.d.':n===0?'0':n<100?'< 100':'≈ '+fmt(Math.round(n/100)*100);
@@ -35,6 +36,8 @@ export function renderReport({host,result,line,radius,map,overlay,closeMobile}) 
   const warning=lengths.high || lengths.carriere || lengths.gypse;
   const note=warning?'Secteur sensible à examiner':lengths.unknown || coverage<1 || result.unlocated?'Données à compléter':'Investigations à poursuivre';
   add(host,'div',note,warning?'signal alert':'signal');
+  scenarios({host,line,result,add,map,closeMobile,overlay});
+  heading('Desserte du projet');
   const metrics=add(host,'div','','metrics');
   for(const [value,title] of [[km(length),'de tracé direct'],[String(stops.length),'arrêts étudiés'],[residents(total),'habitants proches'],[residents(added),'hors rayon actuel']]) {
     const cell=add(metrics,'div');
@@ -78,7 +81,7 @@ export function renderReport({host,result,line,radius,map,overlay,closeMobile}) 
     add(item,'span',(town.jobs==null?'Emplois n.d.':fmt(town.jobs)+' emplois salariés')+' · '+(town.poverty==null?'Pauvreté n.d.':fmt(town.poverty)+' % de pauvreté'));
   }
   heading('Portée de l’étude');
-  add(host,'p','Échantillons tous les 40 m au plus en ligne droite, sans profondeur. La carte des argiles concerne la surface. Population répartie uniformément dans chaque IRIS, grille de 75 m. Aucun pronostic de trafic ou de rentabilité. Étudier aussi les coûts, l’exploitation, les impacts environnementaux et le scénario sans projet.');
+  add(host,'p','Échantillons tous les 40 m au plus en ligne droite, sans profondeur. La carte des argiles concerne la surface. Population répartie uniformément dans chaque IRIS, grille de 75 m. Demande résidentielle simulée, sans bilan de rentabilité. Étudier aussi les coûts, l’exploitation, les impacts environnementaux et le scénario sans projet.');
   const link=add(host,'a','Données, méthode et limites ↗');
   link.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/BETA_ETUDES.md';
   link.target='_blank';link.rel='noopener';

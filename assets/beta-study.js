@@ -1,3 +1,5 @@
+import {profile} from './beta-terrain.js?v=2';
+import {mobility} from './beta-scenarios.js?v=2';
 // Projection locale et maillage commun à tous les disques pour éviter les doubles comptes.
 const rad = Math.PI / 180;
 const metres = 111320;
@@ -74,8 +76,15 @@ export function analyse(request, data) {
       areas.set(tract.code,a);
     }
   }
+  const trips={fresh:0,shared:0,unknown:false};
   for(const {tract,count,extra} of areas.values()) {
     const estimate=Math.min(tract.population,tract.density*count*step*step/1e6);
+    const rate=mobility(tract.communeCode);
+    if(rate===null) trips.unknown=true;
+    else {
+      trips.fresh+=estimate*rate*extra/count;
+      trips.shared+=estimate*rate*(count-extra)/count;
+    }
     total+=estimate;
     added+=estimate*extra/count;
   }
@@ -99,9 +108,11 @@ export function analyse(request, data) {
       } else if(!level) missing=true;
       else peak=Math.max(peak,level);
     }
-    segments.push({a,b,size,peak,paris,quarry,gypsum,missing});
+    const segment={a,b,size,peak,paris,quarry,gypsum,missing};
+    segment.terrain=profile(segment,lookup,data);
+    segments.push(segment);
   }
   if(!segments.length) throw Error('Choisis deux arrêts distincts.');
-  return {length,lengths,segments,stops,lines:[...lines],towns:[...towns.values()],unlocated,
+  return {trips,length,lengths,segments,stops,lines:[...lines],towns:[...towns.values()],unlocated,
     coverage:covered/cells.size,total:covered?Math.round(total):null,added:covered?Math.round(added):null};
 }

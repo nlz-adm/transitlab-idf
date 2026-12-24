@@ -33,7 +33,7 @@
 .leaflet-popup-content [role="status"]{font-variant-numeric:tabular-nums;line-height:1.55}
 .leaflet-popup-content [role="status"] small{display:block;margin-top:6px;color:#526682}
 </style>
-<link rel="stylesheet" href="assets/beta-atelier.css?v=1">
+<link rel="stylesheet" href="assets/beta-atelier.css?v=2">
 </head>
 <body>
 <div class="app">
@@ -66,7 +66,7 @@
 </div>
 <div id="studyPanel" hidden>
 <h2>Pré-étude de faisabilité</h2>
-<p>Compare la desserte et les contraintes du sol. Seule une étude de terrain et de trafic peut confirmer la faisabilité.</p>
+<p>Compare les coûts, les voyages potentiels et les modes d’insertion. Pré-étude indicative, à confirmer sur le terrain.</p>
 <div id="analysisOptions">
 <label for="radius">Rayon autour de chaque arrêt</label>
 <select class="field" id="radius"><option value="500">500 m</option><option value="800" selected>800 m</option><option value="1000">1 km</option></select>
@@ -136,7 +136,7 @@
 <hr class="divider">
 </div>
 </div>
-<div class="data-note">Réseau en service : Île-de-France Mobilités · Licence Ouverte 2.0. Gares GPE : Société des grands projets. Tracés GPE : Métropole du Grand Paris. Densité : population municipale INSEE 2022, puis population IRIS INSEE 2022 rapportée aux contours IGN / INSEE 2024 au zoom rapproché. Les IRIS sont des mailles statistiques qui ne correspondent pas toujours aux quartiers vécus. Établissements : répertoires publics éducation nationale et enseignement supérieur. Les pointillés signalent un projet ; calendriers annoncés par la SGP. Hydrographie : © OpenStreetMap contributors. Études · BRGM / Géorisques, Ville de Paris (ODbL), Insee. <a target="_blank" rel="noopener" href="https://github.com/nlz-adm/transitlab-idf/blob/main/docs/BETA_ETUDES.md">Méthode et sources ↗</a></div>
+<div class="data-note">Réseau en service : Île-de-France Mobilités · Licence Ouverte 2.0. Gares GPE : Société des grands projets. Tracés GPE : Métropole du Grand Paris. Densité : population municipale INSEE 2022, puis population IRIS INSEE 2022 rapportée aux contours IGN / INSEE 2024 au zoom rapproché. Les IRIS sont des mailles statistiques qui ne correspondent pas toujours aux quartiers vécus. Établissements : répertoires publics éducation nationale et enseignement supérieur. Les pointillés signalent un projet ; calendriers annoncés par la SGP. Hydrographie : © OpenStreetMap contributors. Études · BRGM / Géorisques, Ville de Paris (ODbL), Insee, IGN RGE ALTI®, Omnil. <a target="_blank" rel="noopener" href="https://github.com/nlz-adm/transitlab-idf/blob/main/docs/BETA_ETUDES.md">Méthode et sources ↗</a></div>
 </aside>
 <button class="mobile-panel-button" id="panelButton">☰ Atelier</button>
 <div class="map-wrap"><div id="map" class="map" role="application" aria-label="Carte interactive de l’Île-de-France"></div><div class="map-badge"><strong>Île-de-France</strong> · réseau en service et projets GPE</div><div class="population-legend" id="populationLegend" hidden><div class="population-legend-title">Densité de population</div><div class="population-legend-subtitle">Habitants par km² · population municipale 2022</div><div class="population-scale" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="population-scale-labels"><span>0</span><span>20k+</span></div><div class="population-legend-note">La densité passe aux mailles IRIS au zoom rapproché.</div></div><div class="education-selection" id="educationSelection" hidden aria-live="polite"><button class="education-selection-close" id="educationSelectionClose" type="button" aria-label="Fermer la fiche">×</button><div id="educationSelectionBody"></div></div></div></div>
@@ -145,6 +145,6 @@
 </div>
 <div class="trace-preview-modal" id="tracePreviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="tracePreviewTitle"><div class="trace-preview-dialog"><header class="trace-preview-head"><div><h2 id="tracePreviewTitle">Aperçu du tracé</h2><p id="tracePreviewSubtitle">Ligne personnalisée</p></div><button class="trace-preview-close" id="tracePreviewClose" type="button" aria-label="Fermer l’aperçu">×</button></header><div class="trace-preview-content" id="tracePreviewContent" role="img" aria-label="Aperçu du tracé cartographique"></div><footer class="trace-preview-foot"><span>Vérifie le placement des stations, noms et correspondances avant l’export.</span><div class="trace-preview-actions"><button class="button small" id="tracePreviewCancel" type="button">Fermer</button><button class="button small primary" id="tracePreviewDownload" type="button">Télécharger PNG</button></div></footer></div></div>
 <script src="assets/leaflet.js" defer></script>
-<script type="module" src="assets/beta-map.js?v=1" defer></script>
+<script type="module" src="assets/beta-map.js?v=2" defer></script>
 </body>
 </html>
