@@ -27,5 +27,21 @@
         "period": 60
       }
     }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RAIL",
+        "class_name": "RailFeed"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "rail-v1",
+      "new_sqlite_classes": [
+        "RailFeed"
+      ]
+    }
   ]
 }

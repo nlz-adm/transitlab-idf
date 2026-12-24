@@ -1,5 +1,5 @@
-import {clock,epoch,hhmm,prepare,services,match,position,decode} from './rail-motion.js?v=1';
-import {fleet,paint} from './rail-models.js?v=2';
+import {clock,epoch,hhmm,prepare,services,match,position,decode,articulation,applyFeed} from './rail-motion.js?v=5';
+import {fleet,paint} from './rail-models.js?v=5';
 const icons={
  train:'M6 17h12a2 2 0 0 0 2-2V6c0-4-16-4-16 0v9a2 2 0 0 0 2 2ZM4 11h16M8 14h.1M16 14h.1M8 17l-3 4m11-4 3 4M12 4v7',
  close:'M6 6l12 12M6 18 18 6',minus:'M5 12h14',plus:'M5 12h14M12 5v14',
@@ -21,17 +21,28 @@ export function install({map,apiBase,apiReady}){
   const container=map.getContainer(),ui=document.createElement('section');
   ui.className='rail-ui';ui.setAttribute('aria-label','Suivi des rames');
   ui.innerHTML=`
-    <button class="rail-open" data-id="open" aria-expanded="false">${icon('train')} Rames 3D</button>
+    <button class="rail-open" data-id="open" aria-expanded="false">${icon('train')} Rames 2D / 3D</button>
     <div class="rail-box" hidden>
-      <div class="rail-row">${icon('train')}<div class="rail-title">Rames 3D <small>BÊTA</small></div>
+      <div class="rail-row">${icon('train')}<div class="rail-title">Suivi des rames <small>BÊTA</small></div>
         ${button('mini','Réduire le suivi','minus')}${button('close','Fermer le suivi','close')}</div>
+      <div class="rail-row rail-switch"><button data-id="flat" aria-pressed="false">Réseau 2D</button><button data-id="three" aria-pressed="true">Rame 3D</button></div>
+      <div class="rail-network">
+        <div class="rail-row"><strong data-id="overview"></strong>${button('extent','Recentrer le réseau','fit')}</div>
+        <div class="rail-counts">${[['METRO','Métro'],['RER','RER'],['TRAM','Tram'],['TRAIN','Transilien']].map(([m,title])=>'<span>'+title+'<b data-id="'+m+'"></b></span>').join('')}</div>
+        <div class="rail-info"><span data-id="details"></span><button class="rail-main" data-id="open3" hidden>Ouvrir en 3D</button></div>
+        <p data-id="fresh"></p>
+        <div class="rail-key">Couleur de la ligne · Cercle vert dès le zoom rapproché pour les estimations ajustées</div>
+      </div>
+      <div class="rail-single">
       <div class="rail-row"><select class="rail-line" aria-label="Ligne à suivre"></select>${button('fit','Voir toute la ligne','fit')}</div>
       <div class="rail-preview"><canvas tabindex="0" aria-label="Modèle indicatif. Faire pivoter avec les flèches ou par glissement"></canvas>
         <span data-id="type"></span><small>Modèle indicatif · 360°</small></div>
       <div class="rail-stats"><span data-id="count"></span><span data-id="hour"></span></div>
       <div class="rail-info" role="status"><strong data-id="dest"></strong><span data-id="nextStop"></span><span class="rail-status"></span></div>
       <div class="rail-row rail-tools">${button('prev','Rame précédente','back')}<button class="rail-main" data-id="focus">${icon('focus')} Suivre la rame</button>${button('next','Rame suivante','next')}</div>
+      <details class="rail-stops rail-extra"><summary>Attente aux prochains arrêts</summary><div data-id="waits"></div></details>
       <div class="rail-row rail-extra rail-clock"><input type="time" aria-label="Heure de simulation à Paris"><button data-id="demo">Simuler</button><button data-id="now">Maintenant</button></div>
+      </div>
       <p class="rail-notes">Positions estimées, susceptibles de différer de la réalité. <a target="_blank" rel="noopener" href="https://prim.iledefrance-mobilites.fr/jeux-de-donnees/offre-horaires-tc-gtfs-idfm">Île-de-France Mobilités</a> · GTFS <span data-id="date"></span> et PRIM · <a target="_blank" rel="noopener" href="https://cloud.fabmob.io/s/eYWWJBdM3fQiFNm">Licence Mobilité</a></p>
     </div>`;
   container.parentElement.append(ui);
@@ -41,9 +52,11 @@ export function install({map,apiBase,apiReady}){
   canvas.className='rail-track';
   const pane=map.createPane('rail-route');pane.style.zIndex=630;pane.style.pointerEvents='none';
   let source=root,catalog,line,data,model,color,tracks,fullBounds,day,trips=[],list=[],chosen,follow=false;
+  let network=false,worker,state,marker,globalTimer,latest,globalAfter=0;
+  const modes=['METRO','RER','TRAM','TRAIN'];
   let anchor=null;
   let generation=0,raf=0,timer,controller,offset=0,sim=false,angle=.41,requestAfter=0,visible=[],lastSecond=-1;
-  let lastFrame=0,zooming=false,cache=new Map(),moving=false,expired=false,liveText='';
+  let lastFrame=0,zooming=false,moving=false,expired=false,liveText='';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const time=()=>Date.now()/1000+offset;
   const text=(node,value)=>{if(node.textContent!==value)node.textContent=value};
@@ -56,9 +69,9 @@ export function install({map,apiBase,apiReady}){
   function show(){zooming=false;canvas.style.visibility='';lastFrame=0}
   function stopFollow(){follow=false;text(id('focus').lastChild,' Suivre la rame')}
   function stop(){
-    ++generation;cancelAnimationFrame(raf);clearTimeout(timer);controller?.abort();
+    ++generation;worker?.terminate();worker=null;state=null;clearTimeout(globalTimer);cancelAnimationFrame(raf);clearTimeout(timer);controller?.abort();
     if(tracks)tracks.remove();
-    tracks=data=null;trips=[];list=[];visible=[];chosen=null;cache.clear();stopFollow();
+    tracks=data=null;trips=[];list=[];visible=[];chosen=null;stopFollow();
     ctx.clearRect(0,0,canvas.width,canvas.height);lastSecond=-1;liveText='';
   }
   function buttons(){
@@ -102,7 +115,7 @@ export function install({map,apiBase,apiReady}){
   }
   function refresh(now){
     if(!sim&&clock(now*1000).day!==day)updateTrips();
-    list=trips.filter(t=>now>=t.start-600&&now<=t.end+600).map(t=>position(t,now)).filter(Boolean);
+    list=trips.filter(t=>now>=t.start-900&&now<=t.end+900).map(t=>position(t,now)).filter(Boolean);
     const center=anchor||map.getCenter();
     let sel=list.find(v=>v.trip===chosen);
     if(!sel){
@@ -115,10 +128,25 @@ export function install({map,apiBase,apiReady}){
     text(id('count'),list.length+' en circulation'+(live?' · '+live+' PRIM':''));
     text(id('hour'),(sim?'Simulation · ':'Paris · ')+hhmm(now));
     text(id('dest'),sel?'Vers '+sel.trip.pattern.terminal:expired&&!sim?'Horaires à actualiser':'Aucune rame à cette heure');
-    text(id('nextStop'),sel?(sel.dwell?'À quai · '+sel.prev.name+' → ':'Prochain arrêt · ')+sel.next.name+' · '+hhmm(sel.eta):'Choisis une heure puis « Simuler ».');
+    text(id('nextStop'),sel?(sel.dwell?'À quai à '+sel.prev.name+' · départ dans '+wait(sel.departure,now):sel.next.name+' dans '+wait(sel.eta,now)):'Choisis une heure puis « Simuler ».');
+    const details=el('.rail-stops');
+    details.hidden=!sel;
+    if(sel&&details.open){
+      const calls=sel.trip.pattern.calls,start=calls.indexOf(sel.next);
+      const fix=sel.live?sel.trip.fix:null;
+      const rows=calls.slice(start,start+4).map((call,n)=>{
+        const i=start+n,point=fix?.points.get(i);
+        const row=document.createElement('div'),name=document.createElement('span'),count=document.createElement('b');
+        const t=point?.a||point?.d||fix?.rows[i].a||sel.trip.start+call.a;
+        name.textContent=call.name;
+        count.textContent=(point?'PRIM · ':fix?'Estimé · ':'Prévu · ')+wait(t,now);
+        row.append(name,count);return row;
+      });
+      id('waits').replaceChildren(...rows);
+    }
     status.classList.toggle('live',!!sel?.live);
     const date=new Date(day*86400000).toLocaleDateString('fr-FR',{timeZone:'UTC'});
-    text(status,sim?'Simulation du '+date+' · horaires théoriques':sel?.live?'● Ajustée par PRIM · '+(sel.shift>=0?'+':'−')+Math.abs(Math.round(sel.shift))+' s':
+    text(status,sim?'Simulation du '+date+' · horaires théoriques':sel?.live?'● PRIM · '+sel.observations+' arrêt'+(sel.observations>1?'s':'')+' · '+(sel.announced?'passage annoncé':'horaire ajusté'):
       !sel&&expired?'Fin des données le '+new Date(line.last*86400000).toLocaleDateString('fr-FR',{timeZone:'UTC'}):'Estimation horaire'+(liveText?' · '+liveText:''));
     buttons();
     if(sel&&follow&&!moving){
@@ -141,17 +169,117 @@ export function install({map,apiBase,apiReady}){
     }
     lastSecond=-1;
   }
-  function sprite(angle,size){
-    const key=Math.round(angle*24)+'/'+size;
-    if(!cache.has(key)){
-      const img=document.createElement('canvas'),n=size+16;
-      img.width=img.height=n*2;
-      const c=img.getContext('2d');c.scale(2,2);
-      paint(c,model,color,n/2,n/2,size,Math.round(angle*24)/24);
-      if(cache.size>240)cache.clear();
-      cache.set(key,img);
+  function switchMode(flat){
+    if(flat===network)return;
+    const target=flat?null:selectedMarker();
+    network=flat;sim=false;
+    ui.classList.toggle('network',network);
+    container.classList.toggle('rail-overview',network);
+    id('flat').setAttribute('aria-pressed',String(flat));
+    id('three').setAttribute('aria-pressed',String(!flat));
+    if(target)select.value=target.line;
+    load(target?.key);
+  }
+  function selectedMarker(){
+    return state?.markers.find(m=>m.line+'|'+m.key===marker);
+  }
+  function startNetwork(){
+    state=null;marker=null;resize();show();
+    id('overview').textContent='Chargement des lignes…';
+    id('details').textContent='Sélectionne un point pour suivre sa course.';
+    id('open3').hidden=true;
+    id('fresh').textContent='';
+    for(const mode of modes)id(mode).textContent='…';
+    id('extent').onclick=()=>centerOn({lat:48.859,lng:2.35},11);
+    id('extent').onclick();
+    worker=new Worker(new URL('./rail-network.js?v=5',import.meta.url),{type:'module'});
+    worker.onmessage=({data:result})=>{
+      if(!network||!worker)return;
+      state=result;
+      const {markers,done,failed,total,now,at}=result;
+      const counts=Object.fromEntries(modes.map(m=>[m,0]));
+      let live=0;
+      for(const row of markers){counts[row.line.split(' ')[0]]++;if(row.live)live++}
+      for(const mode of modes)text(id(mode),String(counts[mode]));
+      text(id('overview'),done<total?'Chargement · '+done+' / '+total:
+        markers.length+' rames · '+live+' ajustées par PRIM');
+      const current=selectedMarker();
+      if(marker&&!current)marker=null;
+      id('open3').hidden=!current;
+      text(id('details'),current?label(current.line)+' → '+current.terminal+' · '+(current.dwell?'À quai à '+current.station+' · départ dans '+wait(current.departure,now):current.next+' dans '+wait(current.eta,now))+
+        (current.live?' · PRIM':' · théorique'):'Sélectionne un point pour afficher sa destination et le prochain arrêt.');
+      text(id('fresh'),(done-failed)+' / '+total+' lignes chargées'+(failed?' · '+failed+' indisponibles':'')+
+        (at&&now-at<165?' · PRIM à '+hhmm(at):' · horaires théoriques'));
+    };
+    worker.onerror=()=>{text(id('overview'),'Réseau indisponible. Rouvre le suivi.')};
+    worker.postMessage({index:catalog,base:source===daily?daily:''});
+    globalPoll();raf=requestAnimationFrame(frame);
+  }
+  function project(lat,lng){
+    return map.layerPointToContainerPoint(map.project([lat,lng]).subtract(map.getPixelOrigin()));
+  }
+  function drawNetwork(){
+    const {x:w,y:h}=map.getSize(),z=map.getZoom();
+    ctx.clearRect(0,0,w,h);visible=[];
+    if(!state)return;
+    const f=Math.min(1,Math.max(0,Date.now()/1000-state.now));
+    const radius=z<=10?2.8:z===11?3.9:z<14?5.4:7.8;
+    const origin=map.containerPointToLatLng([0,0]),corner=map.containerPointToLatLng([w,h]);
+    for(const row of state.markers){
+      if(row.lng<origin.lng-.005||row.lng>corner.lng+.005||row.lat>origin.lat+.005||row.lat<corner.lat-.005)continue;
+      const pt=project(row.lat+(row.lat1-row.lat)*f,row.lng+(row.lng1-row.lng)*f);
+      const lateral=z>=15?6:0;
+      visible.push({row,x:pt.x-Math.sin(row.angle)*lateral,y:pt.y+Math.cos(row.angle)*lateral,selected:row.line+'|'+row.key===marker});
     }
-    return cache.get(key);
+    visible.sort((a,b)=>a.selected-b.selected||a.row.live-b.row.live);
+    for(const {row,x,y,selected} of visible){
+      const r=selected?radius+3:radius;
+      ctx.save();ctx.translate(x,y);
+      if(selected||row.live&&z>=12){
+        ctx.beginPath();ctx.arc(0,0,r+(selected?4:1.5),0,Math.PI*2);
+        ctx.strokeStyle=selected?'#0c2946':'#00876b';ctx.lineWidth=selected?2.5:1.6;ctx.stroke();
+      }
+      ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);
+      ctx.fillStyle=row.color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=z>=12?1.6:1;ctx.stroke();
+      if(z>=13||selected){
+        ctx.rotate(row.angle);
+        ctx.beginPath();ctx.moveTo(-r*.25,-r*.43);ctx.lineTo(r*.38,0);ctx.lineTo(-r*.25,r*.43);
+        ctx.strokeStyle='#102039';ctx.lineWidth=1.6;ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+  function wait(epoch,now){
+    const sec=Math.max(0,Math.ceil(epoch-now));
+    return (sec>=60?Math.floor(sec/60)+' min ':'')+(sec%60)+' s';
+  }
+  async function globalPoll(){
+    clearTimeout(globalTimer);
+    if(sim||document.hidden||box.hidden||!apiBase||(!network&&!data))return;
+    const token=generation;
+    if(latest&&latest.at>Date.now()/1000-165)useFeed(latest);
+    if(Date.now()>=globalAfter){
+      globalAfter=Date.now()+30000;
+      try{
+        const res=await fetch(apiBase+'/v1/reseau',{credentials:'omit',signal:AbortSignal.timeout(49000)});
+        if(!res.ok)throw Error();
+        const feed=await res.json();
+        if(feed.at>Date.now()/1000-165&&Array.isArray(feed.journeys)){
+          latest=feed;globalAfter=Math.max(Date.now()+8000,(feed.at+122)*1000);
+          if(!sim&&!document.hidden&&!box.hidden)useFeed(feed);
+        }
+      }catch{globalAfter=Date.now()+61000}
+    }
+    if(token===generation&&!document.hidden&&!sim&&!box.hidden)
+      globalTimer=setTimeout(globalPoll,Math.max(2000,globalAfter-Date.now()+100));
+  }
+  function useFeed(feed){
+    if(network)worker?.postMessage({feed});
+    else if(data){
+      const ids=new Set(data.patterns.map(p=>p.id));
+      applyFeed(trips,feed.journeys.filter(j=>ids.has(j[0])),feed.at);
+      lastSecond=-1;
+    }
   }
   function draw(now){
     const {x:w,y:h}=map.getSize(),z=map.getZoom();
@@ -160,9 +288,14 @@ export function install({map,apiBase,apiReady}){
     for(const item of list){
       const v=position(item.trip,now);
       if(!v)continue;
-      const pt=map.latLngToContainerPoint([v.lat,v.lng]);
+      const pt=project(v.lat,v.lng);
       const lateral=z>=15?7:0;
-      const x=pt.x-Math.sin(v.angle)*lateral,y=pt.y+Math.cos(v.angle)*lateral;
+      let angle=v.angle;
+      if(lateral){
+        const [start,end]=articulation(v,1,26,z);
+        angle=Math.atan2(end.y-start.y,end.x-start.x);
+      }
+      const x=pt.x-Math.sin(angle)*lateral,y=pt.y+Math.cos(angle)*lateral;
       if(x< -55||x>w+55||y< -55||y>h+55)continue;
       visible.push({...v,x,y,selected:v.trip===chosen});
     }
@@ -193,14 +326,14 @@ export function install({map,apiBase,apiReady}){
     }
     for(let i=visible.length-1;i>=0;i--){
       const {x,y,angle,selected,live}=visible[i],size=Math.max(32,Math.min(106,34+(z-12)*14))+(selected?26:0);
-      const img=sprite(angle,size);
+      const joints=articulation(visible[i],model.cars,size,z);
       ctx.save();ctx.translate(x,y);
       if(selected){
         ctx.beginPath();ctx.arc(0,0,size*.52,0,Math.PI*2);
         ctx.fillStyle='#ffffffab';ctx.fill();ctx.strokeStyle=live?'#01866c':'#10294277';ctx.lineWidth=2;ctx.stroke();
       }
       ctx.shadowColor='#18283c77';ctx.shadowBlur=3;ctx.shadowOffsetY=2;
-      ctx.drawImage(img,-size/2-8,-size/2-8,size+16,size+16);
+      ctx.shadowColor='transparent';paint(ctx,model,color,0,0,size,angle,.68,joints);
       if(live){
         ctx.beginPath();ctx.arc(size*.28,-size*.27,5,0,Math.PI*2);
         ctx.fillStyle='#00ae85';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
@@ -209,11 +342,15 @@ export function install({map,apiBase,apiReady}){
     }
   }
   function frame(t){
-    if(!data||document.hidden||box.hidden)return;
-    if(!zooming&&t-lastFrame>=(moving?30:reduced.matches?1000:50)){
+    if((!network&&!data)||document.hidden||box.hidden)return;
+    if(!zooming&&t-lastFrame>=(moving?30:reduced.matches?1000:network?95:50)){
       const now=time();
-      if(lastSecond!==Math.floor(now)){lastSecond=Math.floor(now);refresh(now)}
-      draw(now);lastFrame=t;
+      if(network)drawNetwork();
+      else{
+        if(lastSecond!==Math.floor(now)){lastSecond=Math.floor(now);refresh(now)}
+        draw(now);
+      }
+      lastFrame=t;
     }
     raf=requestAnimationFrame(frame);
   }
@@ -225,7 +362,7 @@ export function install({map,apiBase,apiReady}){
     if(Date.now()<requestAfter){timer=setTimeout(poll,requestAfter-Date.now()+30);return}
     const nearby=[...list].sort((a,b)=>map.distance(map.getCenter(),[a.lat,a.lng])-map.distance(map.getCenter(),[b.lat,b.lng]));
     const selected=nearby.find(p=>p.trip===chosen);
-    const zones=[...new Set([selected,...nearby].map(p=>p?.next.zone).filter(Boolean))].slice(0,2);
+    const zones=[...new Set([selected?.prev.zone,selected?.next.zone,...nearby.map(p=>p.next.zone)].filter(Boolean))].slice(0,2);
     if(!zones.length){
       liveText='sans passage associé';timer=setTimeout(poll,61000);return;
     }
@@ -246,9 +383,9 @@ export function install({map,apiBase,apiReady}){
   function changeTime(replay){
     if(!data)return;
     ++generation;controller?.abort();clearTimeout(timer);
-    sim=replay;stopFollow();chosen=null;liveText='';updateTrips();refresh(time());poll();
+    sim=replay;stopFollow();chosen=null;liveText='';updateTrips();refresh(time());poll();globalPoll();
   }
-  async function load(){
+  async function load(key){
     stop();buttons();const token=generation;
     text(id('dest'),'Chargement des horaires…');
     for(const node of [id('nextStop'),status,id('count'),id('hour')])text(node,'');
@@ -268,6 +405,10 @@ export function install({map,apiBase,apiReady}){
         catalog=index;
         for(const row of catalog.lines)select.add(new Option(label(row.line),row.line));
         select.value='METRO 1';
+      }
+      if(network){
+        text(id('date'),catalog.snapshot.split('-').reverse().join('/'));
+        startNetwork();return;
       }
       line=catalog.lines.find(l=>l.line===select.value);
       color='#'+line.color;model=fleet(line.line);angle=.41;
@@ -297,45 +438,61 @@ export function install({map,apiBase,apiReady}){
       tracks=L.layerGroup([L.polyline(points,{...shared,color:'#fff',weight:8}),route]).addTo(map);
       fullBounds=route.getBounds();
       anchor=map.getZoom()<12?{lat:48.857,lng:2.35}:map.getCenter();
-      show();updateTrips();refresh(time());anchor=null;
+      show();updateTrips();
+      if(key)chosen=trips.find(t=>t.key===key);
+      if(!sim&&latest&&latest.at>Date.now()/1000-165)useFeed(latest);
+      refresh(time());anchor=null;
       if(chosen){
         const p=position(chosen,time());
         if(p)centerOn(p,15);else fit();
       }else fit();
       resize();buttons();
-      raf=requestAnimationFrame(frame);poll();
+      raf=requestAnimationFrame(frame);poll();globalPoll();
     }catch(error){
       if(token!==generation)return;
-      stop();buttons();text(id('dest'),'Horaires indisponibles');
+      stop();buttons();text(id('overview'),'Données indisponibles');text(id('dest'),'Horaires indisponibles');
       text(id('nextStop'),'Vérifie la connexion puis rouvre le suivi.');
       console.warn('TransitLab · horaires',error.message);
     }
   }
   function click(e){
-    if(!data||zooming||e.target.closest('.leaflet-control,.leaflet-popup'))return;
+    if((!data&&!network)||zooming||e.target.closest('.leaflet-control,.leaflet-popup'))return;
     const p=map.mouseEventToContainerPoint(e);
     const nearest=visible.map(v=>[v,Math.hypot(p.x-v.x,p.y-v.y)]).sort((a,b)=>a[1]-b[1])[0];
-    if(!nearest||nearest[1]>Math.max(23,(map.getZoom()-11)*9))return;
-    e.stopPropagation();e.preventDefault();selectTrain(nearest[0].trip,true);
+    if(!nearest||nearest[1]>(network?17:Math.max(23,(map.getZoom()-11)*9)))return;
+    e.stopPropagation();e.preventDefault();
+    if(network){
+      const row=nearest[0].row;
+      marker=row.line+'|'+row.key;
+      id('open3').hidden=false;
+      text(id('details'),label(row.line)+' → '+row.terminal+' · '+row.next+' · '+hhmm(row.eta));
+      return;
+    }
+    selectTrain(nearest[0].trip,true);
   }
   function moveStart(){moving=true}
   function moveEnd(){moving=false;lastFrame=0}
   const events={movestart:moveStart,moveend:moveEnd,zoomstart:hide,zoomend:show,resize,dragstart:stopFollow};
   function visibility(){
     cancelAnimationFrame(raf);clearTimeout(timer);controller?.abort();
-    if(!document.hidden&&data){refresh(time());raf=requestAnimationFrame(frame);poll()}
+    clearTimeout(globalTimer);worker?.postMessage({paused:document.hidden});
+    if(!document.hidden&&(data||worker)){
+      if(data){refresh(time());poll()}
+      raf=requestAnimationFrame(frame);globalPoll();
+    }
   }
   id('open').onclick=()=>{
     id('open').hidden=true;id('open').setAttribute('aria-expanded','true');box.hidden=false;
+    container.classList.toggle('rail-overview',network);
     container.classList.add('rail-active');container.append(canvas);
     map.invalidateSize({animate:false});
     map.on(events);container.addEventListener('click',click,true);
     document.addEventListener('visibilitychange',visibility);
-    sim=false;input.value='14:00';load();select.focus({preventScroll:true});
+    sim=false;input.value='14:00';load();(network?id('flat'):select).focus({preventScroll:true});
   };
   id('close').onclick=()=>{
     stop();map.off(events);moving=false;canvas.remove();
-    container.removeEventListener('click',click,true);container.classList.remove('rail-active');
+    container.removeEventListener('click',click,true);container.classList.remove('rail-active','rail-overview');
     map.invalidateSize({animate:false});
     document.removeEventListener('visibilitychange',visibility);
     id('open').hidden=false;id('open').setAttribute('aria-expanded','false');box.hidden=true;id('open').focus({preventScroll:true});
@@ -346,7 +503,10 @@ export function install({map,apiBase,apiReady}){
     id('mini').setAttribute('aria-label',tiny?'Développer le suivi':'Réduire le suivi');
     id('mini').title=id('mini').getAttribute('aria-label');
   };
-  select.onchange=load;id('fit').onclick=fit;
+  el('.rail-stops').ontoggle=()=>{lastSecond=-1};
+  id('three').onclick=id('open3').onclick=()=>switchMode(false);
+  id('flat').onclick=()=>switchMode(true);
+  select.onchange=()=>load();id('fit').onclick=fit;
   id('demo').onclick=()=>changeTime(true);id('now').onclick=()=>changeTime(false);
   id('focus').onclick=()=>follow?stopFollow():chosen&&selectTrain(chosen,true);
   for(const [k,d] of [['prev',-1],['next',1]])id(k).onclick=()=>{

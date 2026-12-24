@@ -10,9 +10,9 @@
 
 ## Suivre une rame
 
-Sur la [carte complète](https://nlz-adm.github.io/transitlab-idf/carte-interactive-ile-de-france.html), ouvrir **Rames 3D**, choisir une ligne et cliquer sur une miniature ou sur **Suivre la rame**. Les flèches changent de course. Faire glisser le modèle dans la fiche pour le tourner. **Simuler** permet de choisir une heure de Paris sans interroger PRIM. **Maintenant** revient au service en cours.
+Sur la [carte complète](https://nlz-adm.github.io/transitlab-idf/carte-interactive-ile-de-france.html), ouvrir **Rames 2D / 3D**. **Réseau 2D** affiche simultanément le métro, le RER, les tramways et le Transilien. Sélectionner un point et choisir **Ouvrir en 3D** pour retrouver la même course. Dans **Rame 3D**, choisir une ligne et cliquer sur une miniature ou sur **Suivre la rame**. Les flèches changent de course. Faire glisser le modèle dans la fiche pour le tourner. **Simuler** permet de choisir une heure de Paris sans interroger PRIM. **Maintenant** revient au service en cours.
 
-Les positions sont estimées à partir des horaires d’Île-de-France Mobilités. Un point vert identifie une estimation ajustée grâce à une annonce PRIM récente. Le matériel représenté est indicatif. Une course peut être absente, modifiée ou supprimée sur le terrain. Voir les [sources, limites et modalités de renouvellement](docs/DATA_SOURCES.md#horaires-et-positions-estimées-des-rames).
+Les positions sont estimées à partir des horaires d’Île-de-France Mobilités. Les annonces disponibles de PRIM corrigent l’heure d’arrivée et le temps à quai de chaque arrêt rapproché. Les repères verts identifient les estimations ajustées. Dans la fiche 3D, déplier **Attente aux prochains arrêts** pour consulter les passages suivants. Le matériel représenté est indicatif. Une course peut être absente, modifiée ou supprimée sur le terrain. Voir les [sources, limites et modalités de renouvellement](docs/DATA_SOURCES.md#horaires-et-positions-estimées-des-rames).
 
 ## Créer une première ligne
 

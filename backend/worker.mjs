@@ -1,4 +1,5 @@
 import index from '../assets/prim-stations.json' with {type:'json'};
+export {RailFeed} from './rail-feed.mjs';
 const areas=new Set(Object.values(index));
 const time=value=>typeof value==='string' && Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : null;
 function departures(data,tracking){
@@ -36,6 +37,16 @@ export default {
     const maps=env.TOMTOM_API_KEY?.trim() || env.TomTom?.trim();
     const prim=env.PRIM_API_KEY?.trim();
     if(url.pathname==='/v1/status')return json({tiles:!!maps,passages:!!prim});
+    if(url.pathname==='/v1/reseau'){
+      const ip=request.headers.get('CF-Connecting-IP');
+      if(!ip||!env.PASSAGES||!env.RAIL||!prim)return fail(503);
+      try{
+        if(!(await env.PASSAGES.limit({key:ip})).success)return fail(429);
+        const feed=env.RAIL.get(env.RAIL.idFromName('idf'));
+        const r=await feed.fetch('https://rail.internal/current');
+        return new Response(r.body,{status:r.status,headers:{...headers,'Content-Type':'application/json'}});
+      }catch{return fail(503)}
+    }
     const tile=/^\/v1\/tiles\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})\.png$/.exec(url.pathname);
     const tracking=url.pathname.startsWith('/v1/rames/');
     const area=/^\/v1\/(?:passages|rames)\/([1-9]\d{0,8})$/.exec(url.pathname);
