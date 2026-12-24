@@ -1,0 +1,91 @@
+name: Horaires IDFM
+
+on:
+  schedule:
+    - cron: '37 17 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/horaires-idfm.yml
+      - tools/build-rames.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: horaires-idfm
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'nlz-adm/transitlab-idf' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Lire l’offre publique et contrôler les horaires
+        run: |
+          curl --fail --retry 2 --max-time 300 --max-filesize 450000000 https://eu.ftp.opendatasoft.com/stif/GTFS/IDFM-gtfs.zip -o "$RUNNER_TEMP/IDFM.zip"
+          node tools/build-rames.mjs "$RUNNER_TEMP/IDFM.zip" "$(TZ=Europe/Paris date +%F)"
+          node --test tools/test-rames.mjs
+          node -e "const rows=require('./assets/horaires/index.json').lines; if(rows.some(r=>r.last<Math.floor(Date.now()/86400000)) || rows.reduce((a,r)=>a+r.count,0)<60000)process.exit(1)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: horaires
+          path: |
+            assets/horaires/index.json
+            assets/horaires/*.txt
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: horaires
+          path: export
+      - name: Publier seulement l’index et les horaires sans exécuter les fichiers reçus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q -b horaires-idfm data
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          auth=$(printf "x-access-token:%s" "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          if git ls-remote --exit-code origin refs/heads/horaires-idfm; then
+            git fetch --depth=1 origin refs/heads/horaires-idfm
+            git update-ref refs/heads/horaires-idfm FETCH_HEAD
+          fi
+          python - <<'PY'
+          import json, pathlib, re
+          root = pathlib.Path('../export')
+          rows = json.loads((root / 'index.json').read_text())['lines']
+          assert 40 <= len(rows) <= 100
+          for name in ['index.json'] + [r['file'] for r in rows]:
+              assert name == 'index.json' or re.fullmatch(r'[a-z0-9-]+\.txt',name)
+              f = root / name
+              assert not f.is_symlink() and f.stat().st_size < 2000000
+              pathlib.Path(name).write_bytes(f.read_bytes())
+          PY
+          printf '%s\n' 'Horaires GTFS dérivés · Île-de-France Mobilités · Licence Mobilité' 'https://github.com/nlz-adm/transitlab-idf/blob/main/docs/DATA_SOURCES.md' > README.md
+          git add -- README.md index.json *.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Actualiser les horaires IDFM du $(date -u +%F)"
+          git push origin HEAD:refs/heads/horaires-idfm

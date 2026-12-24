@@ -27,6 +27,27 @@ Pour les jeux sous [Licence Ouverte 2.0](https://www.data.gouv.fr/pages/legal/li
 
 Les indications de crédit des autres couches sont détaillées ci-dessous. Quand la licence est inconnue, il reste à établir les droits de diffusion auprès du producteur.
 
+## Horaires et positions estimées des rames
+
+**Île-de-France Mobilités** · [Horaires prévus sur les lignes de transport en commun d’Île-de-France (GTFS Datahub)](https://data.iledefrance-mobilites.fr/explore/dataset/offre-horaires-tc-gtfs-idfm/information/) · [archive officielle](https://eu.ftp.opendatasoft.com/stif/GTFS/IDFM-gtfs.zip) · [PRIM Prochains passages](https://prim.iledefrance-mobilites.fr/jeux-de-donnees/idfm-ivtr-requete_unitaire) · [Licence Mobilité](https://cloud.fabmob.io/s/eYWWJBdM3fQiFNm). Conserver le nom du producteur, la date de l’extrait et les liens vers la licence et les sources. Ces données restent séparées du code MIT. TransitLab est indépendant d’Île-de-France Mobilités, de la RATP et de la SNCF.
+
+L’extrait de secours du 23 décembre 2026 contient 54 lignes ou groupes de services. Le calendrier inclut les exceptions et les départs après minuit. Les tracés des missions proviennent de shapes.txt. Les stations sont rapprochées des zones PRIM connues sur la même ligne à moins de 250 mètres, en écartant les zones concurrentes trop proches. Dans cette édition, 44 lignes ont au moins une zone associée. La couverture effective dépend des annonces fournies.
+
+La position est une interpolation à vitesse constante le long du parcours entre deux arrêts consécutifs, en tenant compte des temps à quai. Sur la carte publique, la sélection d’une ligne peut déclencher une consultation de deux zones toutes les 61 secondes. Une correspondance unique exige la même ligne, la même zone, la même destination normalisée et une heure théorique proche (30 secondes de tolérance, ou 75 secondes autour de l’heure attendue en l’absence d’heure théorique). Une correction dure au plus 100 secondes. Les passages annulés ou ambigus sont écartés. Une course théorique peut rester affichée en cas de perturbation. Aucun historique de déplacements réels n’est enregistré.
+
+Les miniatures sont des volumes dessinés pour TransitLab. Chaque famille représente un matériel plausible pour sa ligne, avec des voitures raccourcies et un nombre réduit de modules. Les lignes mixtes ont un seul modèle de référence, les groupes TER une silhouette régionale générique. Exemples documentés par la [RATP pour le MF19](https://www.ratp.fr/mf19-metro-nouvelle-generation) et [IDFM pour le Francilien et le Regio 2N](https://www.iledefrance-mobilites.fr/actualites/regio-2n-ligne-n-train). Le modèle ne permet pas de déduire la composition du train annoncé.
+
+### Renouvellement
+
+Le workflow [Horaires IDFM](../.github/workflows/horaires-idfm.yml) prépare chaque jour à 17 h 37 UTC un extrait depuis la branche principale. Seul le second travail peut écrire dans le dépôt. Il publie une liste limitée de fichiers sur la branche [horaires-idfm](https://github.com/nlz-adm/transitlab-idf/tree/horaires-idfm), sans exécuter les données téléchargées. Une erreur de validation laisse le dernier extrait publié en place. Les horaires sont répartis par ligne en JSON compressé gzip et encodé en base64. L’index indique les dates de service en jours depuis le 1er janvier 1970. L’heure de circulation est celle de Paris.
+
+Pour reproduire l’extrait avec Node 22.12 ou ultérieur et unzip sous Linux ou tar.exe sous Windows, utiliser la date de collecte de l’archive.
+
+```sh
+node tools/build-rames.mjs IDFM-gtfs.zip 2026-12-23
+node --test tools/test-rames.mjs
+```
+
 ## Tracés ferroviaires
 
 **Source confirmée.** Île-de-France Mobilités (IDFM), [fiche PRIM](https://prim.iledefrance-mobilites.fr/fr/jeux-de-donnees/traces-du-reseau-ferre-idf) · [export GeoJSON](https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/traces-du-reseau-ferre-idf/exports/geojson) · [métadonnées](https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/traces-du-reseau-ferre-idf). Licence Ouverte 2.0.

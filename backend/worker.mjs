@@ -1,7 +1,7 @@
 import index from '../assets/prim-stations.json' with {type:'json'};
 const areas=new Set(Object.values(index));
 const time=value=>typeof value==='string' && Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : null;
-function departures(data){
+function departures(data,tracking){
   const now=Date.now();
   const deliveries=data?.Siri?.ServiceDelivery?.StopMonitoringDelivery;
   if(!Array.isArray(deliveries)||!deliveries.length)return null;
@@ -13,8 +13,14 @@ function departures(data){
     const at=expected||time(call.AimedDepartureTime)||time(call.AimedArrivalTime);
     if(!at || Date.parse(at)<now || call.DepartureStatus==='departed')return [];
     const dest=j.DestinationName?.[0]?.value || j.DirectionName?.[0]?.value;
+    if(tracking){
+      const line=/^STIF:Line::(C\d{5}):?$/.exec(j.LineRef?.value)?.[1];
+      if(!line || !expected || j.Monitored===false || typeof dest!=='string')return [];
+      const aimedAt=time(call.ExpectedDepartureTime?call.AimedDepartureTime:call.AimedArrivalTime);
+      return [{line,destination:dest.slice(0,100),at,aimedAt,arrival:!time(call.ExpectedDepartureTime)}];
+    }
     return [{at,expected:!!expected,destination:typeof dest==='string'?dest.slice(0,100):''}];
-  }).sort((a,b)=>a.at.localeCompare(b.at)).slice(0,8);
+  }).sort((a,b)=>a.at.localeCompare(b.at)).slice(0,tracking?80:8);
 }
 
 export default {
@@ -31,7 +37,8 @@ export default {
     const prim=env.PRIM_API_KEY?.trim();
     if(url.pathname==='/v1/status')return json({tiles:!!maps,passages:!!prim});
     const tile=/^\/v1\/tiles\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})\.png$/.exec(url.pathname);
-    const area=/^\/v1\/passages\/([1-9]\d{0,8})$/.exec(url.pathname);
+    const tracking=url.pathname.startsWith('/v1/rames/');
+    const area=/^\/v1\/(?:passages|rames)\/([1-9]\d{0,8})$/.exec(url.pathname);
     if(!tile && !area)return fail(404);
     const secret=tile?maps:prim;
     if(!secret)return fail(503);
@@ -72,7 +79,7 @@ export default {
       }
       if(type!=='application/json' && !type?.endsWith('+json'))return fail(502,'format');
       const data=await response.json().catch(()=>null);
-      const result=departures(data);
+      const result=departures(data,tracking);
       if(result===null)return fail(502,'structure');
       if(result===false)return fail(502,'siri');
       if(JSON.stringify(result).includes(secret))return fail(502);

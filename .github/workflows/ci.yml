@@ -40,7 +40,7 @@ jobs:
           done
           python -m py_compile tools/*.py
       - name: API et affichage des passages avec fournisseurs simulés
-        run: node --test backend/worker.test.mjs backend/client.test.mjs
+        run: node --test backend/worker.test.mjs backend/client.test.mjs tools/test-rames.mjs
       - name: Fichiers JSON et tracés officiels embarqués
         run: |
           python - <<'PY'

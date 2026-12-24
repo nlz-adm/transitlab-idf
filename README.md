@@ -8,6 +8,12 @@
 
 *Vue de la carte publique en décembre 2026. Le panneau de gauche distingue les lignes en service des projets du Grand Paris Express.*
 
+## Suivre une rame
+
+Sur la [carte complète](https://nlz-adm.github.io/transitlab-idf/carte-interactive-ile-de-france.html), ouvrir **Rames 3D**, choisir une ligne et cliquer sur une miniature ou sur **Suivre la rame**. Les flèches changent de course. Faire glisser le modèle dans la fiche pour le tourner. **Simuler** permet de choisir une heure de Paris sans interroger PRIM. **Maintenant** revient au service en cours.
+
+Les positions sont estimées à partir des horaires d’Île-de-France Mobilités. Un point vert identifie une estimation ajustée grâce à une annonce PRIM récente. Le matériel représenté est indicatif. Une course peut être absente, modifiée ou supprimée sur le terrain. Voir les [sources, limites et modalités de renouvellement](docs/DATA_SOURCES.md#horaires-et-positions-estimées-des-rames).
+
 ## Créer une première ligne
 
 Vous préférez partir d’un exemple ? [Essayez le Tram des jardins](examples/README.md), un trajet fictif de trois arrêts à importer près de la place d’Italie. Vous pourrez renommer un arrêt et générer un plan.
