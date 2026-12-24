@@ -1,5 +1,5 @@
 import {profile} from './beta-terrain.js?v=2';
-import {mobility} from './beta-scenarios.js?v=2';
+import {mobility} from './beta-scenarios.js?v=3';
 // Projection locale et maillage commun à tous les disques pour éviter les doubles comptes.
 const rad = Math.PI / 180;
 const metres = 111320;
@@ -20,7 +20,7 @@ export function levelAt(g, lng, lat) {
   const j=Math.floor(((1-Math.asinh(Math.tan(lat*rad))/Math.PI)*g.n/2-g.y)*g.res);
   return i>=0 && j>=0 && i<g.w && j<g.h ? g.grid[j*g.w+i] : 0;
 }
-function indexIris(features) {
+export function indexIris(features) {
   const index=new Map(), bin=v=>Math.floor(50*v);
   for (const f of features) {
     const [w,s,e,n]=f.bbox;
@@ -50,6 +50,37 @@ export function analyse(request, data) {
   const projectStops=paths.flatMap((p,i)=>p.slice(i || extension ? 1 : 0));
   const stops=[...new Map(projectStops.map(p=>[p.lat+','+p.lng,p])).values()];
   const east=metres*Math.cos(paths[0][0].lat*rad);
+  const distance=(a,b)=>Math.hypot((a.lng-b.lng)*east,(a.lat-b.lat)*metres);
+  const basin=catchment(stops,stations,radius,lookup,communes,extension,east);
+  const segments=[];
+  const lengths={unknown:0,low:0,medium:0,high:0,paris:0,carriere:0,gypse:0};
+  let length=0;
+  for(const path of paths) for(let i=1;i<path.length;i++) {
+    const a=path[i-1], b=path[i], size=distance(a,b);
+    if(size<1) continue;
+    length+=size;
+    const steps=Math.ceil(size/40), part=size/steps;
+    let peak=0, paris=false, quarry=false, gypsum=false, missing=false;
+    for(let j=0;j<steps;j++) {
+      const t=(j+.5)/steps, x=a.lng+(b.lng-a.lng)*t, y=a.lat+(b.lat-a.lat)*t;
+      const level=levelAt(argiles,x,y);
+      lengths[['unknown','low','medium','high','paris'][level]]+=part;
+      if(level===4) {
+        paris=true;
+        if(carriere.some(g=>contains(g,x,y))) {quarry=true; lengths.carriere+=part;}
+        if(gypse.some(g=>contains(g,x,y))) {gypsum=true; lengths.gypse+=part;}
+      } else if(!level) missing=true;
+      else peak=Math.max(peak,level);
+    }
+    const segment={a,b,size,peak,paris,quarry,gypsum,missing};
+    segment.terrain=profile(segment,lookup,data);
+    segments.push(segment);
+  }
+  if(!segments.length) throw Error('Choisis deux arrêts distincts.');
+  return {length,lengths,segments,...basin};
+}
+
+export function catchment(stops,stations,radius,lookup,communes={},extension=null,east=metres*Math.cos(stops[0].lat*rad)) {
   const distance=(a,b)=>Math.hypot((a.lng-b.lng)*east,(a.lat-b.lat)*metres);
   const lines=new Set(), towns=new Map(), cells=new Set(), areas=new Map();
   const step=75;
@@ -88,31 +119,6 @@ export function analyse(request, data) {
     total+=estimate;
     added+=estimate*extra/count;
   }
-  const segments=[];
-  const lengths={unknown:0,low:0,medium:0,high:0,paris:0,carriere:0,gypse:0};
-  let length=0;
-  for(const path of paths) for(let i=1;i<path.length;i++) {
-    const a=path[i-1], b=path[i], size=distance(a,b);
-    if(size<1) continue;
-    length+=size;
-    const steps=Math.ceil(size/40), part=size/steps;
-    let peak=0, paris=false, quarry=false, gypsum=false, missing=false;
-    for(let j=0;j<steps;j++) {
-      const t=(j+.5)/steps, x=a.lng+(b.lng-a.lng)*t, y=a.lat+(b.lat-a.lat)*t;
-      const level=levelAt(argiles,x,y);
-      lengths[['unknown','low','medium','high','paris'][level]]+=part;
-      if(level===4) {
-        paris=true;
-        if(carriere.some(g=>contains(g,x,y))) {quarry=true; lengths.carriere+=part;}
-        if(gypse.some(g=>contains(g,x,y))) {gypsum=true; lengths.gypse+=part;}
-      } else if(!level) missing=true;
-      else peak=Math.max(peak,level);
-    }
-    const segment={a,b,size,peak,paris,quarry,gypsum,missing};
-    segment.terrain=profile(segment,lookup,data);
-    segments.push(segment);
-  }
-  if(!segments.length) throw Error('Choisis deux arrêts distincts.');
-  return {trips,length,lengths,segments,stops,lines:[...lines],towns:[...towns.values()],unlocated,
+  return {trips,stops,lines:[...lines],towns:[...towns.values()],unlocated,
     coverage:covered/cells.size,total:covered?Math.round(total):null,added:covered?Math.round(added):null};
 }

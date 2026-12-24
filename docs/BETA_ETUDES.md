@@ -1,6 +1,6 @@
 # Atelier de lignes · bêta indépendante
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=2)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=3)
 
 ## Prendre en main l’atelier
 
@@ -21,11 +21,15 @@ L’exemple du métro 1 illustre une variante fictive entre Château de Vincenne
 
 Cette pré-étude géographique ne valide ni la constructibilité ni la rentabilité. Le retrait-gonflement des argiles concerne la surface et ne décrit pas la géologie d’un tunnel. Les secteurs parisiens sont informatifs. Consulter l’[Inspection générale des carrières](https://www.paris.fr/pages/tout-savoir-sur-les-sous-sols-2317/), compléter par les études de terrain et les sondages adaptés, et comparer plusieurs variantes à une situation sans projet. Il manque notamment les flux, les temps de trajet, le chiffrage détaillé, la capacité, les impacts environnementaux et la concertation pour mener une [évaluation de projet de transport](https://www.ecologie.gouv.fr/sites/default/files/publications/Note%20technique%20270614.pdf).
 
+## Étalonnage et comparaisons
+
+Consulter les [projets réalisés, les validations de 2025 et les erreurs mesurées](ETALONNAGE.md). Les projections de validations complètent le scénario de voyages des résidents et les fourchettes de coût sont élargies selon les écarts constatés.
+
 ## Coût des travaux
 
 Dans **Modifier les hypothèses**, les hypothèses changent immédiatement les chiffres. Elles restent propres au projet dans l’onglet jusqu’au rechargement. Le bouton de réinitialisation remet les valeurs ci-dessous. Les fourchettes représentent des tests de sensibilité, sans probabilité associée.
 
-Le budget HT est la somme du coût de ligne (distance directe en kilomètres × coefficient de longueur × montant par kilomètre) et du coût des points d’arrêt (nombre de sites distincts × montant unitaire). Pour une extension, le départ est exclu. Une correspondance suppose des installations nouvelles pour le projet. Par défaut, la distance est majorée de 10 % pour tester un chemin moins direct et le budget varie de ±35 %. Les valeurs sont arrondies après calcul.
+Le budget HT est la somme du coût de ligne (distance directe en kilomètres × coefficient de longueur × montant par kilomètre) et du coût des points d’arrêt (nombre de sites distincts × montant unitaire). Pour une extension, le départ est exclu. Une correspondance suppose des installations nouvelles pour le projet. Par défaut, la distance est majorée de 10 % pour tester un chemin moins direct et la marge minimale du budget est de ±35 %. Les valeurs sont arrondies après calcul.
 
 | Hypothèses TransitLab, M€ HT par km + M€ HT par arrêt | Surface | Aérien | Souterrain |
 | --- | --- | --- | --- |
@@ -33,7 +37,7 @@ Le budget HT est la somme du coût de ligne (distance directe en kilomètres × 
 | Métro | 50 + 18 | 85 + 32 | 175 + 75 |
 | RER et Transilien | 55 + 24 | 100 + 45 | 210 + 105 |
 
-Ces hypothèses de démonstration sont des choix de modélisation non étalonnés, sans année de prix commune. Les remplacer par des valeurs documentées à périmètre et date de prix constants pour une étude de projet. Le scénario mixte applique le prix de chaque tronçon à son arrivée et rattache un éventuel point de départ neuf au premier tronçon. Les transitions, adaptations du réseau existant, ouvrages exceptionnels, acquisitions, dépôts, matériel roulant, exploitation et inflation restent hors calcul. Un pont local est représenté grossièrement par une section aérienne entre deux arrêts. Le coût des solutions uniformes est affiché même si elles s’avèrent impraticables.
+Ces tarifs initiaux restent des hypothèses sans année de prix commune. Le repère historique est exprimé en euros de décembre 2025. Les remplacer par des valeurs documentées à périmètre et date de prix constants pour une étude de projet. Le scénario mixte applique le prix de chaque tronçon à son arrivée et rattache un éventuel point de départ neuf au premier tronçon. Les transitions, adaptations du réseau existant, ouvrages exceptionnels, acquisitions, dépôts, matériel roulant, exploitation et inflation restent hors calcul. Un pont local est représenté grossièrement par une section aérienne entre deux arrêts. Le coût des solutions uniformes est affiché même si elles s’avèrent impraticables.
 
 Les projets franciliens aident à interpréter les ordres de grandeur. Les périmètres et bases de prix diffèrent, ce qui empêche d’en déduire un barème universel.
 

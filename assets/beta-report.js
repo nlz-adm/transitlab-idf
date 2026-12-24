@@ -1,4 +1,4 @@
-import {scenarios} from './beta-estimates.js?v=2';
+import {scenarios} from './beta-estimates.js?v=3';
 const fmt=n=>n.toLocaleString('fr-FR');
 const km=m=>(m/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' km';
 const residents=n=>n===null?'n.d.':n===0?'0':n<100?'< 100':'≈ '+fmt(Math.round(n/100)*100);
@@ -36,7 +36,7 @@ export function renderReport({host,result,line,radius,map,overlay,closeMobile}) 
   const warning=lengths.high || lengths.carriere || lengths.gypse;
   const note=warning?'Secteur sensible à examiner':lengths.unknown || coverage<1 || result.unlocated?'Données à compléter':'Investigations à poursuivre';
   add(host,'div',note,warning?'signal alert':'signal');
-  scenarios({host,line,result,add,map,closeMobile,overlay});
+  scenarios({host,line,result,radius,add,map,closeMobile,overlay});
   heading('Desserte du projet');
   const metrics=add(host,'div','','metrics');
   for(const [value,title] of [[km(length),'de tracé direct'],[String(stops.length),'arrêts étudiés'],[residents(total),'habitants proches'],[residents(added),'hors rayon actuel']]) {

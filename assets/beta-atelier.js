@@ -1,4 +1,4 @@
-import {renderReport} from './beta-report.js?v=2';
+import {renderReport} from './beta-report.js?v=3';
 
 const byId=id=>document.getElementById(id);
 const code=line=>line.replace(/^METRO /,'M').replace(/^TRAM /,'T');
@@ -148,7 +148,7 @@ export function installAtelier({map,lineMeta,lineNames,routeLayers,stations,acti
     locate(line,.3);
     const failure=()=>{reset(); worker?.terminate(); worker=null; status.textContent='Calcul interrompu. Recharge la bêta et réessaie.';};
     try {
-      worker ||= new Worker(new URL('./beta-study-worker.js?v=2',import.meta.url),{type:'module'});
+      worker ||= new Worker(new URL('./beta-study-worker.js?v=3',import.meta.url),{type:'module'});
       worker.onerror=failure;
       worker.onmessage=({data})=>{
         if(data.id!==revision) return;
