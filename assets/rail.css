@@ -58,3 +58,12 @@
 
 .app:has(.rail-active){overflow:clip}
 .rail-ui .rail-open{white-space:nowrap}
+
+/* Laisser la largeur utile au suivi quand la carte partage la fenêtre avec un autre panneau. */
+@media(max-width:1050px){
+  .main:has(.rail-active) .sidebar,.main:has(.rail-active) .mobile-panel-button{display:none}
+}
+@media(min-width:761px) and (max-width:1050px){
+  .rail-box{width:280px;padding:12px}
+  .rail-ui .rail-clock button{padding-inline:6px}
+}
