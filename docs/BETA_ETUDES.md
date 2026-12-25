@@ -29,6 +29,10 @@ Ouvrir **Domicile-travail et gains de temps** dans le rapport. Comparer les prin
 
 Consulter les [projets réalisés, les validations de 2025 et les erreurs mesurées](ETALONNAGE.md). Les projections de validations complètent le scénario de voyages des résidents et les fourchettes de coût sont élargies selon les écarts constatés.
 
+## Bilan socio-économique (exploratoire)
+
+Le module **Bilan socio-économique (exploratoire)** estime les coûts d’exploitation annuels, les heures économisées, les émissions de CO₂ évitées et la rentabilité collective (VAN, B/C, TRI) à hypothèses modifiables. Voir la [méthode, les sources et les limites](SOCIO_ECO.md).
+
 ## Coût des travaux
 
 Dans **Modifier les hypothèses**, les hypothèses changent immédiatement les chiffres. Elles restent propres au projet dans l’onglet jusqu’au rechargement. Le bouton de réinitialisation remet les valeurs ci-dessous. Les fourchettes représentent des tests de sensibilité, sans probabilité associée.

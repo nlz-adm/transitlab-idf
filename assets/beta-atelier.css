@@ -121,3 +121,15 @@
 .mob-notes{font-size:12px;border-top:1px solid var(--stroke)}
 .mob-notes[open]{padding-bottom:10px}
 .simulator input[type=checkbox]{width:17px;height:17px;accent-color:#096965}
+#report .socioeco{border:1px solid var(--stroke);border-radius:13px;margin:10px 0;padding:0 12px}
+#report .socioeco>summary{cursor:pointer;padding:12px 0;color:var(--accent);font-weight:700}
+#report .socioeco[open]>summary{margin-bottom:6px;border-bottom:1px solid var(--stroke)}
+#report .socioeco-verdict{padding:8px 10px;border-radius:8px;font-size:12px;font-weight:650;margin:6px 0 8px}
+#report .socioeco-verdict.positive{background:var(--tint);color:var(--accent)}
+#report .socioeco-verdict.negative{background:#ffefd6;color:#83400a}
+.dark-mode #report .socioeco-verdict.negative{background:#3c2a14;color:#ffd09e}
+#report .socioeco .figures{margin:8px 0}
+#report .socioeco table{margin:6px 0 8px}
+#report .socioeco form{padding:4px 0 10px;border-top:1px solid var(--stroke);margin-top:6px}
+#report .socioeco form strong{margin-top:10px}
+
