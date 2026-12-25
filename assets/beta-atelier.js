@@ -1,4 +1,4 @@
-import {renderReport} from './beta-report.js?v=4';
+import {renderReport} from './beta-report.js?v=5';
 
 const byId=id=>document.getElementById(id);
 const code=line=>line.replace(/^METRO /,'M').replace(/^TRAM /,'T');

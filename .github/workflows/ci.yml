@@ -40,7 +40,7 @@ jobs:
           done
           python -m py_compile tools/*.py
       - name: API, rames, GeoJSON et bêta
-        run: node --test backend/worker.test.mjs backend/client.test.mjs tools/test-rames.mjs tools/test-custom-geojson.mjs tools/test-beta.mjs tools/test-beta-mobility.mjs
+        run: node --test backend/worker.test.mjs backend/client.test.mjs tools/test-rames.mjs tools/test-custom-geojson.mjs tools/test-beta.mjs tools/test-beta-mobility.mjs tools/test-beta-socioeco.mjs
       - name: Fichiers JSON et tracés officiels embarqués
         run: |
           python - <<'PY'
