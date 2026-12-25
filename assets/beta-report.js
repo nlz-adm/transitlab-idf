@@ -1,10 +1,11 @@
-import {scenarios} from './beta-estimates.js?v=3';
+import {scenarios} from './beta-estimates.js?v=4';
+import {renderMobility} from './beta-access.js?v=4';
 const fmt=n=>n.toLocaleString('fr-FR');
 const km=m=>(m/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' km';
 const residents=n=>n===null?'n.d.':n===0?'0':n<100?'< 100':'≈ '+fmt(Math.round(n/100)*100);
 const pt=s=>[s.lat,s.lng];
 
-export function advice({segments,lengths,coverage,added,total,lines,towns,unlocated}) {
+export function advice({commutes,stops,segments,lengths,coverage,added,total,lines,towns,unlocated}) {
   const tips=[];
   const near=seg=>seg.a.name+' → '+seg.b.name;
   for(const [field,label] of [['quarry','d’anciennes carrières'],['gypsum','de dissolution du gypse']]) {
@@ -22,7 +23,10 @@ export function advice({segments,lengths,coverage,added,total,lines,towns,unloca
   if(lines.length) tips.push('Raccordement potentiel avec '+lines.join(', ')+'. Mesurer les temps de correspondance et vérifier la capacité des quais.');
   else tips.push('Aucune autre ligne en service aux arrêts étudiés. Tester une variante desservant un pôle de correspondance.');
   const jobs=towns.filter(t=>t.jobs!=null).sort((a,b)=>b.jobs-a.jobs)[0];
-  if(jobs) tips.push('À '+jobs.name+', localiser les pôles d’emploi et étudier les flux domicile-travail aux heures de pointe.');
+  const benefit=commutes?.studies.flatMap((s,i)=>s.out.map(o=>({...o,i})))
+    .filter(o=>o.n>=200 && o.route?.gain>=5).sort((a,b)=>b.n-a.n||b.route.gain-a.route.gain)[0];
+  if(benefit)tips.push(stops[benefit.i].name+' → '+benefit.point.name+' · Gain simulé de '+(Math.round(benefit.route.before.minutes)-Math.round(benefit.route.after.minutes))+' min. Vérifier ce trajet aux heures de pointe en intégrant les bus et les accès piétons.');
+  else if(jobs) tips.push('À '+jobs.name+', localiser les pôles d’emploi et étudier les flux domicile-travail aux heures de pointe.');
   const poverty=towns.filter(t=>t.poverty!=null).sort((a,b)=>b.poverty-a.poverty)[0];
   if(poverty) tips.push('À '+poverty.name+', vérifier avec les habitants si les arrêts améliorent l’accès aux services pour les ménages modestes.');
   return tips;
@@ -36,6 +40,7 @@ export function renderReport({host,result,line,radius,map,overlay,closeMobile}) 
   const warning=lengths.high || lengths.carriere || lengths.gypse;
   const note=warning?'Secteur sensible à examiner':lengths.unknown || coverage<1 || result.unlocated?'Données à compléter':'Investigations à poursuivre';
   add(host,'div',note,warning?'signal alert':'signal');
+  renderMobility({host,add,result,map,overlay,closeMobile});
   scenarios({host,line,result,radius,add,map,closeMobile,overlay});
   heading('Desserte du projet');
   const metrics=add(host,'div','','metrics');

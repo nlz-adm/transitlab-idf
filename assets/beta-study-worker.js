@@ -1,7 +1,10 @@
 import {unpackBand} from './beta-terrain.js?v=2';
-import {analyse,validate} from './beta-study.js?v=3';
+import {analyse,validate} from './beta-study.js?v=4';
 import {decode} from './rail-motion.js?v=9';
 
+import {commuteStudy} from './beta-commutes.js?v=4';
+import {buildNetwork} from './beta-routing.js?v=4';
+let network;
 const files=new Map();
 function read(path) {
   if(!files.has(path)) files.set(path, (async()=>{
@@ -27,7 +30,9 @@ self.onmessage=async({data})=>{
     const south=Math.min(...points.map(s=>s.lat))-.011, north=Math.max(...points.map(s=>s.lat))+.011;
     const west=Math.min(...points.map(s=>s.lng))-.016, east=Math.max(...points.map(s=>s.lng))+.016;
     const relevant=departments.filter(({bbox:[w,s,e,n]})=>north>=s && south<=n && east>=w && west<=e);
-    const [bands,hydro,argiles,carriere,gypse,communes,...regions]=await Promise.all([
+    const [flows,rail,bands,hydro,argiles,carriere,gypse,communes,...regions]=await Promise.all([
+      read('./etudes/flux-idf.txt').catch(()=>null),
+      read('./etudes/reseau.txt').catch(()=>null),
       Promise.all([0,1,2,3].map(i=>south<=49.26-i*.29 && north>=49.26-(i+1)*.29?
         read('./etudes/relief-'+i+'.txt').catch(()=>null):null)),
       read('./hydrography.geojson.gz').catch(()=>null),
@@ -36,6 +41,10 @@ self.onmessage=async({data})=>{
     ]);
     if(typeof argiles.grid==='string') argiles.grid=Uint8Array.from(atob(argiles.grid),c=>c.charCodeAt(0));
     const result=analyse(data,{bands,water:hydro?.features,argiles,carriere,gypse,communes,features:regions.flatMap(r=>r.features)});
+    try {
+      if(rail)network ||= buildNetwork(rail);
+      result.commutes=commuteStudy(result,data,network,flows);
+    } catch { result.commutes=null; }
     self.postMessage({id,result});
   } catch(e) {
     self.postMessage({id,error:/^(Ajoute|Limite|Tracé|Choisis|Rayon)/.test(e.message)?e.message:

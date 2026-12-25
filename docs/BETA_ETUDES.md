@@ -1,6 +1,6 @@
 # Atelier de lignes · bêta indépendante
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=3)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=4)
 
 ## Prendre en main l’atelier
 
@@ -20,6 +20,10 @@ L’exemple du métro 1 illustre une variante fictive entre Château de Vincenne
 - **Contexte social et économique** — Les statistiques concernent les communes des arrêts, Paris entière pour les arrondissements. Les emplois ne sont pas additionnés à la population. Les recommandations invitent à étudier les flux dans la commune comptant le plus d’emplois salariés et les besoins des ménages modestes là où le taux de pauvreté observé est le plus élevé parmi les communes traversées aux arrêts. Une valeur indisponible reste inconnue. Il n’existe aucune pénalité liée au taux de pauvreté.
 
 Cette pré-étude géographique ne valide ni la constructibilité ni la rentabilité. Le retrait-gonflement des argiles concerne la surface et ne décrit pas la géologie d’un tunnel. Les secteurs parisiens sont informatifs. Consulter l’[Inspection générale des carrières](https://www.paris.fr/pages/tout-savoir-sur-les-sous-sols-2317/), compléter par les études de terrain et les sondages adaptés, et comparer plusieurs variantes à une situation sans projet. Il manque notamment les flux, les temps de trajet, le chiffrage détaillé, la capacité, les impacts environnementaux et la concertation pour mener une [évaluation de projet de transport](https://www.ecologie.gouv.fr/sites/default/files/publications/Note%20technique%20270614.pdf).
+
+## Trajets et pôles d’emploi
+
+Ouvrir **Domicile-travail et gains de temps** dans le rapport. Comparer les principaux départs et arrivées par commune ou arrondissement, ou les trajets vers dix pôles régionaux. Les [sources, hypothèses et tests de fréquentation](MOBILITES.md) décrivent l’utilisation des emplois dans l’estimation du métro.
 
 ## Étalonnage et comparaisons
 

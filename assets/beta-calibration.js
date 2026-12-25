@@ -63,19 +63,66 @@ export function costFit(mode,type,rates) {
   const factor=stats.error<stats.priorError?stats.ratio:1;
   return {...stats,factor,low:Math.min(...ratios)/factor,high:Math.max(...ratios)/factor};
 }
-export function trafficFit(mode,radius) {
+// Potentiels EGT liés aux emplois salariés, hors rayon du réseau puis déjà desservis.
+const employment={
+ "M4a": [
+  [6780,4529],
+  [2857,26724],
+  [0,45883]
+ ],
+ "M4b": [
+  [8074,42],
+  [5708,13325],
+  [1899,26162]
+ ],
+ "M8": [
+  [3067,0],
+  [6190,857],
+  [6827,3198]
+ ],
+ "M11": [
+  [9487,1901],
+  [16096,6870],
+  [17396,13816]
+ ],
+ "M12a": [
+  [3712,342],
+  [2834,11178],
+  [961,23311]
+ ],
+ "M12b": [
+  [6833,226],
+  [7219,8696],
+  [3196,22852]
+ ],
+ "M13": [
+  [2476,2614],
+  [1501,9802],
+  [70,16680]
+ ],
+ "M14": [
+  [3370,11997],
+  [0,39306],
+  [0,61817]
+ ]
+};
+export function trafficFit(mode,radius,withJobs=false) {
+  const jobs=mode==='Metro' && withJobs;
   const index=[500,800,1000].indexOf(radius);
   if(!['Metro','Tramway'].includes(mode) || index<0) return null;
   const rows=observations.filter(r=>r.source.startsWith(mode==='Metro'?'METRO ':'TRAM ')).map(r=>{
     const {pools,count}=basins.find(t=>t.key===r.key);
-    const [fresh,shared]=pools[index];
+    const [extra,overlap]=jobs?employment[r.key][index]:[0,0];
+    const fresh=pools[index][0]+extra,shared=pools[index][1]+overlap;
     return {key:r.key,group:r.group,count,target:r.observed,days:r.days,base:fresh+.5*shared};
   });
-  return fit(rows);
+  return {...fit(rows),jobs};
 }
 export function validations(result,fit,cfg) {
   if(!fit || !result.trips || result.coverage<.95 || result.trips.unknown || !result.stops.length) return null;
-  const {fresh,shared}=result.trips;
+  if(fit.jobs && !result.employment)return null;
+  const fresh=result.trips.fresh+(fit.jobs?result.employment.fresh:0);
+  const shared=result.trips.shared+(fit.jobs?result.employment.shared:0);
   const mid=(fresh+shared*cfg.overlap/100)*fit.ratio*cfg.intensity/100;
   if(fresh+shared<=0) return null;
   return {mid,low:mid*fit.min,high:mid*fit.max};

@@ -1,10 +1,12 @@
 # Étalonnage de la pré-étude · décembre 2026
 
-[Essayer la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=3) · [Terrain, population et hypothèses de départ](BETA_ETUDES.md)
+[Essayer la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=4) · [Terrain, population et hypothèses de départ](BETA_ETUDES.md)
 
 Dans **Faisabilité**, ouvrir **Références et précision des tests**. Les résultats utilisent les observations disponibles dans le navigateur sans nouvelle requête à une API de transport. Les données décrivent des projets en service. Elles ne prédisent ni l’année d’ouverture ni le coût final.
 
 ## Fréquentation
+
+Les calculs qui suivent décrivent le modèle résidentiel initial. La bêta utilise maintenant par défaut la [variante avec emplois](MOBILITES.md) pour le métro lorsque les données le permettent. Pour retrouver les chiffres de cette page, décocher **Inclure les emplois salariés** dans les hypothèses.
 
 Les [validations sur le réseau ferré](https://prim.iledefrance-mobilites.fr/jeux-de-donnees/histo-validations-reseau-ferre) et [sur le réseau de surface](https://prim.iledefrance-mobilites.fr/jeux-de-donnees/histo-validations-reseau-surface) sont fournies par Île-de-France Mobilités sous [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). L’[extrait dérivé](../assets/beta-observed.js) est redistribué sous la même licence. Voir la [documentation des validations](https://data.iledefrance-mobilites.fr/api/datasets/1.0/histo-validations-reseau-ferre/attachments/donnees_de_validation_pdf#page=26).
 
