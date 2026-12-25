@@ -42,6 +42,27 @@ export function validate({paths,radius}) {
   if(points.length>160) throw Error('Limite de la bêta atteinte. Étudie le tracé par sections de 160 points maximum.');
   if(points.some(p=>!(p.lat>=47.5 && p.lat<=50 && p.lng>=.5 && p.lng<=4.5))) throw Error('Tracé trop éloigné de l’Île-de-France pour cette étude.');
 }
+// Le contour de Pierrefitte figure encore dans le fond IRIS 2022.
+export const geoCode=code=>code==='93059'?'93066':code;
+const townCode=code=>/^751\d\d$/.test(code)?'75056':geoCode(code);
+export function employmentLookup(features,lookup,communes) {
+  const areas=new Map(),proxy=new Map();
+  for(const {properties:p} of features) {
+    const k=townCode(p.communeCode);
+    areas.set(k,(areas.get(k)||0)+p.areaKm2);
+  }
+  return (x,y)=>{
+    const p=lookup(x,y);
+    if(!p||!Number.isFinite(p.density))return p;
+    const k=townCode(p.communeCode), jobs=communes[k]?.jobs;
+    if(!Number.isFinite(jobs)||!(areas.get(k)>0))return {...p,density:null};
+    if(!proxy.has(p.code)) {
+      const density=jobs/areas.get(k);
+      proxy.set(p.code,{...p,density,population:density*p.areaKm2});
+    }
+    return proxy.get(p.code);
+  };
+}
 export function analyse(request, data) {
   validate(request);
   const {paths,extension,radius,stations}=request;
@@ -52,6 +73,11 @@ export function analyse(request, data) {
   const east=metres*Math.cos(paths[0][0].lat*rad);
   const distance=(a,b)=>Math.hypot((a.lng-b.lng)*east,(a.lat-b.lat)*metres);
   const basin=catchment(stops,stations,radius,lookup,communes,extension,east);
+  basin.zones=stops.map(s=>geoCode(lookup(s.lng,s.lat)?.communeCode));
+  if(request.mode==='Metro') {
+    const jobs=catchment(stops,stations,radius,employmentLookup(features,lookup,communes),communes,extension,east);
+    if(jobs.coverage===basin.coverage && !jobs.trips.unknown) basin.employment=jobs.trips;
+  }
   const segments=[];
   const lengths={unknown:0,low:0,medium:0,high:0,paris:0,carriere:0,gypse:0};
   let length=0;
@@ -88,8 +114,8 @@ export function catchment(stops,stations,radius,lookup,communes={},extension=nul
   for(const stop of stops) {
     const iris=lookup(stop.lng,stop.lat);
     if(iris) {
-      const paris=/^751\d\d$/.test(iris.communeCode), code=paris?'75056':iris.communeCode;
-      towns.set(code,{code,name:paris?'Paris':iris.commune,...communes[code]});
+      const paris=/^751\d\d$/.test(iris.communeCode), code=townCode(iris.communeCode);
+      towns.set(code,{code,name:paris?'Paris':iris.communeCode==='93059'?'Saint-Denis':iris.commune,...communes[code]});
     } else unlocated++;
     const close=stations.filter(st=>distance(st,stop)<=radius*2);
     for(const st of close) if(distance(st,stop)<10) for(const line of st.lines) if(line!==extension) lines.add(line);

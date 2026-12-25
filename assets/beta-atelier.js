@@ -1,4 +1,4 @@
-import {renderReport} from './beta-report.js?v=3';
+import {renderReport} from './beta-report.js?v=4';
 
 const byId=id=>document.getElementById(id);
 const code=line=>line.replace(/^METRO /,'M').replace(/^TRAM /,'T');
@@ -53,7 +53,7 @@ export function installAtelier({map,lineMeta,lineNames,routeLayers,stations,acti
       try{localStorage.setItem('transitlab-beta-selection',selected);}catch{}
       setup=!line.extension;
     }
-    const key=JSON.stringify([line.id,line.stops,line.branches,byId('radius').value]);
+    const key=JSON.stringify([line.id,line.mode,line.extension,line.stops,line.branches,byId('radius').value]);
     if(signature!==key) {signature=key;reset();}
     const ext=page==='extend', study=page==='study', create=page==='create';
     const editing=create || (ext && !setup);
@@ -144,11 +144,11 @@ export function installAtelier({map,lineMeta,lineNames,routeLayers,stations,acti
     const trace=paths(line).map(p=>p.map(({name,lat,lng})=>({name,lat,lng})));
     const id=revision;
     buttons.disabled=true;
-    status.textContent='Croisement des données du sol et des quartiers…';
+    status.textContent='Analyse du sol, des emplois et des temps de trajet…';
     locate(line,.3);
     const failure=()=>{reset(); worker?.terminate(); worker=null; status.textContent='Calcul interrompu. Recharge la bêta et réessaie.';};
     try {
-      worker ||= new Worker(new URL('./beta-study-worker.js?v=3',import.meta.url),{type:'module'});
+      worker ||= new Worker(new URL('./beta-study-worker.js?v=4',import.meta.url),{type:'module'});
       worker.onerror=failure;
       worker.onmessage=({data})=>{
         if(data.id!==revision) return;
@@ -158,7 +158,7 @@ export function installAtelier({map,lineMeta,lineNames,routeLayers,stations,acti
         if(!data.result) return;
         renderReport({host:byId('report'),result:data.result,line,radius,map,overlay,closeMobile});
       };
-      worker.postMessage({id,paths:trace,radius,stations:official,extension:line.extension});
+      worker.postMessage({id,paths:trace,mode:line.mode,radius,stations:official,extension:line.extension});
     } catch { failure(); }
   }
   buttons.onclick=run;

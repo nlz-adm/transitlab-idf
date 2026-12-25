@@ -1,4 +1,4 @@
-import {references,equivalent,trafficFit,validations} from './beta-calibration.js?v=3';
+import {references,equivalent,trafficFit,validations} from './beta-calibration.js?v=4';
 import {types,assumptions,variants,demand} from './beta-scenarios.js?v=3';
 import {insertion} from './beta-terrain.js?v=2';
 
@@ -32,7 +32,9 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay})
   const ref=choice || (mode==='Metro'?'tunnel':'surface');
   const panel=add(host,'section','','simulator');
   const summary=add(panel,'div','','estimate');
-  const traffic=trafficFit(mode,radius);
+  const initial=trafficFit(mode,radius);
+  const enriched=mode==='Metro'&&result.employment?trafficFit(mode,radius,true):null;
+  const evidenceModel=()=>enriched && cfg.useJobs!==false?enriched:initial;
   const evidence=add(panel,'details','','evidence');
   const controls=add(panel,'details','','parameters');
   add(controls,'summary','Modifier les hypothèses');
@@ -84,6 +86,7 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay})
     const byMode=references.filter(r=>r.mode===mode);
     const defaults=assumptions(mode);
     const standard=JSON.stringify(defaults.rates)===JSON.stringify(cfg.rates);
+    const traffic=evidenceModel();
     const estimate=validations(result,traffic,cfg);
     const measured=mode==='Metro'?'Entrées / jour':'Validations / jour';
     metric('Travaux HT',money(selected.mid),money(selected.low)+' – '+money(selected.high));
@@ -96,6 +99,7 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay})
     add(summary,'p',money(selected.track)+' de ligne + '+money(selected.platforms)+' pour '+stops.length+' arrêt'+(stops.length>1?'s':'')+'. Hors rames et inflation future. Les dépenses annexes varient selon les projets.');
     if(traffic) {
       add(summary,'p','IDFM 2025 · '+traffic.tests.length+(mode==='Metro'?' prolongements. Entrées directes aux nouveaux arrêts, hors correspondances internes.':' lignes complètes. Validations embarquées, sans correction de la non-validation.')+' Lundi à vendredi. À '+num(radius)+' m, l’erreur médiane du test atteint '+num(100*traffic.error)+' %.');
+      if(mode==='Metro')add(summary,'p',traffic.jobs?'Le calcul tient compte des emplois salariés répartis uniformément dans chaque commune. Leur emplacement exact reste inconnu.':enriched?'Calcul sur les résidents seuls.':'Base résidentielle seule, données d’emploi incomplètes.');
       const counts=traffic.tests.map(t=>t.count);
       if(stops.length<Math.min(...counts)||stops.length>Math.max(...counts)||mode==='Tramway'&&line.extension||mode==='Metro'&&!line.extension) {
         add(summary,'p','Extrapolation · Les références diffèrent de ce projet par leur taille ou par leur nature.','benchmark');
@@ -119,6 +123,11 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay})
     if(!Object.keys(cfg.benchmarks).length) add(evidence,'p','Moins de trois références comparables. Les prix de ce mode restent des hypothèses.');
     if(traffic) {
       add(evidence,'strong','Validations par jour de semaine');
+      if(enriched)add(evidence,'p','À '+num(radius)+' m, l’erreur médiane sur les huit exemples passe de '+(Math.round(initial.error*1000)/10).toLocaleString('fr-FR')+' % avec les résidents seuls à '+(Math.round(enriched.error*1000)/10).toLocaleString('fr-FR')+' % en incluant les emplois. Échantillon exploratoire, sans garantie sur un nouveau projet.');
+      if(mode==='Tramway')add(evidence,'p','Modèle résidentiel conservé. Le poids des emplois augmente l’erreur cumulée sur les neuf tramways.');
+      const more=add(evidence,'a','Essais avec emplois et correspondances ↗');
+      more.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/MOBILITES.md';
+      more.target='_blank';more.rel='noopener';
       add(evidence,'p','Médiane des jours complets en 2025. Chaque test retire la ligne entière avant estimation. Les intervalles reprennent les écarts extrêmes des tests, sans garantie statistique.');
       const grid=add(evidence,'table');
       const row=add(add(grid,'thead'),'tr');
@@ -162,8 +171,13 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay})
     }
     field(form,'Longueur retenue (% du tracé direct)',cfg.lengthFactor,100,200,n=>cfg.lengthFactor=n);
     field(form,'Marge minimale du budget (± %)',cfg.spread,0,100,n=>cfg.spread=n);
-    if(traffic) {
+    if(initial) {
       add(form,'strong','Validations · référence IDFM 2025');
+      if(enriched) {
+        const option=add(form,'label','Inclure les emplois salariés');
+        const input=add(option,'input');input.type='checkbox';input.checked=cfg.useJobs!==false;
+        input.oninput=()=>{cfg.useJobs=input.checked;};
+      }
       field(form,'Demande relative (% de la référence)',cfg.intensity,0,300,n=>cfg.intensity=n);
       add(form,'p','La captation relative des zones déjà desservies agit sur les deux calculs.');
     }
