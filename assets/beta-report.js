@@ -1,4 +1,4 @@
-import {scenarios} from './beta-estimates.js?v=4';
+import {scenarios} from './beta-estimates.js?v=5';
 import {renderMobility} from './beta-access.js?v=4';
 const fmt=n=>n.toLocaleString('fr-FR');
 const km=m=>(m/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' km';
@@ -86,7 +86,7 @@ export function renderReport({host,result,line,radius,map,overlay,closeMobile}) 
     add(item,'span',(town.jobs==null?'Emplois n.d.':fmt(town.jobs)+' emplois salariés')+' · '+(town.poverty==null?'Pauvreté n.d.':fmt(town.poverty)+' % de pauvreté'));
   }
   heading('Portée de l’étude');
-  add(host,'p','Échantillons tous les 40 m au plus en ligne droite, sans profondeur. La carte des argiles concerne la surface. Population répartie uniformément dans chaque IRIS, grille de 75 m. Demande résidentielle simulée, sans bilan de rentabilité. Étudier aussi les coûts, l’exploitation, les impacts environnementaux et le scénario sans projet.');
+  add(host,'p','Échantillons tous les 40 m au plus en ligne droite, sans profondeur. La carte des argiles concerne la surface. Population répartie uniformément dans chaque IRIS, grille de 75 m. Le bilan socio-économique est un pré-calcul exploratoire à hypothèses modifiables : il n’intègre ni carbone de construction, ni restructuration des bus, ni effets d’agglomération ou externalités hors CO₂.');
   const link=add(host,'a','Données, méthode et limites ↗');
   link.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/BETA_ETUDES.md';
   link.target='_blank';link.rel='noopener';

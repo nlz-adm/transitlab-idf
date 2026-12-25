@@ -9,7 +9,7 @@
 3. Dans **Faisabilité**, choisir le projet et un rayon, puis cliquer sur **Analyser le projet**. Les disques représentent les zones étudiées. Cliquer sur un tronçon dans le rapport pour le retrouver sur la carte. Après modification, relancer le calcul.
 4. **Réseau** permet d’adapter les couches visibles. Masquer une ligne en service ne la retire pas de la référence statistique.
 
-L’exemple du métro 1 illustre une variante fictive entre Château de Vincennes et Val de Fontenay. Il ne reproduit aucun dossier d’enquête publique. Les projets sont conservés dans le navigateur, séparément de la carte principale. L’export des lignes reprend le tronc principal. Les embranchements sont sauvegardés localement et inclus dans le diagnostic mais ne sont pas inclus dans le GeoJSON. Une copie de secours est conseillée avant d’effacer les données du navigateur.
+L’exemple du métro 1 illustre une variante fictive entre Château de Vincennes et Val de Fontenay. Il ne reproduit aucun dossier d’enquête publique. Les projets sont conservés dans le navigateur, séparément de la carte principale. Les deux exports GeoJSON incluent désormais les noms d’arrêts, les correspondances, les zones tarifaires, l’origine d’extension et les embranchements pour réimport dans TransitLab. Une copie de secours reste conseillée avant d’effacer les données du navigateur.
 
 ## Ce que les résultats permettent de comparer
 
@@ -28,6 +28,10 @@ Ouvrir **Domicile-travail et gains de temps** dans le rapport. Comparer les prin
 ## Étalonnage et comparaisons
 
 Consulter les [projets réalisés, les validations de 2025 et les erreurs mesurées](ETALONNAGE.md). Les projections de validations complètent le scénario de voyages des résidents et les fourchettes de coût sont élargies selon les écarts constatés.
+
+## Bilan socio-économique (exploratoire)
+
+Le module **Bilan socio-économique (exploratoire)** estime les coûts d’exploitation annuels, les heures économisées, les émissions de CO₂ évitées et la rentabilité collective (VAN, B/C, TRI) à hypothèses modifiables. Voir la [méthode, les sources et les limites](SOCIO_ECO.md).
 
 ## Coût des travaux
 

@@ -1,18 +1,20 @@
 # Historique de TransitLab Île-de-France
 
-Sélection de changements intégrés à [`main`](https://github.com/nlz-adm/transitlab-idf/commits/main/), classés par date décroissante en UTC. Les dates correspondent aux commits ou aux fusions. Au 23 décembre 2026, le dépôt ne comptait encore aucune [publication dans GitHub Releases](https://github.com/nlz-adm/transitlab-idf/releases).
+Sélection de changements intégrés à [`main`](https://github.com/nlz-adm/transitlab-idf/commits/main/), classés par date décroissante en UTC. Les dates correspondent aux commits ou aux fusions. La première version publiée est [`v0.1.0`](https://github.com/nlz-adm/transitlab-idf/releases/tag/v0.1.0) (23 décembre 2026).
 
 ## En préparation
 
-### v0.1.0 · Première version de référence
+### v0.2.0 · Sauvegarde complète et consolidation
 
-[Notes proposées](docs/releases/v0.1.0.md) · [Feuille de route](docs/ROADMAP.md) · [Procédure de publication](docs/RELEASING.md)
-
-Le périmètre proposé couvre la carte du réseau, l’éditeur de lignes et les exports. Les embranchements restent dans le stockage local et ne sont pas inclus dans les GeoJSON. Les travaux 3D et le suivi estimé des rames restent en expérimentation.
+- **Sauvegarde GeoJSON des embranchements** — module partagé `assets/custom-geojson.js` utilisé par la carte principale et la bêta pour préserver les branches, noms d’arrêts, correspondances et zones tarifaires dans les deux exports GeoJSON (`Exporter toutes les lignes` et `Télécharger GeoJSON`), tout en restant compatible avec les anciens fichiers `LineString`.
+- **Accessibilité clavier** — remplacement du libellé lié à l’input caché par un bouton natif `Importer GeoJSON` avec indicateur `:focus-visible` en thèmes clair et sombre ([#12](https://github.com/nlz-adm/transitlab-idf/issues/12)).
+- **Isolation et CI** — exclusion de `/beta/` du service worker racine (`sw.js`) et ajout des tests `test-custom-geojson.mjs`, `test-beta.mjs` et `test-beta-mobility.mjs` dans le workflow [CI](.github/workflows/ci.yml).
 
 ## Décembre 2026
 
-- **23 décembre** — [Guide de contribution, documentation et exemples](https://github.com/nlz-adm/transitlab-idf/pull/10), [contrôles en lecture seule et publication séparée des tracés IDFM](https://github.com/nlz-adm/transitlab-idf/pull/11). Le [rafraîchissement automatique](https://github.com/nlz-adm/transitlab-idf/commit/0bb6ababfe6e577e5f8959cf368ec5260228bb29) a modifié l’ordre des segments sans changer les géométries ni les attributs.
+- **25 décembre** — [Flux domicile-travail, accès aux pôles d’emploi et gains de temps dans la bêta](https://github.com/nlz-adm/transitlab-idf/pull/26).
+- **24 décembre** — Atelier de lignes indépendant sous `/beta/` ([PR #23](https://github.com/nlz-adm/transitlab-idf/pull/23)), comparaison coûts/voyages/relief ([PR #24](https://github.com/nlz-adm/transitlab-idf/pull/24)), étalonnage sur projets franciliens et validations 2025 ([PR #25](https://github.com/nlz-adm/transitlab-idf/pull/25)). Suivi réseau 2D, rames 3D articulées, horaires IDFM quotidiens et couverture PRIM ([PR #16](https://github.com/nlz-adm/transitlab-idf/pull/16), [#17](https://github.com/nlz-adm/transitlab-idf/pull/17), [#18](https://github.com/nlz-adm/transitlab-idf/pull/18), [#19](https://github.com/nlz-adm/transitlab-idf/pull/19), [#20](https://github.com/nlz-adm/transitlab-idf/pull/20), [#21](https://github.com/nlz-adm/transitlab-idf/pull/21), [#22](https://github.com/nlz-adm/transitlab-idf/pull/22)).
+- **23 décembre** — Publication de [`v0.1.0`](https://github.com/nlz-adm/transitlab-idf/releases/tag/v0.1.0) ([notes](docs/releases/v0.1.0.md)), protection des clés TomTom et PRIM via Worker Cloudflare ([PR #15](https://github.com/nlz-adm/transitlab-idf/pull/15)), [guide de contribution, documentation et exemples](https://github.com/nlz-adm/transitlab-idf/pull/10), [contrôles en lecture seule et publication séparée des tracés IDFM](https://github.com/nlz-adm/transitlab-idf/pull/11). Le [rafraîchissement automatique](https://github.com/nlz-adm/transitlab-idf/commit/0bb6ababfe6e577e5f8959cf368ec5260228bb29) a modifié l’ordre des segments sans changer les géométries ni les attributs.
 - **21 décembre** — [Mise à jour des géométries ferroviaires](https://github.com/nlz-adm/transitlab-idf/commit/3c23736c789e1dbfb5a5b489bbed85fb8039e38e) à partir de la publication d’Île-de-France Mobilités. La [fiche des tracés](docs/DATA_SOURCES.md#tracés-ferroviaires) distingue la date du fichier dans le dépôt de celle des données du producteur.
 
 ## Novembre 2026
