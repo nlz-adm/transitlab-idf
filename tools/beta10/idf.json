@@ -85,5 +85,21 @@
   "minWorkers": 200,
   "minRecords": 30,
   "ridge": 0.01,
-  "sensitivityQuantile": 0.9
+  "sensitivityQuantile": 0.9,
+  "stationStudy": {
+    "RER": {
+      "held": [
+        "RER D"
+      ],
+      "baseline": "p800"
+    },
+    "TRAIN": {
+      "held": [
+        "TRAIN J",
+        "TRAIN N"
+      ],
+      "baseline": "p1500"
+    }
+  },
+  "stopPrefix": "IDFM:monomodalStopPlace:"
 }
