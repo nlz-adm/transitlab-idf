@@ -1,4 +1,5 @@
-import {renderReport} from './beta-report.js?v=5';
+import {renderReport} from './beta-report.js?v=7';
+import {projectHistory} from './beta-balance.js?v=7';
 
 const byId=id=>document.getElementById(id);
 const code=line=>line.replace(/^METRO /,'M').replace(/^TRAM /,'T');
@@ -16,6 +17,7 @@ export function restoreOrigin(line,source,stations,meta) {
 }
 
 export function installAtelier({map,lineMeta,lineNames,routeLayers,stations,activeLine,getLines,makeId,setDrawing,paths,activate}) {
+  const record=projectHistory(getLines);
   const tabs=[...document.querySelectorAll('#atelierTabs button')];
   const scroll=document.querySelector('.side-scroll');
   const restored=getLines().find(l=>l.id===readSelection()) || getLines().find(l=>l.stops.length);
@@ -156,7 +158,7 @@ export function installAtelier({map,lineMeta,lineNames,routeLayers,stations,acti
         buttons.textContent='Recalculer';
         status.textContent=data.error || '';
         if(!data.result) return;
-        renderReport({host:byId('report'),result:data.result,line,radius,map,overlay,closeMobile});
+        renderReport({host:byId('report'),result:data.result,line,radius,map,overlay,closeMobile,record});
       };
       worker.postMessage({id,paths:trace,mode:line.mode,radius,stations:official,extension:line.extension});
     } catch { failure(); }

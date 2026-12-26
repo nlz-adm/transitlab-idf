@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {projectHistory} from '../assets/beta-balance.js';
 import {
   annuityFactor,
   computeSocioEco,
@@ -15,10 +16,12 @@ test('annuityFactor gère taux nul et taux positif', () => {
   assert.equal(annuityFactor(4.5, 0), 0);
 });
 
-test('internalRateOfReturn converge et retourne null si non rentable', () => {
+test('internalRateOfReturn distingue taux négatif et absence de solution', () => {
   assert.equal(internalRateOfReturn(100, 0, 30), null);
   assert.equal(internalRateOfReturn(100, -5, 30), null);
-  assert.equal(internalRateOfReturn(100, 2, 30), null);
+  const negative=internalRateOfReturn(100, 2, 30);
+  assert.ok(negative<0 && Math.abs(2*annuityFactor(negative,30)-100)<1e-6);
+  assert.equal(internalRateOfReturn(300,10,30),0);
   const tri = internalRateOfReturn(100, 10, 30);
   assert.ok(tri !== null && Math.abs(tri - 9.307) < 0.05, `attendu ~9.31%, obtenu ${tri}`);
   // Vérifier que la VAN s'annule au TRI trouvé
@@ -27,7 +30,7 @@ test('internalRateOfReturn converge et retourne null si non rentable', () => {
 });
 
 test('estimateTimeSaving pondère les flux et borne les gains négatifs à 0', () => {
-  assert.deepEqual(estimateTimeSaving(null), { minutes: 0, sampleCount: 0, source: 'none' });
+  assert.deepEqual(estimateTimeSaving(null), { minutes: null, sampleCount: 0, positiveCount: 0, pairCount: 0, source: 'none' });
   const commutes = {
     studies: [
       {
@@ -60,6 +63,7 @@ test('computeSocioEco calcule OPEX, heures économisées, CO2 évité, VAN et BC
     valueOfTime: 16,
     carShare: 20,
     tripLengthKm: 5,
+    railShare: 60,
     carCo2: 200,
     railCo2: 4,
     carbonPrice: 256,
@@ -79,14 +83,14 @@ test('computeSocioEco calcule OPEX, heures économisées, CO2 évité, VAN et BC
   assert.equal(out.effectiveKm, 5);
   // OPEX = 5*4 + 4*0.5 = 22 M€/an
   assert.equal(out.mid.annualOpexM, 22);
-  // Voyages/an = 60 000 * 300 = 18 000 000 ; 6 min = 0.1 h -> 1 800 000 h/an
-  assert.equal(out.mid.hoursSaved, 1800000);
-  // Valeur temps = 1.8e6 * 16 / 1e6 = 28.8 M€/an
-  assert.ok(Math.abs(out.mid.annualTimeBenefitM - 28.8) < 1e-9);
-  // CO2 : 18e6 * 0.2 * (196 * 5 / 1000) / 1000 = 3 528 tCO2e/an
-  assert.ok(Math.abs(out.mid.annualCo2Tonnes - 3528) < 1e-6);
-  // Valeur CO2 = 3528 * 256 / 1e6 = 0.903168 M€/an
-  assert.ok(Math.abs(out.mid.annualCo2BenefitM - 0.903168) < 1e-9);
+  // 18 millions de voyages dont 20 % venant de la voiture, sans durée routière.
+  assert.equal(out.mid.hoursSaved,1440000);
+  assert.ok(Math.abs(out.mid.annualTimeBenefitM-23.04)<1e-9);
+  // 3,6 M de voyages routiers évités sur 5 km, 18 M de voyages sur 3 km de ligne.
+  assert.equal(out.mid.carTonnes,3600);
+  assert.equal(out.mid.railTonnes,216);
+  assert.equal(out.mid.annualCo2Tonnes,3384);
+  assert.ok(Math.abs(out.mid.annualCo2BenefitM-3384*256/1e6)<1e-9);
   // Cohérence low <= mid <= high pour la VAN
   assert.ok(out.low.vanM < out.mid.vanM && out.mid.vanM < out.high.vanM);
   assert.ok(out.mid.bcr !== null && out.mid.vanPerEuro !== null);
@@ -101,4 +105,76 @@ test('computeSocioEco renvoie null si le budget ou le trafic manque', () => {
     commutes: null,
     cfg: socioDefaults('Tramway'),
   }), null);
+});
+
+const scenario=(options={},extra={})=>computeSocioEco({
+  lengthMeters:4000,lengthFactor:100,stopCount:3,capex:{low:600,mid:800,high:1000},
+  dailyTrips:{low:10000,mid:15000,high:20000},commutes:null,
+  cfg:{...socioDefaults('Metro'),...options},...extra
+});
+test('Une relation entre communes ne reçoit pas de poids supplémentaire à chaque arrêt',()=>{
+  const journey=(code,gain,n=150)=>({point:{code},n,route:{gain}});
+  const r=estimateTimeSaving({studies:[
+    {out:[journey('B',10),journey('C',0),journey('D',null)]},
+    {out:[journey('B',5)]},{inc:[journey('A',15)]}
+  ]},['A','A','B']);
+  assert.equal(r.sampleCount,2);
+  assert.equal(r.pairCount,3);
+  assert.equal(r.minutes,5);
+});
+test('Un gain manquant laisse les émissions et les charges disponibles sans donner de verdict',()=>{
+  const m=scenario().mid;
+  assert.equal(m.hoursSaved,null);
+  assert.equal(m.vanM,null);
+  assert.ok(m.annualOpexM>0 && m.annualCo2Tonnes>0);
+  const known=scenario({timeSavingOverride:0}).mid;
+  assert.equal(known.hoursSaved,0);
+  assert.ok(known.vanM<0);
+});
+test('Sans report automobile le surcroît ferroviaire est un coût, même à taux nul',()=>{
+  const m=scenario({carShare:0,discountRate:0,timeSavingOverride:0}).mid;
+  assert.ok(m.annualCo2Tonnes<0);
+  assert.equal(m.bcr,0);
+  assert.ok(Math.abs(m.vanM-(30*m.annualNetM-800))<1e-8);
+});
+test('Compensation carbone, horizon et coût initial des travaux',()=>{
+  const base=scenario({timeSavingOverride:9}).mid;
+  const debt=base.annualCo2Tonnes*4;
+  const withDebt=scenario({timeSavingOverride:9,constructionTonnes:debt,carbonPrice:263}).mid;
+  assert.equal(withDebt.carbonPayback,4);
+  assert.ok(Math.abs(base.vanM-withDebt.vanM-debt*263/1e6)<1e-8);
+  assert.equal(base.horizonTonnes,null);
+  assert.equal(withDebt.horizonTonnes,base.annualCo2Tonnes*30-debt);
+  assert.equal(scenario({carShare:0,constructionTonnes:100}).mid.carbonPayback,null);
+});
+test('Le seuil de minutes correspond bien à une VAN nulle',()=>{
+  const required=scenario().mid.thresholdMin;
+  const m=scenario({timeSavingOverride:required}).mid;
+  assert.ok(Math.abs(m.vanM)<1e-7 && Math.abs(m.bcr-1)<1e-8);
+  assert.ok(Math.abs(m.triPct-3.2)<1e-7);
+});
+test('Un trafic saisi prime sur les estimations manquantes, y compris zéro',()=>{
+  const s=scenario({trafficOverride:0},{dailyTrips:null});
+  assert.equal(s.high.annualTrips,0);
+  assert.equal(s.mid.hoursSaved,0);
+  assert.equal(s.mid.annualCo2Tonnes,0);
+  assert.ok(s.mid.vanM<0);
+});
+test('Le comparatif retire les tracés modifiés et respecte chaque projet',()=>{
+  const lines=['A','B'].map(id=>({id,title:id,stops:[{name:'Départ'},{name:'Arrivée'}]}));
+  const history=projectHistory(()=>lines);
+  assert.equal(history(lines[0],{radius:800}).length,1);
+  const both=history(lines[1],{radius:500});
+  assert.deepEqual(both.map(l=>l.radius),[800,500]);
+  lines[0].stops[1].lat=49;
+  assert.equal(history(lines[1],{radius:1000}).length,1);
+});
+test('Chaque mode garde ses paramètres, un coût par arrêt de 0,08 reste saisissable',()=>{
+  for(const mode of ['Metro','Tramway','RER','Transilien']){
+    const cfg=socioDefaults(mode);
+    const m=scenario({...cfg,timeSavingOverride:6,opexPerStop:.08}).mid;
+    assert.ok(Number.isFinite(m.bcr));
+    assert.equal(m.opexStopsM,.24);
+    assert.ok(m.annualOpexM>0 && m.railTonnes>0);
+  }
 });

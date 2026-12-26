@@ -1,163 +1,128 @@
-// Pré-bilan socio-économique exploratoire pour l'atelier bêta.
-// Tous les paramètres restent modifiables. Voir docs/SOCIO_ECO.md.
-
-const OPEX_DEFAULTS = {
-  Tramway: { perKm: 1.8, perStop: 0.08, tripLengthKm: 3.0, railCo2: 3.3 },
-  Metro: { perKm: 4.5, perStop: 0.6, tripLengthKm: 4.0, railCo2: 3.8 },
-  RER: { perKm: 3.8, perStop: 0.8, tripLengthKm: 8.0, railCo2: 5.0 },
-  Transilien: { perKm: 2.8, perStop: 0.4, tripLengthKm: 10.0, railCo2: 5.0 },
+// Montants en millions d’euros constants. Sources et périmètre dans docs/SOCIO_ECO.md.
+const modes = {
+  // Les repères M13 et T2 incluent déjà les installations fixes.
+  Metro:      {opexPerKm:2.69, opexPerStop:0, railCo2:4.3},
+  Tramway:    {opexPerKm:2.19, opexPerStop:0, railCo2:3.8},
+  RER:        {opexPerKm:3.8, opexPerStop:0.8, railCo2:4.9},
+  Transilien: {opexPerKm:2.8, opexPerStop:0.4, railCo2:4.9}
 };
 
 export function socioDefaults(mode) {
-  const m = OPEX_DEFAULTS[mode] || OPEX_DEFAULTS.Metro;
-  return {
-    horizon: 30,
-    discountRate: 4.5,       // Repère pratique France Stratégie / rapport É. Quinet (2013)
-    operatingDays: 285,      // Conversion jour ouvré -> an (ordre de grandeur IDF)
-    opexPerKm: m.perKm,      // M€ HT / km / an (hypothèse modifiable)
-    opexPerStop: m.perStop,  // M€ HT / arrêt / an (hypothèse modifiable)
-    valueOfTime: 16,         // € / heure (hypothèse urbaine modifiable)
-    carShare: 15,            // % de voyages reportés depuis la voiture (modifiable)
-    tripLengthKm: m.tripLengthKm,
-    carCo2: 193,             // gCO2e / voyageur-km (voiture thermique moyenne, modifiable)
-    railCo2: m.railCo2,      // gCO2e / voyageur-km (mode ferré électrique, modifiable)
-    carbonPrice: 256,        // € / tCO2e (VAC 2025, France Stratégie / Quinet mars 2025)
-    timeSavingOverride: null // null = utiliser le gain moyen GTFS si disponible, sinon 0 min
+  return {...(modes[mode]||modes.Metro),
+    horizon:30,discountRate:3.2,operatingDays:290,
+    valueOfTime:15.18,carbonPrice:263,
+    carShare:10,tripLengthKm:10,carCo2:114,
+    railShare:60,constructionTonnes:null,
+    timeSavingOverride:null,trafficOverride:null
   };
 }
 
-export function annuityFactor(ratePct, years) {
-  const n = Number(years);
-  const r = Number(ratePct) / 100;
-  if (!Number.isFinite(n) || n <= 0) return 0;
-  if (!Number.isFinite(r) || r === 0) return n;
-  return (1 - Math.pow(1 + r, -n)) / r;
+export function annuityFactor(ratePct,years) {
+  if(!Number.isFinite(years)||years<=0)return 0;
+  const r=ratePct/100;
+  return r===0?years:-Math.expm1(-years*Math.log1p(r))/r;
 }
 
-export function internalRateOfReturn(capex, annualNet, years) {
-  if (!Number.isFinite(capex) || capex <= 0) return null;
-  if (!Number.isFinite(annualNet) || annualNet <= 0) return null;
-  if (!Number.isFinite(years) || years <= 0) return null;
-  if (annualNet * years <= capex) return null;
-  let low = 0;
-  let high = 2; // 200 % / an
-  const npv = (rate) => annualNet * ((1 - Math.pow(1 + rate, -years)) / rate) - capex;
-  while (high < 64 && npv(high) > 0) high *= 2;
-  if (npv(high) > 0) return null;
-  for (let i = 0; i < 64; i++) {
-    const mid = (low + high) / 2;
-    if (mid === 0) break;
-    if (npv(mid) > 0) low = mid;
-    else high = mid;
+// Un seul décaissement initial, puis des flux annuels constants.
+// Le taux peut être négatif même si le solde de chaque année est positif.
+export function internalRateOfReturn(capex,annualNet,years) {
+  if(![capex,annualNet,years].every(v=>Number.isFinite(v)&&v>0))return null;
+  if(annualNet*years===capex)return 0;
+  let low=-100,high=100;
+  while(annualNet*annuityFactor(high,years)>capex)high*=2;
+  for(let i=0;i<80;i++) {
+    const mid=(low+high)/2;
+    if(annualNet*annuityFactor(mid,years)>capex)low=mid;
+    else high=mid;
   }
-  return ((low + high) / 2) * 100;
+  return (low+high)/2;
 }
 
-export function estimateTimeSaving(commutes) {
-  const studies = commutes?.studies;
-  if (!Array.isArray(studies) || !studies.length) {
-    return { minutes: 0, sampleCount: 0, source: 'none' };
-  }
-  let weightedSum = 0;
-  let weightTotal = 0;
-  let sampleCount = 0;
-  let positiveCount = 0;
-  for (const study of studies) {
-    for (const dir of ['out', 'inc']) {
-      for (const item of study?.[dir] || []) {
-        const gain = item?.route?.gain;
-        if (!Number.isFinite(gain)) continue;
-        const clamped = Math.max(0, Math.min(60, gain));
-        const weight = Number.isFinite(item.n) && item.n > 0 ? item.n : 1;
-        weightedSum += clamped * weight;
-        weightTotal += weight;
-        sampleCount++;
-        if (clamped > 0) positiveCount++;
-      }
+// Une relation dirigée entre deux communes n'apporte son poids Insee qu'une fois.
+// La moyenne de ses différents points d'accès conserve les gains nuls.
+export function estimateTimeSaving(commutes,zones=[]) {
+  const groups=new Map();
+  for(const [i,s] of (commutes?.studies||[]).entries()) {
+    for(const dir of ['out','inc'])for(const [j,item] of (s?.[dir]||[]).entries()){
+      if(!Number.isFinite(item.n)||item.n<=0)continue;
+      const local=zones[i]||s.market?.name;
+      const other=item.point?.code||s.market?.[dir]?.[j]?.[0];
+      const key=local && other?(dir==='out'?local+'>'+other:other+'>'+local):[i,dir,j].join('/');
+      if(!groups.has(key))groups.set(key,{weight:item.n,sum:0,count:0});
+      const g=groups.get(key),gain=item.route?.gain;
+      if(!Number.isFinite(gain))continue;
+      g.sum+=Math.max(0,Math.min(60,gain));
+      g.count++;
     }
   }
-  if (!sampleCount || weightTotal <= 0) {
-    return { minutes: 0, sampleCount: 0, source: 'none' };
+  let sum=0,weight=0,sampleCount=0,positiveCount=0;
+  for(const g of groups.values()) {
+    if(!g.count)continue;
+    sum+=g.weight*g.sum/g.count;
+    weight+=g.weight;
+    sampleCount++;
+    if(g.sum>0)positiveCount++;
   }
-  return {
-    minutes: Math.round((weightedSum / weightTotal) * 10) / 10,
-    sampleCount,
-    positiveCount,
-    source: 'gtfs',
-  };
+  return {minutes:weight?sum/weight:null,sampleCount,positiveCount,
+    pairCount:groups.size,source:weight?'gtfs':'none'};
 }
 
-function evaluateCase({ capexM, dailyTrips, effectiveKm, stopCount, timeSavingMin, cfg }) {
-  const opexTrackM = effectiveKm * cfg.opexPerKm;
-  const opexStopsM = stopCount * cfg.opexPerStop;
-  const annualOpexM = opexTrackM + opexStopsM;
-  const annualTrips = dailyTrips * cfg.operatingDays;
-  const hoursSaved = annualTrips * (timeSavingMin / 60);
-  const annualTimeBenefitM = (hoursSaved * cfg.valueOfTime) / 1e6;
-  const avoidedKgPerCarTrip = Math.max(0, cfg.carCo2 - cfg.railCo2) * cfg.tripLengthKm / 1000;
-  const annualCo2Tonnes = (annualTrips * (cfg.carShare / 100) * avoidedKgPerCarTrip) / 1000;
-  const annualCo2BenefitM = (annualCo2Tonnes * cfg.carbonPrice) / 1e6;
-  const annualBenefitM = annualTimeBenefitM + annualCo2BenefitM;
-  const annualNetM = annualBenefitM - annualOpexM;
-
-  const pvFactor = annuityFactor(cfg.discountRate, cfg.horizon);
-  const pvOpexM = annualOpexM * pvFactor;
-  const pvTimeM = annualTimeBenefitM * pvFactor;
-  const pvCo2M = annualCo2BenefitM * pvFactor;
-  const pvBenefitsM = pvTimeM + pvCo2M;
-  const pvCostsM = capexM + pvOpexM;
-  const vanM = pvBenefitsM - pvCostsM;
-  const vanPerEuro = capexM > 0 ? vanM / capexM : null;
-  const bcr = pvCostsM > 0 ? pvBenefitsM / pvCostsM : null;
-  const triPct = internalRateOfReturn(capexM, annualNetM, cfg.horizon);
-  const paybackYears = annualNetM > 0 ? capexM / annualNetM : null;
-
-  return {
-    capexM,
-    dailyTrips,
-    annualTrips,
-    opexTrackM,
-    opexStopsM,
-    annualOpexM,
-    hoursSaved,
-    annualTimeBenefitM,
-    annualCo2Tonnes,
-    annualCo2BenefitM,
-    annualBenefitM,
-    annualNetM,
-    pvOpexM,
-    pvTimeM,
-    pvCo2M,
-    pvBenefitsM,
-    pvCostsM,
-    vanM,
-    vanPerEuro,
-    bcr,
-    triPct,
-    paybackYears,
-  };
+export function operatingCosts({lengthMeters,lengthFactor=110,stopCount,cfg}) {
+  const effectiveKm=Math.max(0,lengthMeters)*lengthFactor/100000;
+  const opexTrackM=effectiveKm*cfg.opexPerKm;
+  const opexStopsM=Math.max(0,stopCount)*cfg.opexPerStop;
+  return {effectiveKm,opexTrackM,opexStopsM,annualOpexM:opexTrackM+opexStopsM};
 }
 
-export function computeSocioEco({ lengthMeters, lengthFactor = 110, stopCount, capex, dailyTrips, commutes, cfg }) {
-  if (!capex || !Number.isFinite(capex.mid) || !dailyTrips || !Number.isFinite(dailyTrips.mid)) {
-    return null;
-  }
-  const effectiveKm = (Math.max(0, Number(lengthMeters) || 0) / 1000) * (Number(lengthFactor) / 100);
-  const stops = Math.max(0, Number(stopCount) || 0);
-  const inferred = estimateTimeSaving(commutes);
-  const hasManual = Number.isFinite(cfg.timeSavingOverride);
-  const timeSavingMin = hasManual ? Math.max(0, cfg.timeSavingOverride) : inferred.minutes;
-  const timeSource = hasManual ? 'manual' : inferred.source;
+function evaluateCase({capexM,dailyTrips,costs,timeSavingMin,cfg}) {
+  const {annualOpexM,effectiveKm}=costs;
+  const annualTrips=dailyTrips*cfg.operatingDays;
+  const carTrips=annualTrips*cfg.carShare/100;
+  const comparableTrips=annualTrips-carTrips;
+  const hoursSaved=comparableTrips===0?0:timeSavingMin===null?null:comparableTrips*timeSavingMin/60;
+  const annualTimeBenefitM=hoursSaved===null?null:hoursSaved*cfg.valueOfTime/1e6;
+  const carTonnes=carTrips*cfg.tripLengthKm*cfg.carCo2/1e6;
+  const railKm=effectiveKm*cfg.railShare/100;
+  const railTonnes=annualTrips*railKm*cfg.railCo2/1e6;
+  const annualCo2Tonnes=carTonnes-railTonnes;
+  const annualCo2BenefitM=annualCo2Tonnes*cfg.carbonPrice/1e6;
+  const carbonDebt=cfg.constructionTonnes;
+  const carbonPayback=carbonDebt==null?null:carbonDebt===0?0:annualCo2Tonnes>0?carbonDebt/annualCo2Tonnes:null;
+  const horizonTonnes=carbonDebt==null?null:annualCo2Tonnes*cfg.horizon-carbonDebt;
+  const upfrontM=capexM+(carbonDebt??0)*cfg.carbonPrice/1e6;
+  const pvFactor=annuityFactor(cfg.discountRate,cfg.horizon);
+  const pvOpexM=annualOpexM*pvFactor,pvCo2M=annualCo2BenefitM*pvFactor;
+  // Un surcroît d'émissions figure au dénominateur du ratio, sans double compte.
+  const pvCostsM=upfrontM+pvOpexM+Math.max(0,-pvCo2M);
+  const requiredTimeM=Math.max(0,upfrontM/pvFactor+annualOpexM-annualCo2BenefitM);
+  const thresholdMin=comparableTrips>0 && cfg.valueOfTime>0
+    ?requiredTimeM*60e6/comparableTrips/cfg.valueOfTime:null;
+  const values={...costs,capexM,upfrontM,dailyTrips,annualTrips,carTrips,comparableTrips,
+    railKm,carTonnes,railTonnes,annualCo2Tonnes,annualCo2BenefitM,carbonPayback,horizonTonnes,
+    hoursSaved,annualTimeBenefitM,pvOpexM,pvCo2M,pvCostsM,thresholdMin};
+  if(hoursSaved===null)return {...values,vanM:null,bcr:null,triPct:null,vanPerEuro:null,paybackYears:null};
+  const annualBenefitM=annualTimeBenefitM+annualCo2BenefitM;
+  const annualNetM=annualBenefitM-annualOpexM;
+  const pvTimeM=annualTimeBenefitM*pvFactor;
+  const pvBenefitsM=pvTimeM+Math.max(0,pvCo2M);
+  const vanM=pvBenefitsM-pvCostsM;
+  return {...values,annualBenefitM,annualNetM,pvTimeM,pvBenefitsM,vanM,
+    vanPerEuro:capexM>0?vanM/capexM:null,bcr:pvCostsM>0?pvBenefitsM/pvCostsM:null,
+    triPct:internalRateOfReturn(upfrontM,annualNetM,cfg.horizon),
+    paybackYears:annualNetM>0 && annualNetM*cfg.horizon>=upfrontM?upfrontM/annualNetM:null};
+}
 
-  const base = { effectiveKm, stopCount: stops, timeSavingMin, cfg };
-  return {
-    effectiveKm,
-    stopCount: stops,
-    timeSavingMin,
-    timeSource,
-    timeSampleCount: inferred.sampleCount,
-    low: evaluateCase({ ...base, capexM: capex.high, dailyTrips: dailyTrips.low }),
-    mid: evaluateCase({ ...base, capexM: capex.mid, dailyTrips: dailyTrips.mid }),
-    high: evaluateCase({ ...base, capexM: capex.low, dailyTrips: dailyTrips.high }),
-  };
+export function computeSocioEco(input) {
+  const {capex,dailyTrips,commutes,zones,cfg}=input;
+  const daily=Number.isFinite(cfg.trafficOverride)?cfg.trafficOverride:dailyTrips?.mid;
+  if(!Number.isFinite(capex?.mid)||!Number.isFinite(daily)||daily<0)return null;
+  const costs=operatingCosts(input);
+  const inferred=estimateTimeSaving(commutes,zones);
+  const manual=Number.isFinite(cfg.timeSavingOverride);
+  const timeSavingMin=manual?Math.max(0,cfg.timeSavingOverride):inferred.minutes;
+  const choice=(price,traffic)=>evaluateCase({capexM:capex[price]??capex.mid,
+    dailyTrips:cfg.trafficOverride??dailyTrips?.[traffic]??daily,costs,timeSavingMin,cfg});
+  return {effectiveKm:costs.effectiveKm,stopCount:input.stopCount,timeSavingMin,
+    timeSource:manual?'manual':inferred.source,timeSampleCount:inferred.sampleCount,pairCount:inferred.pairCount,
+    low:choice('high','low'),mid:choice('mid','mid'),high:choice('low','high')};
 }

@@ -1,17 +1,15 @@
 import {references,equivalent,trafficFit,validations} from './beta-calibration.js?v=4';
 import {types,assumptions,variants,demand} from './beta-scenarios.js?v=3';
 import {insertion} from './beta-terrain.js?v=2';
-import {computeSocioEco,estimateTimeSaving,socioDefaults} from './beta-socioeco.js?v=1';
+import {balanceView} from './beta-balance.js?v=7';
 
 const money=n=>n>=1000?(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Md€':
   n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?1:0})+' M€';
-const signedMoney=n=>(n>0?'+':n<0?'−':'')+money(Math.abs(n));
 const num=n=>Math.round(n).toLocaleString('fr-FR');
 const trips=n=>n===0?'0':n<100?'< 100':num(Math.round(n/100)*100);
 const labels={Metro:'Métro',Transilien:'Transilien',RER:'RER',Tramway:'Tramway'};
 const colors={surface:'#0b8d78',air:'#306bcb',tunnel:'#9451ca'};
 const preferences=new Map();
-const socioPreferences=new Map();
 
 function drawProfile(card,t,add) {
   if(!t.heights.length || t.heights.includes(null)) return;
@@ -25,11 +23,10 @@ function drawProfile(card,t,add) {
   add(card,'span','Sol IGN · '+num(min)+' à '+num(max)+' m'+(t.grade===null?'':' · pente max. ≈ '+t.grade.toFixed(1).replace('.',',')+' %'));
 }
 
-export function scenarios({host,line,result,radius,add,map,closeMobile,overlay}) {
+export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,record}) {
   const {segments,stops,length}=result;
   const mode=line.mode, cacheKey=line.id+'|'+mode;
   let cfg=preferences.get(cacheKey)||assumptions(mode);
-  let socioCfg=socioPreferences.get(cacheKey)||socioDefaults(mode);
   const options=segments.map(s=>insertion(s,mode));
   const distinct=new Set(options.map(o=>o.type));
   const choice=distinct.has(null)?null:distinct.size===1?options[0].type:'mix';
@@ -39,12 +36,7 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay})
   const initial=trafficFit(mode,radius);
   const enriched=mode==='Metro'&&result.employment?trafficFit(mode,radius,true):null;
   const evidenceModel=()=>enriched && cfg.useJobs!==false?enriched:initial;
-  const socioPanel=add(panel,'details','','socioeco');
-  socioPanel.open=true;
-  add(socioPanel,'summary','Bilan socio-économique (exploratoire)');
-  const socioBody=add(socioPanel,'div');
-  const socioControls=add(socioPanel,'form');
-  socioControls.onsubmit=e=>e.preventDefault();
+  const refreshBalance=balanceView({panel,add,line,radius,result,record});
   const evidence=add(panel,'details','','evidence');
   const controls=add(panel,'details','','parameters');
   add(controls,'summary','Modifier les hypothèses');
@@ -161,101 +153,8 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay})
       add(row,'td',money(estimate.low)+' – '+money(estimate.high));
     }
     add(summary,'p','Comparaison à tracé identique. Les chiffres sont des ordres de grandeur.','foot');
-    renderSocio(selected,estimate||projection,estimate?'validations':projection?'residential':'none');
-  }
-  function renderSocio(selected,dailyTrips,demandSource) {
-    socioBody.replaceChildren();
-    const socio=computeSocioEco({
-      lengthMeters:length,
-      lengthFactor:cfg.lengthFactor,
-      stopCount:stops.length,
-      capex:selected,
-      dailyTrips,
-      commutes:result.commutes,
-      cfg:socioCfg,
-    });
-    if(!socio) {
-      add(socioBody,'p','Fréquentation indisponible sur ce périmètre : bilan socio-économique suspendu.');
-      return;
-    }
-    const {mid,low,high}=socio;
-    const positive=mid.vanM>=0;
-    add(socioBody,'div',positive
-      ?'VAN collective positive ('+signedMoney(mid.vanM)+') sous ces hypothèses'
-      :'VAN collective négative ('+signedMoney(mid.vanM)+') sous ces hypothèses',
-      'socioeco-verdict '+(positive?'positive':'negative'));
-    const grid=add(socioBody,'div','','figures');
-    const card=(title,value,detail)=>{
-      const box=add(grid,'div');add(box,'span',title);add(box,'strong',value);add(box,'span',detail);
-    };
-    const hoursLabel=mid.hoursSaved>=1e6
-      ?(mid.hoursSaved/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Mh / an'
-      :num(mid.hoursSaved)+' h / an';
-    const bcrLabel=mid.bcr===null?'n.d.':mid.bcr.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
-    const triLabel=mid.triPct===null?'< 0 % ou n.r.':mid.triPct.toLocaleString('fr-FR',{maximumFractionDigits:1})+' %';
-    card('Exploitation / an',money(mid.annualOpexM),money(mid.opexTrackM)+' ligne + '+money(mid.opexStopsM)+' arrêts');
-    card('Heures économisées',hoursLabel,money(mid.annualTimeBenefitM)+' / an · '+socio.timeSavingMin.toLocaleString('fr-FR',{maximumFractionDigits:1})+' min/voy.');
-    card('CO₂ évité / an',num(mid.annualCo2Tonnes)+' tCO₂e',money(mid.annualCo2BenefitM)+' / an · '+num(socioCfg.carbonPrice)+' €/t');
-    card('Rentabilité (B/C)',bcrLabel,'TRI '+triLabel+' · '+num(socioCfg.horizon)+' ans à '+socioCfg.discountRate.toLocaleString('fr-FR')+' %');
-    const table=add(socioBody,'table');
-    const thead=add(add(table,'thead'),'tr');
-    for(const label of ['Scénario','VAN','B/C','TRI']) add(thead,'th',label);
-    const tbody=add(table,'tbody');
-    for(const [label,row,cls] of [['Défavorable',low,''],['Central',mid,'preferred'],['Favorable',high,'']]) {
-      const tr=add(tbody,'tr','',cls);
-      const th=add(tr,'th',label);th.scope='row';
-      add(tr,'td',signedMoney(row.vanM));
-      add(tr,'td',row.bcr===null?'n.d.':row.bcr.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}));
-      add(tr,'td',row.triPct===null?'n.r.':row.triPct.toLocaleString('fr-FR',{maximumFractionDigits:1})+' %');
-    }
-    const demandLabel=demandSource==='validations'?'validations IDFM estimées':'scénario résidentiel EGT';
-    const timeLabel=socio.timeSource==='manual'?'gain moyen saisi manuellement'
-      :socio.timeSource==='gtfs'?'gain moyen pondéré GTFS ('+socio.timeSampleCount+' trajets)'
-      :'aucun gain GTFS mesuré (0 min par défaut — ajustable ci-dessous)';
-    add(socioBody,'p','Base : '+demandLabel+', '+num(socioCfg.operatingDays)+' jours ouvrés équivalents/an, '+timeLabel+'. Actualisation : '+money(mid.pvCostsM)+' de coûts (travaux '+money(mid.capexM)+' + exploitation actualisée '+money(mid.pvOpexM)+') contre '+money(mid.pvBenefitsM)+' d’avantages.','foot');
-    if(mid.vanPerEuro!==null) add(socioBody,'p','VAN par euro investi : '+(mid.vanPerEuro>=0?'+':'−')+Math.abs(mid.vanPerEuro).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €/€ · '+(mid.paybackYears===null?'non amorti sur l’horizon.':('retour brut ≈ '+mid.paybackYears.toLocaleString('fr-FR',{maximumFractionDigits:1})+' ans.')));
-    add(socioBody,'p','Ordre de grandeur exploratoire : hors recettes tarifaires (transferts neutres), carbone de construction, bus, congestion routière, pollution locale et bruit.');
-    const doc=add(socioBody,'a','Méthode, sources et limites socio-économiques ↗');
-    doc.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/SOCIO_ECO.md';
-    doc.target='_blank';doc.rel='noopener';
-  }
-  function socioFields() {
-    socioControls.replaceChildren();
-    const inferred=estimateTimeSaving(result.commutes);
-    const items=[];
-    const numField=(title,value,min,max,set,step=1,optional=false)=>{
-      const label=add(socioControls,'label',title);
-      const input=add(label,'input');
-      input.type='number';input.required=!optional;input.min=min;input.max=max;input.step=step;
-      input.value=value===null?'':String(value);
-      if(optional)input.placeholder=inferred.minutes.toLocaleString('fr-FR',{maximumFractionDigits:1});
-      items.push([input,set,optional]);
-    };
-    add(socioControls,'strong','Hypothèses socio-économiques · '+labels[mode]);
-    numField('Coût d’exploitation (M€/km/an)',socioCfg.opexPerKm,0,50,n=>socioCfg.opexPerKm=n,.1);
-    numField('Coût par arrêt (M€/arrêt/an)',socioCfg.opexPerStop,0,10,n=>socioCfg.opexPerStop=n,.05);
-    numField('Gain de temps moyen (min/voy., vide = GTFS)',socioCfg.timeSavingOverride,0,60,n=>socioCfg.timeSavingOverride=n,.5,true);
-    numField('Valeur du temps (€/h)',socioCfg.valueOfTime,0,100,n=>socioCfg.valueOfTime=n,1);
-    numField('Report depuis la voiture (%)',socioCfg.carShare,0,100,n=>socioCfg.carShare=n,1);
-    numField('Distance moyenne parcourue (km)',socioCfg.tripLengthKm,0.5,60,n=>socioCfg.tripLengthKm=n,.5);
-    numField('Émissions voiture (gCO₂e/voy.-km)',socioCfg.carCo2,0,500,n=>socioCfg.carCo2=n,1);
-    numField('Émissions ligne (gCO₂e/voy.-km)',socioCfg.railCo2,0,100,n=>socioCfg.railCo2=n,.1);
-    numField('Valeur du CO₂ (€/tCO₂e)',socioCfg.carbonPrice,0,1000,n=>socioCfg.carbonPrice=n,1);
-    numField('Horizon d’évaluation (ans)',socioCfg.horizon,10,60,n=>socioCfg.horizon=n,1);
-    numField('Taux d’actualisation (%)',socioCfg.discountRate,0,12,n=>socioCfg.discountRate=n,.1);
-    numField('Jours ouvrés équivalents / an',socioCfg.operatingDays,200,365,n=>socioCfg.operatingDays=n,1);
-    const msg=add(socioControls,'p','','error');
-    msg.setAttribute('role','status');
-    socioControls.oninput=()=>{
-      if(!socioControls.checkValidity()){msg.textContent='Valeur hors limites. Les derniers paramètres valides sont conservés.';return;}
-      for(const [input,set,optional] of items) set(optional&&input.value===''?null:input.valueAsNumber);
-      socioPreferences.set(cacheKey,socioCfg);
-      msg.textContent='Bilan socio-économique actualisé.';
-      update();
-    };
-    const resetBtn=add(socioControls,'button','Rétablir le bilan socio-économique','button small');
-    resetBtn.type='button';
-    resetBtn.onclick=()=>{socioCfg=socioDefaults(mode);socioPreferences.delete(cacheKey);socioFields();update();};
+    refreshBalance({capex:selected,lengthFactor:cfg.lengthFactor,dailyTrips:estimate||projection,
+      source:estimate?'validations':'residential'});
   }
   function fields() {
     form.replaceChildren();
@@ -304,5 +203,5 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay})
     reset.type='button';
     reset.onclick=()=>{cfg=assumptions(mode);preferences.delete(cacheKey);fields();update();};
   }
-  update();fields();socioFields();
+  update();fields();
 }
