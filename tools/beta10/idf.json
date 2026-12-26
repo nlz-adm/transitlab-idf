@@ -1,0 +1,89 @@
+{
+  "id": "fr-idf-10",
+  "crs": "EPSG:2154",
+  "departments": [
+    "75",
+    "77",
+    "78",
+    "91",
+    "92",
+    "93",
+    "94",
+    "95"
+  ],
+  "holdout": [
+    "77",
+    "93"
+  ],
+  "date": "20270105",
+  "departures": [
+    27000,
+    28800,
+    30600
+  ],
+  "limit": 5400,
+  "walkingMps": 1.25,
+  "maxSnapM": 100,
+  "accessM": 1500,
+  "directM": 2000,
+  "sameStopSeconds": 120,
+  "railTypes": [
+    "0",
+    "1",
+    "2",
+    "7"
+  ],
+  "busTypes": [
+    "3"
+  ],
+  "walkingWays": [
+    "footway",
+    "pedestrian",
+    "path",
+    "steps",
+    "living_street",
+    "residential",
+    "service",
+    "track",
+    "unclassified",
+    "tertiary",
+    "tertiary_link",
+    "secondary",
+    "secondary_link",
+    "primary",
+    "primary_link",
+    "road"
+  ],
+  "areaRemap": {
+    "93059": "93066"
+  },
+  "sources": {
+    "idf-260101.osm.pbf": [
+      "https://download.geofabrik.de/europe/france/ile-de-france/ile-de-france-260101.osm.pbf",
+      "2c2835b5e99c185d88a26e98ec0190cd601ee3c7b2a709e10e3211ed0df19411",
+      "OpenStreetMap contributors · ODbL 1.0 · Geofabrik 2026-01-01"
+    ],
+    "gtfs-idfm.zip": [
+      "https://eu.ftp.opendatasoft.com/stif/GTFS/IDFM-gtfs.zip",
+      "7ac63e51c039e8e1f52ad5c799ba533b603430637ac108d530493b5c7ec8bda0",
+      "Île-de-France Mobilités · Licence Mobilité · 2026-12-23"
+    ],
+    "flux2023.zip": [
+      "https://www.insee.fr/fr/statistiques/fichier/8998300/base-flux-mobilite-domicile-lieu-travail-2023_csv.zip",
+      "ab658d314dca0ad7e15aa21cf50deca8153c29d86c8a9adb95cb4b5a8d68a25c",
+      "Insee · RP 2023 · Licence Ouverte 2.0"
+    ],
+    "RP2023_mobpro.parquet": [
+      "https://www.insee.fr/fr/statistiques/fichier/9004795/RP2023_mobpro.parquet",
+      "faeda03db90956107cc9f63f2efe5fc967c8819a2adf316b6da6c0f7fb79ed7d",
+      "Insee · RP 2023 · Licence Ouverte 2.0 · validation uniquement"
+    ]
+  },
+  "surfaceTypes": [
+    "0"
+  ],
+  "minWorkers": 200,
+  "minRecords": 30,
+  "ridge": 0.01,
+  "sensitivityQuantile": 0.9
+}
