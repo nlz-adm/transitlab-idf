@@ -1,4 +1,4 @@
-import {installAtelier, restoreOrigin} from './beta-atelier.js?v=5';
+import {installAtelier, restoreOrigin} from './beta-atelier.js?v=7';
 import {buildLinesGeoJson, buildLineTraceGeoJson, countExportableBranches, parseLinesGeoJson} from './custom-geojson.js?v=1';
 (() => {
 'use strict';

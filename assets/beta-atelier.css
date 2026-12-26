@@ -133,3 +133,24 @@
 #report .socioeco form{padding:4px 0 10px;border-top:1px solid var(--stroke);margin-top:6px}
 #report .socioeco form strong{margin-top:10px}
 
+#report .socioeco .eyebrow{margin-top:11px;letter-spacing:.6px}
+#report .socioeco-verdict{font-weight:500;line-height:1.4;padding:10px}
+#report .socioeco-verdict strong{display:block;font-size:16px;letter-spacing:-.3px;margin-bottom:3px}
+#report .socioeco .figures{grid-template-columns:repeat(2,minmax(0,1fr))}
+#report .socioeco .figures strong{font-size:16px;font-variant-numeric:tabular-nums}
+#report .balance-bar{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px;font-size:11.5px;margin:9px 0}
+.balance-bar>div{grid-column:1/-1;background:var(--soft);border-radius:8px;overflow:hidden}
+.balance-bar>div>div{height:7px;background:var(--accent);border-radius:8px}
+.balance-bar.cost>div>div{background:#7288a7}
+#report .socioeco .breakpoint{padding:9px;background:var(--soft);border-radius:8px;color:var(--ink);font-weight:600}
+#report .socioeco>a{display:inline-block;font-size:12px;margin:2px 0 12px}
+#report .socioeco form{border-top:none;margin:0}
+#report .socioeco form input{width:90px;flex-shrink:0}
+#report .socioeco form input:invalid{outline:2px solid #ca5d38}
+#report .socioeco .compare-project{padding:9px;background:var(--soft);border-radius:8px;font-size:12px;margin-bottom:8px}
+#report .socioeco .compare-project.active{background:var(--tint)}
+#report .socioeco .compare-project span{margin-top:4px}
+#report .socioeco details table{table-layout:fixed}
+#report .socioeco details th:first-child{width:26%}
+#report .socioeco details th:nth-child(2){width:29%}
+#report .socioeco details td,#report .socioeco details th{padding:6px 1px;font-size:10.5px}

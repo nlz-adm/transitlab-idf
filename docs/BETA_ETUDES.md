@@ -1,6 +1,6 @@
 # Atelier de lignes · bêta indépendante
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=4)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=7)
 
 ## Prendre en main l’atelier
 
@@ -31,7 +31,7 @@ Consulter les [projets réalisés, les validations de 2025 et les erreurs mesur�
 
 ## Bilan socio-économique (exploratoire)
 
-Le module **Bilan socio-économique (exploratoire)** estime les coûts d’exploitation annuels, les heures économisées, les émissions de CO₂ évitées et la rentabilité collective (VAN, B/C, TRI) à hypothèses modifiables. Voir la [méthode, les sources et les limites](SOCIO_ECO.md).
+Le module **Bilan socio-économique** estime les coûts d’exploitation annuels, les heures économisées, les émissions de CO₂ évitées et la rentabilité collective (VAN, B/C, TRI) avec des hypothèses modifiables. Après deux analyses, le comparatif de l’onglet reprend les derniers scénarios centraux. Voir la [méthode, les sources et les limites](SOCIO_ECO.md).
 
 ## Coût des travaux
 
