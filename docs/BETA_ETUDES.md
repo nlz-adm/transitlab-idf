@@ -1,6 +1,8 @@
 # Atelier de lignes · bêta indépendante
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=7)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=8)
+
+[Résultats de l’audit scientifique, erreurs et limites](AUDIT_SCIENTIFIQUE.md)
 
 ## Prendre en main l’atelier
 
@@ -13,31 +15,31 @@ L’exemple du métro 1 illustre une variante fictive entre Château de Vincenne
 
 ## Ce que les résultats permettent de comparer
 
-- **Géométrie** — Les distances suivent les segments directs entre arrêts, avec une projection locale approchée à la latitude de départ. Le lissage graphique, les décalages visuels des voies, les courbes d’exploitation et la profondeur ne sont pas modélisés. Les embranchements ajoutent leur propre longueur. La bêta limite chaque étude à 160 points, raccordements de branches compris.
+- **Géométrie** — Les distances suivent les segments directs entre arrêts, avec une projection locale approchée à la latitude fixe de 48,85°. Le lissage graphique, les décalages visuels des voies, les courbes d’exploitation et la profondeur ne sont pas modélisés. Les embranchements ajoutent leur propre longueur. Les retracés colinéaires détectés à 1 cm près sont refusés. Les voies parallèles, croisements à des niveaux différents et travaux communs exigent des métrés distincts. La bêta limite chaque étude à 160 points, raccordements de branches compris.
 - **Sol** — Un point au milieu de chaque intervalle de 40 m maximum sert à estimer la longueur par classe. La teinte résume le niveau le plus marqué sur le tronçon. Une petite zone peut échapper à cet échantillonnage. La grille d’exposition aux argiles mesure environ 67 m par cellule à Paris. Le masque régional et la limite de Paris sont approximatifs. Une cellule sans classe reste inconnue. À Paris, les deux périmètres du PLU sont vérifiés séparément et peuvent se chevaucher. Aucun diagnostic des carrières ou du gypse n’est effectué hors de Paris.
 - **Population** — Les centres de mailles de 75 m dans l’union des disques de 500, 800 ou 1 000 m sont comptés une seule fois. Le départ d’une extension est exclu des centres de disques. Pour chaque IRIS, l’estimation est la densité multipliée par la surface échantillonnée, plafonnée à sa population. La part hors du rayon des gares ferrées en service utilise la même grille et le même rayon. La population est supposée uniforme dans chaque IRIS. La couverture décrit la part des mailles renseignées. Aucune extrapolation sur les mailles manquantes.
-- **Desserte** — Une correspondance potentielle est relevée à moins de 10 m d’un point de gare regroupé, hors ligne prolongée. Ce seuil technique et la comparaison de la part de population déjà desservie à 50 % sont des choix exploratoires. Les obstacles, entrées et itinéraires piétons réels ne sont pas modélisés.
+- **Desserte** — Une correspondance potentielle est relevée à 250 m au plus d’un point du réseau de référence, hors ligne prolongée. Ce seuil technique et la comparaison de la part de population déjà desservie à 50 % sont des choix exploratoires. Les obstacles, entrées et itinéraires piétons réels ne sont pas modélisés.
 - **Contexte social et économique** — Les statistiques concernent les communes des arrêts, Paris entière pour les arrondissements. Les emplois ne sont pas additionnés à la population. Les recommandations invitent à étudier les flux dans la commune comptant le plus d’emplois salariés et les besoins des ménages modestes là où le taux de pauvreté observé est le plus élevé parmi les communes traversées aux arrêts. Une valeur indisponible reste inconnue. Il n’existe aucune pénalité liée au taux de pauvreté.
 
 Cette pré-étude géographique ne valide ni la constructibilité ni la rentabilité. Le retrait-gonflement des argiles concerne la surface et ne décrit pas la géologie d’un tunnel. Les secteurs parisiens sont informatifs. Consulter l’[Inspection générale des carrières](https://www.paris.fr/pages/tout-savoir-sur-les-sous-sols-2317/), compléter par les études de terrain et les sondages adaptés, et comparer plusieurs variantes à une situation sans projet. Il manque notamment les flux, les temps de trajet, le chiffrage détaillé, la capacité, les impacts environnementaux et la concertation pour mener une [évaluation de projet de transport](https://www.ecologie.gouv.fr/sites/default/files/publications/Note%20technique%20270614.pdf).
 
 ## Trajets et pôles d’emploi
 
-Ouvrir **Domicile-travail et gains de temps** dans le rapport. Comparer les principaux départs et arrivées par commune ou arrondissement, ou les trajets vers dix pôles régionaux. Les [sources, hypothèses et tests de fréquentation](MOBILITES.md) décrivent l’utilisation des emplois dans l’estimation du métro.
+Ouvrir **Domicile-travail · temps simulés** dans le rapport. Comparer les principaux départs et arrivées par commune ou arrondissement, ou les trajets vers dix pôles régionaux. Les [sources, hypothèses et tests de fréquentation](MOBILITES.md) décrivent l’utilisation des emplois dans l’estimation du métro.
 
 ## Étalonnage et comparaisons
 
-Consulter les [projets réalisés, les validations de 2025 et les erreurs mesurées](ETALONNAGE.md). Les projections de validations complètent le scénario de voyages des résidents et les fourchettes de coût sont élargies selon les écarts constatés.
+Consulter les [projets réalisés, les validations de 2025 et les erreurs mesurées](ETALONNAGE.md). Les simulations de validations et de voyages des résidents sont désactivées par défaut. Elles se règlent séparément dans **Modifier les hypothèses**, sans report dans le bilan.
 
 ## Bilan socio-économique (exploratoire)
 
-Le module **Bilan socio-économique** estime les coûts d’exploitation annuels, les heures économisées, les émissions de CO₂ évitées et la rentabilité collective (VAN, B/C, TRI) avec des hypothèses modifiables. Après deux analyses, le comparatif de l’onglet reprend les derniers scénarios centraux. Voir la [méthode, les sources et les limites](SOCIO_ECO.md).
+Le module **Bilan socio-économique** simule, sous conditions, les coûts d’exploitation annuels, les heures économisées, les émissions de CO₂ évitées et la rentabilité collective (VAN, B/C, TRI) avec des hypothèses modifiables. Après deux analyses, le comparatif de l’onglet reprend les derniers scénarios centraux. Voir la [méthode, les sources et les limites](SOCIO_ECO.md).
 
 ## Coût des travaux
 
 Dans **Modifier les hypothèses**, les hypothèses changent immédiatement les chiffres. Elles restent propres au projet dans l’onglet jusqu’au rechargement. Le bouton de réinitialisation remet les valeurs ci-dessous. Les fourchettes représentent des tests de sensibilité, sans probabilité associée.
 
-Le budget HT est la somme du coût de ligne (distance directe en kilomètres × coefficient de longueur × montant par kilomètre) et du coût des points d’arrêt (nombre de sites distincts × montant unitaire). Pour une extension, le départ est exclu. Une correspondance suppose des installations nouvelles pour le projet. Par défaut, la distance est majorée de 10 % pour tester un chemin moins direct et la marge minimale du budget est de ±35 %. Les valeurs sont arrondies après calcul.
+Le budget HT est la somme du coût de ligne (distance directe en kilomètres × coefficient de longueur × montant par kilomètre) et du coût des points d’arrêt (nombre de sites distincts × montant unitaire). Pour une extension, le départ est exclu. Une correspondance suppose des installations nouvelles pour le projet. La longueur par défaut est la distance directe, ajustable entre 100 et 200 %. Le test de sensibilité initial de ±35 % reste un choix exploratoire. Les prix non documentés ne donnent de total qu’après choix explicite de la variante. Les valeurs sont arrondies après calcul.
 
 | Hypothèses TransitLab, M€ HT par km + M€ HT par arrêt | Surface | Aérien | Souterrain |
 | --- | --- | --- | --- |
@@ -45,7 +47,7 @@ Le budget HT est la somme du coût de ligne (distance directe en kilomètres × 
 | Métro | 50 + 18 | 85 + 32 | 175 + 75 |
 | RER et Transilien | 55 + 24 | 100 + 45 | 210 + 105 |
 
-Ces tarifs initiaux restent des hypothèses sans année de prix commune. Le repère historique est exprimé en euros de décembre 2025. Les remplacer par des valeurs documentées à périmètre et date de prix constants pour une étude de projet. Le scénario mixte applique le prix de chaque tronçon à son arrivée et rattache un éventuel point de départ neuf au premier tronçon. Les transitions, adaptations du réseau existant, ouvrages exceptionnels, acquisitions, dépôts, matériel roulant, exploitation et inflation restent hors calcul. Un pont local est représenté grossièrement par une section aérienne entre deux arrêts. Le coût des solutions uniformes est affiché même si elles s’avèrent impraticables.
+Ces tarifs initiaux restent des hypothèses sans année de prix commune. Le repère historique est exprimé en euros de décembre 2025. Les remplacer par des valeurs documentées à périmètre et date de prix constants pour une étude de projet. La bêta ne choisit aucune insertion automatiquement. Les transitions, adaptations du réseau existant, ouvrages exceptionnels, acquisitions, dépôts, matériel roulant, exploitation et inflation restent hors calcul. Un pont local ne justifie pas de compter tout un tronçon en viaduc. Les variantes sont conventionnellement uniformes.
 
 Les projets franciliens aident à interpréter les ordres de grandeur. Les périmètres et bases de prix diffèrent, ce qui empêche d’en déduire un barème universel.
 
@@ -64,16 +66,9 @@ Il s’agit de voyages potentiels dans les deux sens et non de voyageurs uniques
 
 ## Terrain et mode d’insertion
 
-Le profil du sol repose sur le [RGE ALTI® © IGN](https://www.data.gouv.fr/datasets/rge-alti-r), Licence Ouverte 2.0. Les quatre bandes relief-0 à relief-3 sont issues de la [grille du service IGN](https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&STYLES=&CRS=EPSG:4326&BBOX=48.10,1.42,49.26,3.58&WIDTH=1440&HEIGHT=1160&FORMAT=image%2Fx-bil%3Bbits%3D32) extraite le 24 décembre 2026 à un pas d’environ 110 m, limitée aux communes franciliennes et arrondie au mètre. Les altitudes sont interpolées à intervalles de 100 m maximum. Les variations maximales sont mesurées sur une fenêtre d’au moins 250 m. Les profils graphiques utilisent des échelles verticales propres à chaque tronçon. Seules les intersections du segment direct avec les axes de rivières et canaux figurant dans l’[hydrographie OpenStreetMap](DATA_SOURCES.md) sont recherchées.
+Le profil du sol repose sur le [RGE ALTI® © IGN](https://www.data.gouv.fr/datasets/rge-alti-r), Licence Ouverte 2.0. Les quatre bandes relief-0 à relief-3 sont issues de la [grille du service IGN](https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&STYLES=&CRS=EPSG:4326&BBOX=48.10,1.42,49.26,3.58&WIDTH=1440&HEIGHT=1160&FORMAT=image%2Fx-bil%3Bbits%3D32) extraite le 24 décembre 2026 à un pas d’environ 110 m, limitée aux communes franciliennes et arrondie au mètre. Les altitudes sont interpolées à intervalles de 100 m maximum. Les variations maximales sont mesurées sur des fenêtres de 250 et 500 m dont les départs sont espacés de 100 m au plus. Les profils graphiques utilisent des échelles verticales propres à chaque tronçon. Seules les intersections du segment direct avec les axes de rivières et canaux figurant dans l’[hydrographie OpenStreetMap](DATA_SOURCES.md) sont recherchées.
 
-Les règles exploratoires suivantes ne sont pas des normes ferroviaires.
-
-1. Un profil incomplet, une hydrographie indisponible ou moins de 90 % de points renseignés en densité suspendent la recommandation sur le tronçon.
-2. Un secteur est traité comme dense si au moins la moitié des points renseignés atteignent 10 000 habitants/km². La densité résidentielle est un indice imparfait de l’espace disponible.
-3. En présence d’eau, tester un pont en secteur moins dense ou pour le tramway. En zone dense, tester un tunnel pour le métro et le train, et pour un tramway si la variation de pente du sol atteint 4 % sans franchissement.
-4. Si la pente du terrain atteint 4 % ailleurs, explorer un viaduc lorsque le sol descend de plus de 8 m sous la droite entre les altitudes des deux arrêts, sinon examiner un passage sous le relief. En l’absence de ces contraintes, explorer la surface. Les sections trop courtes pour juger la pente restent à arbitrer si aucun autre critère ne s’applique.
-
-Le choix proposé demande une vérification des emprises, rampes, franchissements, niveaux des gares, nuisances, conditions d’exploitation et continuité entre tronçons. Les argiles, anciennes carrières et zones de gypse déclenchent des alertes complémentaires sans déduire une solution constructive de la seule géologie de surface.
+La pente est la différence absolue d’altitude du sol divisée par la portée, en pourcentage. Le calcul est suspendu pour une fenêtre plus longue que le tronçon ou un profil incomplet. Les maxima sont échantillonnés. La densité, les cours d’eau et le relief fournissent des points à vérifier, sans seuil de décision. Le niveau d’eau, les profondeurs de quai, les rampes, les nappes, la couverture de tunnel, l’emprise disponible et les caractéristiques du matériel doivent être étudiés ensemble. Le mode choisi dans l’éditeur ne fait pas l’objet d’une validation technique.
 
 ## Sources et réutilisation
 

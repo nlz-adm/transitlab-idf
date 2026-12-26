@@ -1,5 +1,5 @@
-import {renderReport} from './beta-report.js?v=7';
-import {projectHistory} from './beta-balance.js?v=7';
+import {renderReport} from './beta-report.js?v=8';
+import {projectHistory} from './beta-balance.js?v=8';
 
 const byId=id=>document.getElementById(id);
 const code=line=>line.replace(/^METRO /,'M').replace(/^TRAM /,'T');
@@ -16,7 +16,7 @@ export function restoreOrigin(line,source,stations,meta) {
   line.stops[0]=stationStop(anchor);
 }
 
-export function installAtelier({map,lineMeta,lineNames,routeLayers,stations,activeLine,getLines,makeId,setDrawing,paths,activate}) {
+export function installAtelier({rawStations,map,lineMeta,lineNames,routeLayers,stations,activeLine,getLines,makeId,setDrawing,paths,activate}) {
   const record=projectHistory(getLines);
   const tabs=[...document.querySelectorAll('#atelierTabs button')];
   const scroll=document.querySelector('.side-scroll');
@@ -28,7 +28,8 @@ export function installAtelier({map,lineMeta,lineNames,routeLayers,stations,acti
   const overlay=L.layerGroup().addTo(map);
   const routes=byId('sourceLine'), origin=byId('originStation');
   const available=lineNames.filter(n=>!lineMeta[n].planned && stations.some(s=>s.lines.includes(n)));
-  const official=stations.map(({lat,lng,lines})=>({lat,lng,lines:lines.filter(n=>available.includes(n))})).filter(s=>s.lines.length);
+  const official=rawStations.filter(s=>!s.properties.planned)
+    .map(({geometry:{coordinates:[lng,lat]},properties:{line}})=>({lat,lng,lines:[line]}));
   const buttons=byId('analyse'), status=byId('diagnosis');
   let page=restored && !restored.extension?'create':'extend', setup=!activeLine().extension, selected, worker, revision=0, signature;
   const closeMobile=()=>{if(innerWidth<=760) byId('sidebar').classList.remove('open');};
@@ -150,7 +151,7 @@ export function installAtelier({map,lineMeta,lineNames,routeLayers,stations,acti
     locate(line,.3);
     const failure=()=>{reset(); worker?.terminate(); worker=null; status.textContent='Calcul interrompu. Recharge la bêta et réessaie.';};
     try {
-      worker ||= new Worker(new URL('./beta-study-worker.js?v=4',import.meta.url),{type:'module'});
+      worker ||= new Worker(new URL('./beta-study-worker.js?v=8',import.meta.url),{type:'module'});
       worker.onerror=failure;
       worker.onmessage=({data})=>{
         if(data.id!==revision) return;

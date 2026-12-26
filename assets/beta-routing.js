@@ -1,5 +1,5 @@
 // Arcs orientés gare à gare. Chaque arc est un trajet sans changement de rame.
-import {geoCode} from './beta-study.js?v=4';
+import {geoCode} from './beta-study.js?v=8';
 const distance=(a,b)=>Math.hypot((a.lat-b.lat)*111320,(a.lng-b.lng)*73200);
 const walk=m=>m*1.2/75;
 const wait=line=>line.startsWith('METRO')?3:line.startsWith('TRAM')?4:line.startsWith('RER')?6:8;
@@ -36,10 +36,16 @@ export function buildNetwork({snapshot,points,rides}) {
   }
   return {snapshot,real,rides,served,places};
 }
+export function projectSeconds(a,b,mode) {
+  const speed={Metro:28,Tramway:18,RER:45,Transilien:50}[mode];
+  if(!speed)throw Error('Mode non évalué.');
+  return Math.max(45,distance(a,b)*1.1*3.6/speed);
+}
 export function addProject({real,rides},{paths,extension,mode}) {
+  paths=paths.map(path=>path.filter((p,i)=>!i||key(p)!==key(path[i-1])));
+  if(paths.some(p=>new Set(p.map(key)).size!==p.length))return null;
   const points=[...real.points], all=[...rides];
   const line=extension||'Projet';
-  const speed={Metro:28,Tramway:18,RER:45,Transilien:50}[mode]||28;
   const delay=extension?wait(line):({Metro:3,Tramway:4,RER:6,Transilien:8}[mode]||4);
   const ids=new Map();
   const origin=paths[0][0];
@@ -66,7 +72,7 @@ export function addProject({real,rides},{paths,extension,mode}) {
     const start=i?fork+1:1;
     let elapsed=0;
     const times=path.map((s,k)=>{
-      if(k)elapsed+=Math.max(45,distance(path[k-1],s)*1.1*3.6/speed);
+      if(k)elapsed+=projectSeconds(path[k-1],s,mode);
       return elapsed;
     });
     for(let b=start;b<path.length;b++) {

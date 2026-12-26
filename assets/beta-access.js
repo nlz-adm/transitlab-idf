@@ -10,7 +10,7 @@ export function renderMobility({host,add,result,map,overlay,closeMobile}) {
   const data=result.commutes;
   if(!data){add(host,'p','Analyse des mobilités indisponible. Relance le calcul.');return;}
   const panel=add(host,'details','','commute');
-  const summary=add(panel,'summary','Domicile-travail et gains de temps');
+  const summary=add(panel,'summary','Domicile-travail · temps simulés');
   const preview=add(summary,'span');
   const source=add(panel,'label','Arrêt étudié');
   const stops=add(source,'select','','field');
@@ -106,8 +106,8 @@ export function renderMobility({host,add,result,map,overlay,closeMobile}) {
   const notes=add(panel,'details','','mob-notes');
   add(notes,'summary','Comment lire les résultats');
   add(notes,'p','Source · Insee, RP 2023, publié le 25 juin 2026. Actifs occupés de 15 ans et plus, y compris les flux hors région dans les totaux. Moins de 200 actifs, ordre de grandeur uniquement.');
-  add(notes,'p','Horaires théoriques IDFM du 23 décembre 2026. Marche et réseau ferré uniquement, hors bus. Accès à pied jusqu’à 1,5 km, liaison à pied seule jusqu’à 2 km. Une gare représente chaque territoire, sans connaître les adresses des emplois.');
-  add(notes,'p','Hypothèses · 3 à 8 min d’attente par ligne, 3 min et marche par changement. Projet à 18 km/h en tramway, 28 en métro, 45 en RER ou 50 en Transilien. Les écarts comparent les temps arrondis. Aucun gain chiffré sans trajet de référence.');
+  add(notes,'p','Extrait théorique IDFM du 23 décembre 2026, sans synchronisation des missions ni calendrier commun. Marche et réseau ferré uniquement, hors bus. Accès à pied jusqu’à 1,5 km, liaison à pied seule jusqu’à 2 km. Une gare représente chaque territoire, sans connaître les adresses des emplois.');
+  add(notes,'p','Hypothèses · 3 à 8 min d’attente par ligne, 3 min et marche par changement. Projet à 18 km/h en tramway, 28 en métro, 45 en RER ou 50 en Transilien. Les écarts comparent les temps arrondis. Desserte directe supposée au raccordement, même hors terminus. Ces écarts entre points repères ne mesurent pas les gains porte à porte. Aucun gain chiffré sans trajet de référence.');
   const link=add(notes,'a','Sources et méthode de calcul ↗');
   link.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/MOBILITES.md';
   link.target='_blank';link.rel='noopener';

@@ -64,7 +64,7 @@ for(const mode of ['Metro','Tramway']) for(const radius of [500,800,1000]) {
       const train=rows.filter(o=>o.group!==r.group);
       const prediction=score(r)*median(train.map(o=>o.target/score(o)));
       if(model==='initial') assert.equal(prediction,r.predicted);
-      if(model==='emplois' && mode==='Metro'){
+      if(model==='emplois'){
         const fitted=trafficFit(mode,radius,true).tests.find(t=>t.key===r.key);
         assert.equal(prediction,fitted.predicted);
       }

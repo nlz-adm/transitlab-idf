@@ -1,4 +1,4 @@
-import {installAtelier, restoreOrigin} from './beta-atelier.js?v=7';
+import {installAtelier, restoreOrigin} from './beta-atelier.js?v=8';
 import {buildLinesGeoJson, buildLineTraceGeoJson, countExportableBranches, parseLinesGeoJson} from './custom-geojson.js?v=1';
 (() => {
 'use strict';
@@ -1092,7 +1092,7 @@ const importFileInput=document.getElementById('importFile');document.getElementB
 importFileInput.addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());const {imported,warnings}=parseLinesGeoJson(data,{maxStops:MAX_CUSTOM_STOPS,fallbackTitle:file.name.replace(/\.geojson$|\.json$/i,''),makeId});for(const item of imported){restoreOrigin(item.line,item.extension,officialConnectableStations,lineMeta);refreshCustomLineLogo(item.line);userLines.push(item.line)}activeId=userLines[userLines.length-1].id;activeBranchId=null;setDrawing(false);syncFields();persist();const branchCount=countExportableBranches(imported.map(item=>item.line));const note=warnings.length?' · '+warnings.join(' '):'';setStatus(`${imported.length} ligne(s) importée(s)`+(branchCount?` (${branchCount} embranchement${branchCount>1?'s':''})`:'')+'.'+note)}catch(err){setStatus('Import impossible : '+err.message,true)}finally{e.target.value=''}});
 document.getElementById('panelButton').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
 map.on('click',()=>{if(window.innerWidth<=760)document.getElementById('sidebar').classList.remove('open')});
-atelier=installAtelier({map,lineMeta,lineNames,routeLayers,stations:officialConnectableStations,activeLine,
+atelier=installAtelier({rawStations:DATA.stations,map,lineMeta,lineNames,routeLayers,stations:officialConnectableStations,activeLine,
   getLines:()=>userLines, makeId,setDrawing,paths:line=>[customPlanStops(line),...customLineBranchPaths(line).map(p=>customPlanStops(p))],
   activate(line,add=false){
     setDrawing(false);

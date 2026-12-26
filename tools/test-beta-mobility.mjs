@@ -27,13 +27,14 @@ test('RP 2023 · actifs par destination, entrées et sorties sans cumul',()=>{
   const a=markets({rows:{A:{A:3,B:4},B:{A:5}},names:{A:'Ville'},outgoing:{A:6},incoming:{A:7}},'A');
   assert.deepEqual([a.local,a.leaving,a.entering],[3,10,12]);
 });
-test('Sur le métro le calcul avec emplois est recalé séparément, sans changer le tram',()=>{
+test('Sur le métro le calcul avec emplois est recalé séparément, avec une variante tram distincte',()=>{
   assert.ok(result.employment.fresh>0);
   for(const [i,r] of [500,800,1000].entries()){
     const fit=trafficFit('Metro',r,true);
-    assert.equal(Math.round(fit.error*1000),[258,100,76][i]);
+    assert.equal(Math.round(fit.error*1000),[268,114,82][i]);
     assert.ok(fit.error<trafficFit('Metro',r).error);
-    assert.equal(trafficFit('Tramway',r,true).jobs,false);
+    assert.equal(trafficFit('Tramway',r,true).jobs,true);
+    assert.equal(trafficFit('Tramway',r).jobs,false);
   }
   const fitted=trafficFit('Metro',800,true),cfg={overlap:50,intensity:100};
   assert.ok(validations(result,fitted,cfg).mid>20000);
@@ -83,4 +84,12 @@ test('Une bifurcation prolonge le tronc sans liaison directe entre branches',()=
   const last=g.points.length-1;
   assert.ok(g.reverse[last].some(e=>g.points[e.i].name===a.name));
   assert.ok(!g.reverse[last].some(e=>g.points[e.i].name===c.name));
+});
+
+test('Un doublon de coordonnées ne crée pas une attente fictive, une boucle reste indéterminée',()=>{
+  const [a,b,c]=stops;
+  const graph=path=>addProject(network,{paths:[path],mode:'Metro'});
+  const one=graph([a,b,c]),twice=graph([a,b,{...b},c]);
+  assert.deepEqual(one.edges.slice(-3),twice.edges.slice(-3));
+  assert.equal(graph([a,b,c,a]),null);
 });

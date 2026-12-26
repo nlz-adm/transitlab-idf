@@ -1,7 +1,7 @@
-import {references,equivalent,trafficFit,validations} from './beta-calibration.js?v=4';
-import {types,assumptions,variants,demand} from './beta-scenarios.js?v=3';
-import {insertion} from './beta-terrain.js?v=2';
-import {balanceView} from './beta-balance.js?v=7';
+import {references,equivalent,trafficFit,validations,trafficSupport} from './beta-calibration.js?v=8';
+import {types,assumptions,variants,demand} from './beta-scenarios.js?v=8';
+import {insertion} from './beta-terrain.js?v=8';
+import {balanceView} from './beta-balance.js?v=8';
 
 const money=n=>n>=1000?(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Md€':
   n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?1:0})+' M€';
@@ -20,22 +20,19 @@ function drawProfile(card,t,add) {
   poly.setAttribute('points',t.heights.map((z,i)=>[2+276*i/(t.heights.length-1),38-33*(z-min)/Math.max(10,max-min)].join(',')).join(' '));
   poly.setAttribute('stroke','currentColor');poly.setAttribute('stroke-width',2.3);poly.setAttribute('fill','none');
   svg.append(poly);card.append(svg);
-  add(card,'span','Sol IGN · '+num(min)+' à '+num(max)+' m'+(t.grade===null?'':' · pente max. ≈ '+t.grade.toFixed(1).replace('.',',')+' %'));
+  add(card,'span','Sol IGN · '+num(min)+' à '+num(max)+' m'+(t.grade===null?'':' · max. sur 250 m ≈ '+t.grade.toFixed(1).replace('.',',')+' %'));
 }
 
 export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,record}) {
   const {segments,stops,length}=result;
-  const mode=line.mode, cacheKey=line.id+'|'+mode;
+  const mode=line.mode, cacheKey=JSON.stringify([line.id,mode,line.extension,line.stops,line.branches]);
   let cfg=preferences.get(cacheKey)||assumptions(mode);
   const options=segments.map(s=>insertion(s,mode));
-  const distinct=new Set(options.map(o=>o.type));
-  const choice=distinct.has(null)?null:distinct.size===1?options[0].type:'mix';
-  const ref=choice || (mode==='Metro'?'tunnel':'surface');
   const panel=add(host,'section','','simulator');
   const summary=add(panel,'div','','estimate');
   const initial=trafficFit(mode,radius);
-  const enriched=mode==='Metro'&&result.employment?trafficFit(mode,radius,true):null;
-  const evidenceModel=()=>enriched && cfg.useJobs!==false?enriched:initial;
+  const enriched=result.employment?trafficFit(mode,radius,true):null;
+  const evidenceModel=()=>enriched && (cfg.useJobs??(mode==='Metro'||radius===800))?enriched:initial;
   const refreshBalance=balanceView({panel,add,line,radius,result,record});
   const evidence=add(panel,'details','','evidence');
   const controls=add(panel,'details','','parameters');
@@ -43,8 +40,8 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
   const form=add(controls,'form');
   form.onsubmit=e=>e.preventDefault();
   const routes=add(panel,'details','','profiles');
-  add(routes,'summary','Terrain et choix par tronçon ('+segments.length+')');
-  add(routes,'p','Profils du sol, échelles verticales propres à chaque tronçon. Pentes calculées sur au moins 250 m. Ce ne sont pas les pentes des voies.');
+  add(routes,'summary','Contraintes par tronçon ('+segments.length+')');
+  add(routes,'p','Profils du sol, échelles verticales propres à chaque tronçon. Pentes calculées sur des fenêtres de 250 et 500 m. Ce ne sont pas les pentes des voies.');
   const highlight=L.layerGroup().addTo(overlay);
   for(const [i,s] of segments.entries()) {
     const {type,reason,warnings}=options[i];
@@ -69,49 +66,46 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
     summary.replaceChildren();
     const projection=demand(result,cfg);
     const estimates=variants(result,options,cfg);
-    const selected=estimates[ref];
-    add(summary,'div',labels[mode]+' · '+(choice?'Option à étudier':'Choix à préciser'),'eyebrow');
-    add(summary,'h3',choice==='mix'?'Tracé mixte':types[choice] || 'Terrain à compléter');
-    if(choice==='mix') {
-      const parts=Object.keys(types).filter(k=>distinct.has(k)).map(k=>{
-        const m=segments.reduce((n,s,i)=>n+(options[i].type===k?s.size:0),0);
-        return types[k]+' '+num(m)+' m';
-      });
-      add(summary,'p',parts.join(' · ')+'. Vérifier les transitions et les rampes, hors chiffrage.');
-    } else if(!choice) add(summary,'p','Arbitrage incomplet. Budget de comparaison en '+types[ref].toLowerCase()+'.');
-    else add(summary,'p',options[0].reason);
+    const choice=cfg.variant,selected=estimates[choice];
+    add(summary,'div',labels[mode]+' · mode saisi','eyebrow');
+    add(summary,'h3','Scénarios de pré-étude');
+    add(summary,'p','Insertion à étudier. Il manque notamment les emprises, les sondages et la charge en pointe. Le terrain seul ne permet pas de trancher.');
     const box=add(summary,'div','','figures');
     function metric(title,central,range) {
       const row=add(box,'div');add(row,'span',title);add(row,'strong',central);add(row,'span',range);
     }
-    const tuned=cfg.benchmarks[ref];
+    const tuned=cfg.benchmarks[choice];
     const byMode=references.filter(r=>r.mode===mode);
     const defaults=assumptions(mode);
     const standard=JSON.stringify(defaults.rates)===JSON.stringify(cfg.rates);
     const traffic=evidenceModel();
-    const estimate=validations(result,traffic,cfg);
+    const reason=trafficSupport(result,traffic);
+    const estimate=reason||!cfg.showAnalogy?null:validations(result,traffic,cfg);
     const measured=mode==='Metro'?'Entrées / jour':'Validations / jour';
-    metric('Travaux HT',money(selected.mid),money(selected.low)+' – '+money(selected.high));
-    metric(traffic?measured:'Voyages / jour',traffic?(estimate?trips(estimate.mid):'n.d.'):projection?trips(projection.mid):'n.d.',
-      traffic?(estimate?trips(estimate.low)+' – '+trips(estimate.high):'Base insuffisante'):projection?trips(projection.low)+' – '+trips(projection.high):'Couverture partielle');
-    if(tuned) {
-      const central=variants(result,options,{...defaults,lengthFactor:cfg.lengthFactor})[ref].mid;
-      add(summary,'p','Repère des 3 chantiers · '+money(central*tuned.ratio)+' en prix de décembre 2025. '+(standard?'Scénario initial conservé car plus précis lors du test.':'Prix personnalisés. Le repère reste indépendant.'),'benchmark');
-    } else add(summary,'p','Coût de scénario · '+(choice==='mix'?'Combinaison sans référence globale comparable.':'Pas assez de chantiers comparables pour étalonner cette variante.'));
-    add(summary,'p',money(selected.track)+' de ligne + '+money(selected.platforms)+' pour '+stops.length+' arrêt'+(stops.length>1?'s':'')+'. Hors rames et inflation future. Les dépenses annexes varient selon les projets.');
-    if(traffic) {
-      add(summary,'p','IDFM 2025 · '+traffic.tests.length+(mode==='Metro'?' prolongements. Entrées directes aux nouveaux arrêts, hors correspondances internes.':' lignes complètes. Validations embarquées, sans correction de la non-validation.')+' Lundi à vendredi. À '+num(radius)+' m, l’erreur médiane du test atteint '+num(100*traffic.error)+' %.');
-      if(mode==='Metro')add(summary,'p',traffic.jobs?'Le calcul tient compte des emplois salariés répartis uniformément dans chaque commune. Leur emplacement exact reste inconnu.':enriched?'Calcul sur les résidents seuls.':'Base résidentielle seule, données d’emploi incomplètes.');
-      const counts=traffic.tests.map(t=>t.count);
-      if(stops.length<Math.min(...counts)||stops.length>Math.max(...counts)||mode==='Tramway'&&line.extension||mode==='Metro'&&!line.extension) {
-        add(summary,'p','Extrapolation · Les références diffèrent de ce projet par leur taille ou par leur nature.','benchmark');
-      }
+    metric('Travaux HT',selected?money(selected.mid):'À préciser',selected?types[choice]+' · simulation':'Aucune insertion retenue');
+    metric(traffic?measured:'Fréquentation',estimate?trips(estimate.mid):'n.d.',
+      estimate?'Test · '+trips(estimate.low)+' – '+trips(estimate.high):reason?'Hors modèle':'Sur hypothèse');
+    if(selected){
+      const sites=byMode.filter(r=>r.type===choice);
+      const within=key=>value=>value>=Math.min(...sites.map(r=>r[key])) && value<=Math.max(...sites.map(r=>r[key]));
+      const local=tuned&&within('km')(length*cfg.lengthFactor/100000)&&within('stops')(stops.length);
+      add(summary,'p',(local&&standard?'Barème dans la plage des trois références, prestations différentes.':!standard?'Prix modifiés à la main.':'Extrapolation ou références insuffisantes.')+' '+money(selected.track)+' de ligne + '+money(selected.platforms)+' pour '+stops.length+' arrêt(s). Hors rames et inflation future.');
     }
-    add(summary,'p',projection?'Scénario de voyages distinct · '+trips(projection.mid)+' par jour de semaine ('+trips(projection.low)+' à '+trips(projection.high)+'), selon les déplacements des résidents'+(cfg.other?' et les apports saisis':'')+'. '+(traffic?'Ne pas ajouter aux validations.':'Aucun étalonnage disponible pour ce mode.'):'Projection résidentielle indisponible sur ce périmètre.');
+    if(!estimate)add(summary,'p',reason||(cfg.showAnalogy?'Bassin inexploitable. Aucun volume publié.':'Pas de prévision validée. Simulation par analogie disponible dans « Modifier les hypothèses ».'),'benchmark');
+    else {
+      add(summary,'p','Simulation par analogie IDFM 2025 · '+traffic.tests.length+
+        (mode==='Metro'?' prolongements. Entrées directes, hors correspondances internes.':' lignes complètes. Validations embarquées, sans correction de la non-validation.')+
+        ' En semaine. Enveloppe exploratoire sans probabilité de couverture.','benchmark');
+      if(mode==='Metro')add(summary,'p',(traffic.jobs?'Emplois répartis uniformément par commune. ':'Résidents seuls. ')+
+        'À 800 m avec emplois, l’enveloppe ne couvre que 2 des 5 cas externes calculables. Un sixième est écarté. La médiane par arrêt fait mieux sur ces cas.');
+      else add(summary,'p',(traffic.jobs?'Avec emplois. ':'Résidents seuls. ')+'Aucun contrôle indépendant de la demande tram. Modèle testé sur sept lignes hors T3.');
+    }
+    if(projection&&cfg.showEGT)add(summary,'p','Simulation EGT indépendante · '+trips(projection.mid)+' voyages par jour ('+trips(projection.low)+' à '+trips(projection.high)+'). Captation postulée, sans validation externe. Ne pas additionner aux entrées.');
+    else if(cfg.showEGT)add(summary,'p','Couverture insuffisante pour la simulation résidentielle.');
     evidence.replaceChildren();
     add(evidence,'summary','Références et précision des tests');
     const info=add(evidence,'a','Méthode et sources ↗');
-    info.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/ETALONNAGE.md';
+    info.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/AUDIT_SCIENTIFIQUE.md';
     info.target='_blank';info.rel='noopener';
     add(evidence,'p','Coûts ramenés à décembre 2025 avec l’index TP01. Les longueurs et prestations ne sont pas strictement équivalentes.');
     for(const r of byMode) {
@@ -120,17 +114,17 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       add(row,'span',r.place);
     }
     for(const [type,stats] of Object.entries(cfg.benchmarks)) {
-      add(evidence,'p',types[type]+' · erreur absolue médiane du barème initial '+num(100*stats.priorError)+' %, contre '+num(100*stats.error)+' % en recalant chaque projet sur les deux autres. La fourchette inclut les écarts historiques.');
+      add(evidence,'p',types[type]+' · erreur absolue médiane du barème initial '+num(100*stats.priorError)+' %, contre '+num(100*stats.error)+' % en recalant chaque projet sur les deux autres. Les écarts historiques ne bornent pas un devis futur.');
     }
     if(!Object.keys(cfg.benchmarks).length) add(evidence,'p','Moins de trois références comparables. Les prix de ce mode restent des hypothèses.');
     if(traffic) {
       add(evidence,'strong','Validations par jour de semaine');
-      if(enriched)add(evidence,'p','À '+num(radius)+' m, l’erreur médiane sur les huit exemples passe de '+(Math.round(initial.error*1000)/10).toLocaleString('fr-FR')+' % avec les résidents seuls à '+(Math.round(enriched.error*1000)/10).toLocaleString('fr-FR')+' % en incluant les emplois. Échantillon exploratoire, sans garantie sur un nouveau projet.');
-      if(mode==='Tramway')add(evidence,'p','Modèle résidentiel conservé. Le poids des emplois augmente l’erreur cumulée sur les neuf tramways.');
+      if(enriched)add(evidence,'p','À '+num(radius)+' m, l’erreur médiane sur les '+traffic.tests.length+' exemples passe de '+(Math.round(initial.error*1000)/10).toLocaleString('fr-FR')+' % avec les résidents seuls à '+(Math.round(enriched.error*1000)/10).toLocaleString('fr-FR')+' % en incluant les emplois. Échantillon exploratoire, sans garantie sur un nouveau projet.');
+      if(mode==='Tramway')add(evidence,'p','Emplois proposés uniquement par défaut à 800 m. T3a et T3b écartés car des arrêts ne sont pas localisés dans les IRIS.');
       const more=add(evidence,'a','Essais avec emplois et correspondances ↗');
       more.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/MOBILITES.md';
       more.target='_blank';more.rel='noopener';
-      add(evidence,'p','Médiane des jours complets en 2025. Chaque test retire la ligne entière avant estimation. Les intervalles reprennent les écarts extrêmes des tests, sans garantie statistique.');
+      add(evidence,'p','Médiane des jours complets en 2025. Chaque test retire la ligne entière avant estimation. L’enveloppe reprend aussi les variations de réglage en retirant successivement chaque ligne. Les tests sont internes au jeu de réglage.');
       const grid=add(evidence,'table');
       const row=add(add(grid,'thead'),'tr');
       for(const field of ['Projet','Observé','Test','Jours']) add(row,'th',field);
@@ -143,18 +137,19 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
     }
     const table=add(summary,'table');
     const head=add(table,'thead'), tr=add(head,'tr');
-    for(const label of ['Variante','Central','Fourchette HT']) add(tr,'th',label);
+    for(const label of ['Hypothèse','Barème HT','Sensibilité']) add(tr,'th',label);
     const body=add(table,'tbody');
     for(const [type,estimate] of Object.entries(estimates)) {
       const row=add(body,'tr','','scenario'+(type===choice?' preferred':''));
       const label=add(row,'th',types[type]||'Mixte');
       label.scope='row';
-      add(row,'td',money(estimate.mid));
-      add(row,'td',money(estimate.low)+' – '+money(estimate.high));
+      const show=!!cfg.benchmarks[type]||type===choice;
+      add(row,'td',show?money(estimate.mid):'n.d.');
+      add(row,'td',show?money(estimate.low)+' – '+money(estimate.high):'Sans base');
     }
-    add(summary,'p','Comparaison à tracé identique. Les chiffres sont des ordres de grandeur.','foot');
-    refreshBalance({capex:selected,lengthFactor:cfg.lengthFactor,dailyTrips:estimate||projection,
-      source:estimate?'validations':'residential'});
+    add(summary,'p','Prix constants de 2025. Les variations de prix testent une hypothèse. Ce ne sont pas des bornes de devis.','foot');
+    if(mode==='Tramway')add(summary,'p','Contrôle externe · le T2 Nord a coûté environ 2,1 fois le barème de surface.','benchmark');
+    refreshBalance({capex:selected,label:types[choice],lengthFactor:cfg.lengthFactor});
   }
   function fields() {
     form.replaceChildren();
@@ -166,7 +161,11 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       controls.push([input,set]);
     };
     add(form,'strong','Travaux · '+labels[mode]);
-    add(form,'p','Prix en M€ HT. Pour les variantes étalonnées, la marge minimale est élargie si les observations sortent de la fourchette.');
+    const variant=add(form,'label','Insertion simulée');
+    const select=add(variant,'select');
+    for(const [k,v] of Object.entries({'':'Sans choix',...types}))add(select,'option',v).value=k;
+    select.value=cfg.variant||'';
+    add(form,'p','Choix manuel pour le bilan. Les prix en M€ HT sans références sont des hypothèses à remplacer par un devis. Le test de sensibilité inclut les écarts du barème historique.');
     for(const [type,[perKm,perStop]] of Object.entries(cfg.rates)) {
       const group=add(form,'div','','priceGroup');
       add(group,'span',types[type]);
@@ -174,18 +173,23 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       field(group,types[type]+' / arrêt',perStop,0,1000,n=>cfg.rates[type][1]=n,.5);
     }
     field(form,'Longueur retenue (% du tracé direct)',cfg.lengthFactor,100,200,n=>cfg.lengthFactor=n);
-    field(form,'Marge minimale du budget (± %)',cfg.spread,0,100,n=>cfg.spread=n);
+    field(form,'Variation de prix testée (± %)',cfg.spread,0,100,n=>cfg.spread=n);
     if(initial) {
       add(form,'strong','Validations · référence IDFM 2025');
+      const analogy=add(add(form,'label','Simuler par analogie'),'input');
+      analogy.type='checkbox';analogy.checked=!!cfg.showAnalogy;
+      controls.push([analogy,()=>cfg.showAnalogy=analogy.checked]);
       if(enriched) {
         const option=add(form,'label','Inclure les emplois salariés');
-        const input=add(option,'input');input.type='checkbox';input.checked=cfg.useJobs!==false;
-        input.oninput=()=>{cfg.useJobs=input.checked;};
+        const input=add(option,'input');input.type='checkbox';input.checked=cfg.useJobs??(mode==='Metro'||radius===800);
+        controls.push([input,()=>cfg.useJobs=input.checked]);
       }
       field(form,'Demande relative (% de la référence)',cfg.intensity,0,300,n=>cfg.intensity=n);
       add(form,'p','La captation relative des zones déjà desservies agit sur les deux calculs.');
     }
     add(form,'strong','Scénario résidentiel de voyages');
+    const toggle=add(add(form,'label','Simuler la captation EGT'),'input');
+    toggle.type='checkbox';toggle.checked=!!cfg.showEGT;
     add(form,'p','Base EGT H2020 selon le lieu de résidence. Les scénarios bas et haut font varier la captation de moitié autour du scénario central.');
     field(form,'Part de la population de 6 ans et plus (%)',cfg.age,0,100,n=>cfg.age=n);
     field(form,'Part des déplacements en transports collectifs captée (%)',cfg.capture,0,100,n=>cfg.capture=n);
@@ -197,6 +201,7 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       if(!form.checkValidity()) {message.textContent='Valeur hors limites. Les résultats gardent les dernières hypothèses valides.';return;}
       message.textContent='Résultats actualisés.';
       for(const [input,set] of controls) set(input.valueAsNumber);
+      cfg.variant=select.value;cfg.showEGT=toggle.checked;
       preferences.set(cacheKey,cfg);update();
     };
     const reset=add(form,'button','Rétablir les hypothèses','button small');

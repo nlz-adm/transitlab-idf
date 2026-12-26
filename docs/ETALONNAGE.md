@@ -1,35 +1,30 @@
 # Étalonnage de la pré-étude · décembre 2026
 
-[Essayer la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=4) · [Terrain, population et hypothèses de départ](BETA_ETUDES.md)
+[Essayer la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=8) · [Terrain, population et hypothèses de départ](BETA_ETUDES.md)
 
 Dans **Faisabilité**, ouvrir **Références et précision des tests**. Les résultats utilisent les observations disponibles dans le navigateur sans nouvelle requête à une API de transport. Les données décrivent des projets en service. Elles ne prédisent ni l’année d’ouverture ni le coût final.
 
 ## Fréquentation
 
-Les calculs qui suivent décrivent le modèle résidentiel initial. La bêta utilise maintenant par défaut la [variante avec emplois](MOBILITES.md) pour le métro lorsque les données le permettent. Pour retrouver les chiffres de cette page, décocher **Inclure les emplois salariés** dans les hypothèses.
+Les chiffres de la carte sont des scénarios facultatifs. Les erreurs des variantes sont publiées dans [Mobilités](MOBILITES.md) et [l’audit scientifique](AUDIT_SCIENTIFIQUE.md).
 
 Les [validations sur le réseau ferré](https://prim.iledefrance-mobilites.fr/jeux-de-donnees/histo-validations-reseau-ferre) et [sur le réseau de surface](https://prim.iledefrance-mobilites.fr/jeux-de-donnees/histo-validations-reseau-surface) sont fournies par Île-de-France Mobilités sous [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). L’[extrait dérivé](../assets/beta-observed.js) est redistribué sous la même licence. Voir la [documentation des validations](https://data.iledefrance-mobilites.fr/api/datasets/1.0/histo-validations-reseau-ferre/attachments/donnees_de_validation_pdf#page=26).
 
 Les observations sont les médianes de 258 à 261 totaux journaliers du lundi au vendredi en 2025, jours fériés et vacances inclus. Les catégories de titres sont additionnées. Un jour est conservé si chaque point retenu dispose de données. Le filtre ne corrige ni la fraude ni les validations manquantes à l’intérieur d’une journée.
 
 - **Métro** — Entrées directes aux seules stations ouvertes avec le prolongement. Les correspondances internes et le trafic qui traverse le tronçon depuis l’ancienne ligne ne sont pas mesurés. Les huit opérations sont M4a (Mairie de Montrouge), M4b (Barbara et Bagneux), M8 (Pointe du Lac), M11 (six stations vers Rosny), M12a (Front Populaire), M12b (Aimé Césaire et Mairie d’Aubervilliers), M13 (Les Agnettes et Les Courtilles) et M14 (Olympiades).
-- **Tramway** — Validations à bord des lignes entières T2, T3a, T3b, T5, T6, T7, T8, T9 et T10. Appliquer ce modèle à une extension courte est une extrapolation. Le T1 est exclu à cause d’une rupture apparente de la série A01191, dont la médiane trimestrielle passe de 27 318 à 1 933,5 entre le premier et le dernier trimestre. La cause reste à établir.
+- **Tramway** — Validations à bord des lignes entières T2, T3a, T3b, T5, T6, T7, T8, T9 et T10. Le réglage exclut désormais T3a et T3b, avec respectivement deux et un arrêt sans rattachement IRIS. Les sept lignes restantes comptent entre 13 et 24 arrêts. Le transfert à une extension est suspendu. Le T1 est exclu à cause d’une rupture apparente de la série A01191, dont la médiane trimestrielle passe de 27 318 à 1 933,5 entre le premier et le dernier trimestre. La cause reste à établir.
 - **RER et Transilien** — Le calcul résidentiel reste disponible seul. Les données de gare n’identifient pas de façon générale la part des entrées imputable à chaque ligne. Les projets atypiques comme les aéroports ou les grandes gares de correspondance demandent une étude de flux dédiée.
 
 ### Calcul et contrôle
 
-Pour chaque projet de référence, retirer de la liste des gares existantes les seuls arrêts étudiés sur la ligne concernée. Reconstituer les disques de desserte sur la population IRIS 2022 avec le réseau actuel. Les autres lignes restent en place, y compris les correspondances. Cette approximation décrit la situation récente, sans reconstituer le territoire avant les travaux. La carte regroupe certaines gares proches, ce qui peut légèrement déplacer leurs centres par rapport au calcul des références.
+Pour chaque projet de référence, retirer de la liste des gares existantes les seuls arrêts étudiés sur la ligne concernée. Reconstituer les disques de desserte sur la population IRIS 2022 avec le réseau actuel. Les autres lignes restent en place, y compris les correspondances. Cette approximation décrit la situation récente, sans reconstituer le territoire avant les travaux. Le calcul utilise les mêmes points de référence sur la carte et dans les scripts, hors projets. La position d’un arrêt dessiné peut toutefois être aimantée au centre visuel d’un groupe.
 
-Pour chaque rayon et chaque mode, calculer une base pondérée en déplacements EGT. Elle additionne le potentiel hors desserte existante et 50 % du potentiel près d’une gare. Le coefficient est la médiane des rapports entre validations observées et base pondérée. La projection multiplie la base du projet par ce coefficient et par le réglage de demande relative, fixé à 100 % au départ. La projection reste indisponible sous 95 % de couverture, si le potentiel est nul ou si le département est inconnu. Certains arrêts proches d’une limite IRIS peuvent ne pas être affectés à une commune alors que les disques sont presque entièrement renseignés.
+Pour chaque rayon et chaque mode, calculer une base pondérée en déplacements EGT. Elle additionne le potentiel hors desserte existante et 50 % du potentiel près d’une gare. Le coefficient est la médiane des rapports entre validations observées et base pondérée. La projection multiplie la base du projet par ce coefficient et par le réglage de demande relative, fixé à 100 % au départ. La projection reste indisponible sous 95 % de couverture, si un arrêt n’a pas de rattachement IRIS, si le potentiel est nul ou si le département est inconnu. Certains arrêts proches d’une limite IRIS peuvent ne pas être affectés à une commune alors que les disques sont presque entièrement renseignés.
 
-La validation croisée retire une **ligne entière** avant chaque calcul, y compris les deux phases de M4 ou M12 et les deux parties de T3. L’erreur présentée est la médiane des écarts absolus divisés par les observations. La fourchette multiplie la projection par les extrêmes des rapports observé / prédit hors échantillon. Ce petit échantillon ne permet pas de lui associer une probabilité. La précision ne s’applique pas aux réglages personnalisés.
+La validation croisée retire une **ligne entière** avant chaque calcul, y compris les deux phases de M4 ou M12 . L’erreur présentée est la médiane des écarts absolus divisés par les observations. L’enveloppe inclut les rapports observé / prédit en validation croisée, et leur variation quand on réestime tout le modèle en retirant une ligne supplémentaire. Ce petit échantillon ne permet pas de lui associer une probabilité. La précision ne s’applique pas aux réglages personnalisés.
 
-| Mode | 500 m | 800 m | 1 000 m | Comparaison par nombre d’arrêts seul |
-| --- | ---: | ---: | ---: | ---: |
-| Métro | 34 % | 25 % | 19 % | 28 % |
-| Tramway | 17 % | 14 % | 13 % | 66 % |
-
-Le comparateur simple multiplie le nombre d’arrêts par la médiane des validations par arrêt des autres lignes. À 500 m, le modèle de desserte est moins précis que ce comparateur pour le métro. Le scénario de voyages des résidents reste séparé. Il inclut les deux sens et peut inclure des apports saisis. Ne jamais le cumuler avec les validations.
+Le comparateur simple multiplie le nombre d’arrêts par la médiane des validations par arrêt des autres lignes. Les tests utilisent les mêmes coefficients de recouvrement et d’intensité pour chaque cas. Le scénario de voyages résidentiels reste indépendant. Ne jamais le cumuler avec les validations.
 
 ## Coûts d’infrastructure
 
@@ -48,7 +43,7 @@ Pour le T7, voir aussi la [longueur commerciale publiée par IDFM](https://www.i
 
 Conversion au moyen de l’index général de travaux publics TP01 de l’Insee, [série ancienne](https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/000849754) et [nouvelle série](https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001711007). La valeur nominale est multipliée par [130,3 en décembre 2025](https://www.insee.fr/fr/statistiques/8739372) et par le [coefficient de raccordement de 6,5345](https://www.insee.fr/fr/metadonnees/source/fichier/MET_CORRESPONDANCE_NOUV_ANCIENS_TP.pdf), puis divisée par l’ancien indice du mois source. Si seule l’année est précisée, utiliser la moyenne des douze indices, après raccordement des derniers mois de 2014. Les valeurs sont dans [le module de calcul](../assets/beta-calibration.js). Cet index général ne reproduit pas l’évolution spécifique des prix des tunnels.
 
-Seules les familles métro souterrain et tramway de surface comportent au moins trois références. Les autres opérations servent de contexte. Pour chaque famille, appliquer le barème initial aux kilomètres et aux arrêts réellement construits, sans rallonge de longueur sur les projets existants. La médiane des rapports coût observé / coût simulé fournit un repère de comparaison, distinct du devis paramétrable. Sur un tracé proposé, ce repère emploie la longueur choisie et les tarifs initiaux même après modification des prix.
+Seules les familles métro souterrain et tramway de surface comportent au moins trois références. Les autres opérations servent de contexte. Pour chaque famille, appliquer le barème initial aux kilomètres et aux arrêts réellement construits, sans rallonge de longueur sur les projets existants. La médiane des rapports coût observé / coût simulé fournit un repère de comparaison, distinct du devis paramétrable. Les références historiques restent inchangées en cas de modification des prix.
 
 | Test sur les longueurs publiées | Barème initial | Correction estimée avec les deux autres projets |
 | --- | ---: | ---: |
@@ -67,4 +62,4 @@ node tools/measure-beta-catchments.mjs
 node --test tools/test-beta.mjs
 ```
 
-Comparer observations.js à assets/beta-observed.js et la sortie du calcul des bassins à la constante basins de beta-calibration.js. Les champs sont sélectionnés par nom car l’ordre des colonnes change entre trimestres.
+Comparer observations.js à assets/beta-observed.js et la sortie du calcul des bassins aux constantes basins et employment de beta-calibration.js. Les champs sont sélectionnés par nom car l’ordre des colonnes change entre trimestres.

@@ -6,14 +6,23 @@ export function unpackBand(encoded) {
   return values;
 }
 export function elevation(bands,x,y) {
-  const col=(x-1.42)/.0015-.5, row=(49.26-y)/.001-.5;
+  if(!Number.isFinite(x)||!Number.isFinite(y))return null;
+  // Absorber l'erreur flottante au centre exact d'une maille, y compris au
+  // bord d'une bande. Un voisin de poids nul n'a pas à être renseigné.
+  const snap=v=>Math.abs(v-Math.round(v))<1e-8?Math.round(v):v;
+  const col=snap((x-1.42)/.0015-.5), row=snap((49.26-y)/.001-.5);
   const i=Math.floor(col), j=Math.floor(row);
-  if(i<0 || i>=1439 || j<0 || j>=1159) return null;
+  if(i<0 || col>1439 || j<0 || row>1159) return null;
   const at=(a,b)=>bands?.[Math.floor(b/290)]?.[(b%290)*1440+a];
-  const a=at(i,j), b=at(i+1,j), c=at(i,j+1), d=at(i+1,j+1);
-  if(!(a&&b&&c&&d)) return null;
   const u=col-i, v=row-j;
-  return (a*(1-u)+b*u)*(1-v)+(c*(1-u)+d*u)*v;
+  let z=0;
+  for(const [a,b,weight] of [[i,j,(1-u)*(1-v)],[i+1,j,u*(1-v)],[i,j+1,(1-u)*v],[i+1,j+1,u*v]]) {
+    if(weight===0)continue;
+    const h=at(a,b);
+    if(!h)return null;
+    z+=h*weight;
+  }
+  return z;
 }
 function intersects(a,b,c,d) {
   const orient=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
@@ -34,6 +43,7 @@ export function crossings(water,a,b) {
   return [...names];
 }
 export function profile({a,b,size},lookup,{bands,water}) {
+  if(!Number.isFinite(size) || size<=0)throw Error('Longueur de profil invalide.');
   const count=Math.max(1,Math.ceil(size/100));
   const heights=[];
   let dense=0, measured=0;
@@ -43,37 +53,42 @@ export function profile({a,b,size},lookup,{bands,water}) {
     const density=lookup(x,y)?.density;
     if(Number.isFinite(density)) {measured++; if(density>=10000) dense++;}
   }
-  const span=Math.ceil(250*count/size);
-  let grade=null;
-  if(!heights.includes(null)) for(let i=span;i<=count;i++) {
-    grade=Math.max(grade??0,100*Math.abs(heights[i]-heights[i-span])*count/(span*size));
+  // Deux portées fixes, indépendantes du nombre de points du profil affiché.
+  // Le premier et le dernier départ sont inclus pour conserver la symétrie.
+  const at=d=>elevation(bands,a.lng+(b.lng-a.lng)*d/size,a.lat+(b.lat-a.lat)*d/size);
+  function maxGrade(span){
+    if(size<span || heights.includes(null))return null;
+    const delta=size-span, steps=Math.ceil(delta/100);
+    let max=0;
+    for(let i=0;i<=steps;i++){
+      const start=steps?i*delta/steps:0;
+      const left=at(start),right=at(start+span);
+      if(left===null||right===null)return null;
+      max=Math.max(max,100*Math.abs(right-left)/span);
+    }
+    return max;
   }
-  return {heights,grade,water:crossings(water,a,b),dense:measured?dense/measured:null,coverage:measured/(count+1)};
+  return {heights,grade:maxGrade(250),grade500:maxGrade(500),water:crossings(water,a,b),
+    dense:measured?dense/measured:null,coverage:measured/(count+1)};
 }
 
-// Les seuils traduisent des préférences exploratoires. Aucune validation technique.
+// Les observations de surface ne démontrent ni la constructibilité ni le
+// profil longitudinal. Le calcul du devis doit garder ce choix explicite.
 export function insertion(segment,mode) {
-  const {terrain:t,quarry,gypsum,peak,missing}=segment;
-  const cave=quarry || gypsum;
+  const {terrain:t,quarry,gypsum,peak,missing,paris}=segment;
   const warnings=[];
-  if(cave) warnings.push('Carrières ou gypse repérés. Examiner les cavités pour toute solution, y compris les appuis et les accès.');
+  if(quarry || gypsum)warnings.push('Carrières ou gypse repérés. Examiner les cavités, les appuis et les accès pour chaque variante.');
   if(peak===3) warnings.push('Argiles fortement exposées. Contrôler les fondations et les accès.');
   if(missing) warnings.push('Classe d’exposition manquante sur une partie du tracé.');
-  const result=(type,reason)=>({type,reason,warnings});
-  if(!t || t.coverage<.9 || !t.water || t.heights.includes(null))
-    return result(null,'Données de terrain, d’eau ou de densité insuffisantes pour arbitrer.');
-  const dense=t.dense>=.5, steep=t.grade>=4, river=t.water.length>0, tram=mode==='Tramway';
-  if(t.grade===null) warnings.push('Tronçon trop court pour calculer la pente sur 250 m.');
-  if(river && (!dense || tram)) return result('air','Franchissement de '+t.water.join(', ')+'. Étudier un pont localisé et ses rampes avant un viaduc continu.');
-  if(dense && (!tram || steep || river))
-    return result('tunnel','Secteur densément habité'+(river?' avec franchissement d’eau':steep?' et relief marqué':'')+'. Examiner une solution qui limite les emprises en surface.');
-  if(steep) {
-    const h=t.heights;
-    const valley=h.some((z,i)=>z+8<h[0]+(h.at(-1)-h[0])*i/(h.length-1));
-    return valley?result('air','Creux de terrain marqué. Tester un viaduc pour limiter les remblais.'):
-      result('tunnel','Variation d’altitude marquée. Comparer un passage sous le relief à un détour en surface.');
-  }
-  if(t.grade===null) return result(null,'Étendre l’étude aux tronçons voisins avant de choisir le profil.');
-  if(tram) return result('surface','Relief modéré sur ce tronçon. Vérifier la largeur de voirie, les carrefours et le partage avec les autres usages.');
-  return result('surface','Relief modéré et densité plus faible. Vérifier la disponibilité d’un couloir ferroviaire intégralement séparé.');
+  if(paris)warnings.push('Paris hors grille d’argiles. Les périmètres du PLU ne renseignent pas la profondeur.');
+  if(!Array.isArray(t?.water))warnings.push('Données hydrographiques absentes.');
+  else if(t.water.length)warnings.push('Intersection en plan avec '+t.water.join(', ')+'. Vérifier les niveaux et les ouvrages existants.');
+  if(!t?.heights?.length || t.heights.includes(null))warnings.push('Profil du sol incomplet.');
+  else if(!Number.isFinite(t.grade))warnings.push('Pente sur 250 m indisponible. Étendre ou compléter le profil.');
+  else if(Number.isFinite(t.grade500))warnings.push('Sur 500 m, pente maximale du sol échantillonnée de '+t.grade500.toLocaleString('fr-FR',{maximumFractionDigits:1})+' %. La pente des voies reste à étudier.');
+  if(!(t?.coverage>=1))warnings.push('Densité partiellement renseignée.');
+  const reason=mode==='Tramway'?
+    'Vérifier la largeur disponible, les carrefours, les rampes et les réseaux enterrés.':
+    'Comparer emprises, rampes, profondeurs de gare et ouvrages sur un profil ferroviaire continu.';
+  return {type:null,reason,warnings};
 }

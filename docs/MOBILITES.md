@@ -1,14 +1,14 @@
 # Domicile-travail, accès aux emplois et fréquentation
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=4) · [Étude de terrain](BETA_ETUDES.md) · [Références de fréquentation et de coût](ETALONNAGE.md)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=8) · [Étude de terrain](BETA_ETUDES.md) · [Références de fréquentation et de coût](ETALONNAGE.md)
 
-Dans **Faisabilité**, analyser un projet puis ouvrir **Domicile-travail et gains de temps**. Choisir un arrêt et une direction. Chaque ligne du tableau s’ouvre pour comparer les trajets et situer les deux points sur la carte.
+Dans **Faisabilité**, analyser un projet puis ouvrir **Domicile-travail · temps simulés**. Choisir un arrêt et une direction. Chaque ligne du tableau s’ouvre pour comparer les trajets et situer les deux points sur la carte.
 
 ## Comprendre les trois résultats
 
 - Les **actifs** habitent ou travaillent dans la commune de l’arrêt. Toutes les adresses de ce territoire et tous les modes sont inclus. Un même territoire affiche les mêmes effectifs pour chacun de ses arrêts. Le rayon de desserte ne modifie pas ces totaux.
 - Le **gain de temps** concerne un trajet type entre l’emplacement de l’arrêt et une gare repère. Une gare ne représente ni le trajet moyen ni les adresses de chaque employeur. Comparer les possibilités de correspondance sans multiplier les minutes gagnées par les effectifs de la commune.
-- La **fréquentation** est une estimation distincte de validations du lundi au vendredi. Elle dépend du rayon. Le calcul du métro peut tenir compte des emplois salariés proches. Le scénario de voyages des résidents reste séparé. Aucun des effectifs ci-dessus ne s’ajoute aux validations.
+- La **fréquentation** est une simulation facultative de validations du lundi au vendredi. Elle dépend du rayon. Le calcul du métro peut tenir compte des emplois salariés proches. Le scénario de voyages des résidents reste séparé. Aucun des effectifs ci-dessus ne s’ajoute aux validations.
 
 ## Flux professionnels
 
@@ -39,22 +39,20 @@ La gare repère est celle du territoire qui offre le plus de lignes à 250 m, d�
 
 ## Test de fréquentation
 
-À partir des [17 références IDFM 2025](ETALONNAGE.md), le test retire chaque ligne entière avant la prévision. Il compare le modèle résidentiel à trois variantes. Dans la variante avec emplois, le nombre d’emplois salariés par commune du [Comparateur de territoires Insee](https://www.insee.fr/fr/statistiques/2521169) est réparti uniformément sur la surface des IRIS de la commune, Paris compris. Chaque emploi et chaque résident ont le même poids avant correction EGT et recouvrement. Le coefficient de projection et les intervalles sont réestimés sur cette nouvelle base. Le nombre d’emplois à l’adresse d’une gare reste inconnu.
+À partir des [15 références IDFM 2025 retenues sur 17](ETALONNAGE.md), le test retire chaque ligne entière avant la prévision. Il compare le modèle résidentiel à trois variantes. Dans la variante avec emplois, le nombre d’emplois salariés par commune du [Comparateur de territoires Insee](https://www.insee.fr/fr/statistiques/2521169) est réparti uniformément sur la surface des IRIS de la commune, Paris compris. Chaque emploi et chaque résident ont le même poids avant correction EGT et recouvrement. Le coefficient de projection et les intervalles sont réestimés sur cette nouvelle base. Le nombre d’emplois à l’adresse d’une gare reste inconnu.
 
 La variante avec correspondances multiplie la base par 1 plus la part des arrêts à 250 m d’une autre ligne. La dernière cumule les deux hypothèses. Les pondérations sont exploratoires. Les deux erreurs ci-dessous sont la médiane des écarts absolus relatifs et la somme des écarts absolus rapportée au total observé, en pourcentage.
 
 | Mode et rayon | Résidents | Avec emplois | Avec correspondances | Cumul |
 | --- | ---: | ---: | ---: | ---: |
-| Métro · 500 m | 33,6 / 31,9 | 25,8 / 25,8 | 26,8 / 26,6 | 17 / 13,2 |
-| Métro · 800 m | 25,4 / 24,8 | 10 / 16,7 | 34,9 / 35,6 | 17,7 / 21,6 |
-| Métro · 1000 m | 19,3 / 22,3 | 7,6 / 14,9 | 24,8 / 25,1 | 7,4 / 12,5 |
-| Tramway · 500 m | 16,8 / 21,1 | 12,8 / 23,6 | 11,7 / 26,9 | 14,8 / 39,2 |
-| Tramway · 800 m | 13,8 / 18,9 | 8 / 21,8 | 20,9 / 33 | 10,2 / 39,2 |
-| Tramway · 1000 m | 13,5 / 23,3 | 14,4 / 34,4 | 10,4 / 41,5 | 16,4 / 49,1 |
+| Métro · 500 m | 33,6 / 31,1 | 26,8 / 25,8 | 26,2 / 27 | 15,8 / 13,8 |
+| Métro · 800 m | 26 / 25,1 | 11,4 / 17 | 33,5 / 35 | 18,5 / 21,2 |
+| Métro · 1000 m | 18,6 / 21,2 | 8,2 / 14,8 | 23,9 / 25,2 | 8,1 / 12,7 |
+| Tramway · 500 m | 26,1 / 28 | 10,2 / 10,8 | 28,6 / 24,9 | 14,6 / 12,2 |
+| Tramway · 800 m | 11,5 / 16,5 | 5,7 / 7 | 11 / 13 | 6,3 / 7,7 |
+| Tramway · 1000 m | 10,3 / 12,2 | 4,5 / 10,3 | 6,4 / 8,6 | 8,7 / 13,5 |
 
-Pour le métro, l’ajout des emplois réduit les deux erreurs aux trois rayons. À 800 m, sept des huit cas s’améliorent. **Modifier les hypothèses → Inclure les emplois salariés** permet de comparer avec le calcul précédent. En cas de données d’emploi incomplètes, la base résidentielle reste utilisée. Pour le tramway, le poids des emplois augmente l’erreur cumulée aux trois rayons. Le modèle résidentiel reste actif. Aucun bonus automatique n’est appliqué aux correspondances.
-
-Le choix du modèle et son évaluation utilisent le même petit échantillon. Ces écarts donnent un repère rétrospectif. La précision sur un futur projet reste à mesurer sur des références indépendantes.
+Les variantes avec emplois sont disponibles dans **Modifier les hypothèses**. À 800 m, elles servent de scénario initial après activation de la simulation pour le métro et le tram. Aux deux autres rayons, le tram conserve la référence résidentielle pour limiter les changements de spécification exploratoires. Sur les sept tramways restants, la variante avec emplois améliore les erreurs internes. L’inclusion des deux sections T3 changeait ce diagnostic dans la version antérieure. Le métro avec emplois échoue à dépasser le comparateur simple sur les lignes externes. Le choix du modèle et sa mesure sur les cas internes ne sont donc pas une validation indépendante. Voir [l’audit](AUDIT_SCIENTIFIQUE.md).
 
 ## Reproduire les calculs
 

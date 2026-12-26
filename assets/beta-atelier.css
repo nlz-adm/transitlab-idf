@@ -154,3 +154,8 @@
 #report .socioeco details th:first-child{width:26%}
 #report .socioeco details th:nth-child(2){width:29%}
 #report .socioeco details td,#report .socioeco details th{padding:6px 1px;font-size:10.5px}
+
+#report .socioeco-verdict{background:var(--soft);color:var(--ink)}
+#report .simulator form select{max-width:52%;height:34px;font-size:12px}
+#report .simulator .figures>div{min-width:0;overflow-wrap:anywhere}
+#report .simulator .figures strong{font-variant-numeric:tabular-nums}

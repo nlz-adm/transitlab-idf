@@ -1,4 +1,4 @@
-import {observations} from './beta-observed.js?v=3';
+import {observations} from './beta-observed.js?v=8';
 
 // Bases de prix et périmètres dans docs/ETALONNAGE.md.
 export const references=[
@@ -12,23 +12,23 @@ export const references=[
   {"key":"RER E","mode":"RER","type":"tunnel","km":4,"stops":2,"price":1185,"period":"2003","tp":485.641667,"url":"https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/RER_E_cle2ea181-1.pdf#page=23","place":"EOLE · section centrale parisienne, foncier inclus"}
 ];
 const basins=[
-  {"key":"M4a","count":1,"pools":[[10735,5046],[4403,39862],[0,73403]]},
-  {"key":"M4b","count":2,"pools":[[18045,291],[14249,25884],[7210,48836]]},
-  {"key":"M8","count":1,"pools":[[6953,0],[12761,2351],[14659,8694]]},
-  {"key":"M11","count":6,"pools":[[39682,6867],[58385,24741],[58514,51231]]},
-  {"key":"M12a","count":1,"pools":[[3888,263],[3748,9532],[1219,22961]]},
-  {"key":"M12b","count":2,"pools":[[18945,171],[23878,15288],[11273,47290]]},
-  {"key":"M13","count":2,"pools":[[10658,13902],[6434,44784],[2,70672]]},
-  {"key":"M14","count":1,"pools":[[9076,33597],[0,96534],[0,127583]]},
-  {"key":"T2","count":24,"pools":[[66024,102037],[44694,281614],[28565,407493]]},
-  {"key":"T5","count":16,"pools":[[34756,32019],[25983,73184],[15381,102946]]},
-  {"key":"T6","count":21,"pools":[[57415,18237],[75034,47430],[68598,83944]]},
-  {"key":"T7","count":18,"pools":[[20068,11230],[18290,36560],[15371,55541]]},
-  {"key":"T8","count":17,"pools":[[36478,32395],[18672,88958],[8049,125970]]},
-  {"key":"T9","count":19,"pools":[[83811,49598],[71337,139147],[51159,212729]]},
-  {"key":"T10","count":13,"pools":[[28791,8906],[35679,27322],[34818,44674]]},
-  {"key":"T3a","count":25,"pools":[[51871,260880],[5219,557272],[1562,711509]]},
-  {"key":"T3b","count":33,"pools":[[59107,378528],[1188,767534],[448,972189]]}
+  {"key":"M4a","count":1,"pools":[[10731,5185],[3951,40504],[0,74531]]},
+  {"key":"M4b","count":2,"pools":[[18042,333],[14553,25713],[7094,49209]]},
+  {"key":"M8","count":1,"pools":[[6975,0],[12822,2343],[14600,8665]]},
+  {"key":"M11","count":6,"pools":[[39640,6992],[58821,24791],[58549,51891]]},
+  {"key":"M12a","count":1,"pools":[[3650,384],[3567,9489],[1326,22129]]},
+  {"key":"M12b","count":2,"pools":[[18702,171],[23861,14999],[11269,47032]]},
+  {"key":"M13","count":2,"pools":[[10464,14735],[6313,44610],[3,70466]]},
+  {"key":"M14","count":1,"pools":[[9704,32880],[0,96667],[0,127141]]},
+  {"key":"T2","count":24,"pools":[[66947,101109],[44988,278670],[28662,406617]]},
+  {"key":"T5","count":16,"pools":[[34684,32000],[26095,72812],[15492,102970]]},
+  {"key":"T6","count":21,"pools":[[57192,18257],[75438,47200],[69084,83744]]},
+  {"key":"T7","count":18,"pools":[[20160,11329],[18391,36363],[14910,55661]]},
+  {"key":"T8","count":17,"pools":[[36420,32336],[18600,89129],[8398,125648]]},
+  {"key":"T9","count":19,"pools":[[84280,48770],[71482,138395],[51656,211158]]},
+  {"key":"T10","count":13,"pools":[[28774,8802],[35419,27038],[34805,44362]]},
+  {"key":"T3a","count":25,"pools":[[53792,261640],[5404,559374],[1394,717296]]},
+  {"key":"T3b","count":33,"pools":[[59396,381772],[1235,769878],[448,974272]]}
 ];
 
 export const equivalent=r=>r.price*130.3*6.5345/r.tp;
@@ -65,65 +65,63 @@ export function costFit(mode,type,rates) {
 }
 // Potentiels EGT liés aux emplois salariés, hors rayon du réseau puis déjà desservis.
 const employment={
- "M4a": [
-  [6780,4529],
-  [2857,26724],
-  [0,45883]
- ],
- "M4b": [
-  [8074,42],
-  [5708,13325],
-  [1899,26162]
- ],
- "M8": [
-  [3067,0],
-  [6190,857],
-  [6827,3198]
- ],
- "M11": [
-  [9487,1901],
-  [16096,6870],
-  [17396,13816]
- ],
- "M12a": [
-  [3712,342],
-  [2834,11178],
-  [961,23311]
- ],
- "M12b": [
-  [6833,226],
-  [7219,8696],
-  [3196,22852]
- ],
- "M13": [
-  [2476,2614],
-  [1501,9802],
-  [70,16680]
- ],
- "M14": [
-  [3370,11997],
-  [0,39306],
-  [0,61817]
- ]
+  T2:[[49525,104859],[37957,240698],[30003,329610]],
+  T5:[[14134,9748],[8249,28531],[3677,40842]],
+  T6:[[22636,7978],[32490,21410],[31963,37096]],
+  T7:[[17231,6983],[17227,22340],[14321,34681]],
+  T8:[[9615,12643],[6336,30600],[3864,44623]],
+  T9:[[15748,19407],[13889,51530],[10250,77468]],
+  T10:[[7911,3899],[9268,11470],[9077,17432]],
+  M4a:[[6720,4551],[2636,26999],[0,46139]],
+  M4b:[[8046,77],[5818,13198],[1906,26164]],
+  M8:[[3067,0],[6199,856],[6862,3224]],
+  M11:[[9489,1904],[16098,6908],[17375,13952]],
+  M12a:[[3613,459],[2712,11256],[1052,22845]],
+  M12b:[[6737,226],[7240,8628],[3202,22748]],
+  M13:[[2431,2787],[1540,9771],[87,16735]],
+  M14:[[3596,11847],[0,39392],[0,61454]]
 };
 export function trafficFit(mode,radius,withJobs=false) {
-  const jobs=mode==='Metro' && withJobs;
+  const jobs=withJobs;
   const index=[500,800,1000].indexOf(radius);
   if(!['Metro','Tramway'].includes(mode) || index<0) return null;
-  const rows=observations.filter(r=>r.source.startsWith(mode==='Metro'?'METRO ':'TRAM ')).map(r=>{
+  // Sans IRIS au point de certains arrêts. Appliquer le même refus aux témoins et aux projets.
+  const rows=observations.filter(o=>!['T3a','T3b'].includes(o.key)).filter(r=>r.source.startsWith(mode==='Metro'?'METRO ':'TRAM ')).map(r=>{
     const {pools,count}=basins.find(t=>t.key===r.key);
     const [extra,overlap]=jobs?employment[r.key][index]:[0,0];
     const fresh=pools[index][0]+extra,shared=pools[index][1]+overlap;
     return {key:r.key,group:r.group,count,target:r.observed,days:r.days,base:fresh+.5*shared};
   });
-  return {...fit(rows),jobs};
+  const stats=fit(rows);
+  // Enveloppe exploratoire. Refaire le calcul sans chaque ligne, y compris
+  // pour les extrêmes des erreurs internes. Aucun témoin externe dans le calcul.
+  const factors=[stats.min,stats.max,1];
+  for(const group of new Set(rows.map(r=>r.group))) {
+    const fold=fit(rows.filter(r=>r.group!==group));
+    for(const scale of [fold.min,1,fold.max])factors.push(scale*fold.ratio/stats.ratio);
+  }
+  return {...stats,mode,jobs,min:Math.min(...factors),max:Math.max(...factors)};
+}
+// Échantillon compatible par sa nature et sa taille seulement.
+export function trafficSupport(result,fit) {
+  if(!fit)return 'Aucun échantillon pour ce mode.';
+  if(result.unlocated || !(result.coverage>=.95) || !result.trips || result.trips.unknown)
+    return 'Couverture statistique insuffisante.';
+  if(result.branched)return 'Les projets à branches ne sont pas représentés.';
+  if(fit.mode==='Metro'&&!result.extension)return 'Références limitées aux prolongements de métro.';
+  if(fit.mode==='Tramway'&&result.extension)return 'Références tram limitées aux lignes entières.';
+  const sizes=fit.tests.map(s=>s.count);
+  if(result.stops.length<Math.min(...sizes)||result.stops.length>Math.max(...sizes))
+    return 'Nombre d’arrêts hors de la plage de référence ('+Math.min(...sizes)+' à '+Math.max(...sizes)+').';
+  if(fit.jobs&&!result.employment)return 'Emplois incomplets.';
+  return null;
 }
 export function validations(result,fit,cfg) {
-  if(!fit || !result.trips || result.coverage<.95 || result.trips.unknown || !result.stops.length) return null;
+  if(!fit || !result.trips || result.unlocated || !(result.coverage>=.95) || result.trips.unknown || !result.stops.length) return null;
   if(fit.jobs && !result.employment)return null;
   const fresh=result.trips.fresh+(fit.jobs?result.employment.fresh:0);
   const shared=result.trips.shared+(fit.jobs?result.employment.shared:0);
   const mid=(fresh+shared*cfg.overlap/100)*fit.ratio*cfg.intensity/100;
-  if(fresh+shared<=0) return null;
+  if(!Number.isFinite(mid)||mid<0||fresh+shared<=0) return null;
   return {mid,low:mid*fit.min,high:mid*fit.max};
 }
