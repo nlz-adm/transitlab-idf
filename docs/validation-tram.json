@@ -1,0 +1,7469 @@
+{
+  "source": "© Île-de-France Mobilités · validations ODbL 1.0",
+  "byRadius": {
+    "500": {
+      "v7": {
+        "y2025": {
+          "n": 7,
+          "refused": 0,
+          "mae": 12324.44528,
+          "bias": -6916.49054,
+          "biasPct": -5.26321,
+          "mapePct": 22.5034,
+          "mdapePct": 21.4259,
+          "wapePct": 25.1874,
+          "rmse": 18644.34731,
+          "minError": -45653.79995,
+          "maxError": 5542.91019,
+          "maxAbs": 45653.79995,
+          "maxAbsPct": 38.98835,
+          "covered": 6,
+          "intervals": 7,
+          "coveragePct": 85.71429,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 71442.20005,
+              "low": 63017.59222,
+              "high": 107352.94394,
+              "target": 117096,
+              "error": -45653.79995,
+              "absolute": 45653.79995,
+              "relativePct": -38.98835,
+              "covered": false
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 34674.35049,
+              "low": 25832.41734,
+              "high": 55844.29111,
+              "target": 29691,
+              "error": 4983.35049,
+              "absolute": 4983.35049,
+              "relativePct": 16.78404,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 40611.74032,
+              "low": 35822.72228,
+              "high": 67762.8411,
+              "target": 54838,
+              "error": -14226.25968,
+              "absolute": 14226.25968,
+              "relativePct": -25.94234,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 15676.78428,
+              "low": 13828.14637,
+              "high": 26157.54542,
+              "target": 23140,
+              "error": -7463.21572,
+              "absolute": 7463.21572,
+              "relativePct": -32.25244,
+              "covered": true
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 35978.93745,
+              "low": 26804.33562,
+              "high": 57945.37543,
+              "target": 31584,
+              "error": 4394.93745,
+              "absolute": 4394.93745,
+              "relativePct": 13.91508,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 73010.91019,
+              "low": 55136.44908,
+              "high": 121822.57314,
+              "target": 67468,
+              "error": 5542.91019,
+              "absolute": 5542.91019,
+              "relativePct": 8.21561,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 22706.64344,
+              "low": 16916.46654,
+              "high": 36569.8676,
+              "target": 18700,
+              "error": 4006.64344,
+              "absolute": 4006.64344,
+              "relativePct": 21.4259,
+              "covered": true
+            }
+          ]
+        },
+        "s12026": {
+          "n": 7,
+          "refused": 0,
+          "mae": 14353.58813,
+          "bias": -9021.91911,
+          "biasPct": -7.57734,
+          "mapePct": 23.16199,
+          "mdapePct": 17.44773,
+          "wapePct": 28.1242,
+          "rmse": 23017.62162,
+          "minError": -57266.79995,
+          "maxError": 6660.91019,
+          "maxAbs": 57266.79995,
+          "maxAbsPct": 44.49324,
+          "covered": 6,
+          "intervals": 7,
+          "coveragePct": 85.71429,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 71442.20005,
+              "low": 63017.59222,
+              "high": 107352.94394,
+              "target": 128709,
+              "error": -57266.79995,
+              "absolute": 57266.79995,
+              "relativePct": -44.49324,
+              "covered": false
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 34674.35049,
+              "low": 25832.41734,
+              "high": 55844.29111,
+              "target": 31043,
+              "error": 3631.35049,
+              "absolute": 3631.35049,
+              "relativePct": 11.69781,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 40611.74032,
+              "low": 35822.72228,
+              "high": 67762.8411,
+              "target": 56925,
+              "error": -16313.25968,
+              "absolute": 16313.25968,
+              "relativePct": -28.65746,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 15676.78428,
+              "low": 13828.14637,
+              "high": 26157.54542,
+              "target": 23911,
+              "error": -8234.21572,
+              "absolute": 8234.21572,
+              "relativePct": -34.43694,
+              "covered": true
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 35978.93745,
+              "low": 26804.33562,
+              "high": 57945.37543,
+              "target": 30634,
+              "error": 5344.93745,
+              "absolute": 5344.93745,
+              "relativePct": 17.44773,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 73010.91019,
+              "low": 55136.44908,
+              "high": 121822.57314,
+              "target": 66350,
+              "error": 6660.91019,
+              "absolute": 6660.91019,
+              "relativePct": 10.03905,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 22706.64344,
+              "low": 16916.46654,
+              "high": 36569.8676,
+              "target": 19683,
+              "error": 3023.64344,
+              "absolute": 3023.64344,
+              "relativePct": 15.3617,
+              "covered": true
+            }
+          ]
+        }
+      },
+      "residents": {
+        "y2025": {
+          "n": 7,
+          "refused": 0,
+          "mae": 13702.79972,
+          "bias": -5450.0939,
+          "biasPct": -1.31793,
+          "mapePct": 26.30892,
+          "mdapePct": 26.13811,
+          "wapePct": 28.00433,
+          "rmse": 19033.42977,
+          "minError": -45333.48759,
+          "maxError": 10089.29549,
+          "maxAbs": 45333.48759,
+          "maxAbsPct": 38.7148,
+          "covered": 6,
+          "intervals": 7,
+          "coveragePct": 85.71429,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 71762.51241,
+              "low": 55734.17674,
+              "high": 108347.37845,
+              "target": 117096,
+              "error": -45333.48759,
+              "absolute": 45333.48759,
+              "relativePct": -38.7148,
+              "covered": false
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 36688.73293,
+              "low": 23386.99628,
+              "high": 58887.51265,
+              "target": 29691,
+              "error": 6997.73293,
+              "absolute": 6997.73293,
+              "relativePct": 23.56853,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 40504.38253,
+              "low": 30003.44488,
+              "high": 68012.69825,
+              "target": 54838,
+              "error": -14333.61747,
+              "absolute": 14333.61747,
+              "relativePct": -26.13811,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 15771.97739,
+              "low": 12249.26701,
+              "high": 26483.42407,
+              "target": 23140,
+              "error": -7368.02261,
+              "absolute": 7368.02261,
+              "relativePct": -31.84107,
+              "covered": true
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 38066.98539,
+              "low": 24265.55442,
+              "high": 61349.14245,
+              "target": 31584,
+              "error": 6482.98539,
+              "absolute": 6482.98539,
+              "relativePct": 20.52617,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 77557.29549,
+              "low": 49160.12904,
+              "high": 128688.82297,
+              "target": 67468,
+              "error": 10089.29549,
+              "absolute": 10089.29549,
+              "relativePct": 14.95419,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 24014.45654,
+              "low": 15908.81251,
+              "high": 38544.57486,
+              "target": 18700,
+              "error": 5314.45654,
+              "absolute": 5314.45654,
+              "relativePct": 28.41955,
+              "covered": true
+            }
+          ]
+        },
+        "s12026": {
+          "n": 7,
+          "refused": 0,
+          "mae": 15731.94257,
+          "bias": -7555.52247,
+          "biasPct": -3.68305,
+          "mapePct": 26.92531,
+          "mdapePct": 24.26384,
+          "wapePct": 30.82493,
+          "rmse": 23330.76258,
+          "minError": -56946.48759,
+          "maxError": 11207.29549,
+          "maxAbs": 56946.48759,
+          "maxAbsPct": 44.24437,
+          "covered": 6,
+          "intervals": 7,
+          "coveragePct": 85.71429,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 71762.51241,
+              "low": 55734.17674,
+              "high": 108347.37845,
+              "target": 128709,
+              "error": -56946.48759,
+              "absolute": 56946.48759,
+              "relativePct": -44.24437,
+              "covered": false
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 36688.73293,
+              "low": 23386.99628,
+              "high": 58887.51265,
+              "target": 31043,
+              "error": 5645.73293,
+              "absolute": 5645.73293,
+              "relativePct": 18.18681,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 40504.38253,
+              "low": 30003.44488,
+              "high": 68012.69825,
+              "target": 56925,
+              "error": -16420.61747,
+              "absolute": 16420.61747,
+              "relativePct": -28.84606,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 15771.97739,
+              "low": 12249.26701,
+              "high": 26483.42407,
+              "target": 23911,
+              "error": -8139.02261,
+              "absolute": 8139.02261,
+              "relativePct": -34.03882,
+              "covered": true
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 38066.98539,
+              "low": 24265.55442,
+              "high": 61349.14245,
+              "target": 30634,
+              "error": 7432.98539,
+              "absolute": 7432.98539,
+              "relativePct": 24.26384,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 77557.29549,
+              "low": 49160.12904,
+              "high": 128688.82297,
+              "target": 66350,
+              "error": 11207.29549,
+              "absolute": 11207.29549,
+              "relativePct": 16.89118,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 24014.45654,
+              "low": 15908.81251,
+              "high": 38544.57486,
+              "target": 19683,
+              "error": 4331.45654,
+              "absolute": 4331.45654,
+              "relativePct": 22.00608,
+              "covered": true
+            }
+          ]
+        }
+      },
+      "jobs": {
+        "y2025": {
+          "n": 7,
+          "refused": 0,
+          "mae": 5268.89844,
+          "bias": -2220.9107,
+          "biasPct": 0.58809,
+          "mapePct": 11.11873,
+          "mdapePct": 10.22356,
+          "wapePct": 10.76802,
+          "rmse": 6572.74872,
+          "minError": -11971.37817,
+          "maxError": 5161.52006,
+          "maxAbs": 11971.37817,
+          "maxAbsPct": 18.80977,
+          "covered": 6,
+          "intervals": 7,
+          "coveragePct": 85.71429,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 105124.62183,
+              "low": 89408.0886,
+              "high": 138180.36663,
+              "target": 117096,
+              "error": -11971.37817,
+              "absolute": 11971.37817,
+              "relativePct": -10.22356,
+              "covered": true
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 34852.52006,
+              "low": 29212.22192,
+              "high": 42915.87689,
+              "target": 29691,
+              "error": 5161.52006,
+              "absolute": 5161.52006,
+              "relativePct": 17.38412,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 44523.09592,
+              "low": 37866.72271,
+              "high": 52925.94378,
+              "target": 54838,
+              "error": -10314.90408,
+              "absolute": 10314.90408,
+              "relativePct": -18.80977,
+              "covered": false
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 22434.97019,
+              "low": 18381.65877,
+              "high": 29470.1363,
+              "target": 23140,
+              "error": -705.02981,
+              "absolute": 705.02981,
+              "relativePct": -3.0468,
+              "covered": true
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 34268.66084,
+              "low": 28161.42859,
+              "high": 43384.67258,
+              "target": 31584,
+              "error": 2684.66084,
+              "absolute": 2684.66084,
+              "relativePct": 8.50007,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 64244.98006,
+              "low": 52963.32176,
+              "high": 84446.39081,
+              "target": 67468,
+              "error": -3223.01994,
+              "absolute": 3223.01994,
+              "relativePct": -4.77711,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 21521.7762,
+              "low": 17686.24594,
+              "high": 26500.97888,
+              "target": 18700,
+              "error": 2821.7762,
+              "absolute": 2821.7762,
+              "relativePct": 15.08971,
+              "covered": true
+            }
+          ]
+        },
+        "s12026": {
+          "n": 7,
+          "refused": 0,
+          "mae": 6978.61273,
+          "bias": -4326.33927,
+          "biasPct": -2.28247,
+          "mapePct": 11.84776,
+          "mdapePct": 11.86479,
+          "wapePct": 13.67379,
+          "rmse": 10335.40511,
+          "minError": -23584.37817,
+          "maxError": 3809.52006,
+          "maxAbs": 23584.37817,
+          "maxAbsPct": 21.78639,
+          "covered": 6,
+          "intervals": 7,
+          "coveragePct": 85.71429,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 105124.62183,
+              "low": 89408.0886,
+              "high": 138180.36663,
+              "target": 128709,
+              "error": -23584.37817,
+              "absolute": 23584.37817,
+              "relativePct": -18.3238,
+              "covered": true
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 34852.52006,
+              "low": 29212.22192,
+              "high": 42915.87689,
+              "target": 31043,
+              "error": 3809.52006,
+              "absolute": 3809.52006,
+              "relativePct": 12.27175,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 44523.09592,
+              "low": 37866.72271,
+              "high": 52925.94378,
+              "target": 56925,
+              "error": -12401.90408,
+              "absolute": 12401.90408,
+              "relativePct": -21.78639,
+              "covered": false
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 22434.97019,
+              "low": 18381.65877,
+              "high": 29470.1363,
+              "target": 23911,
+              "error": -1476.02981,
+              "absolute": 1476.02981,
+              "relativePct": -6.17302,
+              "covered": true
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 34268.66084,
+              "low": 28161.42859,
+              "high": 43384.67258,
+              "target": 30634,
+              "error": 3634.66084,
+              "absolute": 3634.66084,
+              "relativePct": 11.86479,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 64244.98006,
+              "low": 52963.32176,
+              "high": 84446.39081,
+              "target": 66350,
+              "error": -2105.01994,
+              "absolute": 2105.01994,
+              "relativePct": -3.1726,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 21521.7762,
+              "low": 17686.24594,
+              "high": 26500.97888,
+              "target": 19683,
+              "error": 1838.7762,
+              "absolute": 1838.7762,
+              "relativePct": 9.34195,
+              "covered": true
+            }
+          ]
+        }
+      }
+    },
+    "800": {
+      "v7": {
+        "y2025": {
+          "n": 7,
+          "refused": 0,
+          "mae": 7250.24747,
+          "bias": -5003.72061,
+          "biasPct": -4.59653,
+          "mapePct": 14.45075,
+          "mdapePct": 13.81629,
+          "wapePct": 14.81729,
+          "rmse": 11498.64491,
+          "minError": -28314.93583,
+          "maxError": 5450.32574,
+          "maxAbs": 28314.93583,
+          "maxAbsPct": 29.14613,
+          "covered": 6,
+          "intervals": 7,
+          "coveragePct": 85.71429,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 88781.06417,
+              "low": 63009.44229,
+              "high": 117426.22879,
+              "target": 117096,
+              "error": -28314.93583,
+              "absolute": 28314.93583,
+              "relativePct": -24.18096,
+              "covered": true
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 30628.42791,
+              "low": 20161.43052,
+              "high": 40477.02826,
+              "target": 29691,
+              "error": 937.42791,
+              "absolute": 937.42791,
+              "relativePct": 3.15728,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 47261.42342,
+              "low": 33542.24191,
+              "high": 62510.29734,
+              "target": 54838,
+              "error": -7576.57658,
+              "absolute": 7576.57658,
+              "relativePct": -13.81629,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 17502.4583,
+              "low": 12421.79452,
+              "high": 23094.10995,
+              "target": 23140,
+              "error": -5637.5417,
+              "absolute": 5637.5417,
+              "relativePct": -24.36276,
+              "covered": false
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 30224.16582,
+              "low": 20305.76529,
+              "high": 39975.97735,
+              "target": 31584,
+              "error": -1359.83418,
+              "absolute": 1359.83418,
+              "relativePct": -4.30545,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 68943.09036,
+              "low": 45382.39214,
+              "high": 91187.54296,
+              "target": 67468,
+              "error": 1475.09036,
+              "absolute": 1475.09036,
+              "relativePct": 2.18636,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 24150.32574,
+              "low": 15897.16312,
+              "high": 31915.88613,
+              "target": 18700,
+              "error": 5450.32574,
+              "absolute": 5450.32574,
+              "relativePct": 29.14613,
+              "covered": true
+            }
+          ]
+        },
+        "s12026": {
+          "n": 7,
+          "refused": 0,
+          "mae": 9126.41093,
+          "bias": -7109.14918,
+          "biasPct": -7.26689,
+          "mapePct": 14.8682,
+          "mdapePct": 16.97598,
+          "wapePct": 17.88215,
+          "rmse": 15837.18558,
+          "minError": -39927.93583,
+          "maxError": 4467.32574,
+          "maxAbs": 39927.93583,
+          "maxAbsPct": 31.02187,
+          "covered": 5,
+          "intervals": 7,
+          "coveragePct": 71.42857,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 88781.06417,
+              "low": 63009.44229,
+              "high": 117426.22879,
+              "target": 128709,
+              "error": -39927.93583,
+              "absolute": 39927.93583,
+              "relativePct": -31.02187,
+              "covered": false
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 30628.42791,
+              "low": 20161.43052,
+              "high": 40477.02826,
+              "target": 31043,
+              "error": -414.57209,
+              "absolute": 414.57209,
+              "relativePct": -1.33548,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 47261.42342,
+              "low": 33542.24191,
+              "high": 62510.29734,
+              "target": 56925,
+              "error": -9663.57658,
+              "absolute": 9663.57658,
+              "relativePct": -16.97598,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 17502.4583,
+              "low": 12421.79452,
+              "high": 23094.10995,
+              "target": 23911,
+              "error": -6408.5417,
+              "absolute": 6408.5417,
+              "relativePct": -26.80165,
+              "covered": false
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 30224.16582,
+              "low": 20305.76529,
+              "high": 39975.97735,
+              "target": 30634,
+              "error": -409.83418,
+              "absolute": 409.83418,
+              "relativePct": -1.33784,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 68943.09036,
+              "low": 45382.39214,
+              "high": 91187.54296,
+              "target": 66350,
+              "error": 2593.09036,
+              "absolute": 2593.09036,
+              "relativePct": 3.9082,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 24150.32574,
+              "low": 15897.16312,
+              "high": 31915.88613,
+              "target": 19683,
+              "error": 4467.32574,
+              "absolute": 4467.32574,
+              "relativePct": 22.69637,
+              "covered": true
+            }
+          ]
+        }
+      },
+      "residents": {
+        "y2025": {
+          "n": 7,
+          "refused": 0,
+          "mae": 8055.99653,
+          "bias": -2906.37114,
+          "biasPct": 0.70662,
+          "mapePct": 16.99959,
+          "mdapePct": 11.54032,
+          "wapePct": 16.46399,
+          "rmse": 11290.5225,
+          "minError": -26813.27822,
+          "maxError": 7083.82614,
+          "maxAbs": 26813.27822,
+          "maxAbsPct": 37.88142,
+          "covered": 6,
+          "intervals": 7,
+          "coveragePct": 85.71429,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 90282.72178,
+              "low": 65380.51686,
+              "high": 119611.73407,
+              "target": 117096,
+              "error": -26813.27822,
+              "absolute": 26813.27822,
+              "relativePct": -22.89854,
+              "covered": true
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 32929.72573,
+              "low": 21085.05918,
+              "high": 42553.53567,
+              "target": 29691,
+              "error": 3238.72573,
+              "absolute": 3238.72573,
+              "relativePct": 10.90811,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 48509.5197,
+              "low": 32634.08096,
+              "high": 64528.25804,
+              "target": 54838,
+              "error": -6328.4803,
+              "absolute": 6328.4803,
+              "relativePct": -11.54032,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 17913.47169,
+              "low": 12972.49368,
+              "high": 23828.83052,
+              "target": 23140,
+              "error": -5226.52831,
+              "absolute": 5226.52831,
+              "relativePct": -22.58655,
+              "covered": true
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 32633.7253,
+              "low": 20813.37877,
+              "high": 43227.70339,
+              "target": 31584,
+              "error": 1049.7253,
+              "absolute": 1049.7253,
+              "relativePct": 3.3236,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 74119.41169,
+              "low": 47459.00999,
+              "high": 96203.55125,
+              "target": 67468,
+              "error": 6651.41169,
+              "absolute": 6651.41169,
+              "relativePct": 9.85862,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 25783.82614,
+              "low": 20524.68705,
+              "high": 33319.22575,
+              "target": 18700,
+              "error": 7083.82614,
+              "absolute": 7083.82614,
+              "relativePct": 37.88142,
+              "covered": false
+            }
+          ]
+        },
+        "s12026": {
+          "n": 7,
+          "refused": 0,
+          "mae": 10085.13938,
+          "bias": -5011.79971,
+          "biasPct": -2.05866,
+          "mapePct": 17.86172,
+          "mdapePct": 14.78345,
+          "wapePct": 19.76067,
+          "rmse": 15531.12996,
+          "minError": -38426.27822,
+          "maxError": 7769.41169,
+          "maxAbs": 38426.27822,
+          "maxAbsPct": 30.99541,
+          "covered": 4,
+          "intervals": 7,
+          "coveragePct": 57.14286,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 90282.72178,
+              "low": 65380.51686,
+              "high": 119611.73407,
+              "target": 128709,
+              "error": -38426.27822,
+              "absolute": 38426.27822,
+              "relativePct": -29.85516,
+              "covered": false
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 32929.72573,
+              "low": 21085.05918,
+              "high": 42553.53567,
+              "target": 31043,
+              "error": 1886.72573,
+              "absolute": 1886.72573,
+              "relativePct": 6.07778,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 48509.5197,
+              "low": 32634.08096,
+              "high": 64528.25804,
+              "target": 56925,
+              "error": -8415.4803,
+              "absolute": 8415.4803,
+              "relativePct": -14.78345,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 17913.47169,
+              "low": 12972.49368,
+              "high": 23828.83052,
+              "target": 23911,
+              "error": -5997.52831,
+              "absolute": 5997.52831,
+              "relativePct": -25.08272,
+              "covered": false
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 32633.7253,
+              "low": 20813.37877,
+              "high": 43227.70339,
+              "target": 30634,
+              "error": 1999.7253,
+              "absolute": 1999.7253,
+              "relativePct": 6.5278,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 74119.41169,
+              "low": 47459.00999,
+              "high": 96203.55125,
+              "target": 66350,
+              "error": 7769.41169,
+              "absolute": 7769.41169,
+              "relativePct": 11.70974,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 25783.82614,
+              "low": 20524.68705,
+              "high": 33319.22575,
+              "target": 19683,
+              "error": 6100.82614,
+              "absolute": 6100.82614,
+              "relativePct": 30.99541,
+              "covered": false
+            }
+          ]
+        }
+      },
+      "jobs": {
+        "y2025": {
+          "n": 7,
+          "refused": 0,
+          "mae": 3445.10489,
+          "bias": 528.03048,
+          "biasPct": 2.46394,
+          "mapePct": 8.04888,
+          "mdapePct": 5.72647,
+          "wapePct": 7.04074,
+          "rmse": 4176.46101,
+          "minError": -4671.75798,
+          "maxError": 7726.78702,
+          "maxAbs": 7726.78702,
+          "maxAbsPct": 24.56831,
+          "covered": 5,
+          "intervals": 7,
+          "coveragePct": 71.42857,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 124822.78702,
+              "low": 97739.72317,
+              "high": 136348.91237,
+              "target": 117096,
+              "error": 7726.78702,
+              "absolute": 7726.78702,
+              "relativePct": 6.59868,
+              "covered": true
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 30971.90153,
+              "low": 24251.86261,
+              "high": 34186.39655,
+              "target": 29691,
+              "error": 1280.90153,
+              "absolute": 1280.90153,
+              "relativePct": 4.31411,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 50166.24202,
+              "low": 40259.36019,
+              "high": 54312.16991,
+              "target": 54838,
+              "error": -4671.75798,
+              "absolute": 4671.75798,
+              "relativePct": -8.5192,
+              "covered": false
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 23444.0112,
+              "low": 18347.08933,
+              "high": 26125.50759,
+              "target": 23140,
+              "error": 304.0112,
+              "absolute": 304.0112,
+              "relativePct": 1.31379,
+              "covered": true
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 29909.53159,
+              "low": 23947.27293,
+              "high": 33369.908,
+              "target": 31584,
+              "error": -1674.46841,
+              "absolute": 1674.46841,
+              "relativePct": -5.30164,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 63604.46595,
+              "low": 51043.78964,
+              "high": 70963.17008,
+              "target": 67468,
+              "error": -3863.53405,
+              "absolute": 3863.53405,
+              "relativePct": -5.72647,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 23294.27405,
+              "low": 21314.8445,
+              "high": 25445.2653,
+              "target": 18700,
+              "error": 4594.27405,
+              "absolute": 4594.27405,
+              "relativePct": 24.56831,
+              "covered": false
+            }
+          ]
+        },
+        "s12026": {
+          "n": 7,
+          "refused": 0,
+          "mae": 2609.19068,
+          "bias": -1577.39809,
+          "biasPct": -0.74718,
+          "mapePct": 5.98923,
+          "mdapePct": 3.01938,
+          "wapePct": 5.11241,
+          "rmse": 3424.92349,
+          "minError": -6758.75798,
+          "maxError": 3611.27405,
+          "maxAbs": 6758.75798,
+          "maxAbsPct": 18.34717,
+          "covered": 5,
+          "intervals": 7,
+          "coveragePct": 71.42857,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 124822.78702,
+              "low": 97739.72317,
+              "high": 136348.91237,
+              "target": 128709,
+              "error": -3886.21298,
+              "absolute": 3886.21298,
+              "relativePct": -3.01938,
+              "covered": true
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 30971.90153,
+              "low": 24251.86261,
+              "high": 34186.39655,
+              "target": 31043,
+              "error": -71.09847,
+              "absolute": 71.09847,
+              "relativePct": -0.22903,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 50166.24202,
+              "low": 40259.36019,
+              "high": 54312.16991,
+              "target": 56925,
+              "error": -6758.75798,
+              "absolute": 6758.75798,
+              "relativePct": -11.87309,
+              "covered": false
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 23444.0112,
+              "low": 18347.08933,
+              "high": 26125.50759,
+              "target": 23911,
+              "error": -466.9888,
+              "absolute": 466.9888,
+              "relativePct": -1.95303,
+              "covered": true
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 29909.53159,
+              "low": 23947.27293,
+              "high": 33369.908,
+              "target": 30634,
+              "error": -724.46841,
+              "absolute": 724.46841,
+              "relativePct": -2.36492,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 63604.46595,
+              "low": 51043.78964,
+              "high": 70963.17008,
+              "target": 66350,
+              "error": -2745.53405,
+              "absolute": 2745.53405,
+              "relativePct": -4.13796,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 23294.27405,
+              "low": 21314.8445,
+              "high": 25445.2653,
+              "target": 19683,
+              "error": 3611.27405,
+              "absolute": 3611.27405,
+              "relativePct": 18.34717,
+              "covered": false
+            }
+          ]
+        }
+      }
+    },
+    "1000": {
+      "v7": {
+        "y2025": {
+          "n": 7,
+          "refused": 0,
+          "mae": 5289.41041,
+          "bias": -2652.36175,
+          "biasPct": -1.17488,
+          "mapePct": 12.48101,
+          "mdapePct": 12.04673,
+          "wapePct": 10.80994,
+          "rmse": 7196.84499,
+          "minError": -15759.24036,
+          "maxError": 6698.22967,
+          "maxAbs": 15759.24036,
+          "maxAbsPct": 35.81941,
+          "covered": 6,
+          "intervals": 7,
+          "coveragePct": 85.71429,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 101336.75964,
+              "low": 62678.14224,
+              "high": 126906.14244,
+              "target": 117096,
+              "error": -15759.24036,
+              "absolute": 15759.24036,
+              "relativePct": -13.45839,
+              "covered": true
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 29179.64826,
+              "low": 17053.29323,
+              "high": 36542.28349,
+              "target": 29691,
+              "error": -511.35174,
+              "absolute": 511.35174,
+              "relativePct": -1.72224,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 48231.81596,
+              "low": 29832.02376,
+              "high": 60401.71137,
+              "target": 54838,
+              "error": -6606.18404,
+              "absolute": 6606.18404,
+              "relativePct": -12.04673,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 18818.78347,
+              "low": 11639.66947,
+              "high": 22146.77088,
+              "target": 23140,
+              "error": -4321.21653,
+              "absolute": 4321.21653,
+              "relativePct": -18.67423,
+              "covered": false
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 30985.79013,
+              "low": 18118.76909,
+              "high": 38804.15271,
+              "target": 31584,
+              "error": -598.20987,
+              "absolute": 598.20987,
+              "relativePct": -1.89403,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 69999.44066,
+              "low": 40909.36864,
+              "high": 84540.58627,
+              "target": 67468,
+              "error": 2531.44066,
+              "absolute": 2531.44066,
+              "relativePct": 3.75206,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 25398.22967,
+              "low": 14843.34061,
+              "high": 30674.26262,
+              "target": 18700,
+              "error": 6698.22967,
+              "absolute": 6698.22967,
+              "relativePct": 35.81941,
+              "covered": true
+            }
+          ]
+        },
+        "s12026": {
+          "n": 7,
+          "refused": 0,
+          "mae": 7533.92188,
+          "bias": -4757.79032,
+          "biasPct": -4.02172,
+          "mapePct": 14.21745,
+          "mdapePct": 15.27129,
+          "wapePct": 14.76185,
+          "rmse": 11340.94833,
+          "minError": -27372.24036,
+          "maxError": 5715.22967,
+          "maxAbs": 27372.24036,
+          "maxAbsPct": 29.03637,
+          "covered": 5,
+          "intervals": 7,
+          "coveragePct": 71.42857,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 101336.75964,
+              "low": 62678.14224,
+              "high": 126906.14244,
+              "target": 128709,
+              "error": -27372.24036,
+              "absolute": 27372.24036,
+              "relativePct": -21.26676,
+              "covered": false
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 29179.64826,
+              "low": 17053.29323,
+              "high": 36542.28349,
+              "target": 31043,
+              "error": -1863.35174,
+              "absolute": 1863.35174,
+              "relativePct": -6.00249,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 48231.81596,
+              "low": 29832.02376,
+              "high": 60401.71137,
+              "target": 56925,
+              "error": -8693.18404,
+              "absolute": 8693.18404,
+              "relativePct": -15.27129,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 18818.78347,
+              "low": 11639.66947,
+              "high": 22146.77088,
+              "target": 23911,
+              "error": -5092.21653,
+              "absolute": 5092.21653,
+              "relativePct": -21.29654,
+              "covered": false
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 30985.79013,
+              "low": 18118.76909,
+              "high": 38804.15271,
+              "target": 30634,
+              "error": 351.79013,
+              "absolute": 351.79013,
+              "relativePct": 1.14836,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 69999.44066,
+              "low": 40909.36864,
+              "high": 84540.58627,
+              "target": 66350,
+              "error": 3649.44066,
+              "absolute": 3649.44066,
+              "relativePct": 5.50029,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T3a",
+                "T3b"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 25398.22967,
+              "low": 14843.34061,
+              "high": 30674.26262,
+              "target": 19683,
+              "error": 5715.22967,
+              "absolute": 5715.22967,
+              "relativePct": 29.03637,
+              "covered": true
+            }
+          ]
+        }
+      },
+      "residents": {
+        "y2025": {
+          "n": 7,
+          "refused": 0,
+          "mae": 5979.83144,
+          "bias": -899.30632,
+          "biasPct": 3.29269,
+          "mapePct": 14.88133,
+          "mdapePct": 10.28909,
+          "wapePct": 12.22095,
+          "rmse": 7189.6681,
+          "minError": -14244.92971,
+          "maxError": 8017.61341,
+          "maxAbs": 14244.92971,
+          "maxAbsPct": 42.87494,
+          "covered": 5,
+          "intervals": 7,
+          "coveragePct": 71.42857,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 102851.07029,
+              "low": 71986.08948,
+              "high": 127658.51906,
+              "target": 117096,
+              "error": -14244.92971,
+              "absolute": 14244.92971,
+              "relativePct": -12.16517,
+              "covered": true
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 31401.84596,
+              "low": 20557.04548,
+              "high": 38820.13111,
+              "target": 29691,
+              "error": 1710.84596,
+              "absolute": 1710.84596,
+              "relativePct": 5.76217,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 49195.6665,
+              "low": 34048.96384,
+              "high": 61061.55154,
+              "target": 54838,
+              "error": -5642.3335,
+              "absolute": 5642.3335,
+              "relativePct": -10.28909,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 18950.28105,
+              "low": 13263.41693,
+              "high": 21930.17952,
+              "target": 23140,
+              "error": -4189.71895,
+              "absolute": 4189.71895,
+              "relativePct": -18.10596,
+              "covered": false
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 33386.50118,
+              "low": 21855.82846,
+              "high": 41280.5497,
+              "target": 31584,
+              "error": 1802.50118,
+              "absolute": 1802.50118,
+              "relativePct": 5.70701,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 73718.87736,
+              "low": 48259.65698,
+              "high": 90001.44932,
+              "target": 67468,
+              "error": 6250.87736,
+              "absolute": 6250.87736,
+              "relativePct": 9.26495,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 26717.61341,
+              "low": 22870.64211,
+              "high": 32618.83544,
+              "target": 18700,
+              "error": 8017.61341,
+              "absolute": 8017.61341,
+              "relativePct": 42.87494,
+              "covered": false
+            }
+          ]
+        },
+        "s12026": {
+          "n": 7,
+          "refused": 0,
+          "mae": 8008.9743,
+          "bias": -3004.73489,
+          "biasPct": 0.3674,
+          "mapePct": 15.91452,
+          "mdapePct": 13.5781,
+          "wapePct": 15.69266,
+          "rmse": 11112.89489,
+          "minError": -25857.92971,
+          "maxError": 7368.87736,
+          "maxAbs": 25857.92971,
+          "maxAbsPct": 35.73954,
+          "covered": 4,
+          "intervals": 7,
+          "coveragePct": 57.14286,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 102851.07029,
+              "low": 71986.08948,
+              "high": 127658.51906,
+              "target": 128709,
+              "error": -25857.92971,
+              "absolute": 25857.92971,
+              "relativePct": -20.09023,
+              "covered": false
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 31401.84596,
+              "low": 20557.04548,
+              "high": 38820.13111,
+              "target": 31043,
+              "error": 358.84596,
+              "absolute": 358.84596,
+              "relativePct": 1.15596,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 49195.6665,
+              "low": 34048.96384,
+              "high": 61061.55154,
+              "target": 56925,
+              "error": -7729.3335,
+              "absolute": 7729.3335,
+              "relativePct": -13.5781,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 18950.28105,
+              "low": 13263.41693,
+              "high": 21930.17952,
+              "target": 23911,
+              "error": -4960.71895,
+              "absolute": 4960.71895,
+              "relativePct": -20.7466,
+              "covered": false
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 33386.50118,
+              "low": 21855.82846,
+              "high": 41280.5497,
+              "target": 30634,
+              "error": 2752.50118,
+              "absolute": 2752.50118,
+              "relativePct": 8.98512,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 73718.87736,
+              "low": 48259.65698,
+              "high": 90001.44932,
+              "target": 66350,
+              "error": 7368.87736,
+              "absolute": 7368.87736,
+              "relativePct": 11.10607,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 26717.61341,
+              "low": 22870.64211,
+              "high": 32618.83544,
+              "target": 19683,
+              "error": 7034.61341,
+              "absolute": 7034.61341,
+              "relativePct": 35.73954,
+              "covered": false
+            }
+          ]
+        }
+      },
+      "jobs": {
+        "y2025": {
+          "n": 7,
+          "refused": 0,
+          "mae": 5024.03955,
+          "bias": 3071.11179,
+          "biasPct": 5.62049,
+          "mapePct": 9.54181,
+          "mdapePct": 4.54307,
+          "wapePct": 10.2676,
+          "rmse": 8614.45387,
+          "minError": -3548.61171,
+          "maxError": 21667.91584,
+          "maxAbs": 21667.91584,
+          "maxAbsPct": 30.02057,
+          "covered": 6,
+          "intervals": 7,
+          "coveragePct": 85.71429,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 138763.91584,
+              "low": 106251.55655,
+              "high": 148355.44584,
+              "target": 117096,
+              "error": 21667.91584,
+              "absolute": 21667.91584,
+              "relativePct": 18.5044,
+              "covered": true
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 28929.63292,
+              "low": 22198.6598,
+              "high": 33509.84869,
+              "target": 29691,
+              "error": -761.36708,
+              "absolute": 761.36708,
+              "relativePct": -2.5643,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 51289.38829,
+              "low": 39427.74678,
+              "high": 57230.61225,
+              "target": 54838,
+              "error": -3548.61171,
+              "absolute": 3548.61171,
+              "relativePct": -6.47108,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 24191.26752,
+              "low": 18523.25811,
+              "high": 27441.85109,
+              "target": 23140,
+              "error": 1051.26752,
+              "absolute": 1051.26752,
+              "relativePct": 4.54307,
+              "covered": true
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 31022.03798,
+              "low": 23739.70868,
+              "high": 35923.33125,
+              "target": 31584,
+              "error": -561.96202,
+              "absolute": 561.96202,
+              "relativePct": -1.77926,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 65504.69362,
+              "low": 50355.49378,
+              "high": 75875.56943,
+              "target": 67468,
+              "error": -1963.30638,
+              "absolute": 1963.30638,
+              "relativePct": -2.90998,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 24313.84632,
+              "low": 20426.3136,
+              "high": 25994.44884,
+              "target": 18700,
+              "error": 5613.84632,
+              "absolute": 5613.84632,
+              "relativePct": 30.02057,
+              "covered": false
+            }
+          ]
+        },
+        "s12026": {
+          "n": 7,
+          "refused": 0,
+          "mae": 3421.19326,
+          "bias": 965.68321,
+          "biasPct": 2.25659,
+          "mapePct": 7.39429,
+          "mdapePct": 6.80787,
+          "wapePct": 6.70343,
+          "rmse": 4776.67213,
+          "minError": -5635.61171,
+          "maxError": 10054.91584,
+          "maxAbs": 10054.91584,
+          "maxAbsPct": 23.52714,
+          "covered": 6,
+          "intervals": 7,
+          "coveragePct": 85.71429,
+          "rows": [
+            {
+              "key": "T2",
+              "train": [
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "92",
+                "95"
+              ],
+              "predicted": 138763.91584,
+              "low": 106251.55655,
+              "high": 148355.44584,
+              "target": 128709,
+              "error": 10054.91584,
+              "absolute": 10054.91584,
+              "relativePct": 7.81213,
+              "covered": true
+            },
+            {
+              "key": "T5",
+              "train": [
+                "T2",
+                "T6",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93",
+                "95"
+              ],
+              "predicted": 28929.63292,
+              "low": 22198.6598,
+              "high": 33509.84869,
+              "target": 31043,
+              "error": -2113.36708,
+              "absolute": 2113.36708,
+              "relativePct": -6.80787,
+              "covered": true
+            },
+            {
+              "key": "T6",
+              "train": [
+                "T2",
+                "T5",
+                "T7",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "78",
+                "92"
+              ],
+              "predicted": 51289.38829,
+              "low": 39427.74678,
+              "high": 57230.61225,
+              "target": 56925,
+              "error": -5635.61171,
+              "absolute": 5635.61171,
+              "relativePct": -9.90006,
+              "covered": true
+            },
+            {
+              "key": "T7",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T8",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "91",
+                "94"
+              ],
+              "predicted": 24191.26752,
+              "low": 18523.25811,
+              "high": 27441.85109,
+              "target": 23911,
+              "error": 280.26752,
+              "absolute": 280.26752,
+              "relativePct": 1.17213,
+              "covered": true
+            },
+            {
+              "key": "T8",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T9",
+                "T10"
+              ],
+              "departments": [
+                "93"
+              ],
+              "predicted": 31022.03798,
+              "low": 23739.70868,
+              "high": 35923.33125,
+              "target": 30634,
+              "error": 388.03798,
+              "absolute": 388.03798,
+              "relativePct": 1.26669,
+              "covered": true
+            },
+            {
+              "key": "T9",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T10"
+              ],
+              "departments": [
+                "75",
+                "94"
+              ],
+              "predicted": 65504.69362,
+              "low": 50355.49378,
+              "high": 75875.56943,
+              "target": 66350,
+              "error": -845.30638,
+              "absolute": 845.30638,
+              "relativePct": -1.27401,
+              "covered": true
+            },
+            {
+              "key": "T10",
+              "train": [
+                "T2",
+                "T5",
+                "T6",
+                "T7",
+                "T8",
+                "T9"
+              ],
+              "departments": [
+                "92"
+              ],
+              "predicted": 24313.84632,
+              "low": 20426.3136,
+              "high": 25994.44884,
+              "target": 19683,
+              "error": 4630.84632,
+              "absolute": 4630.84632,
+              "relativePct": 23.52714,
+              "covered": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "sixWithT2": {
+      "y2025": {
+        "n": 6,
+        "refused": 0,
+        "mae": 2731.49121,
+        "bias": -671.76228,
+        "biasPct": 1.77482,
+        "mapePct": 8.29059,
+        "mdapePct": 5.51405,
+        "wapePct": 7.27037,
+        "rmse": 3224.8139,
+        "minError": -4671.75798,
+        "maxError": 4594.27405,
+        "maxAbs": 4671.75798,
+        "maxAbsPct": 24.56831,
+        "covered": 4,
+        "intervals": 6,
+        "coveragePct": 66.66667,
+        "rows": [
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30971.90153,
+            "low": 24251.86261,
+            "high": 34186.39655,
+            "target": 29691,
+            "error": 1280.90153,
+            "absolute": 1280.90153,
+            "relativePct": 4.31411,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50166.24202,
+            "low": 40259.36019,
+            "high": 54312.16991,
+            "target": 54838,
+            "error": -4671.75798,
+            "absolute": 4671.75798,
+            "relativePct": -8.5192,
+            "covered": false
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 23444.0112,
+            "low": 18347.08933,
+            "high": 26125.50759,
+            "target": 23140,
+            "error": 304.0112,
+            "absolute": 304.0112,
+            "relativePct": 1.31379,
+            "covered": true
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 29909.53159,
+            "low": 23947.27293,
+            "high": 33369.908,
+            "target": 31584,
+            "error": -1674.46841,
+            "absolute": 1674.46841,
+            "relativePct": -5.30164,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 63604.46595,
+            "low": 51043.78964,
+            "high": 70963.17008,
+            "target": 67468,
+            "error": -3863.53405,
+            "absolute": 3863.53405,
+            "relativePct": -5.72647,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 23294.27405,
+            "low": 21314.8445,
+            "high": 25445.2653,
+            "target": 18700,
+            "error": 4594.27405,
+            "absolute": 4594.27405,
+            "relativePct": 24.56831,
+            "covered": false
+          }
+        ]
+      },
+      "s12026": {
+        "n": 6,
+        "refused": 0,
+        "mae": 2396.35363,
+        "bias": -1192.59561,
+        "biasPct": -0.36848,
+        "mapePct": 6.4842,
+        "mdapePct": 3.25144,
+        "wapePct": 6.29113,
+        "rmse": 3341.85714,
+        "minError": -6758.75798,
+        "maxError": 3611.27405,
+        "maxAbs": 6758.75798,
+        "maxAbsPct": 18.34717,
+        "covered": 4,
+        "intervals": 6,
+        "coveragePct": 66.66667,
+        "rows": [
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30971.90153,
+            "low": 24251.86261,
+            "high": 34186.39655,
+            "target": 31043,
+            "error": -71.09847,
+            "absolute": 71.09847,
+            "relativePct": -0.22903,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50166.24202,
+            "low": 40259.36019,
+            "high": 54312.16991,
+            "target": 56925,
+            "error": -6758.75798,
+            "absolute": 6758.75798,
+            "relativePct": -11.87309,
+            "covered": false
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 23444.0112,
+            "low": 18347.08933,
+            "high": 26125.50759,
+            "target": 23911,
+            "error": -466.9888,
+            "absolute": 466.9888,
+            "relativePct": -1.95303,
+            "covered": true
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 29909.53159,
+            "low": 23947.27293,
+            "high": 33369.908,
+            "target": 30634,
+            "error": -724.46841,
+            "absolute": 724.46841,
+            "relativePct": -2.36492,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 63604.46595,
+            "low": 51043.78964,
+            "high": 70963.17008,
+            "target": 66350,
+            "error": -2745.53405,
+            "absolute": 2745.53405,
+            "relativePct": -4.13796,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 23294.27405,
+            "low": 21314.8445,
+            "high": 25445.2653,
+            "target": 19683,
+            "error": 3611.27405,
+            "absolute": 3611.27405,
+            "relativePct": 18.34717,
+            "covered": false
+          }
+        ]
+      }
+    },
+    "sixWithoutT2": {
+      "y2025": {
+        "n": 6,
+        "refused": 0,
+        "mae": 2824.19022,
+        "bias": -108.89877,
+        "biasPct": 3.62922,
+        "mapePct": 9.22727,
+        "mdapePct": 5.72318,
+        "wapePct": 7.51711,
+        "rmse": 3189.54661,
+        "minError": -4179.28137,
+        "maxError": 5114.866,
+        "maxAbs": 5114.866,
+        "maxAbsPct": 27.35222,
+        "covered": 5,
+        "intervals": 6,
+        "coveragePct": 83.33333,
+        "rows": [
+          {
+            "key": "T5",
+            "train": [
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 31664.07689,
+            "low": 24266.54225,
+            "high": 33604.27629,
+            "target": 29691,
+            "error": 1973.07689,
+            "absolute": 1973.07689,
+            "relativePct": 6.64537,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50658.71863,
+            "low": 40301.03785,
+            "high": 54981.61328,
+            "target": 54838,
+            "error": -4179.28137,
+            "absolute": 4179.28137,
+            "relativePct": -7.62114,
+            "covered": true
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 24197.93147,
+            "low": 18368.8313,
+            "high": 25941.51245,
+            "target": 23140,
+            "error": 1057.93147,
+            "absolute": 1057.93147,
+            "relativePct": 4.57187,
+            "covered": true
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 30203.15025,
+            "low": 23975.65132,
+            "high": 33859.78384,
+            "target": 31584,
+            "error": -1380.84975,
+            "absolute": 1380.84975,
+            "relativePct": -4.37199,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 64228.86416,
+            "low": 51096.63164,
+            "high": 71837.85109,
+            "target": 67468,
+            "error": -3239.13584,
+            "absolute": 3239.13584,
+            "relativePct": -4.801,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 23814.866,
+            "low": 21794.84265,
+            "high": 25274.1092,
+            "target": 18700,
+            "error": 5114.866,
+            "absolute": 5114.866,
+            "relativePct": 27.35222,
+            "covered": false
+          }
+        ]
+      },
+      "s12026": {
+        "n": 6,
+        "refused": 0,
+        "mae": 2309.69022,
+        "bias": -629.7321,
+        "biasPct": 1.43024,
+        "mapePct": 6.63401,
+        "mdapePct": 2.59879,
+        "wapePct": 6.06361,
+        "rmse": 3201.34122,
+        "minError": -6266.28137,
+        "maxError": 4131.866,
+        "maxAbs": 6266.28137,
+        "maxAbsPct": 20.99205,
+        "covered": 4,
+        "intervals": 6,
+        "coveragePct": 66.66667,
+        "rows": [
+          {
+            "key": "T5",
+            "train": [
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 31664.07689,
+            "low": 24266.54225,
+            "high": 33604.27629,
+            "target": 31043,
+            "error": 621.07689,
+            "absolute": 621.07689,
+            "relativePct": 2.0007,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50658.71863,
+            "low": 40301.03785,
+            "high": 54981.61328,
+            "target": 56925,
+            "error": -6266.28137,
+            "absolute": 6266.28137,
+            "relativePct": -11.00796,
+            "covered": false
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 24197.93147,
+            "low": 18368.8313,
+            "high": 25941.51245,
+            "target": 23911,
+            "error": 286.93147,
+            "absolute": 286.93147,
+            "relativePct": 1.2,
+            "covered": true
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 30203.15025,
+            "low": 23975.65132,
+            "high": 33859.78384,
+            "target": 30634,
+            "error": -430.84975,
+            "absolute": 430.84975,
+            "relativePct": -1.40644,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 64228.86416,
+            "low": 51096.63164,
+            "high": 71837.85109,
+            "target": 66350,
+            "error": -2121.13584,
+            "absolute": 2121.13584,
+            "relativePct": -3.19689,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 23814.866,
+            "low": 21794.84265,
+            "high": 25274.1092,
+            "target": 19683,
+            "error": 4131.866,
+            "absolute": 4131.866,
+            "relativePct": 20.99205,
+            "covered": false
+          }
+        ]
+      }
+    },
+    "sevenWithT3": {
+      "y2025": {
+        "n": 7,
+        "refused": 0,
+        "mae": 3066.39487,
+        "bias": -894.07088,
+        "biasPct": -0.64967,
+        "mapePct": 7.45073,
+        "mdapePct": 7.23608,
+        "wapePct": 6.26677,
+        "rmse": 3659.00334,
+        "minError": -5696.52637,
+        "maxError": 3852.28872,
+        "maxAbs": 5696.52637,
+        "maxAbsPct": 20.60047,
+        "covered": 7,
+        "intervals": 7,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 120846.84522,
+            "low": 70650.89058,
+            "high": 144923.12272,
+            "target": 117096,
+            "error": 3750.84522,
+            "absolute": 3750.84522,
+            "relativePct": 3.20322,
+            "covered": true
+          },
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 29667.20168,
+            "low": 17154.68962,
+            "high": 35959.33718,
+            "target": 29691,
+            "error": -23.79832,
+            "absolute": 23.79832,
+            "relativePct": -0.08015,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 49141.47363,
+            "low": 30012.35049,
+            "high": 57860.69709,
+            "target": 54838,
+            "error": -5696.52637,
+            "absolute": 5696.52637,
+            "relativePct": -10.38792,
+            "covered": true
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 22446.94952,
+            "low": 13109.74596,
+            "high": 27236.5834,
+            "target": 23140,
+            "error": -693.05048,
+            "absolute": 693.05048,
+            "relativePct": -2.99503,
+            "covered": true
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 29298.55613,
+            "low": 17893.61349,
+            "high": 35550.15647,
+            "target": 31584,
+            "error": -2285.44387,
+            "absolute": 2285.44387,
+            "relativePct": -7.23608,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 62305.18891,
+            "low": 38051.87409,
+            "high": 75599.6031,
+            "target": 67468,
+            "error": -5162.81109,
+            "absolute": 5162.81109,
+            "relativePct": -7.65224,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 22552.28872,
+            "low": 13184.78177,
+            "high": 25216.02273,
+            "target": 18700,
+            "error": 3852.28872,
+            "absolute": 3852.28872,
+            "relativePct": 20.60047,
+            "covered": true
+          }
+        ]
+      },
+      "s12026": {
+        "n": 7,
+        "refused": 0,
+        "mae": 3819.29623,
+        "bias": -2999.49946,
+        "biasPct": -3.74495,
+        "mapePct": 7.90995,
+        "mdapePct": 6.10847,
+        "wapePct": 7.48347,
+        "rmse": 4672.25473,
+        "minError": -7862.15478,
+        "maxError": 2869.28872,
+        "maxAbs": 7862.15478,
+        "maxAbsPct": 14.5775,
+        "covered": 7,
+        "intervals": 7,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 120846.84522,
+            "low": 70650.89058,
+            "high": 144923.12272,
+            "target": 128709,
+            "error": -7862.15478,
+            "absolute": 7862.15478,
+            "relativePct": -6.10847,
+            "covered": true
+          },
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 29667.20168,
+            "low": 17154.68962,
+            "high": 35959.33718,
+            "target": 31043,
+            "error": -1375.79832,
+            "absolute": 1375.79832,
+            "relativePct": -4.43191,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 49141.47363,
+            "low": 30012.35049,
+            "high": 57860.69709,
+            "target": 56925,
+            "error": -7783.52637,
+            "absolute": 7783.52637,
+            "relativePct": -13.6733,
+            "covered": true
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 22446.94952,
+            "low": 13109.74596,
+            "high": 27236.5834,
+            "target": 23911,
+            "error": -1464.05048,
+            "absolute": 1464.05048,
+            "relativePct": -6.12292,
+            "covered": true
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 29298.55613,
+            "low": 17893.61349,
+            "high": 35550.15647,
+            "target": 30634,
+            "error": -1335.44387,
+            "absolute": 1335.44387,
+            "relativePct": -4.35935,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 62305.18891,
+            "low": 38051.87409,
+            "high": 75599.6031,
+            "target": 66350,
+            "error": -4044.81109,
+            "absolute": 4044.81109,
+            "relativePct": -6.09617,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 22552.28872,
+            "low": 13184.78177,
+            "high": 25216.02273,
+            "target": 19683,
+            "error": 2869.28872,
+            "absolute": 2869.28872,
+            "relativePct": 14.5775,
+            "covered": true
+          }
+        ]
+      }
+    },
+    "trainingNetworkWithoutTarget": {
+      "y2025": {
+        "n": 7,
+        "refused": 0,
+        "mae": 3327.5061,
+        "bias": 319.75831,
+        "biasPct": 1.61955,
+        "mapePct": 7.49158,
+        "mdapePct": 6.30644,
+        "wapePct": 6.8004,
+        "rmse": 4095.82378,
+        "minError": -4671.75798,
+        "maxError": 7726.78702,
+        "maxAbs": 7726.78702,
+        "maxAbsPct": 21.6926,
+        "covered": 5,
+        "intervals": 7,
+        "coveragePct": 71.42857,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 124822.78702,
+            "low": 97739.72317,
+            "high": 136348.91237,
+            "target": 117096,
+            "error": 7726.78702,
+            "absolute": 7726.78702,
+            "relativePct": 6.59868,
+            "covered": true
+          },
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30369.11064,
+            "low": 24251.86261,
+            "high": 33550.93961,
+            "target": 29691,
+            "error": 678.11064,
+            "absolute": 678.11064,
+            "relativePct": 2.28389,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50166.24202,
+            "low": 33932.53299,
+            "high": 54312.16991,
+            "target": 54838,
+            "error": -4671.75798,
+            "absolute": 4671.75798,
+            "relativePct": -8.5192,
+            "covered": false
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 23444.0112,
+            "low": 18347.08933,
+            "high": 26125.50759,
+            "target": 23140,
+            "error": 304.0112,
+            "absolute": 304.0112,
+            "relativePct": 1.31379,
+            "covered": true
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 29592.17479,
+            "low": 23679.05611,
+            "high": 33622.86125,
+            "target": 31584,
+            "error": -1991.82521,
+            "absolute": 1991.82521,
+            "relativePct": -6.30644,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 63604.46595,
+            "low": 51043.78964,
+            "high": 70963.17008,
+            "target": 67468,
+            "error": -3863.53405,
+            "absolute": 3863.53405,
+            "relativePct": -5.72647,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 22756.51657,
+            "low": 21347.46941,
+            "high": 24157.02674,
+            "target": 18700,
+            "error": 4056.51657,
+            "absolute": 4056.51657,
+            "relativePct": 21.6926,
+            "covered": false
+          }
+        ]
+      },
+      "s12026": {
+        "n": 7,
+        "refused": 0,
+        "mae": 2663.81785,
+        "bias": -1785.67026,
+        "biasPct": -1.56287,
+        "mapePct": 6.02432,
+        "mdapePct": 3.40088,
+        "wapePct": 5.21944,
+        "rmse": 3370.57704,
+        "minError": -6758.75798,
+        "maxError": 3073.51657,
+        "maxAbs": 6758.75798,
+        "maxAbsPct": 15.61508,
+        "covered": 5,
+        "intervals": 7,
+        "coveragePct": 71.42857,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 124822.78702,
+            "low": 97739.72317,
+            "high": 136348.91237,
+            "target": 128709,
+            "error": -3886.21298,
+            "absolute": 3886.21298,
+            "relativePct": -3.01938,
+            "covered": true
+          },
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30369.11064,
+            "low": 24251.86261,
+            "high": 33550.93961,
+            "target": 31043,
+            "error": -673.88936,
+            "absolute": 673.88936,
+            "relativePct": -2.17083,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50166.24202,
+            "low": 33932.53299,
+            "high": 54312.16991,
+            "target": 56925,
+            "error": -6758.75798,
+            "absolute": 6758.75798,
+            "relativePct": -11.87309,
+            "covered": false
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 23444.0112,
+            "low": 18347.08933,
+            "high": 26125.50759,
+            "target": 23911,
+            "error": -466.9888,
+            "absolute": 466.9888,
+            "relativePct": -1.95303,
+            "covered": true
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 29592.17479,
+            "low": 23679.05611,
+            "high": 33622.86125,
+            "target": 30634,
+            "error": -1041.82521,
+            "absolute": 1041.82521,
+            "relativePct": -3.40088,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 63604.46595,
+            "low": 51043.78964,
+            "high": 70963.17008,
+            "target": 66350,
+            "error": -2745.53405,
+            "absolute": 2745.53405,
+            "relativePct": -4.13796,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 22756.51657,
+            "low": 21347.46941,
+            "high": 24157.02674,
+            "target": 19683,
+            "error": 3073.51657,
+            "absolute": 3073.51657,
+            "relativePct": 15.61508,
+            "covered": false
+          }
+        ]
+      }
+    },
+    "trainingOutsideDisks": {
+      "y2025": {
+        "n": 7,
+        "refused": 0,
+        "mae": 3269.5954,
+        "bias": 270.17469,
+        "biasPct": 1.39665,
+        "mapePct": 7.27933,
+        "mdapePct": 6.59868,
+        "wapePct": 6.68205,
+        "rmse": 4077.14563,
+        "minError": -4487.93227,
+        "maxError": 7726.78702,
+        "maxAbs": 7726.78702,
+        "maxAbsPct": 21.7844,
+        "covered": 6,
+        "intervals": 7,
+        "coveragePct": 85.71429,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 124822.78702,
+            "low": 97739.72317,
+            "high": 136348.91237,
+            "target": 117096,
+            "error": 7726.78702,
+            "absolute": 7726.78702,
+            "relativePct": 6.59868,
+            "covered": true
+          },
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30279.72618,
+            "low": 23787.73114,
+            "high": 34330.13878,
+            "target": 29691,
+            "error": 588.72618,
+            "absolute": 588.72618,
+            "relativePct": 1.98284,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50658.71863,
+            "low": 47094.69505,
+            "high": 54981.61328,
+            "target": 54838,
+            "error": -4179.28137,
+            "absolute": 4179.28137,
+            "relativePct": -7.62114,
+            "covered": true
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 22690.09092,
+            "low": 18217.87556,
+            "high": 26173.84719,
+            "target": 23140,
+            "error": -449.90908,
+            "absolute": 449.90908,
+            "relativePct": -1.94429,
+            "covered": true
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 30203.15025,
+            "low": 23727.57314,
+            "high": 34243.31955,
+            "target": 31584,
+            "error": -1380.84975,
+            "absolute": 1380.84975,
+            "relativePct": -4.37199,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 62980.06773,
+            "low": 50566.70072,
+            "high": 72649.80449,
+            "target": 67468,
+            "error": -4487.93227,
+            "absolute": 4487.93227,
+            "relativePct": -6.65194,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 22773.68211,
+            "low": 21171.47143,
+            "high": 24717.04411,
+            "target": 18700,
+            "error": 4073.68211,
+            "absolute": 4073.68211,
+            "relativePct": 21.7844,
+            "covered": false
+          }
+        ]
+      },
+      "s12026": {
+        "n": 7,
+        "refused": 0,
+        "mae": 2718.30591,
+        "bias": -1835.25388,
+        "biasPct": -1.7679,
+        "mapePct": 6.25427,
+        "mdapePct": 5.07902,
+        "wapePct": 5.32621,
+        "rmse": 3328.15973,
+        "minError": -6266.28137,
+        "maxError": 3090.68211,
+        "maxAbs": 6266.28137,
+        "maxAbsPct": 15.70229,
+        "covered": 5,
+        "intervals": 7,
+        "coveragePct": 71.42857,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 124822.78702,
+            "low": 97739.72317,
+            "high": 136348.91237,
+            "target": 128709,
+            "error": -3886.21298,
+            "absolute": 3886.21298,
+            "relativePct": -3.01938,
+            "covered": true
+          },
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30279.72618,
+            "low": 23787.73114,
+            "high": 34330.13878,
+            "target": 31043,
+            "error": -763.27382,
+            "absolute": 763.27382,
+            "relativePct": -2.45876,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50658.71863,
+            "low": 47094.69505,
+            "high": 54981.61328,
+            "target": 56925,
+            "error": -6266.28137,
+            "absolute": 6266.28137,
+            "relativePct": -11.00796,
+            "covered": false
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 22690.09092,
+            "low": 18217.87556,
+            "high": 26173.84719,
+            "target": 23911,
+            "error": -1220.90908,
+            "absolute": 1220.90908,
+            "relativePct": -5.10606,
+            "covered": true
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 30203.15025,
+            "low": 23727.57314,
+            "high": 34243.31955,
+            "target": 30634,
+            "error": -430.84975,
+            "absolute": 430.84975,
+            "relativePct": -1.40644,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 62980.06773,
+            "low": 50566.70072,
+            "high": 72649.80449,
+            "target": 66350,
+            "error": -3369.93227,
+            "absolute": 3369.93227,
+            "relativePct": -5.07902,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 22773.68211,
+            "low": 21171.47143,
+            "high": 24717.04411,
+            "target": 19683,
+            "error": 3090.68211,
+            "absolute": 3090.68211,
+            "relativePct": 15.70229,
+            "covered": false
+          }
+        ]
+      }
+    },
+    "sixWithT8": {
+      "y2025": {
+        "n": 6,
+        "refused": 0,
+        "mae": 3740.21097,
+        "bias": 895.11363,
+        "biasPct": 3.7582,
+        "mapePct": 8.50676,
+        "mdapePct": 6.16257,
+        "wapePct": 7.2174,
+        "rmse": 4458.9973,
+        "minError": -4671.75798,
+        "maxError": 7726.78702,
+        "maxAbs": 7726.78702,
+        "maxAbsPct": 24.56831,
+        "covered": 4,
+        "intervals": 6,
+        "coveragePct": 66.66667,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 124822.78702,
+            "low": 97739.72317,
+            "high": 136348.91237,
+            "target": 117096,
+            "error": 7726.78702,
+            "absolute": 7726.78702,
+            "relativePct": 6.59868,
+            "covered": true
+          },
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30971.90153,
+            "low": 24251.86261,
+            "high": 34186.39655,
+            "target": 29691,
+            "error": 1280.90153,
+            "absolute": 1280.90153,
+            "relativePct": 4.31411,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50166.24202,
+            "low": 40259.36019,
+            "high": 54312.16991,
+            "target": 54838,
+            "error": -4671.75798,
+            "absolute": 4671.75798,
+            "relativePct": -8.5192,
+            "covered": false
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 23444.0112,
+            "low": 18347.08933,
+            "high": 26125.50759,
+            "target": 23140,
+            "error": 304.0112,
+            "absolute": 304.0112,
+            "relativePct": 1.31379,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 63604.46595,
+            "low": 51043.78964,
+            "high": 70963.17008,
+            "target": 67468,
+            "error": -3863.53405,
+            "absolute": 3863.53405,
+            "relativePct": -5.72647,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 23294.27405,
+            "low": 21314.8445,
+            "high": 25445.2653,
+            "target": 18700,
+            "error": 4594.27405,
+            "absolute": 4594.27405,
+            "relativePct": 24.56831,
+            "covered": false
+          }
+        ]
+      },
+      "s12026": {
+        "n": 6,
+        "refused": 0,
+        "mae": 2923.31106,
+        "bias": -1719.55304,
+        "biasPct": -0.47755,
+        "mapePct": 6.59328,
+        "mdapePct": 3.57867,
+        "wapePct": 5.3701,
+        "rmse": 3687.49806,
+        "minError": -6758.75798,
+        "maxError": 3611.27405,
+        "maxAbs": 6758.75798,
+        "maxAbsPct": 18.34717,
+        "covered": 4,
+        "intervals": 6,
+        "coveragePct": 66.66667,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 124822.78702,
+            "low": 97739.72317,
+            "high": 136348.91237,
+            "target": 128709,
+            "error": -3886.21298,
+            "absolute": 3886.21298,
+            "relativePct": -3.01938,
+            "covered": true
+          },
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30971.90153,
+            "low": 24251.86261,
+            "high": 34186.39655,
+            "target": 31043,
+            "error": -71.09847,
+            "absolute": 71.09847,
+            "relativePct": -0.22903,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50166.24202,
+            "low": 40259.36019,
+            "high": 54312.16991,
+            "target": 56925,
+            "error": -6758.75798,
+            "absolute": 6758.75798,
+            "relativePct": -11.87309,
+            "covered": false
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 23444.0112,
+            "low": 18347.08933,
+            "high": 26125.50759,
+            "target": 23911,
+            "error": -466.9888,
+            "absolute": 466.9888,
+            "relativePct": -1.95303,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 63604.46595,
+            "low": 51043.78964,
+            "high": 70963.17008,
+            "target": 66350,
+            "error": -2745.53405,
+            "absolute": 2745.53405,
+            "relativePct": -4.13796,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 23294.27405,
+            "low": 21314.8445,
+            "high": 25445.2653,
+            "target": 19683,
+            "error": 3611.27405,
+            "absolute": 3611.27405,
+            "relativePct": 18.34717,
+            "covered": false
+          }
+        ]
+      }
+    },
+    "sixWithoutT8": {
+      "y2025": {
+        "n": 6,
+        "refused": 0,
+        "mae": 3283.61166,
+        "bias": -83.74699,
+        "biasPct": 1.66168,
+        "mapePct": 7.66618,
+        "mdapePct": 5.43415,
+        "wapePct": 6.33631,
+        "rmse": 3836.89459,
+        "minError": -5164.23459,
+        "maxError": 4937.18573,
+        "maxAbs": 5164.23459,
+        "maxAbsPct": 21.7844,
+        "covered": 4,
+        "intervals": 6,
+        "coveragePct": 66.66667,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 122033.18573,
+            "low": 96871.52122,
+            "high": 136807.4938,
+            "target": 117096,
+            "error": 4937.18573,
+            "absolute": 4937.18573,
+            "relativePct": 4.21636,
+            "covered": true
+          },
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30279.72618,
+            "low": 23787.73114,
+            "high": 34330.13878,
+            "target": 29691,
+            "error": 588.72618,
+            "absolute": 588.72618,
+            "relativePct": 1.98284,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 49673.76541,
+            "low": 40755.59081,
+            "high": 54335.33191,
+            "target": 54838,
+            "error": -5164.23459,
+            "absolute": 5164.23459,
+            "relativePct": -9.41726,
+            "covered": false
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 22690.09092,
+            "low": 18178.76738,
+            "high": 26235.35651,
+            "target": 23140,
+            "error": -449.90908,
+            "absolute": 449.90908,
+            "relativePct": -1.94429,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 62980.06773,
+            "low": 51672.94746,
+            "high": 70993.43308,
+            "target": 67468,
+            "error": -4487.93227,
+            "absolute": 4487.93227,
+            "relativePct": -6.65194,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 22773.68211,
+            "low": 21125.5091,
+            "high": 25530.8452,
+            "target": 18700,
+            "error": 4073.68211,
+            "absolute": 4073.68211,
+            "relativePct": 21.7844,
+            "covered": false
+          }
+        ]
+      },
+      "s12026": {
+        "n": 6,
+        "refused": 0,
+        "mae": 3728.64102,
+        "bias": -2698.41365,
+        "biasPct": -2.47775,
+        "mapePct": 7.71185,
+        "mdapePct": 5.1464,
+        "wapePct": 6.84948,
+        "rmse": 4474.53656,
+        "minError": -7251.23459,
+        "maxError": 3090.68211,
+        "maxAbs": 7251.23459,
+        "maxAbsPct": 15.70229,
+        "covered": 4,
+        "intervals": 6,
+        "coveragePct": 66.66667,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 122033.18573,
+            "low": 96871.52122,
+            "high": 136807.4938,
+            "target": 128709,
+            "error": -6675.81427,
+            "absolute": 6675.81427,
+            "relativePct": -5.18675,
+            "covered": true
+          },
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30279.72618,
+            "low": 23787.73114,
+            "high": 34330.13878,
+            "target": 31043,
+            "error": -763.27382,
+            "absolute": 763.27382,
+            "relativePct": -2.45876,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 49673.76541,
+            "low": 40755.59081,
+            "high": 54335.33191,
+            "target": 56925,
+            "error": -7251.23459,
+            "absolute": 7251.23459,
+            "relativePct": -12.73823,
+            "covered": false
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 22690.09092,
+            "low": 18178.76738,
+            "high": 26235.35651,
+            "target": 23911,
+            "error": -1220.90908,
+            "absolute": 1220.90908,
+            "relativePct": -5.10606,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 62980.06773,
+            "low": 51672.94746,
+            "high": 70993.43308,
+            "target": 66350,
+            "error": -3369.93227,
+            "absolute": 3369.93227,
+            "relativePct": -5.07902,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 22773.68211,
+            "low": 21125.5091,
+            "high": 25530.8452,
+            "target": 19683,
+            "error": 3090.68211,
+            "absolute": 3090.68211,
+            "relativePct": 15.70229,
+            "covered": false
+          }
+        ]
+      }
+    },
+    "branchedT8": {
+      "y2025": {
+        "n": 1,
+        "refused": 0,
+        "mae": 1674.46841,
+        "bias": -1674.46841,
+        "biasPct": -5.30164,
+        "mapePct": 5.30164,
+        "mdapePct": 5.30164,
+        "wapePct": 5.30164,
+        "rmse": 1674.46841,
+        "minError": -1674.46841,
+        "maxError": -1674.46841,
+        "maxAbs": 1674.46841,
+        "maxAbsPct": 5.30164,
+        "covered": 1,
+        "intervals": 1,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 29909.53159,
+            "low": 23947.27293,
+            "high": 33369.908,
+            "target": 31584,
+            "error": -1674.46841,
+            "absolute": 1674.46841,
+            "relativePct": -5.30164,
+            "covered": true
+          }
+        ]
+      },
+      "s12026": {
+        "n": 1,
+        "refused": 0,
+        "mae": 724.46841,
+        "bias": -724.46841,
+        "biasPct": -2.36492,
+        "mapePct": 2.36492,
+        "mdapePct": 2.36492,
+        "wapePct": 2.36492,
+        "rmse": 724.46841,
+        "minError": -724.46841,
+        "maxError": -724.46841,
+        "maxAbs": 724.46841,
+        "maxAbsPct": 2.36492,
+        "covered": 1,
+        "intervals": 1,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 29909.53159,
+            "low": 23947.27293,
+            "high": 33369.908,
+            "target": 30634,
+            "error": -724.46841,
+            "absolute": 724.46841,
+            "relativePct": -2.36492,
+            "covered": true
+          }
+        ]
+      }
+    },
+    "tyreLines": {
+      "y2025": {
+        "n": 2,
+        "refused": 0,
+        "mae": 2384.00377,
+        "bias": -1795.2776,
+        "biasPct": -2.81915,
+        "mapePct": 4.80199,
+        "mdapePct": 4.80199,
+        "wapePct": 5.64068,
+        "rmse": 2984.37525,
+        "minError": -4179.28137,
+        "maxError": 588.72618,
+        "maxAbs": 4179.28137,
+        "maxAbsPct": 7.62114,
+        "covered": 2,
+        "intervals": 2,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30279.72618,
+            "low": 23838.90594,
+            "high": 33235.0502,
+            "target": 29691,
+            "error": 588.72618,
+            "absolute": 588.72618,
+            "relativePct": 1.98284,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50658.71863,
+            "low": 39883.06966,
+            "high": 55603.04762,
+            "target": 54838,
+            "error": -4179.28137,
+            "absolute": 4179.28137,
+            "relativePct": -7.62114,
+            "covered": true
+          }
+        ]
+      },
+      "s12026": {
+        "n": 2,
+        "refused": 0,
+        "mae": 3514.7776,
+        "bias": -3514.7776,
+        "biasPct": -6.73336,
+        "mapePct": 6.73336,
+        "mdapePct": 6.73336,
+        "wapePct": 7.99104,
+        "rmse": 4463.67949,
+        "minError": -6266.28137,
+        "maxError": -763.27382,
+        "maxAbs": 6266.28137,
+        "maxAbsPct": 11.00796,
+        "covered": 1,
+        "intervals": 2,
+        "coveragePct": 50,
+        "rows": [
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30279.72618,
+            "low": 23838.90594,
+            "high": 33235.0502,
+            "target": 31043,
+            "error": -763.27382,
+            "absolute": 763.27382,
+            "relativePct": -2.45876,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50658.71863,
+            "low": 39883.06966,
+            "high": 55603.04762,
+            "target": 56925,
+            "error": -6266.28137,
+            "absolute": 6266.28137,
+            "relativePct": -11.00796,
+            "covered": false
+          }
+        ]
+      }
+    },
+    "heldoutT3Group": {
+      "y2025": {
+        "n": 2,
+        "refused": 0,
+        "mae": 56029.33817,
+        "bias": 56029.33817,
+        "biasPct": 41.7319,
+        "mapePct": 41.7319,
+        "mdapePct": 41.7319,
+        "wapePct": 41.57651,
+        "rmse": 62123.30836,
+        "minError": 29196.17387,
+        "maxError": 82862.50246,
+        "maxAbs": 82862.50246,
+        "maxAbsPct": 61.96393,
+        "covered": 1,
+        "intervals": 2,
+        "coveragePct": 50,
+        "rows": [
+          {
+            "key": "T3a",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75"
+            ],
+            "predicted": 164993.17387,
+            "low": 131258.67224,
+            "high": 184539.38446,
+            "target": 135797,
+            "error": 29196.17387,
+            "absolute": 29196.17387,
+            "relativePct": 21.49987,
+            "covered": true
+          },
+          {
+            "key": "T3b",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75"
+            ],
+            "predicted": 216589.50246,
+            "low": 172305.61632,
+            "high": 242248.16412,
+            "target": 133727,
+            "error": 82862.50246,
+            "absolute": 82862.50246,
+            "relativePct": 61.96393,
+            "covered": false
+          }
+        ]
+      },
+      "s12026": {
+        "n": 2,
+        "refused": 0,
+        "mae": 45933.33817,
+        "bias": 45933.33817,
+        "biasPct": 31.44515,
+        "mapePct": 31.44515,
+        "mdapePct": 31.44515,
+        "wapePct": 31.70922,
+        "rmse": 51524.50751,
+        "minError": 22590.17387,
+        "maxError": 69276.50246,
+        "maxAbs": 69276.50246,
+        "maxAbsPct": 47.02674,
+        "covered": 1,
+        "intervals": 2,
+        "coveragePct": 50,
+        "rows": [
+          {
+            "key": "T3a",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75"
+            ],
+            "predicted": 164993.17387,
+            "low": 131258.67224,
+            "high": 184539.38446,
+            "target": 142403,
+            "error": 22590.17387,
+            "absolute": 22590.17387,
+            "relativePct": 15.86355,
+            "covered": true
+          },
+          {
+            "key": "T3b",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75"
+            ],
+            "predicted": 216589.50246,
+            "low": 172305.61632,
+            "high": 242248.16412,
+            "target": 147313,
+            "error": 69276.50246,
+            "absolute": 69276.50246,
+            "relativePct": 47.02674,
+            "covered": false
+          }
+        ]
+      }
+    },
+    "v7SixWithT2": {
+      "y2025": {
+        "n": 6,
+        "refused": 0,
+        "mae": 3739.46608,
+        "bias": -1118.51807,
+        "biasPct": -1.33246,
+        "mapePct": 12.82904,
+        "mdapePct": 9.06087,
+        "wapePct": 9.95329,
+        "rmse": 4542.32414,
+        "minError": -7576.57658,
+        "maxError": 5450.32574,
+        "maxAbs": 7576.57658,
+        "maxAbsPct": 29.14613,
+        "covered": 5,
+        "intervals": 6,
+        "coveragePct": 83.33333,
+        "rows": [
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30628.42791,
+            "low": 20161.43052,
+            "high": 40477.02826,
+            "target": 29691,
+            "error": 937.42791,
+            "absolute": 937.42791,
+            "relativePct": 3.15728,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 47261.42342,
+            "low": 33542.24191,
+            "high": 62510.29734,
+            "target": 54838,
+            "error": -7576.57658,
+            "absolute": 7576.57658,
+            "relativePct": -13.81629,
+            "covered": true
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 17502.4583,
+            "low": 12421.79452,
+            "high": 23094.10995,
+            "target": 23140,
+            "error": -5637.5417,
+            "absolute": 5637.5417,
+            "relativePct": -24.36276,
+            "covered": false
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 30224.16582,
+            "low": 20305.76529,
+            "high": 39975.97735,
+            "target": 31584,
+            "error": -1359.83418,
+            "absolute": 1359.83418,
+            "relativePct": -4.30545,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 68943.09036,
+            "low": 45382.39214,
+            "high": 91187.54296,
+            "target": 67468,
+            "error": 1475.09036,
+            "absolute": 1475.09036,
+            "relativePct": 2.18636,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 24150.32574,
+            "low": 15897.16312,
+            "high": 31915.88613,
+            "target": 18700,
+            "error": 5450.32574,
+            "absolute": 5450.32574,
+            "relativePct": 29.14613,
+            "covered": true
+          }
+        ]
+      },
+      "s12026": {
+        "n": 6,
+        "refused": 0,
+        "mae": 3992.82344,
+        "bias": -1639.35141,
+        "biasPct": -3.30773,
+        "mapePct": 12.17592,
+        "mdapePct": 10.44209,
+        "wapePct": 10.48233,
+        "rmse": 5187.72702,
+        "minError": -9663.57658,
+        "maxError": 4467.32574,
+        "maxAbs": 9663.57658,
+        "maxAbsPct": 26.80165,
+        "covered": 5,
+        "intervals": 6,
+        "coveragePct": 83.33333,
+        "rows": [
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30628.42791,
+            "low": 20161.43052,
+            "high": 40477.02826,
+            "target": 31043,
+            "error": -414.57209,
+            "absolute": 414.57209,
+            "relativePct": -1.33548,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 47261.42342,
+            "low": 33542.24191,
+            "high": 62510.29734,
+            "target": 56925,
+            "error": -9663.57658,
+            "absolute": 9663.57658,
+            "relativePct": -16.97598,
+            "covered": true
+          },
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 17502.4583,
+            "low": 12421.79452,
+            "high": 23094.10995,
+            "target": 23911,
+            "error": -6408.5417,
+            "absolute": 6408.5417,
+            "relativePct": -26.80165,
+            "covered": false
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T9",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 30224.16582,
+            "low": 20305.76529,
+            "high": 39975.97735,
+            "target": 30634,
+            "error": -409.83418,
+            "absolute": 409.83418,
+            "relativePct": -1.33784,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 68943.09036,
+            "low": 45382.39214,
+            "high": 91187.54296,
+            "target": 66350,
+            "error": 2593.09036,
+            "absolute": 2593.09036,
+            "relativePct": 3.9082,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T3a",
+              "T3b"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 24150.32574,
+            "low": 15897.16312,
+            "high": 31915.88613,
+            "target": 19683,
+            "error": 4467.32574,
+            "absolute": 4467.32574,
+            "relativePct": 22.69637,
+            "covered": true
+          }
+        ]
+      }
+    }
+  },
+  "territory": {
+    "75": {
+      "y2025": {
+        "n": 2,
+        "refused": 0,
+        "mae": 4088.16078,
+        "bias": 849.02494,
+        "biasPct": -0.29232,
+        "mapePct": 4.50868,
+        "mdapePct": 4.50868,
+        "wapePct": 4.43007,
+        "rmse": 4175.39243,
+        "minError": -3239.13584,
+        "maxError": 4937.18573,
+        "maxAbs": 4937.18573,
+        "maxAbsPct": 4.801,
+        "covered": 2,
+        "intervals": 2,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 122033.18573,
+            "low": 97082.28256,
+            "high": 136490.0647,
+            "target": 117096,
+            "error": 4937.18573,
+            "absolute": 4937.18573,
+            "relativePct": 4.21636,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 64228.86416,
+            "low": 51096.63164,
+            "high": 71837.85109,
+            "target": 67468,
+            "error": -3239.13584,
+            "absolute": 3239.13584,
+            "relativePct": -4.801,
+            "covered": true
+          }
+        ]
+      },
+      "s12026": {
+        "n": 2,
+        "refused": 0,
+        "mae": 4398.47506,
+        "bias": -4398.47506,
+        "biasPct": -4.19182,
+        "mapePct": 4.19182,
+        "mdapePct": 4.19182,
+        "wapePct": 4.50989,
+        "rmse": 4953.06539,
+        "minError": -6675.81427,
+        "maxError": -2121.13584,
+        "maxAbs": 6675.81427,
+        "maxAbsPct": 5.18675,
+        "covered": 2,
+        "intervals": 2,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 122033.18573,
+            "low": 97082.28256,
+            "high": 136490.0647,
+            "target": 128709,
+            "error": -6675.81427,
+            "absolute": 6675.81427,
+            "relativePct": -5.18675,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 64228.86416,
+            "low": 51096.63164,
+            "high": 71837.85109,
+            "target": 66350,
+            "error": -2121.13584,
+            "absolute": 2121.13584,
+            "relativePct": -3.19689,
+            "covered": true
+          }
+        ]
+      }
+    },
+    "78": {
+      "y2025": {
+        "n": 1,
+        "refused": 0,
+        "mae": 4671.75798,
+        "bias": -4671.75798,
+        "biasPct": -8.5192,
+        "mapePct": 8.5192,
+        "mdapePct": 8.5192,
+        "wapePct": 8.5192,
+        "rmse": 4671.75798,
+        "minError": -4671.75798,
+        "maxError": -4671.75798,
+        "maxAbs": 4671.75798,
+        "maxAbsPct": 8.5192,
+        "covered": 0,
+        "intervals": 1,
+        "coveragePct": 0,
+        "rows": [
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50166.24202,
+            "low": 33932.53299,
+            "high": 54312.16991,
+            "target": 54838,
+            "error": -4671.75798,
+            "absolute": 4671.75798,
+            "relativePct": -8.5192,
+            "covered": false
+          }
+        ]
+      },
+      "s12026": {
+        "n": 1,
+        "refused": 0,
+        "mae": 6758.75798,
+        "bias": -6758.75798,
+        "biasPct": -11.87309,
+        "mapePct": 11.87309,
+        "mdapePct": 11.87309,
+        "wapePct": 11.87309,
+        "rmse": 6758.75798,
+        "minError": -6758.75798,
+        "maxError": -6758.75798,
+        "maxAbs": 6758.75798,
+        "maxAbsPct": 11.87309,
+        "covered": 0,
+        "intervals": 1,
+        "coveragePct": 0,
+        "rows": [
+          {
+            "key": "T6",
+            "train": [
+              "T2",
+              "T5",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 50166.24202,
+            "low": 33932.53299,
+            "high": 54312.16991,
+            "target": 56925,
+            "error": -6758.75798,
+            "absolute": 6758.75798,
+            "relativePct": -11.87309,
+            "covered": false
+          }
+        ]
+      }
+    },
+    "91": {
+      "y2025": {
+        "n": 1,
+        "refused": 0,
+        "mae": 304.0112,
+        "bias": 304.0112,
+        "biasPct": 1.31379,
+        "mapePct": 1.31379,
+        "mdapePct": 1.31379,
+        "wapePct": 1.31379,
+        "rmse": 304.0112,
+        "minError": 304.0112,
+        "maxError": 304.0112,
+        "maxAbs": 304.0112,
+        "maxAbsPct": 1.31379,
+        "covered": 1,
+        "intervals": 1,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 23444.0112,
+            "low": 18347.08933,
+            "high": 26125.50759,
+            "target": 23140,
+            "error": 304.0112,
+            "absolute": 304.0112,
+            "relativePct": 1.31379,
+            "covered": true
+          }
+        ]
+      },
+      "s12026": {
+        "n": 1,
+        "refused": 0,
+        "mae": 466.9888,
+        "bias": -466.9888,
+        "biasPct": -1.95303,
+        "mapePct": 1.95303,
+        "mdapePct": 1.95303,
+        "wapePct": 1.95303,
+        "rmse": 466.9888,
+        "minError": -466.9888,
+        "maxError": -466.9888,
+        "maxAbs": 466.9888,
+        "maxAbsPct": 1.95303,
+        "covered": 1,
+        "intervals": 1,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 23444.0112,
+            "low": 18347.08933,
+            "high": 26125.50759,
+            "target": 23911,
+            "error": -466.9888,
+            "absolute": 466.9888,
+            "relativePct": -1.95303,
+            "covered": true
+          }
+        ]
+      }
+    },
+    "92": {
+      "y2025": {
+        "n": 3,
+        "refused": 0,
+        "mae": 5114.10541,
+        "bias": 3099.93531,
+        "biasPct": 8.55252,
+        "mapePct": 12.22547,
+        "mdapePct": 6.59868,
+        "wapePct": 8.04805,
+        "rmse": 5475.35614,
+        "minError": -3021.25516,
+        "maxError": 7726.78702,
+        "maxAbs": 7726.78702,
+        "maxAbsPct": 24.56831,
+        "covered": 2,
+        "intervals": 3,
+        "coveragePct": 66.66667,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 124822.78702,
+            "low": 116717.40784,
+            "high": 132309.75511,
+            "target": 117096,
+            "error": 7726.78702,
+            "absolute": 7726.78702,
+            "relativePct": 6.59868,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T5",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 51816.74484,
+            "low": 48452.01973,
+            "high": 54924.75359,
+            "target": 54838,
+            "error": -3021.25516,
+            "absolute": 3021.25516,
+            "relativePct": -5.50942,
+            "covered": true
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T5",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 23294.27405,
+            "low": 21781.65822,
+            "high": 24691.48277,
+            "target": 18700,
+            "error": 4594.27405,
+            "absolute": 4594.27405,
+            "relativePct": 24.56831,
+            "covered": false
+          }
+        ]
+      },
+      "s12026": {
+        "n": 3,
+        "refused": 0,
+        "mae": 4201.91406,
+        "bias": -1794.39803,
+        "biasPct": 2.11805,
+        "mapePct": 10.1134,
+        "mdapePct": 8.97366,
+        "wapePct": 6.13965,
+        "rmse": 4251.98865,
+        "minError": -5108.25516,
+        "maxError": 3611.27405,
+        "maxAbs": 5108.25516,
+        "maxAbsPct": 18.34717,
+        "covered": 1,
+        "intervals": 3,
+        "coveragePct": 33.33333,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T5",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 124822.78702,
+            "low": 116717.40784,
+            "high": 132309.75511,
+            "target": 128709,
+            "error": -3886.21298,
+            "absolute": 3886.21298,
+            "relativePct": -3.01938,
+            "covered": true
+          },
+          {
+            "key": "T6",
+            "train": [
+              "T5",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "78",
+              "92"
+            ],
+            "predicted": 51816.74484,
+            "low": 48452.01973,
+            "high": 54924.75359,
+            "target": 56925,
+            "error": -5108.25516,
+            "absolute": 5108.25516,
+            "relativePct": -8.97366,
+            "covered": false
+          },
+          {
+            "key": "T10",
+            "train": [
+              "T5",
+              "T7",
+              "T8",
+              "T9"
+            ],
+            "departments": [
+              "92"
+            ],
+            "predicted": 23294.27405,
+            "low": 21781.65822,
+            "high": 24691.48277,
+            "target": 19683,
+            "error": 3611.27405,
+            "absolute": 3611.27405,
+            "relativePct": 18.34717,
+            "covered": false
+          }
+        ]
+      }
+    },
+    "93": {
+      "y2025": {
+        "n": 2,
+        "refused": 0,
+        "mae": 984.78797,
+        "bias": -396.06179,
+        "biasPct": -1.19457,
+        "mapePct": 3.17742,
+        "mdapePct": 3.17742,
+        "wapePct": 3.21432,
+        "rmse": 1061.4482,
+        "minError": -1380.84975,
+        "maxError": 588.72618,
+        "maxAbs": 1380.84975,
+        "maxAbsPct": 4.37199,
+        "covered": 2,
+        "intervals": 2,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30279.72618,
+            "low": 23787.73114,
+            "high": 34330.13878,
+            "target": 29691,
+            "error": 588.72618,
+            "absolute": 588.72618,
+            "relativePct": 1.98284,
+            "covered": true
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 30203.15025,
+            "low": 23727.57314,
+            "high": 34243.31955,
+            "target": 31584,
+            "error": -1380.84975,
+            "absolute": 1380.84975,
+            "relativePct": -4.37199,
+            "covered": true
+          }
+        ]
+      },
+      "s12026": {
+        "n": 2,
+        "refused": 0,
+        "mae": 597.06179,
+        "bias": -597.06179,
+        "biasPct": -1.9326,
+        "mapePct": 1.9326,
+        "mdapePct": 1.9326,
+        "wapePct": 1.93609,
+        "rmse": 619.76545,
+        "minError": -763.27382,
+        "maxError": -430.84975,
+        "maxAbs": 763.27382,
+        "maxAbsPct": 2.45876,
+        "covered": 2,
+        "intervals": 2,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T5",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30279.72618,
+            "low": 23787.73114,
+            "high": 34330.13878,
+            "target": 31043,
+            "error": -763.27382,
+            "absolute": 763.27382,
+            "relativePct": -2.45876,
+            "covered": true
+          },
+          {
+            "key": "T8",
+            "train": [
+              "T2",
+              "T6",
+              "T7",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93"
+            ],
+            "predicted": 30203.15025,
+            "low": 23727.57314,
+            "high": 34243.31955,
+            "target": 30634,
+            "error": -430.84975,
+            "absolute": 430.84975,
+            "relativePct": -1.40644,
+            "covered": true
+          }
+        ]
+      }
+    },
+    "94": {
+      "y2025": {
+        "n": 2,
+        "refused": 0,
+        "mae": 2468.92067,
+        "bias": -2468.92067,
+        "biasPct": -4.29812,
+        "mapePct": 4.29812,
+        "mdapePct": 4.29812,
+        "wapePct": 5.44967,
+        "rmse": 3189.35371,
+        "minError": -4487.93227,
+        "maxError": -449.90908,
+        "maxAbs": 4487.93227,
+        "maxAbsPct": 6.65194,
+        "covered": 2,
+        "intervals": 2,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 22690.09092,
+            "low": 18217.87556,
+            "high": 26173.84719,
+            "target": 23140,
+            "error": -449.90908,
+            "absolute": 449.90908,
+            "relativePct": -1.94429,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 62980.06773,
+            "low": 50566.70072,
+            "high": 72649.80449,
+            "target": 67468,
+            "error": -4487.93227,
+            "absolute": 4487.93227,
+            "relativePct": -6.65194,
+            "covered": true
+          }
+        ]
+      },
+      "s12026": {
+        "n": 2,
+        "refused": 0,
+        "mae": 2295.42067,
+        "bias": -2295.42067,
+        "biasPct": -5.09254,
+        "mapePct": 5.09254,
+        "mdapePct": 5.09254,
+        "wapePct": 5.08618,
+        "rmse": 2534.46863,
+        "minError": -3369.93227,
+        "maxError": -1220.90908,
+        "maxAbs": 3369.93227,
+        "maxAbsPct": 5.10606,
+        "covered": 2,
+        "intervals": 2,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T7",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "91",
+              "94"
+            ],
+            "predicted": 22690.09092,
+            "low": 18217.87556,
+            "high": 26173.84719,
+            "target": 23911,
+            "error": -1220.90908,
+            "absolute": 1220.90908,
+            "relativePct": -5.10606,
+            "covered": true
+          },
+          {
+            "key": "T9",
+            "train": [
+              "T2",
+              "T5",
+              "T6",
+              "T8",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "94"
+            ],
+            "predicted": 62980.06773,
+            "low": 50566.70072,
+            "high": 72649.80449,
+            "target": 66350,
+            "error": -3369.93227,
+            "absolute": 3369.93227,
+            "relativePct": -5.07902,
+            "covered": true
+          }
+        ]
+      }
+    },
+    "95": {
+      "y2025": {
+        "n": 2,
+        "refused": 0,
+        "mae": 5641.94171,
+        "bias": 5641.94171,
+        "biasPct": 5.78297,
+        "mapePct": 5.78297,
+        "mdapePct": 5.78297,
+        "wapePct": 7.68725,
+        "rmse": 7455.98659,
+        "minError": 767.49509,
+        "maxError": 10516.38832,
+        "maxAbs": 10516.38832,
+        "maxAbsPct": 8.981,
+        "covered": 2,
+        "intervals": 2,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 127612.38832,
+            "low": 97798.88497,
+            "high": 135431.76928,
+            "target": 117096,
+            "error": 10516.38832,
+            "absolute": 10516.38832,
+            "relativePct": 8.981,
+            "covered": true
+          },
+          {
+            "key": "T5",
+            "train": [
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30458.49509,
+            "low": 24266.54225,
+            "high": 33604.27629,
+            "target": 29691,
+            "error": 767.49509,
+            "absolute": 767.49509,
+            "relativePct": 2.58494,
+            "covered": true
+          }
+        ]
+      },
+      "s12026": {
+        "n": 2,
+        "refused": 0,
+        "mae": 840.55829,
+        "bias": -840.55829,
+        "biasPct": -1.36745,
+        "mapePct": 1.36745,
+        "mdapePct": 1.36745,
+        "wapePct": 1.05233,
+        "rmse": 878.69311,
+        "minError": -1096.61168,
+        "maxError": -584.50491,
+        "maxAbs": 1096.61168,
+        "maxAbsPct": 1.88289,
+        "covered": 2,
+        "intervals": 2,
+        "coveragePct": 100,
+        "rows": [
+          {
+            "key": "T2",
+            "train": [
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "75",
+              "92",
+              "95"
+            ],
+            "predicted": 127612.38832,
+            "low": 97798.88497,
+            "high": 135431.76928,
+            "target": 128709,
+            "error": -1096.61168,
+            "absolute": 1096.61168,
+            "relativePct": -0.85201,
+            "covered": true
+          },
+          {
+            "key": "T5",
+            "train": [
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10"
+            ],
+            "departments": [
+              "93",
+              "95"
+            ],
+            "predicted": 30458.49509,
+            "low": 24266.54225,
+            "high": 33604.27629,
+            "target": 31043,
+            "error": -584.50491,
+            "absolute": 584.50491,
+            "relativePct": -1.88289,
+            "covered": true
+          }
+        ]
+      }
+    }
+  },
+  "contribution": {
+    "y2025": [
+      {
+        "key": "T2",
+        "reduction": 20588.14881,
+        "share": 77.29445
+      },
+      {
+        "key": "T5",
+        "reduction": -343.47362,
+        "share": -1.28951
+      },
+      {
+        "key": "T6",
+        "reduction": 2904.8186,
+        "share": 10.90561
+      },
+      {
+        "key": "T7",
+        "reduction": 5333.53051,
+        "share": 20.02377
+      },
+      {
+        "key": "T8",
+        "reduction": -314.63423,
+        "share": -1.18124
+      },
+      {
+        "key": "T9",
+        "reduction": -2388.44369,
+        "share": -8.96698
+      },
+      {
+        "key": "T10",
+        "reduction": 856.05169,
+        "share": 3.21389
+      }
+    ],
+    "s12026": [
+      {
+        "key": "T2",
+        "reduction": 36041.72286,
+        "share": 79.00328
+      },
+      {
+        "key": "T5",
+        "reduction": 343.47362,
+        "share": 0.75289
+      },
+      {
+        "key": "T6",
+        "reduction": 2904.8186,
+        "share": 6.36735
+      },
+      {
+        "key": "T7",
+        "reduction": 5941.5529,
+        "share": 13.02385
+      },
+      {
+        "key": "T8",
+        "reduction": -314.63423,
+        "share": -0.68968
+      },
+      {
+        "key": "T9",
+        "reduction": -152.44369,
+        "share": -0.33416
+      },
+      {
+        "key": "T10",
+        "reduction": 856.05169,
+        "share": 1.87646
+      }
+    ]
+  },
+  "transportability": {
+    "stops": 37,
+    "unlocated": 0,
+    "areaCoverage": 0.9996,
+    "eligible": false,
+    "v7": {
+      "n": 1,
+      "refused": 0,
+      "mae": 20985.47084,
+      "bias": 20985.47084,
+      "biasPct": 32.96363,
+      "mapePct": 32.96363,
+      "mdapePct": 32.96363,
+      "wapePct": 32.96363,
+      "rmse": 20985.47084,
+      "minError": 20985.47084,
+      "maxError": 20985.47084,
+      "maxAbs": 20985.47084,
+      "maxAbsPct": 32.96363,
+      "covered": 1,
+      "intervals": 1,
+      "coveragePct": 100,
+      "rows": [
+        {
+          "key": "T1",
+          "train": [
+            "T2",
+            "T5",
+            "T6",
+            "T7",
+            "T8",
+            "T9",
+            "T10",
+            "T3a",
+            "T3b"
+          ],
+          "departments": [
+            "92",
+            "93"
+          ],
+          "predicted": 84647.97084,
+          "low": 58794.78273,
+          "high": 111913.08169,
+          "target": 63662.5,
+          "error": 20985.47084,
+          "absolute": 20985.47084,
+          "relativePct": 32.96363,
+          "covered": true
+        }
+      ]
+    },
+    "residents": {
+      "n": 1,
+      "refused": 0,
+      "mae": 24887.4131,
+      "bias": 24887.4131,
+      "biasPct": 39.09274,
+      "mapePct": 39.09274,
+      "mdapePct": 39.09274,
+      "wapePct": 39.09274,
+      "rmse": 24887.4131,
+      "minError": 24887.4131,
+      "maxError": 24887.4131,
+      "maxAbs": 24887.4131,
+      "maxAbsPct": 39.09274,
+      "covered": 1,
+      "intervals": 1,
+      "coveragePct": 100,
+      "rows": [
+        {
+          "key": "T1",
+          "train": [
+            "T2",
+            "T5",
+            "T6",
+            "T7",
+            "T8",
+            "T9",
+            "T10"
+          ],
+          "departments": [
+            "92",
+            "93"
+          ],
+          "predicted": 88549.9131,
+          "low": 63139.81515,
+          "high": 121194.57254,
+          "target": 63662.5,
+          "error": 24887.4131,
+          "absolute": 24887.4131,
+          "relativePct": 39.09274,
+          "covered": true
+        }
+      ]
+    },
+    "jobs": {
+      "n": 1,
+      "refused": 0,
+      "mae": 21910.28223,
+      "bias": 21910.28223,
+      "biasPct": 34.41631,
+      "mapePct": 34.41631,
+      "mdapePct": 34.41631,
+      "wapePct": 34.41631,
+      "rmse": 21910.28223,
+      "minError": 21910.28223,
+      "maxError": 21910.28223,
+      "maxAbs": 21910.28223,
+      "maxAbsPct": 34.41631,
+      "covered": 0,
+      "intervals": 1,
+      "coveragePct": 0,
+      "rows": [
+        {
+          "key": "T1",
+          "train": [
+            "T2",
+            "T5",
+            "T6",
+            "T7",
+            "T8",
+            "T9",
+            "T10"
+          ],
+          "departments": [
+            "92",
+            "93"
+          ],
+          "predicted": 85572.78223,
+          "low": 68076.57257,
+          "high": 95710.31448,
+          "target": 63662.5,
+          "error": 21910.28223,
+          "absolute": 21910.28223,
+          "relativePct": 34.41631,
+          "covered": false
+        }
+      ]
+    }
+  }
+}

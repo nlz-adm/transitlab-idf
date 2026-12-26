@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {reviewCosts,breakdown} from './research-beta-costs.mjs';
+import {metroInputs} from '../assets/beta-calibration.js';
+import {metroFit,fitMetro} from '../assets/beta-metro.js';
+import {carbonInventory} from '../assets/beta-socioeco.js';
+const read=f=>JSON.parse(readFileSync(new URL('../'+f,import.meta.url)));
+const report=name=>read('docs/validation-'+name+'.json');
+for(const kind of ['metro','tram','suburban','balance','costs']){
+  test('Reproduction complète du contrôle · '+kind,()=>{
+    const script=fileURLToPath(new URL('./research-beta-'+kind+'.mjs',import.meta.url));
+    const data=JSON.parse(execFileSync(process.execPath,['--no-warnings',script,'--json','--final'],{maxBuffer:4000000}));
+    const saved=report(kind);
+    assert.deepEqual(Object.keys(data),Object.keys(saved));
+    for(const k of Object.keys(saved))assert.deepEqual(data[k],saved[k],kind+' · '+k);
+  });
+}
+test('Métro · la ligne écartée ne détermine ni la prévision ni le réglage de sa bande',()=>{
+  const results=report('metro').results;
+  for(const radius of [500,800,1000]){
+    const rows=metroInputs(radius),full=metroFit(radius),study=results[radius];
+    assert.equal(rows.length,8);
+    assert.equal(full.folds.length,6);
+    assert.equal(full.model,study.training.winner);
+    assert.equal(study.control.after.n,3);
+    assert.equal(study.control.refused,1);
+    assert.equal(study.control.after.lines,2);
+    assert.deepEqual(study.final.filter(r=>r.reason).map(r=>r.key),['M3-1971']);
+    for(const fold of full.folds){
+      const sample=rows.filter(r=>r.group!==fold.group);
+      const frozen=fitMetro(sample);
+      for(const row of rows.filter(r=>r.group===fold.group)){
+        const blind={...row,target:NaN};
+        assert.equal(fold.predict(blind),frozen.predict(blind));
+        const first=frozen.estimate(row,{low:0,high:0});
+        assert.deepEqual(first,frozen.estimate(blind,{low:0,high:0}));
+      }
+    }
+    for(const item of [...study.final,...study.diagnostic]){
+      if(item.reason){assert.equal(item.after,null);continue;}
+      assert.ok(item.after.low<=item.before.low&&item.after.high>=item.before.high);
+      assert.ok(item.after.low<=item.after.mid&&item.after.high>=item.after.mid);
+    }
+  }
+  assert.equal(results[800].training.winner,'v8');
+  assert.equal(results[800].control.after.covered,1);
+});
+test('Travaux · périmètres et tarifs séparés, postes inconnus non imputés',()=>{
+  const {records,breakdown:items,scope}=reviewCosts();
+  assert.equal(records.length,18);
+  for(const r of records)assert.deepEqual(r.before,r.after,r.key);
+  assert.throws(()=>breakdown({key:'test',infrastructure:5,items:{a:4,b:2}}));
+  assert.equal(items.find(i=>i.key==='M12').price2025.rollingStock,null);
+  assert.equal(items.find(i=>i.key==='M8').price2025.rollingStock,0);
+  assert.equal(scope.find(r=>r.key==='T5').amount,184.8);
+  assert.equal(records.find(r=>r.key==='T2Nord').after.inside,false);
+});
+test('Le délai de compensation du chantier est indépendant du nombre de voyageurs et du prix de la tonne',()=>{
+  const cfg={constructionTonnes:1000,netVehicleKm:1000000,carCo2:159,serviceTonnes:49,maintenanceTonnes:10,
+    endTonnes:1000,horizon:12,carbonPrice:263};
+  const a=carbonInventory(cfg),b=carbonInventory({...cfg,carbonPrice:0,trafficOverride:0});
+  assert.equal(a.carbonPayback,10);
+  assert.equal(a.horizonTonnes,-800);
+  assert.equal(b.carbonPayback,10);
+  assert.equal(b.horizonTonnes,-800);
+  assert.equal(carbonInventory({...cfg,netVehicleKm:null}).carbonPayback,null);
+  assert.equal(carbonInventory({...cfg,serviceTonnes:180}).carbonPayback,null);
+});

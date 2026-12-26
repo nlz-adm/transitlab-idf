@@ -1,0 +1,378 @@
+{
+  "base": "fc214b4666a710f282b6f18174b4e84af80df376",
+  "units": "M€ de la période indiquée. Matériel roulant hors total. Postes connus inclus uniquement dans items. Données manquantes sous forme null ou postes absents.",
+  "priceIndex": {
+    "source": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/000849754",
+    "newSeries": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001711007",
+    "period": "2025-12",
+    "tp": 130.3,
+    "bridge": 6.5345
+  },
+  "sources": {
+    "t2": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/015101-01_rapport_2__cle794f1e.pdf#page=11",
+    "t5": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/015446-01_rapport-publie_cle5945ac.pdf#page=13",
+    "t7": "https://igedd.documentation.developpement-durable.gouv.fr/documents/Affaires-0013852/015757-01%20-%20Rapport_publie.pdf#page=11",
+    "m12": "https://www.iledefrance-mobilites.fr/medias/portail-idfm/cc160097-fa78-4c3f-bff9-374416027e8c_Rapport%2Benvironnemental%2B2023.pdf#page=12",
+    "m13": "https://igedd.documentation.developpement-durable.gouv.fr/documents/Affaires-0010615/011857-01_rapport-publie.pdf#page=15",
+    "m14": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/no_010335-01_cle76428d.pdf#page=9",
+    "m8": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/015448-01_rapport_publie_cle51f8d7.pdf#page=16",
+    "eole": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/RER_E_cle2ea181-1.pdf#page=23",
+    "t3": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/no_010205-01_cle725f85.pdf#page=16",
+    "t2n": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/015447-01_rapport-publie_cle564c8c.pdf#page=13",
+    "combined": "https://igedd.documentation.developpement-durable.gouv.fr/documents/Affaires-0004635/004956-01_avis-delibere_et_rapport.pdf#page=19",
+    "late": "https://www.ccomptes.fr/sites/default/files/2024-10/20241016-S2024-1197-Gestion-infrastructures-par-RATP.pdf#page=69",
+    "m11": "https://www.iledefrance-mobilites.fr/medias/portail-idfm/d0bdecf7-a575-483f-96ed-6a4feed9d8b8_RAA%2B132.pdf#page=134",
+    "t9": "https://www.iledefrance-mobilites.fr/medias/portail-idfm/18692ddc-1333-4091-93be-d73e948c54b3_raa_no108_r1-pages_1_a_295.pdf#page=258",
+    "t10": "https://www.iledefrance-mobilites.fr/medias/portail-idfm-projets/df9f1118-a342-4bf5-b23d-ecb0bd27257d_avp_synthese_20170301_vfinale.pdf#page=19"
+  },
+  "projects": [
+    {
+      "key": "M13",
+      "role": "training",
+      "mode": "Metro",
+      "type": "tunnel",
+      "km": 1.9,
+      "stops": 2,
+      "period": "2009-01",
+      "tp": 615.9,
+      "infrastructure": 177.8,
+      "rollingStock": 0,
+      "source": "m13",
+      "items": {
+        "civilIncludingStations": 118.4,
+        "stationFitOut": 19.3,
+        "lineEquipment": 15.8,
+        "rail": 5.1,
+        "busHub": 0.1,
+        "land": 1.4,
+        "engineering": 11.8,
+        "control": 1.6,
+        "owner": 4.4
+      },
+      "outsideScope": {
+        "Ouragan": 35.4
+      }
+    },
+    {
+      "key": "M12",
+      "role": "training",
+      "mode": "Metro",
+      "type": "tunnel",
+      "km": 1.5,
+      "stops": 2,
+      "period": "2006",
+      "tp": 556.841667,
+      "infrastructure": 243,
+      "rollingStock": null,
+      "source": "m12",
+      "items": {}
+    },
+    {
+      "key": "M14",
+      "role": "training",
+      "mode": "Metro",
+      "type": "tunnel",
+      "km": 0.7,
+      "stops": 1,
+      "period": "1999-01",
+      "tp": 408,
+      "infrastructure": 100.7,
+      "rollingStock": null,
+      "source": "m14",
+      "items": {
+        "preIncident": 93.3,
+        "incidentCapex": 7.4
+      },
+      "outsideScope": {
+        "incidentOpex": 4.6,
+        "contractorLoss": 9.9
+      }
+    },
+    {
+      "key": "T2",
+      "role": "training",
+      "mode": "Tramway",
+      "type": "surface",
+      "km": 2.3,
+      "stops": 4,
+      "period": "2010",
+      "tp": 649.116667,
+      "infrastructure": 108.7,
+      "rollingStock": 35.9,
+      "source": "t2",
+      "items": {
+        "reconstructedSNCF": 30,
+        "city": 15.4,
+        "operator": 63.3
+      }
+    },
+    {
+      "key": "T5",
+      "role": "training",
+      "mode": "Tramway",
+      "type": "surface",
+      "km": 6.6,
+      "stops": 16,
+      "period": "2014",
+      "tp": 697.709075,
+      "infrastructure": 227,
+      "rollingStock": 48,
+      "source": "t5",
+      "items": {
+        "transport": 184.8,
+        "urbanEnhancement": 42.2
+      }
+    },
+    {
+      "key": "T7",
+      "role": "training",
+      "mode": "Tramway",
+      "type": "surface",
+      "km": 11.2,
+      "stops": 18,
+      "period": "2014-01",
+      "tp": 705.6,
+      "infrastructure": 389.5,
+      "rollingStock": 54.2,
+      "source": "t7",
+      "items": {
+        "lineAndRelated": 126,
+        "structures": 24.6,
+        "depot": 40.7,
+        "landRATP": 19.7,
+        "landCD94": 44.7,
+        "landIDFM": 0.9
+      }
+    },
+    {
+      "key": "T3Sud",
+      "role": "priorTest",
+      "mode": "Tramway",
+      "type": "surface",
+      "km": 7.9,
+      "stops": 17,
+      "period": "2007-01",
+      "tp": 567.2,
+      "infrastructure": 229.92,
+      "rollingStock": 69.23,
+      "source": "t3",
+      "items": {
+        "city": 119.64,
+        "operator": 110.28
+      },
+      "outsideScope": {
+        "urbanEnhancement": 34.62
+      }
+    },
+    {
+      "key": "T2Nord",
+      "role": "priorTest",
+      "mode": "Tramway",
+      "type": "surface",
+      "km": 4.2,
+      "stops": 7,
+      "period": "2013-01",
+      "tp": 705.3,
+      "infrastructure": 278.5,
+      "rollingStock": 37.8,
+      "source": "t2n",
+      "items": {
+        "landCD92": 28.9,
+        "landRATP": 4.9,
+        "structureRFF": 13.9,
+        "worksCD92": 51.5,
+        "worksCD95": 38
+      }
+    },
+    {
+      "key": "M8",
+      "role": "context",
+      "mode": "Metro",
+      "type": "air",
+      "km": 1.8,
+      "stops": 1,
+      "period": "2012-01",
+      "tp": 693.4,
+      "infrastructure": 108.1,
+      "rollingStock": 0,
+      "source": "m8",
+      "items": {
+        "lineAndStation": 61.5,
+        "reinstatement": 2.3,
+        "roadsAndStructures": 44.3
+      },
+      "outsideScope": {
+        "land": 0.6,
+        "rectifier": 0.9
+      }
+    },
+    {
+      "key": "EOLE",
+      "role": "context",
+      "mode": "RER",
+      "type": "tunnel",
+      "km": 4,
+      "stops": 2,
+      "period": "2003",
+      "tp": 485.641667,
+      "infrastructure": 1185,
+      "rollingStock": null,
+      "source": "eole",
+      "items": {
+        "land": 96,
+        "civil": 769,
+        "buildings": 112,
+        "railEquipment": 47,
+        "projectManagement": 161
+      },
+      "outsideScope": {
+        "parisEst": 124,
+        "additional": 23,
+        "sales": -10
+      }
+    },
+    {
+      "key": "Meteor",
+      "role": "added",
+      "mode": "Metro",
+      "type": "tunnel",
+      "km": 8.8,
+      "stops": 8,
+      "period": "2003",
+      "tp": 485.641667,
+      "infrastructure": 1186,
+      "rollingStock": 133,
+      "source": "combined",
+      "items": {}
+    },
+    {
+      "key": "RERD",
+      "role": "outsideModel",
+      "mode": "RER",
+      "type": "tunnel",
+      "km": 2.5,
+      "stops": 0,
+      "period": "2003",
+      "tp": 485.641667,
+      "infrastructure": 321,
+      "rollingStock": 21,
+      "source": "combined",
+      "items": {}
+    },
+    {
+      "key": "T9",
+      "role": "approved",
+      "mode": "Tramway",
+      "type": "surface",
+      "km": 10,
+      "stops": 19,
+      "period": "2013-01",
+      "tp": 705.3,
+      "infrastructure": 404,
+      "rollingStock": null,
+      "source": "t9",
+      "items": {}
+    },
+    {
+      "key": "T10",
+      "role": "approved",
+      "mode": "Tramway",
+      "type": "surface",
+      "km": 8.2,
+      "stops": 14,
+      "period": "2011-12",
+      "tp": 686.5,
+      "infrastructure": 351,
+      "rollingStock": 35,
+      "source": "t10",
+      "items": {
+        "urban": 174,
+        "transport": 177
+      }
+    },
+    {
+      "key": "M14SaintOuen",
+      "role": "committed",
+      "mode": "Metro",
+      "type": "tunnel",
+      "km": 5.8,
+      "stops": 4,
+      "period": "2012",
+      "tp": 699.291667,
+      "infrastructure": 1331,
+      "rollingStock": null,
+      "source": "late",
+      "items": {}
+    },
+    {
+      "key": "M14Orly",
+      "role": "objective",
+      "mode": "Metro",
+      "type": "tunnel",
+      "km": 14,
+      "stops": 7,
+      "period": "2012",
+      "tp": 699.291667,
+      "infrastructure": 2661,
+      "rollingStock": null,
+      "source": "late",
+      "items": {}
+    },
+    {
+      "key": "M14Pleyel",
+      "role": "objective",
+      "mode": "Metro",
+      "type": "tunnel",
+      "km": 1.6,
+      "stops": 1,
+      "period": "2012",
+      "tp": 699.291667,
+      "infrastructure": 169,
+      "rollingStock": null,
+      "source": "late",
+      "items": {}
+    },
+    {
+      "key": "M11",
+      "role": "approved",
+      "mode": "Metro",
+      "type": "mixed",
+      "km": 6,
+      "stops": 6,
+      "period": "2014-01",
+      "tp": 705.6,
+      "infrastructure": 1084,
+      "rollingStock": null,
+      "source": "m11",
+      "items": {
+        "civilIncludingStations": 496,
+        "stationEquipment": 90,
+        "utilities": 70,
+        "systems": 53,
+        "depot": 48,
+        "land": 38,
+        "track": 47,
+        "energy": 25,
+        "related": 23,
+        "owner": 42,
+        "engineering": 68,
+        "contingency": 84
+      },
+      "segments": [
+        [
+          "tunnel",
+          5.4,
+          5
+        ],
+        [
+          "air",
+          0.6,
+          1
+        ]
+      ],
+      "outsideScope": {
+        "existingLine": 214
+      }
+    }
+  ]
+}

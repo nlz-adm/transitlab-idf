@@ -1,0 +1,5103 @@
+{
+  "reference": "fc214b4666a710f282b6f18174b4e84af80df376",
+  "attribution": "© Île-de-France Mobilités · validations ODbL 1.0, horaires Licence Mobilité",
+  "results": {
+    "500": {
+      "training": {
+        "winner": "fullOverlap",
+        "loss": [
+          {
+            "model": "v8",
+            "loss": 5220.63659
+          },
+          {
+            "model": "residents",
+            "loss": 6175.69994
+          },
+          {
+            "model": "stops",
+            "loss": 7232.67708
+          },
+          {
+            "model": "geometric",
+            "loss": 5382.79344
+          },
+          {
+            "model": "halfJobs",
+            "loss": 6743.77128
+          },
+          {
+            "model": "fullOverlap",
+            "loss": 4693.16491
+          }
+        ],
+        "folds": [
+          {
+            "group": "M4",
+            "model": "fullOverlap",
+            "factor": 1.05561
+          },
+          {
+            "group": "M8",
+            "model": "v8",
+            "factor": 1.32206
+          },
+          {
+            "group": "M11",
+            "model": "geometric",
+            "factor": 1.35994
+          },
+          {
+            "group": "M12",
+            "model": "fullOverlap",
+            "factor": 1.52491
+          },
+          {
+            "group": "M13",
+            "model": "v8",
+            "factor": 1.42066
+          },
+          {
+            "group": "M14",
+            "model": "fullOverlap",
+            "factor": 1.80283
+          }
+        ],
+        "scores": {
+          "v8": {
+            "n": 8,
+            "lines": 6,
+            "mae": 4700.08062,
+            "bias": 1713.84135,
+            "mdapePct": 26.79758,
+            "mapePct": 26.25565,
+            "wapePct": 25.84921,
+            "min": -6130.35436,
+            "max": 8794.74282,
+            "maxAbsolute": 8794.74282,
+            "worstRelativePct": 39.40702,
+            "covered": 8,
+            "coveragePct": 100,
+            "width": 14741.15958,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 17437.85064,
+                "low": 11327.90297,
+                "high": 25244.07306,
+                "error": -1245.14936,
+                "relativePct": -6.66461
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 20542.73967,
+                "low": 13344.88789,
+                "high": 29738.89569,
+                "error": 3443.73967,
+                "relativePct": 20.14001
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 6757.64354,
+                "low": 5096.76964,
+                "high": 10978.8597,
+                "error": -2176.35646,
+                "relativePct": -24.36038
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 44848.74282,
+                "low": 29016.73896,
+                "high": 60598.66939,
+                "error": 8794.74282,
+                "relativePct": 24.39325
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 5801.90312,
+                "low": 4145.59503,
+                "high": 8529.5143,
+                "error": -2393.09688,
+                "relativePct": -29.20191
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 19356.66488,
+                "low": 13830.78828,
+                "high": 28456.68851,
+                "error": 5471.66488,
+                "relativePct": 39.40702
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 14573.14564,
+                "low": 11458.13286,
+                "high": 23094.66068,
+                "error": -6130.35436,
+                "relativePct": -29.61023
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 29853.5405,
+                "low": 19314.97601,
+                "high": 38823.70695,
+                "error": 7945.5405,
+                "relativePct": 36.26776
+              }
+            ]
+          },
+          "residents": {
+            "n": 8,
+            "lines": 6,
+            "mae": 5661.17478,
+            "bias": 1693.90035,
+            "mdapePct": 33.63839,
+            "mapePct": 31.41056,
+            "wapePct": 31.13497,
+            "min": -5365.91138,
+            "max": 14029.62594,
+            "maxAbsolute": 14029.62594,
+            "worstRelativePct": 50.77059,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 27506.67559,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 13317.08862,
+                "low": 6240.3458,
+                "high": 28419.07405,
+                "error": -5365.91138,
+                "relativePct": -28.72082
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 18199.73792,
+                "low": 8528.33988,
+                "high": 38838.79685,
+                "error": 1100.73792,
+                "relativePct": 6.43744
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 6549.99176,
+                "low": 2883.67092,
+                "high": 14877.70042,
+                "error": -2384.00824,
+                "relativePct": -26.68467
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 50083.62594,
+                "low": 27262.14722,
+                "high": 92009.24518,
+                "error": 14029.62594,
+                "relativePct": 38.91281
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 4034.35013,
+                "low": 2645.14027,
+                "high": 6196.62996,
+                "error": -4160.64987,
+                "relativePct": -50.77059
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 19728.09812,
+                "low": 12934.81856,
+                "high": 30301.71403,
+                "error": 5843.09812,
+                "relativePct": 42.08209
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 16744.97177,
+                "low": 7372.06854,
+                "high": 38034.65448,
+                "error": -3958.52823,
+                "relativePct": -19.12009
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 30354.83857,
+                "low": 16523.12632,
+                "high": 55765.24727,
+                "error": 8446.83857,
+                "relativePct": 38.55595
+              }
+            ]
+          },
+          "stops": {
+            "n": 8,
+            "lines": 6,
+            "mae": 6486.82813,
+            "bias": -379.67188,
+            "mdapePct": 28.28204,
+            "mapePct": 30.28309,
+            "wapePct": 35.67585,
+            "min": -13358.5,
+            "max": 17550,
+            "maxAbsolute": 17550,
+            "worstRelativePct": 60.97544,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 36631.86669,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 8564.5,
+                "low": 3065.45668,
+                "high": 21908,
+                "error": -10118.5,
+                "relativePct": -54.15886
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 17129,
+                "low": 6130.91336,
+                "high": 43816,
+                "error": 30,
+                "relativePct": 0.17545
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 8549.5,
+                "low": 3199.49653,
+                "high": 21908,
+                "error": -384.5,
+                "relativePct": -4.30378
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 53604,
+                "low": 20928.84601,
+                "high": 131448,
+                "error": 17550,
+                "relativePct": 48.67698
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 9642.875,
+                "low": 3643.2516,
+                "high": 21908,
+                "error": 1447.875,
+                "relativePct": 17.66779
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 19285.75,
+                "low": 7286.5032,
+                "high": 43816,
+                "error": 5400.75,
+                "relativePct": 38.89629
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 17099,
+                "low": 6398.99307,
+                "high": 43816,
+                "error": -3604.5,
+                "relativePct": -17.4101
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 8549.5,
+                "low": 3594.60606,
+                "high": 18683,
+                "error": -13358.5,
+                "relativePct": -60.97544
+              }
+            ]
+          },
+          "geometric": {
+            "n": 8,
+            "lines": 6,
+            "mae": 4929.15975,
+            "bias": 89.06168,
+            "mdapePct": 25.41531,
+            "mapePct": 24.23979,
+            "wapePct": 27.10908,
+            "min": -6462.26059,
+            "max": 12977.33702,
+            "maxAbsolute": 12977.33702,
+            "worstRelativePct": 39.15142,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 16643.42199,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 12220.73941,
+                "low": 8281.74273,
+                "high": 18673.27152,
+                "error": -6462.26059,
+                "relativePct": -34.58899
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 18758.37381,
+                "low": 12712.16255,
+                "high": 28662.76708,
+                "error": 1659.37381,
+                "relativePct": 9.70451
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 7600.95214,
+                "low": 4419.00895,
+                "high": 12531.97028,
+                "error": -1333.04786,
+                "relativePct": -14.92106
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 49031.33702,
+                "low": 34766.25176,
+                "high": 80123.04175,
+                "error": 12977.33702,
+                "relativePct": 35.99417
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 7479.7745,
+                "low": 5281.08695,
+                "high": 11945.5137,
+                "error": -715.2255,
+                "relativePct": -8.72758
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 19321.17491,
+                "low": 13641.69531,
+                "high": 30856.72698,
+                "error": 5436.17491,
+                "relativePct": 39.15142
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 15785.63326,
+                "low": 9177.38375,
+                "high": 26026.35606,
+                "error": -4917.86674,
+                "relativePct": -23.75379
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 15976.0084,
+                "low": 11009.74911,
+                "high": 23616.80963,
+                "error": -5931.9916,
+                "relativePct": -27.07683
+              }
+            ]
+          },
+          "halfJobs": {
+            "n": 8,
+            "lines": 6,
+            "mae": 5983.47801,
+            "bias": 2588.05093,
+            "mdapePct": 31.46389,
+            "mapePct": 31.82791,
+            "wapePct": 32.90756,
+            "min": -5531.05048,
+            "max": 14640.78794,
+            "maxAbsolute": 14640.78794,
+            "worstRelativePct": 47.88254,
+            "covered": 8,
+            "coveragePct": 100,
+            "width": 23353.42851,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 15987.42359,
+                "low": 9435.01093,
+                "high": 27642.34399,
+                "error": -2695.57641,
+                "relativePct": -14.42796
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 19961.12312,
+                "low": 11780.09788,
+                "high": 34512.8925,
+                "error": 2862.12312,
+                "relativePct": 16.73854
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 6538.51405,
+                "low": 3533.65072,
+                "high": 12098.58283,
+                "error": -2395.48595,
+                "relativePct": -26.81314
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 50694.78794,
+                "low": 30227.57468,
+                "high": 85020.4342,
+                "error": 14640.78794,
+                "relativePct": 40.60794
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 5235.40452,
+                "low": 3241.35524,
+                "high": 8934.96408,
+                "error": -2959.59548,
+                "relativePct": -36.11465
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 20178.09791,
+                "low": 12492.70866,
+                "high": 34436.80035,
+                "error": 6293.09791,
+                "relativePct": 45.323
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 15172.44952,
+                "low": 8199.74337,
+                "high": 28074.44259,
+                "error": -5531.05048,
+                "relativePct": -26.71553
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 32398.10682,
+                "low": 19317.88717,
+                "high": 54334.99619,
+                "error": 10490.10682,
+                "relativePct": 47.88254
+              }
+            ]
+          },
+          "fullOverlap": {
+            "n": 8,
+            "lines": 6,
+            "mae": 3969.87373,
+            "bias": 2136.21729,
+            "mdapePct": 16.45235,
+            "mapePct": 23.3032,
+            "wapePct": 21.83326,
+            "min": -2820.92652,
+            "max": 17588.39986,
+            "maxAbsolute": 17588.39986,
+            "worstRelativePct": 80.283,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 23584.51409,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 17698.85145,
+                "low": 10264.40788,
+                "high": 33361.33789,
+                "error": -984.14855,
+                "relativePct": -5.26762
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 17250.30955,
+                "low": 10004.27704,
+                "high": 32515.86168,
+                "error": 151.30955,
+                "relativePct": 0.8849
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 6480.04219,
+                "low": 3791.34086,
+                "high": 11690.72931,
+                "error": -2453.95781,
+                "relativePct": -27.46763
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 39495.03855,
+                "low": 21907.2449,
+                "high": 71889.45752,
+                "error": 3441.03855,
+                "relativePct": 9.54412
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 5374.07348,
+                "low": 3060.40719,
+                "high": 9946.92334,
+                "error": -2820.92652,
+                "relativePct": -34.42253
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 17128.61614,
+                "low": 9754.34001,
+                "high": 31703.51733,
+                "error": 3243.61614,
+                "relativePct": 23.36058
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 19627.90713,
+                "low": 11483.88916,
+                "high": 35761.56619,
+                "error": -1075.59287,
+                "relativePct": -5.19522
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 39496.39986,
+                "low": 26591.4822,
+                "high": 58664.10868,
+                "error": 17588.39986,
+                "relativePct": 80.283
+              }
+            ]
+          },
+          "nested": {
+            "n": 8,
+            "lines": 6,
+            "mae": 5759.05606,
+            "bias": 2731.10959,
+            "mdapePct": 26.98531,
+            "mapePct": 29.27293,
+            "wapePct": 31.67329,
+            "min": -6130.35436,
+            "max": 17588.39986,
+            "maxAbsolute": 17588.39986,
+            "worstRelativePct": 80.283,
+            "covered": 8,
+            "coveragePct": 100,
+            "width": 26469.16243,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 17698.85145,
+                "low": 7304.28962,
+                "high": 33361.33789,
+                "model": "fullOverlap",
+                "error": -984.14855,
+                "relativePct": -5.26762
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 17250.30955,
+                "low": 9982.37382,
+                "high": 32515.86168,
+                "model": "fullOverlap",
+                "error": 151.30955,
+                "relativePct": 0.8849
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 6757.64354,
+                "low": 3492.82896,
+                "high": 11690.72931,
+                "model": "v8",
+                "error": -2176.35646,
+                "relativePct": -24.36038
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 49031.33702,
+                "low": 21907.2449,
+                "high": 80123.04175,
+                "model": "geometric",
+                "error": 12977.33702,
+                "relativePct": 35.99417
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 5374.07348,
+                "low": 3060.40719,
+                "high": 11945.5137,
+                "model": "fullOverlap",
+                "error": -2820.92652,
+                "relativePct": -34.42253
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 17128.61614,
+                "low": 9754.34001,
+                "high": 31703.51733,
+                "model": "fullOverlap",
+                "error": 3243.61614,
+                "relativePct": 23.36058
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 14573.14564,
+                "low": 9195.91661,
+                "high": 35761.56619,
+                "model": "v8",
+                "error": -6130.35436,
+                "relativePct": -29.61023
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 39496.39986,
+                "low": 19314.97601,
+                "high": 58664.10868,
+                "model": "fullOverlap",
+                "error": 17588.39986,
+                "relativePct": 80.283
+              }
+            ]
+          }
+        }
+      },
+      "diagnostic": [
+        {
+          "key": "M5-1985",
+          "line": "METRO 5",
+          "n": 2,
+          "reason": null,
+          "days": 261,
+          "target": 33885,
+          "residents": 17575,
+          "extra": 4862,
+          "jobs": 7284,
+          "rail250": [
+            "TRAM 1"
+          ],
+          "sampledAreaKm2": 1.575,
+          "residentsPerKm2": 11158.73016,
+          "jobsPerKm2": 4624.7619,
+          "employmentIndex": {
+            "fresh": 3204.60067,
+            "shared": 3278.30898,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 4327.36746,
+            "shared": 11314.62563,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Bobigny-Pantin - Raymond Queneau",
+              "boardableMetroTrips2h": 116,
+              "busLines300m": 4,
+              "entrancePaths": 4,
+              "medianSeconds": 115
+            },
+            {
+              "name": "Bobigny Pablo Picasso",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 9,
+              "entrancePaths": 11,
+              "medianSeconds": 104
+            }
+          ],
+          "walkResidents": 12734,
+          "walkStress": 8067.22077,
+          "residentialPrediction": 10484.56432,
+          "overlapStress": [
+            5686.73946,
+            16704.60567
+          ],
+          "before": {
+            "mid": 11195.67257,
+            "low": 7999.56903,
+            "high": 16459.02168
+          },
+          "after": {
+            "mid": 14668.25229,
+            "low": 7023.926,
+            "high": 27149.60665,
+            "model": "fullOverlap"
+          }
+        },
+        {
+          "key": "M7-1982",
+          "line": "METRO 7",
+          "n": 1,
+          "reason": null,
+          "days": 261,
+          "target": 8930,
+          "residents": 13606,
+          "extra": 6467,
+          "jobs": 5821,
+          "rail250": [],
+          "sampledAreaKm2": 0.78187,
+          "residentsPerKm2": 17401.75859,
+          "jobsPerKm2": 7444.92406,
+          "employmentIndex": {
+            "fresh": 2730.08236,
+            "shared": 2450.31552,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 5755.43531,
+            "shared": 6353.67218,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Le Kremlin-Bicêtre",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 4,
+              "entrancePaths": 4,
+              "medianSeconds": 27
+            }
+          ],
+          "walkResidents": 10095,
+          "walkStress": 8433.73528,
+          "residentialPrediction": 9379.46649,
+          "overlapStress": [
+            6406.68248,
+            13053.81419
+          ],
+          "before": {
+            "mid": 9730.24834,
+            "low": 6952.48926,
+            "high": 14304.66703
+          },
+          "after": {
+            "mid": 11462.50583,
+            "low": 6104.55011,
+            "high": 21216.06027,
+            "model": "fullOverlap"
+          }
+        },
+        {
+          "key": "M7-1985",
+          "line": "METRO 7",
+          "n": 3,
+          "reason": null,
+          "days": 259,
+          "target": 30067,
+          "residents": 33334,
+          "extra": 17503,
+          "jobs": 10328,
+          "rail250": [
+            "TRAM 7"
+          ],
+          "sampledAreaKm2": 2.34563,
+          "residentsPerKm2": 14211.13776,
+          "jobsPerKm2": 4403.09086,
+          "employmentIndex": {
+            "fresh": 5028.23255,
+            "shared": 4163.99532,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 15577.95647,
+            "shared": 14089.42146,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Villejuif - Léo Lagrange",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 2,
+              "entrancePaths": 8,
+              "medianSeconds": 35.5
+            },
+            {
+              "name": "Villejuif Paul Vaillant-Couturier",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 3,
+              "entrancePaths": 6,
+              "medianSeconds": 20
+            },
+            {
+              "name": "Villejuif - Louis Aragon",
+              "boardableMetroTrips2h": 33,
+              "busLines300m": 7,
+              "entrancePaths": 3,
+              "medianSeconds": 58
+            }
+          ],
+          "walkResidents": 23066,
+          "walkStress": 16389.32979,
+          "residentialPrediction": 23755.27336,
+          "overlapStress": [
+            15557.95594,
+            29339.53649
+          ],
+          "before": {
+            "mid": 22448.74622,
+            "low": 16040.15247,
+            "high": 33002.43003
+          },
+          "after": {
+            "mid": 25762.93819,
+            "low": 14083.86421,
+            "high": 47684.86553,
+            "model": "fullOverlap"
+          }
+        },
+        {
+          "key": "M7-1987",
+          "line": "METRO 7",
+          "n": 1,
+          "reason": null,
+          "days": 260,
+          "target": 18599,
+          "residents": 12111,
+          "extra": 0,
+          "jobs": 1842,
+          "rail250": [
+            "TRAM 1"
+          ],
+          "sampledAreaKm2": 0.81,
+          "residentsPerKm2": 14951.85185,
+          "jobsPerKm2": 2274.07407,
+          "employmentIndex": {
+            "fresh": 0,
+            "shared": 1639.73671,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 0,
+            "shared": 10779.00193,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "La Courneuve 8 Mai 1945",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 3,
+              "entrancePaths": 5,
+              "medianSeconds": 67
+            }
+          ],
+          "walkResidents": 8236,
+          "walkStress": 3119.32243,
+          "residentialPrediction": 5659.32689,
+          "overlapStress": [
+            0,
+            9376.31837
+          ],
+          "before": {
+            "mid": 4688.15918,
+            "low": 3349.79902,
+            "high": 6892.17313
+          },
+          "after": {
+            "mid": 8233.31039,
+            "low": 2941.251,
+            "high": 15239.11193,
+            "model": "fullOverlap"
+          }
+        },
+        {
+          "key": "M10-1980",
+          "line": "METRO 10",
+          "n": 1,
+          "reason": "Couverture statistique insuffisante.",
+          "days": 261,
+          "target": 12624,
+          "residents": 20247,
+          "extra": 17322,
+          "jobs": 10349,
+          "rail250": [],
+          "sampledAreaKm2": 0.77625,
+          "residentsPerKm2": 26083.09179,
+          "jobsPerKm2": 13332.04509,
+          "employmentIndex": {
+            "fresh": 8077.16219,
+            "shared": 1133.23904,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 15416.30084,
+            "shared": 2603.56698,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Boulogne - Jean Jaurès",
+              "boardableMetroTrips2h": 66,
+              "busLines300m": 3,
+              "entrancePaths": 6,
+              "medianSeconds": 61.5
+            }
+          ],
+          "walkResidents": 14282,
+          "walkStress": null,
+          "residentialPrediction": null,
+          "overlapStress": [
+            null,
+            null
+          ],
+          "before": null,
+          "after": null
+        },
+        {
+          "key": "M10-1981",
+          "line": "METRO 10",
+          "n": 1,
+          "reason": null,
+          "days": 261,
+          "target": 9927,
+          "residents": 12786,
+          "extra": 8144,
+          "jobs": 9719,
+          "rail250": [],
+          "sampledAreaKm2": 0.7875,
+          "residentsPerKm2": 16236.19048,
+          "jobsPerKm2": 12341.5873,
+          "employmentIndex": {
+            "fresh": 5070.83848,
+            "shared": 3579.20381,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 7247.88457,
+            "shared": 4132.07095,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Boulogne - Pont de Saint-Cloud",
+              "boardableMetroTrips2h": 33,
+              "busLines300m": 9,
+              "entrancePaths": 6,
+              "medianSeconds": 88
+            }
+          ],
+          "walkResidents": 9569,
+          "walkStress": 10301.99653,
+          "residentialPrediction": 9780.22241,
+          "overlapStress": [
+            9300.80522,
+            15122.92366
+          ],
+          "before": {
+            "mid": 12211.86444,
+            "low": 8725.66181,
+            "high": 17952.94926
+          },
+          "after": {
+            "mid": 13279.38318,
+            "low": 7562.29328,
+            "high": 24578.9357,
+            "model": "fullOverlap"
+          }
+        }
+      ],
+      "transfer": {
+        "refused": 1,
+        "before": {
+          "n": 5,
+          "lines": 3,
+          "mae": 9460.70696,
+          "bias": -8226.66185,
+          "mdapePct": 25.33759,
+          "mapePct": 39.81378,
+          "wapePct": 46.64675,
+          "min": -22689.32743,
+          "max": 2284.86444,
+          "maxAbsolute": 22689.32743,
+          "worstRelativePct": 74.79349,
+          "covered": 3,
+          "coveragePct": 60,
+          "width": 9108.71391,
+          "rows": [
+            {
+              "key": "M5-1985",
+              "line": "METRO 5",
+              "target": 33885,
+              "mid": 11195.67257,
+              "low": 7999.56903,
+              "high": 16459.02168,
+              "error": -22689.32743,
+              "relativePct": -66.9598
+            },
+            {
+              "key": "M7-1982",
+              "line": "METRO 7",
+              "target": 8930,
+              "mid": 9730.24834,
+              "low": 6952.48926,
+              "high": 14304.66703,
+              "error": 800.24834,
+              "relativePct": 8.96135
+            },
+            {
+              "key": "M7-1985",
+              "line": "METRO 7",
+              "target": 30067,
+              "mid": 22448.74622,
+              "low": 16040.15247,
+              "high": 33002.43003,
+              "error": -7618.25378,
+              "relativePct": -25.33759
+            },
+            {
+              "key": "M7-1987",
+              "line": "METRO 7",
+              "target": 18599,
+              "mid": 4688.15918,
+              "low": 3349.79902,
+              "high": 6892.17313,
+              "error": -13910.84082,
+              "relativePct": -74.79349
+            },
+            {
+              "key": "M10-1981",
+              "line": "METRO 10",
+              "target": 9927,
+              "mid": 12211.86444,
+              "low": 8725.66181,
+              "high": 17952.94926,
+              "error": 2284.86444,
+              "relativePct": 23.01667
+            }
+          ]
+        },
+        "after": {
+          "n": 5,
+          "lines": 3,
+          "mae": 7954.27763,
+          "bias": -5600.32202,
+          "mdapePct": 33.77036,
+          "mapePct": 37.77779,
+          "wapePct": 39.21918,
+          "min": -19216.74771,
+          "max": 3352.38318,
+          "maxAbsolute": 19216.74771,
+          "worstRelativePct": 56.71167,
+          "covered": 3,
+          "coveragePct": 60,
+          "width": 19630.53909,
+          "rows": [
+            {
+              "key": "M5-1985",
+              "line": "METRO 5",
+              "target": 33885,
+              "mid": 14668.25229,
+              "low": 7023.926,
+              "high": 27149.60665,
+              "model": "fullOverlap",
+              "error": -19216.74771,
+              "relativePct": -56.71167
+            },
+            {
+              "key": "M7-1982",
+              "line": "METRO 7",
+              "target": 8930,
+              "mid": 11462.50583,
+              "low": 6104.55011,
+              "high": 21216.06027,
+              "model": "fullOverlap",
+              "error": 2532.50583,
+              "relativePct": 28.35953
+            },
+            {
+              "key": "M7-1985",
+              "line": "METRO 7",
+              "target": 30067,
+              "mid": 25762.93819,
+              "low": 14083.86421,
+              "high": 47684.86553,
+              "model": "fullOverlap",
+              "error": -4304.06181,
+              "relativePct": -14.3149
+            },
+            {
+              "key": "M7-1987",
+              "line": "METRO 7",
+              "target": 18599,
+              "mid": 8233.31039,
+              "low": 2941.251,
+              "high": 15239.11193,
+              "model": "fullOverlap",
+              "error": -10365.68961,
+              "relativePct": -55.73251
+            },
+            {
+              "key": "M10-1981",
+              "line": "METRO 10",
+              "target": 9927,
+              "mid": 13279.38318,
+              "low": 7562.29328,
+              "high": 24578.9357,
+              "model": "fullOverlap",
+              "error": 3352.38318,
+              "relativePct": 33.77036
+            }
+          ]
+        }
+      },
+      "final": [
+        {
+          "key": "M3-1937",
+          "line": "METRO 3",
+          "n": 3,
+          "reason": null,
+          "days": 252,
+          "target": 36303.5,
+          "s1": 38385,
+          "s1days": 128,
+          "residents": 46039,
+          "extra": 35360,
+          "jobs": 41678,
+          "rail250": [],
+          "sampledAreaKm2": 1.81125,
+          "residentsPerKm2": 25418.35749,
+          "jobsPerKm2": 23010.62802,
+          "employmentIndex": {
+            "fresh": 30268.0853,
+            "shared": 8854.05827,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 31470.04625,
+            "shared": 12000.51467,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Pont de Levallois",
+              "boardableMetroTrips2h": 53,
+              "busLines300m": 5,
+              "entrancePaths": 3,
+              "medianSeconds": 133
+            },
+            {
+              "name": "Anatole France",
+              "boardableMetroTrips2h": 106,
+              "busLines300m": 1,
+              "entrancePaths": 4,
+              "medianSeconds": 21.5
+            },
+            {
+              "name": "Louise Michel",
+              "boardableMetroTrips2h": 105,
+              "busLines300m": 0,
+              "entrancePaths": 2,
+              "medianSeconds": 59
+            }
+          ],
+          "walkResidents": 34068,
+          "walkStress": 42582.31276,
+          "residentialPrediction": 39346.25819,
+          "overlapStress": [
+            46613.13791,
+            62358.62712
+          ],
+          "before": {
+            "mid": 54485.88251,
+            "low": 38931.43318,
+            "high": 80100.97795
+          },
+          "after": {
+            "mid": 54756.87922,
+            "low": 29587.87848,
+            "high": 101350.02471,
+            "model": "fullOverlap"
+          }
+        },
+        {
+          "key": "M3-1971",
+          "line": "METRO 3",
+          "n": 2,
+          "reason": "jours",
+          "days": 249,
+          "target": 26037,
+          "s1": 24118,
+          "s1days": 123,
+          "residents": 28063,
+          "extra": 6307,
+          "jobs": 13988,
+          "rail250": [
+            "TRAM 3b"
+          ],
+          "sampledAreaKm2": 1.36688,
+          "residentsPerKm2": 20530.77275,
+          "jobsPerKm2": 10233.56196,
+          "employmentIndex": {
+            "fresh": 1729.67007,
+            "shared": 16151.59961,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 5613.0702,
+            "shared": 29221.71767,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Porte de Bagnolet",
+              "boardableMetroTrips2h": 106,
+              "busLines300m": 4,
+              "entrancePaths": 10,
+              "medianSeconds": 245
+            },
+            {
+              "name": "Gallieni",
+              "boardableMetroTrips2h": 53,
+              "busLines300m": 6,
+              "entrancePaths": 2,
+              "medianSeconds": 94.5
+            }
+          ],
+          "walkResidents": 20122,
+          "walkStress": 16647.90768,
+          "residentialPrediction": 21236.44212,
+          "overlapStress": [
+            5543.86983,
+            39801.34802
+          ],
+          "before": null,
+          "after": null
+        },
+        {
+          "key": "M9-1934",
+          "line": "METRO 9",
+          "n": 3,
+          "reason": null,
+          "days": 259,
+          "target": 41757,
+          "s1": 42751,
+          "s1days": 129,
+          "residents": 37032,
+          "extra": 31360,
+          "jobs": 22108,
+          "rail250": [],
+          "sampledAreaKm2": 1.74937,
+          "residentsPerKm2": 21168.70311,
+          "jobsPerKm2": 12637.65631,
+          "employmentIndex": {
+            "fresh": 15850.10343,
+            "shared": 3825.71331,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 27910.40556,
+            "shared": 5048.42766,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Marcel Sembat",
+              "boardableMetroTrips2h": 101,
+              "busLines300m": 5,
+              "entrancePaths": 14,
+              "medianSeconds": 79
+            },
+            {
+              "name": "Billancourt",
+              "boardableMetroTrips2h": 101,
+              "busLines300m": 3,
+              "entrancePaths": 12,
+              "medianSeconds": 72
+            },
+            {
+              "name": "Pont de Sèvres",
+              "boardableMetroTrips2h": 50,
+              "busLines300m": 9,
+              "entrancePaths": 3,
+              "medianSeconds": 76
+            }
+          ],
+          "walkResidents": 28479,
+          "walkStress": 28978.31465,
+          "residentialPrediction": 31958.33175,
+          "overlapStress": [
+            33039.78577,
+            39739.88418
+          ],
+          "before": {
+            "mid": 36389.83497,
+            "low": 26001.38537,
+            "high": 53497.55266
+          },
+          "after": {
+            "mid": 34895.44492,
+            "low": 19872.12696,
+            "high": 64588.30846,
+            "model": "fullOverlap"
+          }
+        },
+        {
+          "key": "M9-1937",
+          "line": "METRO 9",
+          "n": 3,
+          "reason": null,
+          "days": 261,
+          "target": 46605,
+          "s1": 48043,
+          "s1days": 129,
+          "residents": 37134,
+          "extra": 36121,
+          "jobs": 12768,
+          "rail250": [],
+          "sampledAreaKm2": 2.18812,
+          "residentsPerKm2": 16970.69409,
+          "jobsPerKm2": 5835.13282,
+          "employmentIndex": {
+            "fresh": 11035.0464,
+            "shared": 328.91714,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 32147.72514,
+            "shared": 901.93369,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Robespierre",
+              "boardableMetroTrips2h": 118,
+              "busLines300m": 2,
+              "entrancePaths": 4,
+              "medianSeconds": 123
+            },
+            {
+              "name": "Croix de Chavaux",
+              "boardableMetroTrips2h": 117,
+              "busLines300m": 5,
+              "entrancePaths": 10,
+              "medianSeconds": 72
+            },
+            {
+              "name": "Mairie de Montreuil",
+              "boardableMetroTrips2h": 61,
+              "busLines300m": 7,
+              "entrancePaths": 6,
+              "medianSeconds": 51
+            }
+          ],
+          "walkResidents": 29200,
+          "walkStress": 25991.95302,
+          "residentialPrediction": 34230.74886,
+          "overlapStress": [
+            32603.58606,
+            33532.89535
+          ],
+          "before": {
+            "mid": 33068.2407,
+            "low": 23628.02884,
+            "high": 48614.39876
+          },
+          "after": {
+            "mid": 29445.11105,
+            "low": 16768.29129,
+            "high": 54500.23404,
+            "model": "fullOverlap"
+          }
+        }
+      ],
+      "control": {
+        "refused": 1,
+        "before": {
+          "n": 3,
+          "lines": 2,
+          "mae": 12362.10228,
+          "bias": -240.51394,
+          "mdapePct": 29.04572,
+          "mapePct": 30.66114,
+          "wapePct": 29.74865,
+          "min": -13536.7593,
+          "max": 18182.38251,
+          "maxAbsolute": 18182.38251,
+          "worstRelativePct": 50.08438,
+          "covered": 2,
+          "coveragePct": 66.66667,
+          "width": 31217.36066,
+          "rows": [
+            {
+              "key": "M3-1937",
+              "line": "METRO 3",
+              "target": 36303.5,
+              "mid": 54485.88251,
+              "low": 38931.43318,
+              "high": 80100.97795,
+              "error": 18182.38251,
+              "relativePct": 50.08438
+            },
+            {
+              "key": "M9-1934",
+              "line": "METRO 9",
+              "target": 41757,
+              "mid": 36389.83497,
+              "low": 26001.38537,
+              "high": 53497.55266,
+              "error": -5367.16503,
+              "relativePct": -12.85333
+            },
+            {
+              "key": "M9-1937",
+              "line": "METRO 9",
+              "target": 46605,
+              "mid": 33068.2407,
+              "low": 23628.02884,
+              "high": 48614.39876,
+              "error": -13536.7593,
+              "relativePct": -29.04572
+            }
+          ]
+        },
+        "after": {
+          "n": 3,
+          "lines": 2,
+          "mae": 14158.27441,
+          "bias": -1856.0216,
+          "mdapePct": 36.81985,
+          "mapePct": 34.69427,
+          "wapePct": 34.07103,
+          "min": -17159.88895,
+          "max": 18453.37922,
+          "maxAbsolute": 18453.37922,
+          "worstRelativePct": 50.83085,
+          "covered": 3,
+          "coveragePct": 100,
+          "width": 51403.42349,
+          "rows": [
+            {
+              "key": "M3-1937",
+              "line": "METRO 3",
+              "target": 36303.5,
+              "mid": 54756.87922,
+              "low": 29587.87848,
+              "high": 101350.02471,
+              "model": "fullOverlap",
+              "error": 18453.37922,
+              "relativePct": 50.83085
+            },
+            {
+              "key": "M9-1934",
+              "line": "METRO 9",
+              "target": 41757,
+              "mid": 34895.44492,
+              "low": 19872.12696,
+              "high": 64588.30846,
+              "model": "fullOverlap",
+              "error": -6861.55508,
+              "relativePct": -16.43211
+            },
+            {
+              "key": "M9-1937",
+              "line": "METRO 9",
+              "target": 46605,
+              "mid": 29445.11105,
+              "low": 16768.29129,
+              "high": 54500.23404,
+              "model": "fullOverlap",
+              "error": -17159.88895,
+              "relativePct": -36.81985
+            }
+          ]
+        }
+      },
+      "repeat": {
+        "refused": 1,
+        "before": {
+          "n": 3,
+          "lines": 2,
+          "mae": 12478.93561,
+          "bias": -1745.01394,
+          "mdapePct": 31.16949,
+          "mapePct": 29.33161,
+          "wapePct": 28.98057,
+          "min": -14974.7593,
+          "max": 16100.88251,
+          "maxAbsolute": 16100.88251,
+          "worstRelativePct": 41.94577,
+          "covered": 2,
+          "coveragePct": 66.66667,
+          "width": 31217.36066,
+          "rows": [
+            {
+              "key": "M3-1937",
+              "line": "METRO 3",
+              "target": 38385,
+              "mid": 54485.88251,
+              "low": 38931.43318,
+              "high": 80100.97795,
+              "error": 16100.88251,
+              "relativePct": 41.94577
+            },
+            {
+              "key": "M9-1934",
+              "line": "METRO 9",
+              "target": 42751,
+              "mid": 36389.83497,
+              "low": 26001.38537,
+              "high": 53497.55266,
+              "error": -6361.16503,
+              "relativePct": -14.87957
+            },
+            {
+              "key": "M9-1937",
+              "line": "METRO 9",
+              "target": 48043,
+              "mid": 33068.2407,
+              "low": 23628.02884,
+              "high": 48614.39876,
+              "error": -14974.7593,
+              "relativePct": -31.16949
+            }
+          ]
+        },
+        "after": {
+          "n": 3,
+          "lines": 2,
+          "mae": 14275.10775,
+          "bias": -3360.5216,
+          "mdapePct": 38.71092,
+          "mapePct": 33.24594,
+          "wapePct": 33.15192,
+          "min": -18597.88895,
+          "max": 16371.87922,
+          "maxAbsolute": 18597.88895,
+          "worstRelativePct": 42.65176,
+          "covered": 3,
+          "coveragePct": 100,
+          "width": 51403.42349,
+          "rows": [
+            {
+              "key": "M3-1937",
+              "line": "METRO 3",
+              "target": 38385,
+              "mid": 54756.87922,
+              "low": 29587.87848,
+              "high": 101350.02471,
+              "model": "fullOverlap",
+              "error": 16371.87922,
+              "relativePct": 42.65176
+            },
+            {
+              "key": "M9-1934",
+              "line": "METRO 9",
+              "target": 42751,
+              "mid": 34895.44492,
+              "low": 19872.12696,
+              "high": 64588.30846,
+              "model": "fullOverlap",
+              "error": -7855.55508,
+              "relativePct": -18.37514
+            },
+            {
+              "key": "M9-1937",
+              "line": "METRO 9",
+              "target": 48043,
+              "mid": 29445.11105,
+              "low": 16768.29129,
+              "high": 54500.23404,
+              "model": "fullOverlap",
+              "error": -18597.88895,
+              "relativePct": -38.71092
+            }
+          ]
+        }
+      }
+    },
+    "800": {
+      "training": {
+        "winner": "v8",
+        "loss": [
+          {
+            "model": "v8",
+            "loss": 3440.56693
+          },
+          {
+            "model": "residents",
+            "loss": 4827.95525
+          },
+          {
+            "model": "stops",
+            "loss": 7232.67708
+          },
+          {
+            "model": "geometric",
+            "loss": 4474.32885
+          },
+          {
+            "model": "halfJobs",
+            "loss": 4008.79361
+          },
+          {
+            "model": "fullOverlap",
+            "loss": 5816.34977
+          }
+        ],
+        "folds": [
+          {
+            "group": "M4",
+            "model": "v8",
+            "factor": 1.11541
+          },
+          {
+            "group": "M8",
+            "model": "v8",
+            "factor": 1.00913
+          },
+          {
+            "group": "M11",
+            "model": "geometric",
+            "factor": 1.27346
+          },
+          {
+            "group": "M12",
+            "model": "v8",
+            "factor": 1.33302
+          },
+          {
+            "group": "M13",
+            "model": "v8",
+            "factor": 1.37606
+          },
+          {
+            "group": "M14",
+            "model": "v8",
+            "factor": 1.34537
+          }
+        ],
+        "scores": {
+          "v8": {
+            "n": 8,
+            "lines": 6,
+            "mae": 3088.67522,
+            "bias": 776.93869,
+            "mdapePct": 11.35556,
+            "mapePct": 16.39303,
+            "wapePct": 16.9869,
+            "min": -5658.02007,
+            "max": 7566.33636,
+            "maxAbsolute": 7566.33636,
+            "worstRelativePct": 34.53686,
+            "covered": 6,
+            "coveragePct": 75,
+            "width": 14854.61939,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 16749.88541,
+                "low": 11603.7345,
+                "high": 27286.43525,
+                "error": -1933.11459,
+                "relativePct": -10.34692
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 16537.286,
+                "low": 11456.45306,
+                "high": 26940.09974,
+                "error": -561.714,
+                "relativePct": -3.28507
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 8853.14877,
+                "low": 5931.67339,
+                "high": 13427.46247,
+                "error": -80.85123,
+                "relativePct": -0.90498
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 39326.19379,
+                "low": 27370.64573,
+                "high": 61399.12981,
+                "error": 3272.19379,
+                "relativePct": 9.07581
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 7181.75378,
+                "low": 5139.30218,
+                "high": 10284.03289,
+                "error": -1013.24622,
+                "relativePct": -12.3642
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 18508.92548,
+                "low": 13245.08803,
+                "high": 26504.16655,
+                "error": 4623.92548,
+                "relativePct": 33.30159
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 15045.47993,
+                "low": 10795.4097,
+                "high": 18612.78221,
+                "error": -5658.02007,
+                "relativePct": -27.32881
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 29474.33636,
+                "low": 22010.96617,
+                "high": 41936.11896,
+                "error": 7566.33636,
+                "relativePct": 34.53686
+              }
+            ]
+          },
+          "residents": {
+            "n": 8,
+            "lines": 6,
+            "mae": 4564.63554,
+            "bias": 1503.16158,
+            "mdapePct": 25.98195,
+            "mapePct": 24.45785,
+            "wapePct": 25.1043,
+            "min": -4830.43281,
+            "max": 9413.41065,
+            "maxAbsolute": 9413.41065,
+            "worstRelativePct": 42.54788,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 18968.29893,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 13852.56719,
+                "low": 8041.21698,
+                "high": 23863.75323,
+                "error": -4830.43281,
+                "relativePct": -25.8547
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 15687.80483,
+                "low": 9106.54616,
+                "high": 27025.30861,
+                "error": -1411.19517,
+                "relativePct": -8.25309
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 8729.6323,
+                "low": 4646.16465,
+                "high": 14009.62038,
+                "error": -204.3677,
+                "relativePct": -2.28753
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 45467.41065,
+                "low": 29440.8449,
+                "high": 72852.66886,
+                "error": 9413.41065,
+                "relativePct": 26.1092
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 5245.6955,
+                "low": 3527.15159,
+                "high": 7474.18966,
+                "error": -2949.3045,
+                "relativePct": -35.98907
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 19792.7731,
+                "low": 13308.45664,
+                "high": 28201.20614,
+                "error": 5907.7731,
+                "relativePct": 42.54788
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 17852.90436,
+                "low": 9501.83584,
+                "high": 28216.8694,
+                "error": -2850.59564,
+                "relativePct": -13.76867
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 30858.00472,
+                "low": 19981.03076,
+                "high": 47656.02268,
+                "error": 8950.00472,
+                "relativePct": 40.85268
+              }
+            ]
+          },
+          "stops": {
+            "n": 8,
+            "lines": 6,
+            "mae": 6486.82813,
+            "bias": -379.67188,
+            "mdapePct": 28.28204,
+            "mapePct": 30.28309,
+            "wapePct": 35.67585,
+            "min": -13358.5,
+            "max": 17550,
+            "maxAbsolute": 17550,
+            "worstRelativePct": 60.97544,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 36631.86669,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 8564.5,
+                "low": 3065.45668,
+                "high": 21908,
+                "error": -10118.5,
+                "relativePct": -54.15886
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 17129,
+                "low": 6130.91336,
+                "high": 43816,
+                "error": 30,
+                "relativePct": 0.17545
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 8549.5,
+                "low": 3199.49653,
+                "high": 21908,
+                "error": -384.5,
+                "relativePct": -4.30378
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 53604,
+                "low": 20928.84601,
+                "high": 131448,
+                "error": 17550,
+                "relativePct": 48.67698
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 9642.875,
+                "low": 3643.2516,
+                "high": 21908,
+                "error": 1447.875,
+                "relativePct": 17.66779
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 19285.75,
+                "low": 7286.5032,
+                "high": 43816,
+                "error": 5400.75,
+                "relativePct": 38.89629
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 17099,
+                "low": 6398.99307,
+                "high": 43816,
+                "error": -3604.5,
+                "relativePct": -17.4101
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 8549.5,
+                "low": 3594.60606,
+                "high": 18683,
+                "error": -13358.5,
+                "relativePct": -60.97544
+              }
+            ]
+          },
+          "geometric": {
+            "n": 8,
+            "lines": 6,
+            "mae": 4112.58301,
+            "bias": -363.93791,
+            "mdapePct": 24.93713,
+            "mapePct": 19.38937,
+            "wapePct": 22.61813,
+            "min": -6705.75518,
+            "max": 9859.41081,
+            "maxAbsolute": 9859.41081,
+            "worstRelativePct": 36.07019,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 14879.17753,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 11977.24482,
+                "low": 8359.91941,
+                "high": 16967.9606,
+                "error": -6705.75518,
+                "relativePct": -35.89228
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 16830.54283,
+                "low": 11747.4414,
+                "high": 23843.54597,
+                "error": -268.45717,
+                "relativePct": -1.57002
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 8699.99974,
+                "low": 5024.93106,
+                "high": 13465.82864,
+                "error": -234.00026,
+                "relativePct": -2.61921
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 45913.41081,
+                "low": 30707.83282,
+                "high": 69835.27989,
+                "error": 9859.41081,
+                "relativePct": 27.34623
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 8321.82396,
+                "low": 5554.41816,
+                "high": 12003.65272,
+                "error": 126.82396,
+                "relativePct": 1.54758
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 18893.34564,
+                "low": 12610.40159,
+                "high": 27252.33806,
+                "error": 5008.34564,
+                "relativePct": 36.07019
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 16039.40963,
+                "low": 9264.01496,
+                "high": 24626.65787,
+                "error": -4664.09037,
+                "relativePct": -22.52803
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 15874.21931,
+                "low": 9955.37474,
+                "high": 24262.49064,
+                "error": -6033.78069,
+                "relativePct": -27.54145
+              }
+            ]
+          },
+          "halfJobs": {
+            "n": 8,
+            "lines": 6,
+            "mae": 3697.51749,
+            "bias": 1058.86166,
+            "mdapePct": 19.38703,
+            "mapePct": 19.72481,
+            "wapePct": 20.33537,
+            "min": -4513.54241,
+            "max": 8125.7159,
+            "maxAbsolute": 8125.7159,
+            "worstRelativePct": 37.09018,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 14484.73989,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 15511.89836,
+                "low": 9831.71905,
+                "high": 22837.02616,
+                "error": -3171.10164,
+                "relativePct": -16.97319
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 16159.49425,
+                "low": 10242.17692,
+                "high": 23790.43392,
+                "error": -939.50575,
+                "relativePct": -5.49451
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 8802.79591,
+                "low": 5923.8157,
+                "high": 13591.26089,
+                "error": -131.20409,
+                "relativePct": -1.46859
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 41808.92096,
+                "low": 30281.5446,
+                "high": 64493.55361,
+                "error": 5754.92096,
+                "relativePct": 15.96195
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 6395.73058,
+                "low": 4699.85652,
+                "high": 8832.77711,
+                "error": -1799.26942,
+                "relativePct": -21.9557
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 19029.87977,
+                "low": 13983.96999,
+                "high": 26281.07679,
+                "error": 5144.87977,
+                "relativePct": 37.05351
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 16189.95759,
+                "low": 10894.98449,
+                "high": 22196.05602,
+                "error": -4513.54241,
+                "relativePct": -21.80087
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 30033.7159,
+                "low": 21752.94857,
+                "high": 41466.75048,
+                "error": 8125.7159,
+                "relativePct": 37.09018
+              }
+            ]
+          },
+          "fullOverlap": {
+            "n": 8,
+            "lines": 6,
+            "mae": 4983.09836,
+            "bias": 2338.18349,
+            "mdapePct": 18.55498,
+            "mapePct": 25.71732,
+            "wapePct": 27.40573,
+            "min": -5301.64377,
+            "max": 19351.75078,
+            "maxAbsolute": 19351.75078,
+            "worstRelativePct": 88.33189,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 27050.96305,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 23557.6866,
+                "low": 11929.8519,
+                "high": 50923.26575,
+                "error": 4874.6866,
+                "relativePct": 26.09156
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 18849.32889,
+                "low": 9545.49171,
+                "high": 40745.48576,
+                "error": 1750.32889,
+                "relativePct": 10.23644
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 6409.02432,
+                "low": 3577.82844,
+                "high": 12077.80776,
+                "error": -2524.97568,
+                "relativePct": -28.26254
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 30752.35623,
+                "low": 17167.45782,
+                "high": 57952.82213,
+                "error": -5301.64377,
+                "relativePct": -14.70473
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 8392.39494,
+                "low": 4351.36075,
+                "high": 18574.03609,
+                "error": 197.39494,
+                "relativePct": 2.40872
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 16995.96619,
+                "low": 8812.214,
+                "high": 37615.44727,
+                "error": 3110.96619,
+                "relativePct": 22.40523
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 17950.45994,
+                "low": 10020.81797,
+                "high": 33827.64573,
+                "error": -2753.04006,
+                "relativePct": -13.29746
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 41259.75078,
+                "low": 29617.2613,
+                "high": 59713.47781,
+                "error": 19351.75078,
+                "relativePct": 88.33189
+              }
+            ]
+          },
+          "nested": {
+            "n": 8,
+            "lines": 6,
+            "mae": 3912.07735,
+            "bias": 1600.34082,
+            "mdapePct": 19.8465,
+            "mapePct": 18.67683,
+            "wapePct": 21.5154,
+            "min": -5658.02007,
+            "max": 9859.41081,
+            "maxAbsolute": 9859.41081,
+            "worstRelativePct": 34.53686,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 26923.94525,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 16749.88541,
+                "low": 9812.28429,
+                "high": 50923.26575,
+                "model": "v8",
+                "error": -1933.11459,
+                "relativePct": -10.34692
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 16537.286,
+                "low": 9545.49171,
+                "high": 40745.48576,
+                "model": "v8",
+                "error": -561.714,
+                "relativePct": -3.28507
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 8853.14877,
+                "low": 3577.82844,
+                "high": 13427.46247,
+                "model": "v8",
+                "error": -80.85123,
+                "relativePct": -0.90498
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 45913.41081,
+                "low": 27370.64573,
+                "high": 69835.27989,
+                "model": "geometric",
+                "error": 9859.41081,
+                "relativePct": 27.34623
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 7181.75378,
+                "low": 4351.36075,
+                "high": 18574.03609,
+                "model": "v8",
+                "error": -1013.24622,
+                "relativePct": -12.3642
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 18508.92548,
+                "low": 8812.214,
+                "high": 37615.44727,
+                "model": "v8",
+                "error": 4623.92548,
+                "relativePct": 33.30159
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 15045.47993,
+                "low": 10795.4097,
+                "high": 20242.13524,
+                "model": "v8",
+                "error": -5658.02007,
+                "relativePct": -27.32881
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 29474.33636,
+                "low": 21419.7937,
+                "high": 59713.47781,
+                "model": "v8",
+                "error": 7566.33636,
+                "relativePct": 34.53686
+              }
+            ]
+          }
+        }
+      },
+      "diagnostic": [
+        {
+          "key": "M5-1985",
+          "line": "METRO 5",
+          "n": 2,
+          "reason": null,
+          "days": 261,
+          "target": 33885,
+          "residents": 38042,
+          "extra": 6130,
+          "jobs": 17946,
+          "rail250": [
+            "TRAM 1"
+          ],
+          "sampledAreaKm2": 4.0275,
+          "residentsPerKm2": 9445.56176,
+          "jobsPerKm2": 4455.86592,
+          "employmentIndex": {
+            "fresh": 5020.57523,
+            "shared": 10951.6065,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 5455.65161,
+            "shared": 28401.72784,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Bobigny-Pantin - Raymond Queneau",
+              "boardableMetroTrips2h": 116,
+              "busLines300m": 4,
+              "entrancePaths": 4,
+              "medianSeconds": 115
+            },
+            {
+              "name": "Bobigny Pablo Picasso",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 9,
+              "entrancePaths": 11,
+              "medianSeconds": 104
+            }
+          ],
+          "walkResidents": 27489,
+          "walkStress": 9661.95671,
+          "residentialPrediction": 12405.955,
+          "overlapStress": [
+            4518.37262,
+            21491.37552
+          ],
+          "before": {
+            "mid": 13004.87407,
+            "low": 9306.35882,
+            "high": 18622.54773
+          },
+          "after": {
+            "mid": 13004.87407,
+            "low": 9306.35882,
+            "high": 19456.37611,
+            "model": "v8"
+          }
+        },
+        {
+          "key": "M7-1982",
+          "line": "METRO 7",
+          "n": 1,
+          "reason": null,
+          "days": 261,
+          "target": 8930,
+          "residents": 30602,
+          "extra": 0,
+          "jobs": 14215,
+          "rail250": [],
+          "sampledAreaKm2": 2.00813,
+          "residentsPerKm2": 15239.09119,
+          "jobsPerKm2": 7078.74261,
+          "employmentIndex": {
+            "fresh": 0,
+            "shared": 13080.44222,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 0,
+            "shared": 27608.26994,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Le Kremlin-Bicêtre",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 4,
+              "entrancePaths": 4,
+              "medianSeconds": 27
+            }
+          ],
+          "walkResidents": 22192,
+          "walkStress": 6488.528,
+          "residentialPrediction": 8712.30087,
+          "overlapStress": [
+            0,
+            17548.94829
+          ],
+          "before": {
+            "mid": 8774.47415,
+            "low": 6279.06156,
+            "high": 12564.75555
+          },
+          "after": {
+            "mid": 8774.47415,
+            "low": 6279.06156,
+            "high": 12564.75555,
+            "model": "v8"
+          }
+        },
+        {
+          "key": "M7-1985",
+          "line": "METRO 7",
+          "n": 3,
+          "reason": null,
+          "days": 259,
+          "target": 30067,
+          "residents": 61964,
+          "extra": 10854,
+          "jobs": 21624,
+          "rail250": [
+            "TRAM 7"
+          ],
+          "sampledAreaKm2": 4.92188,
+          "residentsPerKm2": 12589.51111,
+          "jobsPerKm2": 4393.44762,
+          "employmentIndex": {
+            "fresh": 3680.78235,
+            "shared": 15564.84514,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 9660.27922,
+            "shared": 45487.26471,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Villejuif - Léo Lagrange",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 2,
+              "entrancePaths": 8,
+              "medianSeconds": 35.5
+            },
+            {
+              "name": "Villejuif Paul Vaillant-Couturier",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 3,
+              "entrancePaths": 6,
+              "medianSeconds": 20
+            },
+            {
+              "name": "Villejuif - Louis Aragon",
+              "boardableMetroTrips2h": 33,
+              "busLines300m": 7,
+              "entrancePaths": 3,
+              "medianSeconds": 58
+            }
+          ],
+          "walkResidents": 50231,
+          "walkStress": 16886.48786,
+          "residentialPrediction": 20451.30879,
+          "overlapStress": [
+            5753.96927,
+            32085.60431
+          ],
+          "before": {
+            "mid": 18919.78679,
+            "low": 13539.10262,
+            "high": 27092.50629
+          },
+          "after": {
+            "mid": 18919.78679,
+            "low": 13539.10262,
+            "high": 28741.71151,
+            "model": "v8"
+          }
+        },
+        {
+          "key": "M7-1987",
+          "line": "METRO 7",
+          "n": 1,
+          "reason": null,
+          "days": 260,
+          "target": 18599,
+          "residents": 23698,
+          "extra": 0,
+          "jobs": 5832,
+          "rail250": [
+            "TRAM 1"
+          ],
+          "sampledAreaKm2": 2.03063,
+          "residentsPerKm2": 11670.29855,
+          "jobsPerKm2": 2872.02216,
+          "employmentIndex": {
+            "fresh": 0,
+            "shared": 5190.88931,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 0,
+            "shared": 21091.19831,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "La Courneuve 8 Mai 1945",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 3,
+              "entrancePaths": 5,
+              "medianSeconds": 67
+            }
+          ],
+          "walkResidents": 18190,
+          "walkStress": 4222.91115,
+          "residentialPrediction": 6655.71822,
+          "overlapStress": [
+            0,
+            11335.40415
+          ],
+          "before": {
+            "mid": 5667.70207,
+            "low": 4055.83852,
+            "high": 8115.96113
+          },
+          "after": {
+            "mid": 5667.70207,
+            "low": 4055.83852,
+            "high": 9082.33227,
+            "model": "v8"
+          }
+        },
+        {
+          "key": "M10-1980",
+          "line": "METRO 10",
+          "n": 1,
+          "reason": "Couverture statistique insuffisante.",
+          "days": 261,
+          "target": 12624,
+          "residents": 42871,
+          "extra": 13347,
+          "jobs": 26565,
+          "rail250": [],
+          "sampledAreaKm2": 2.0025,
+          "residentsPerKm2": 21408.73908,
+          "jobsPerKm2": 13265.9176,
+          "employmentIndex": {
+            "fresh": 8597.93365,
+            "shared": 15317.73615,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 11879.17404,
+            "shared": 26276.52815,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Boulogne - Jean Jaurès",
+              "boardableMetroTrips2h": 66,
+              "busLines300m": 3,
+              "entrancePaths": 6,
+              "medianSeconds": 61.5
+            }
+          ],
+          "walkResidents": 33044,
+          "walkStress": null,
+          "residentialPrediction": null,
+          "overlapStress": [
+            null,
+            null
+          ],
+          "before": null,
+          "after": null
+        },
+        {
+          "key": "M10-1981",
+          "line": "METRO 10",
+          "n": 1,
+          "reason": null,
+          "days": 261,
+          "target": 9927,
+          "residents": 28989,
+          "extra": 585,
+          "jobs": 21039,
+          "rail250": [],
+          "sampledAreaKm2": 2.0025,
+          "residentsPerKm2": 14476.40449,
+          "jobsPerKm2": 10506.36704,
+          "employmentIndex": {
+            "fresh": 331.97642,
+            "shared": 18392.95444,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 520.37114,
+            "shared": 25279.77211,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Boulogne - Pont de Saint-Cloud",
+              "boardableMetroTrips2h": 33,
+              "busLines300m": 9,
+              "entrancePaths": 6,
+              "medianSeconds": 88
+            }
+          ],
+          "walkResidents": 20904,
+          "walkStress": 8427.43846,
+          "residentialPrediction": 8305.92575,
+          "overlapStress": [
+            367.61555,
+            19203.56241
+          ],
+          "before": {
+            "mid": 9785.58898,
+            "low": 7002.62085,
+            "high": 14012.6384
+          },
+          "after": {
+            "mid": 9785.58898,
+            "low": 7002.62085,
+            "high": 14012.6384,
+            "model": "v8"
+          }
+        }
+      ],
+      "transfer": {
+        "refused": 1,
+        "before": {
+          "n": 5,
+          "lines": 3,
+          "mae": 9051.11479,
+          "bias": -9051.11479,
+          "mdapePct": 37.07458,
+          "mapePct": 34.27762,
+          "wapePct": 44.62722,
+          "min": -20880.12593,
+          "max": -141.41102,
+          "maxAbsolute": 20880.12593,
+          "worstRelativePct": 69.52685,
+          "covered": 2,
+          "coveragePct": 40,
+          "width": 8045.08535,
+          "rows": [
+            {
+              "key": "M5-1985",
+              "line": "METRO 5",
+              "target": 33885,
+              "mid": 13004.87407,
+              "low": 9306.35882,
+              "high": 18622.54773,
+              "error": -20880.12593,
+              "relativePct": -61.62056
+            },
+            {
+              "key": "M7-1982",
+              "line": "METRO 7",
+              "target": 8930,
+              "mid": 8774.47415,
+              "low": 6279.06156,
+              "high": 12564.75555,
+              "error": -155.52585,
+              "relativePct": -1.74161
+            },
+            {
+              "key": "M7-1985",
+              "line": "METRO 7",
+              "target": 30067,
+              "mid": 18919.78679,
+              "low": 13539.10262,
+              "high": 27092.50629,
+              "error": -11147.21321,
+              "relativePct": -37.07458
+            },
+            {
+              "key": "M7-1987",
+              "line": "METRO 7",
+              "target": 18599,
+              "mid": 5667.70207,
+              "low": 4055.83852,
+              "high": 8115.96113,
+              "error": -12931.29793,
+              "relativePct": -69.52685
+            },
+            {
+              "key": "M10-1981",
+              "line": "METRO 10",
+              "target": 9927,
+              "mid": 9785.58898,
+              "low": 7002.62085,
+              "high": 14012.6384,
+              "error": -141.41102,
+              "relativePct": -1.42451
+            }
+          ]
+        },
+        "after": {
+          "n": 5,
+          "lines": 3,
+          "mae": 9051.11479,
+          "bias": -9051.11479,
+          "mdapePct": 37.07458,
+          "mapePct": 34.27762,
+          "wapePct": 44.62722,
+          "min": -20880.12593,
+          "max": -141.41102,
+          "maxAbsolute": 20880.12593,
+          "worstRelativePct": 69.52685,
+          "covered": 2,
+          "coveragePct": 40,
+          "width": 8734.96629,
+          "rows": [
+            {
+              "key": "M5-1985",
+              "line": "METRO 5",
+              "target": 33885,
+              "mid": 13004.87407,
+              "low": 9306.35882,
+              "high": 19456.37611,
+              "model": "v8",
+              "error": -20880.12593,
+              "relativePct": -61.62056
+            },
+            {
+              "key": "M7-1982",
+              "line": "METRO 7",
+              "target": 8930,
+              "mid": 8774.47415,
+              "low": 6279.06156,
+              "high": 12564.75555,
+              "model": "v8",
+              "error": -155.52585,
+              "relativePct": -1.74161
+            },
+            {
+              "key": "M7-1985",
+              "line": "METRO 7",
+              "target": 30067,
+              "mid": 18919.78679,
+              "low": 13539.10262,
+              "high": 28741.71151,
+              "model": "v8",
+              "error": -11147.21321,
+              "relativePct": -37.07458
+            },
+            {
+              "key": "M7-1987",
+              "line": "METRO 7",
+              "target": 18599,
+              "mid": 5667.70207,
+              "low": 4055.83852,
+              "high": 9082.33227,
+              "model": "v8",
+              "error": -12931.29793,
+              "relativePct": -69.52685
+            },
+            {
+              "key": "M10-1981",
+              "line": "METRO 10",
+              "target": 9927,
+              "mid": 9785.58898,
+              "low": 7002.62085,
+              "high": 14012.6384,
+              "model": "v8",
+              "error": -141.41102,
+              "relativePct": -1.42451
+            }
+          ]
+        }
+      },
+      "final": [
+        {
+          "key": "M3-1937",
+          "line": "METRO 3",
+          "n": 3,
+          "reason": null,
+          "days": 252,
+          "target": 36303.5,
+          "s1": 38385,
+          "s1days": 128,
+          "residents": 88464,
+          "extra": 22793,
+          "jobs": 76827,
+          "rail250": [],
+          "sampledAreaKm2": 3.72938,
+          "residentsPerKm2": 23720.86476,
+          "jobsPerKm2": 20600.50277,
+          "employmentIndex": {
+            "fresh": 23205.56954,
+            "shared": 50584.22338,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 20285.36987,
+            "shared": 67555.57937,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Pont de Levallois",
+              "boardableMetroTrips2h": 53,
+              "busLines300m": 5,
+              "entrancePaths": 3,
+              "medianSeconds": 133
+            },
+            {
+              "name": "Anatole France",
+              "boardableMetroTrips2h": 106,
+              "busLines300m": 1,
+              "entrancePaths": 4,
+              "medianSeconds": 21.5
+            },
+            {
+              "name": "Louise Michel",
+              "boardableMetroTrips2h": 105,
+              "busLines300m": 0,
+              "entrancePaths": 2,
+              "medianSeconds": 59
+            }
+          ],
+          "walkResidents": 69027,
+          "walkStress": 39632.79543,
+          "residentialPrediction": 34121.26242,
+          "overlapStress": [
+            18757.54248,
+            69710.96861
+          ],
+          "before": {
+            "mid": 44234.25555,
+            "low": 31654.27454,
+            "high": 63341.98477
+          },
+          "after": {
+            "mid": 44234.25555,
+            "low": 27099.52406,
+            "high": 63341.98477,
+            "model": "v8"
+          }
+        },
+        {
+          "key": "M3-1971",
+          "line": "METRO 3",
+          "n": 2,
+          "reason": "jours",
+          "days": 249,
+          "target": 26037,
+          "s1": 24118,
+          "s1days": 123,
+          "residents": 69669,
+          "extra": 6898,
+          "jobs": 30219,
+          "rail250": [
+            "TRAM 3b"
+          ],
+          "sampledAreaKm2": 3.00375,
+          "residentsPerKm2": 23194.00749,
+          "jobsPerKm2": 10060.42447,
+          "employmentIndex": {
+            "fresh": 1810.01034,
+            "shared": 36634.46011,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 6139.1933,
+            "shared": 79848.12241,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Porte de Bagnolet",
+              "boardableMetroTrips2h": 106,
+              "busLines300m": 4,
+              "entrancePaths": 10,
+              "medianSeconds": 245
+            },
+            {
+              "name": "Gallieni",
+              "boardableMetroTrips2h": 53,
+              "busLines300m": 6,
+              "entrancePaths": 2,
+              "medianSeconds": 94.5
+            }
+          ],
+          "walkResidents": 48198,
+          "walkStress": 20732.29747,
+          "residentialPrediction": 29072.22603,
+          "overlapStress": [
+            3428.47331,
+            53667.14416
+          ],
+          "before": null,
+          "after": null
+        },
+        {
+          "key": "M9-1934",
+          "line": "METRO 9",
+          "n": 3,
+          "reason": null,
+          "days": 259,
+          "target": 41757,
+          "s1": 42751,
+          "s1days": 129,
+          "residents": 71321,
+          "extra": 24315,
+          "jobs": 41607,
+          "rail250": [],
+          "sampledAreaKm2": 3.60562,
+          "residentsPerKm2": 19780.48189,
+          "jobsPerKm2": 11539.46958,
+          "employmentIndex": {
+            "fresh": 11144.26202,
+            "shared": 25885.54519,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 21640.33708,
+            "shared": 41835.23666,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Marcel Sembat",
+              "boardableMetroTrips2h": 101,
+              "busLines300m": 5,
+              "entrancePaths": 14,
+              "medianSeconds": 79
+            },
+            {
+              "name": "Billancourt",
+              "boardableMetroTrips2h": 101,
+              "busLines300m": 3,
+              "entrancePaths": 12,
+              "medianSeconds": 72
+            },
+            {
+              "name": "Pont de Sèvres",
+              "boardableMetroTrips2h": 50,
+              "busLines300m": 9,
+              "entrancePaths": 3,
+              "medianSeconds": 76
+            }
+          ],
+          "walkResidents": 56338,
+          "walkStress": 26877.47766,
+          "residentialPrediction": 26859.90195,
+          "overlapStress": [
+            14139.92245,
+            43347.74044
+          ],
+          "before": {
+            "mid": 28743.83144,
+            "low": 20569.24256,
+            "high": 41160.21194
+          },
+          "after": {
+            "mid": 28743.83144,
+            "low": 20569.24256,
+            "high": 41160.21194,
+            "model": "v8"
+          }
+        },
+        {
+          "key": "M9-1937",
+          "line": "METRO 9",
+          "n": 3,
+          "reason": null,
+          "days": 261,
+          "target": 46605,
+          "s1": 48043,
+          "s1days": 129,
+          "residents": 68714,
+          "extra": 42838,
+          "jobs": 27569,
+          "rail250": [],
+          "sampledAreaKm2": 4.44937,
+          "residentsPerKm2": 15443.51735,
+          "jobsPerKm2": 6196.15114,
+          "employmentIndex": {
+            "fresh": 15318.74325,
+            "shared": 10466.13603,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 38125.37935,
+            "shared": 24060.93533,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Robespierre",
+              "boardableMetroTrips2h": 118,
+              "busLines300m": 2,
+              "entrancePaths": 4,
+              "medianSeconds": 123
+            },
+            {
+              "name": "Croix de Chavaux",
+              "boardableMetroTrips2h": 117,
+              "busLines300m": 5,
+              "entrancePaths": 10,
+              "medianSeconds": 72
+            },
+            {
+              "name": "Mairie de Montreuil",
+              "boardableMetroTrips2h": 61,
+              "busLines300m": 7,
+              "entrancePaths": 6,
+              "medianSeconds": 51
+            }
+          ],
+          "walkResidents": 53361,
+          "walkStress": 25552.56053,
+          "residentialPrediction": 31655.21276,
+          "overlapStress": [
+            23050.32758,
+            37941.77432
+          ],
+          "before": {
+            "mid": 30496.05095,
+            "low": 21823.14039,
+            "high": 43669.33208
+          },
+          "after": {
+            "mid": 30496.05095,
+            "low": 21823.14039,
+            "high": 43669.33208,
+            "model": "v8"
+          }
+        }
+      ],
+      "control": {
+        "refused": 1,
+        "before": {
+          "n": 3,
+          "lines": 2,
+          "mae": 12350.95772,
+          "bias": -7063.78736,
+          "mdapePct": 31.16404,
+          "mapePct": 29.19153,
+          "wapePct": 29.72183,
+          "min": -16108.94905,
+          "max": 7930.75555,
+          "maxAbsolute": 16108.94905,
+          "worstRelativePct": 34.56485,
+          "covered": 1,
+          "coveragePct": 33.33333,
+          "width": 24708.29043,
+          "rows": [
+            {
+              "key": "M3-1937",
+              "line": "METRO 3",
+              "target": 36303.5,
+              "mid": 44234.25555,
+              "low": 31654.27454,
+              "high": 63341.98477,
+              "error": 7930.75555,
+              "relativePct": 21.84571
+            },
+            {
+              "key": "M9-1934",
+              "line": "METRO 9",
+              "target": 41757,
+              "mid": 28743.83144,
+              "low": 20569.24256,
+              "high": 41160.21194,
+              "error": -13013.16856,
+              "relativePct": -31.16404
+            },
+            {
+              "key": "M9-1937",
+              "line": "METRO 9",
+              "target": 46605,
+              "mid": 30496.05095,
+              "low": 21823.14039,
+              "high": 43669.33208,
+              "error": -16108.94905,
+              "relativePct": -34.56485
+            }
+          ]
+        },
+        "after": {
+          "n": 3,
+          "lines": 2,
+          "mae": 12350.95772,
+          "bias": -7063.78736,
+          "mdapePct": 31.16404,
+          "mapePct": 29.19153,
+          "wapePct": 29.72183,
+          "min": -16108.94905,
+          "max": 7930.75555,
+          "maxAbsolute": 16108.94905,
+          "worstRelativePct": 34.56485,
+          "covered": 1,
+          "coveragePct": 33.33333,
+          "width": 26226.54059,
+          "rows": [
+            {
+              "key": "M3-1937",
+              "line": "METRO 3",
+              "target": 36303.5,
+              "mid": 44234.25555,
+              "low": 27099.52406,
+              "high": 63341.98477,
+              "model": "v8",
+              "error": 7930.75555,
+              "relativePct": 21.84571
+            },
+            {
+              "key": "M9-1934",
+              "line": "METRO 9",
+              "target": 41757,
+              "mid": 28743.83144,
+              "low": 20569.24256,
+              "high": 41160.21194,
+              "model": "v8",
+              "error": -13013.16856,
+              "relativePct": -31.16404
+            },
+            {
+              "key": "M9-1937",
+              "line": "METRO 9",
+              "target": 46605,
+              "mid": 30496.05095,
+              "low": 21823.14039,
+              "high": 43669.33208,
+              "model": "v8",
+              "error": -16108.94905,
+              "relativePct": -34.56485
+            }
+          ]
+        }
+      },
+      "repeat": {
+        "refused": 1,
+        "before": {
+          "n": 3,
+          "lines": 2,
+          "mae": 12467.79105,
+          "bias": -8568.28736,
+          "mdapePct": 32.76454,
+          "mapePct": 28.17545,
+          "wapePct": 28.95469,
+          "min": -17546.94905,
+          "max": 5849.25555,
+          "maxAbsolute": 17546.94905,
+          "worstRelativePct": 36.52342,
+          "covered": 1,
+          "coveragePct": 33.33333,
+          "width": 24708.29043,
+          "rows": [
+            {
+              "key": "M3-1937",
+              "line": "METRO 3",
+              "target": 38385,
+              "mid": 44234.25555,
+              "low": 31654.27454,
+              "high": 63341.98477,
+              "error": 5849.25555,
+              "relativePct": 15.23839
+            },
+            {
+              "key": "M9-1934",
+              "line": "METRO 9",
+              "target": 42751,
+              "mid": 28743.83144,
+              "low": 20569.24256,
+              "high": 41160.21194,
+              "error": -14007.16856,
+              "relativePct": -32.76454
+            },
+            {
+              "key": "M9-1937",
+              "line": "METRO 9",
+              "target": 48043,
+              "mid": 30496.05095,
+              "low": 21823.14039,
+              "high": 43669.33208,
+              "error": -17546.94905,
+              "relativePct": -36.52342
+            }
+          ]
+        },
+        "after": {
+          "n": 3,
+          "lines": 2,
+          "mae": 12467.79105,
+          "bias": -8568.28736,
+          "mdapePct": 32.76454,
+          "mapePct": 28.17545,
+          "wapePct": 28.95469,
+          "min": -17546.94905,
+          "max": 5849.25555,
+          "maxAbsolute": 17546.94905,
+          "worstRelativePct": 36.52342,
+          "covered": 1,
+          "coveragePct": 33.33333,
+          "width": 26226.54059,
+          "rows": [
+            {
+              "key": "M3-1937",
+              "line": "METRO 3",
+              "target": 38385,
+              "mid": 44234.25555,
+              "low": 27099.52406,
+              "high": 63341.98477,
+              "model": "v8",
+              "error": 5849.25555,
+              "relativePct": 15.23839
+            },
+            {
+              "key": "M9-1934",
+              "line": "METRO 9",
+              "target": 42751,
+              "mid": 28743.83144,
+              "low": 20569.24256,
+              "high": 41160.21194,
+              "model": "v8",
+              "error": -14007.16856,
+              "relativePct": -32.76454
+            },
+            {
+              "key": "M9-1937",
+              "line": "METRO 9",
+              "target": 48043,
+              "mid": 30496.05095,
+              "low": 21823.14039,
+              "high": 43669.33208,
+              "model": "v8",
+              "error": -17546.94905,
+              "relativePct": -36.52342
+            }
+          ]
+        }
+      }
+    },
+    "1000": {
+      "training": {
+        "winner": "halfJobs",
+        "loss": [
+          {
+            "model": "v8",
+            "loss": 3154.5837
+          },
+          {
+            "model": "residents",
+            "loss": 4317.7046
+          },
+          {
+            "model": "stops",
+            "loss": 7232.67708
+          },
+          {
+            "model": "geometric",
+            "loss": 3989.92453
+          },
+          {
+            "model": "halfJobs",
+            "loss": 3045.29218
+          },
+          {
+            "model": "fullOverlap",
+            "loss": 7193.25125
+          }
+        ],
+        "folds": [
+          {
+            "group": "M4",
+            "model": "v8",
+            "factor": 1.11737
+          },
+          {
+            "group": "M8",
+            "model": "v8",
+            "factor": 1.01104
+          },
+          {
+            "group": "M11",
+            "model": "geometric",
+            "factor": 1.20961
+          },
+          {
+            "group": "M12",
+            "model": "halfJobs",
+            "factor": 1.16423
+          },
+          {
+            "group": "M13",
+            "model": "halfJobs",
+            "factor": 1.37033
+          },
+          {
+            "group": "M14",
+            "model": "v8",
+            "factor": 1.41859
+          }
+        ],
+        "scores": {
+          "v8": {
+            "n": 8,
+            "lines": 6,
+            "mae": 2694.02254,
+            "bias": 480.56495,
+            "mdapePct": 8.17881,
+            "mapePct": 13.65396,
+            "wapePct": 14.81642,
+            "min": -6461.22437,
+            "max": 9170.54464,
+            "maxAbsolute": 9170.54464,
+            "worstRelativePct": 41.85934,
+            "covered": 6,
+            "coveragePct": 75,
+            "width": 14565.24875,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 19776.63024,
+                "low": 13906.2641,
+                "high": 30850.6585,
+                "error": 1093.63024,
+                "relativePct": 5.85361
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 15302.91949,
+                "low": 10760.50052,
+                "high": 23871.86986,
+                "error": -1796.08051,
+                "relativePct": -10.50401
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 9032.62689,
+                "low": 6047.698,
+                "high": 14013.56712,
+                "error": 98.62689,
+                "relativePct": 1.10395
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 35481.57178,
+                "low": 23816.79854,
+                "high": 55373.69127,
+                "error": -572.42822,
+                "relativePct": -1.5877
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 8170.90276,
+                "low": 5440.78254,
+                "high": 12179.55976,
+                "error": -24.09724,
+                "relativePct": -0.29405
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 16220.5482,
+                "low": 10800.82312,
+                "high": 24178.37319,
+                "error": 2335.5482,
+                "relativePct": 16.82066
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 14242.27563,
+                "low": 9843.7155,
+                "high": 16748.98227,
+                "error": -6461.22437,
+                "relativePct": -31.20837
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 31078.54464,
+                "low": 25120.19867,
+                "high": 45042.06905,
+                "error": 9170.54464,
+                "relativePct": 41.85934
+              }
+            ]
+          },
+          "residents": {
+            "n": 8,
+            "lines": 6,
+            "mae": 3863.5537,
+            "bias": 1103.92917,
+            "mdapePct": 18.59082,
+            "mapePct": 20.54086,
+            "wapePct": 21.24853,
+            "min": -4076.09084,
+            "max": 9962.97051,
+            "maxAbsolute": 9962.97051,
+            "worstRelativePct": 45.4764,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 14838.72634,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 16743.18972,
+                "low": 11373.8977,
+                "high": 24647.17102,
+                "error": -1939.81028,
+                "relativePct": -10.38276
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 14241.96641,
+                "low": 9674.77953,
+                "high": 20965.19168,
+                "error": -2857.03359,
+                "relativePct": -16.70878
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 9491.77919,
+                "low": 6390.36983,
+                "high": 14876.96114,
+                "error": 557.77919,
+                "relativePct": 6.24333
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 42361.1851,
+                "low": 29118.93891,
+                "high": 66394.89732,
+                "error": 6307.1851,
+                "relativePct": 17.49372
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 6029.43661,
+                "low": 4270.07927,
+                "high": 9036.93273,
+                "error": -2165.56339,
+                "relativePct": -26.42542
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 16926.99668,
+                "low": 11987.78962,
+                "high": 25370.21952,
+                "error": 3041.99668,
+                "relativePct": 21.90851
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 16627.40916,
+                "low": 11863.21608,
+                "high": 24211.14334,
+                "error": -4076.09084,
+                "relativePct": -19.68793
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 31870.97051,
+                "low": 24158.77025,
+                "high": 42045.13518,
+                "error": 9962.97051,
+                "relativePct": 45.4764
+              }
+            ]
+          },
+          "stops": {
+            "n": 8,
+            "lines": 6,
+            "mae": 6486.82813,
+            "bias": -379.67188,
+            "mdapePct": 28.28204,
+            "mapePct": 30.28309,
+            "wapePct": 35.67585,
+            "min": -13358.5,
+            "max": 17550,
+            "maxAbsolute": 17550,
+            "worstRelativePct": 60.97544,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 36631.86669,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 8564.5,
+                "low": 3065.45668,
+                "high": 21908,
+                "error": -10118.5,
+                "relativePct": -54.15886
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 17129,
+                "low": 6130.91336,
+                "high": 43816,
+                "error": 30,
+                "relativePct": 0.17545
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 8549.5,
+                "low": 3199.49653,
+                "high": 21908,
+                "error": -384.5,
+                "relativePct": -4.30378
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 53604,
+                "low": 20928.84601,
+                "high": 131448,
+                "error": 17550,
+                "relativePct": 48.67698
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 9642.875,
+                "low": 3643.2516,
+                "high": 21908,
+                "error": 1447.875,
+                "relativePct": 17.66779
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 19285.75,
+                "low": 7286.5032,
+                "high": 43816,
+                "error": 5400.75,
+                "relativePct": 38.89629
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 17099,
+                "low": 6398.99307,
+                "high": 43816,
+                "error": -3604.5,
+                "relativePct": -17.4101
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 8549.5,
+                "low": 3594.60606,
+                "high": 18683,
+                "error": -13358.5,
+                "relativePct": -60.97544
+              }
+            ]
+          },
+          "geometric": {
+            "n": 8,
+            "lines": 6,
+            "mae": 3683.7294,
+            "bias": -673.55425,
+            "mdapePct": 22.79282,
+            "mapePct": 18.02124,
+            "wapePct": 20.25954,
+            "min": -5668.51001,
+            "max": 7557.39958,
+            "maxAbsolute": 7557.39958,
+            "worstRelativePct": 30.34047,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 12157.76287,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 13014.48999,
+                "low": 9299.11178,
+                "high": 17613.02139,
+                "error": -5668.51001,
+                "relativePct": -30.34047
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 16190.23496,
+                "low": 11568.24468,
+                "high": 21910.88201,
+                "error": -908.76504,
+                "relativePct": -5.31473
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 8787.74394,
+                "low": 5878.60508,
+                "high": 12845.31112,
+                "error": -146.25606,
+                "relativePct": -1.63707
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 43611.39958,
+                "low": 30942.63033,
+                "high": 61708.94186,
+                "error": 7557.39958,
+                "relativePct": 20.96133
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 8876.42912,
+                "low": 6540.79462,
+                "high": 11993.783,
+                "error": 681.42912,
+                "relativePct": 8.31518
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 17686.8719,
+                "low": 13032.96574,
+                "high": 23898.40561,
+                "error": 3801.8719,
+                "relativePct": 27.38114
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 15605.40518,
+                "low": 10382.16387,
+                "high": 22483.83868,
+                "error": -5098.09482,
+                "relativePct": -24.62431
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 16300.49132,
+                "low": 10904.29486,
+                "high": 23356.73023,
+                "error": -5607.50868,
+                "relativePct": -25.59571
+              }
+            ]
+          },
+          "halfJobs": {
+            "n": 8,
+            "lines": 6,
+            "mae": 2641.87914,
+            "bias": 365.61434,
+            "mdapePct": 12.86538,
+            "mapePct": 14.14237,
+            "wapePct": 14.52964,
+            "min": -5595.13683,
+            "max": 8528.40804,
+            "maxAbsolute": 8528.40804,
+            "worstRelativePct": 38.92828,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 13549.58467,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 18508.78026,
+                "low": 12938.81778,
+                "high": 26142.19192,
+                "error": -174.21974,
+                "relativePct": -0.9325
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 14864.78799,
+                "low": 10391.43479,
+                "high": 20995.34033,
+                "error": -2234.21201,
+                "relativePct": -13.06633
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 8870.35965,
+                "low": 6307.05131,
+                "high": 14003.04535,
+                "error": -63.64035,
+                "relativePct": -0.71234
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 37275.28777,
+                "low": 26830.59721,
+                "high": 58817.32386,
+                "error": 1221.28777,
+                "relativePct": 3.38738
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 7157.14971,
+                "low": 5170.10093,
+                "high": 9978.84674,
+                "error": -1037.85029,
+                "relativePct": -12.66443
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 16165.27814,
+                "low": 11677.29095,
+                "high": 22538.41816,
+                "error": 2280.27814,
+                "relativePct": 16.4226
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 15108.36317,
+                "low": 10952.95919,
+                "high": 20990.05758,
+                "error": -5595.13683,
+                "relativePct": -27.02508
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 30436.40804,
+                "low": 22211.22909,
+                "high": 41410.93471,
+                "error": 8528.40804,
+                "relativePct": 38.92828
+              }
+            ]
+          },
+          "fullOverlap": {
+            "n": 8,
+            "lines": 6,
+            "mae": 6216.11032,
+            "bias": 1146.7249,
+            "mdapePct": 32.21682,
+            "mapePct": 32.88094,
+            "wapePct": 34.18697,
+            "min": -11519.01594,
+            "max": 16312.59077,
+            "maxAbsolute": 16312.59077,
+            "worstRelativePct": 74.45952,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 27507.81309,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 24752.04137,
+                "low": 13492.22226,
+                "high": 58435.31089,
+                "error": 6069.04137,
+                "relativePct": 32.4843
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 17306.73727,
+                "low": 9433.82174,
+                "high": 40858.22893,
+                "error": 207.73727,
+                "relativePct": 1.21491
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 5771.90921,
+                "low": 3742.58499,
+                "high": 10132.5065,
+                "error": -3162.09079,
+                "relativePct": -35.3939
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 24534.98406,
+                "low": 15103.55486,
+                "high": 43070.82395,
+                "error": -11519.01594,
+                "relativePct": -31.94934
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 10413.59416,
+                "low": 5500.61039,
+                "high": 22930.5448,
+                "error": 2218.59416,
+                "relativePct": 27.07253
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 18528.37729,
+                "low": 9786.95569,
+                "high": 40799.14956,
+                "error": 4643.37729,
+                "relativePct": 33.44168
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 15107.06507,
+                "low": 9299.7976,
+                "high": 26520.24303,
+                "error": -5596.43493,
+                "relativePct": -27.03135
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 38220.59077,
+                "low": 24846.98371,
+                "high": 68522.22828,
+                "error": 16312.59077,
+                "relativePct": 74.45952
+              }
+            ]
+          },
+          "nested": {
+            "n": 8,
+            "lines": 6,
+            "mae": 3578.69339,
+            "bias": 1471.42648,
+            "mdapePct": 14.54352,
+            "mapePct": 17.04929,
+            "wapePct": 19.68187,
+            "min": -5595.13683,
+            "max": 9170.54464,
+            "maxAbsolute": 9170.54464,
+            "worstRelativePct": 41.85934,
+            "covered": 7,
+            "coveragePct": 87.5,
+            "width": 17434.56006,
+            "rows": [
+              {
+                "key": "M4a",
+                "line": "M4",
+                "target": 18683,
+                "mid": 19776.63024,
+                "low": 10958.65484,
+                "high": 30850.6585,
+                "model": "v8",
+                "error": 1093.63024,
+                "relativePct": 5.85361
+              },
+              {
+                "key": "M4b",
+                "line": "M4",
+                "target": 17099,
+                "mid": 15302.91949,
+                "low": 9822.71561,
+                "high": 23871.86986,
+                "model": "v8",
+                "error": -1796.08051,
+                "relativePct": -10.50401
+              },
+              {
+                "key": "M8",
+                "line": "M8",
+                "target": 8934,
+                "mid": 9032.62689,
+                "low": 6047.698,
+                "high": 14013.56712,
+                "model": "v8",
+                "error": 98.62689,
+                "relativePct": 1.10395
+              },
+              {
+                "key": "M11",
+                "line": "M11",
+                "target": 36054,
+                "mid": 43611.39958,
+                "low": 23201.1766,
+                "high": 66394.89732,
+                "model": "geometric",
+                "error": 7557.39958,
+                "relativePct": 20.96133
+              },
+              {
+                "key": "M12a",
+                "line": "M12",
+                "target": 8195,
+                "mid": 7157.14971,
+                "low": 5204.25553,
+                "high": 12179.55976,
+                "model": "halfJobs",
+                "error": -1037.85029,
+                "relativePct": -12.66443
+              },
+              {
+                "key": "M12b",
+                "line": "M12",
+                "target": 13885,
+                "mid": 16165.27814,
+                "low": 10800.82312,
+                "high": 24178.37319,
+                "model": "halfJobs",
+                "error": 2280.27814,
+                "relativePct": 16.4226
+              },
+              {
+                "key": "M13",
+                "line": "M13",
+                "target": 20703.5,
+                "mid": 15108.36317,
+                "low": 9843.7155,
+                "high": 20204.60734,
+                "model": "halfJobs",
+                "error": -5595.13683,
+                "relativePct": -27.02508
+              },
+              {
+                "key": "M14",
+                "line": "M14",
+                "target": 21908,
+                "mid": 31078.54464,
+                "low": 21380.08247,
+                "high": 45042.06905,
+                "model": "v8",
+                "error": 9170.54464,
+                "relativePct": 41.85934
+              }
+            ]
+          }
+        }
+      },
+      "diagnostic": [
+        {
+          "key": "M5-1985",
+          "line": "METRO 5",
+          "n": 2,
+          "reason": null,
+          "days": 261,
+          "target": 33885,
+          "residents": 55270,
+          "extra": 4853,
+          "jobs": 26829,
+          "rail250": [
+            "TRAM 1"
+          ],
+          "sampledAreaKm2": 6.31125,
+          "residentsPerKm2": 8757.3777,
+          "jobsPerKm2": 4250.98039,
+          "employmentIndex": {
+            "fresh": 3851.42643,
+            "shared": 20026.18179,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 4318.73446,
+            "shared": 44871.79305,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Bobigny-Pantin - Raymond Queneau",
+              "boardableMetroTrips2h": 116,
+              "busLines300m": 4,
+              "entrancePaths": 4,
+              "medianSeconds": 115
+            },
+            {
+              "name": "Bobigny Pablo Picasso",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 9,
+              "entrancePaths": 11,
+              "medianSeconds": 104
+            }
+          ],
+          "walkResidents": 40610,
+          "walkStress": 10430.8669,
+          "residentialPrediction": 13019.27698,
+          "overlapStress": [
+            2678.01858,
+            23950.30252
+          ],
+          "before": {
+            "mid": 13314.16055,
+            "low": 9362.07183,
+            "high": 19848.06089
+          },
+          "after": {
+            "mid": 12943.16879,
+            "low": 9362.07183,
+            "high": 19848.06089,
+            "model": "halfJobs"
+          }
+        },
+        {
+          "key": "M7-1982",
+          "line": "METRO 7",
+          "n": 1,
+          "reason": null,
+          "days": 261,
+          "target": 8930,
+          "residents": 47833,
+          "extra": 0,
+          "jobs": 22848,
+          "rail250": [],
+          "sampledAreaKm2": 3.15,
+          "residentsPerKm2": 15185.07937,
+          "jobsPerKm2": 7253.33333,
+          "employmentIndex": {
+            "fresh": 0,
+            "shared": 22246.58872,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 0,
+            "shared": 44342.00026,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Le Kremlin-Bicêtre",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 4,
+              "entrancePaths": 4,
+              "medianSeconds": 27
+            }
+          ],
+          "walkResidents": 33302,
+          "walkStress": 7382.18954,
+          "residentialPrediction": 10788.80108,
+          "overlapStress": [
+            0,
+            21826.43411
+          ],
+          "before": {
+            "mid": 10913.21706,
+            "low": 7673.80877,
+            "high": 16268.8587
+          },
+          "after": {
+            "mid": 10655.43121,
+            "low": 7673.80877,
+            "high": 16268.8587,
+            "model": "halfJobs"
+          }
+        },
+        {
+          "key": "M7-1985",
+          "line": "METRO 7",
+          "n": 3,
+          "reason": null,
+          "days": 259,
+          "target": 30067,
+          "residents": 85063,
+          "extra": 3310,
+          "jobs": 30108,
+          "rail250": [
+            "TRAM 7"
+          ],
+          "sampledAreaKm2": 6.90188,
+          "residentsPerKm2": 12324.62193,
+          "jobsPerKm2": 4362.29286,
+          "employmentIndex": {
+            "fresh": 1104.46358,
+            "shared": 25691.71005,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 2946.16811,
+            "shared": 72760.23786,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Villejuif - Léo Lagrange",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 2,
+              "entrancePaths": 8,
+              "medianSeconds": 35.5
+            },
+            {
+              "name": "Villejuif Paul Vaillant-Couturier",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 3,
+              "entrancePaths": 6,
+              "medianSeconds": 20
+            },
+            {
+              "name": "Villejuif - Louis Aragon",
+              "boardableMetroTrips2h": 33,
+              "busLines300m": 7,
+              "entrancePaths": 3,
+              "medianSeconds": 58
+            }
+          ],
+          "walkResidents": 65480,
+          "walkStress": 14836.72096,
+          "residentialPrediction": 19136.86733,
+          "overlapStress": [
+            1327.71766,
+            33598.33621
+          ],
+          "before": {
+            "mid": 17463.02693,
+            "low": 12279.41574,
+            "high": 26032.976
+          },
+          "after": {
+            "mid": 17789.93079,
+            "low": 12279.41574,
+            "high": 26097.24308,
+            "model": "halfJobs"
+          }
+        },
+        {
+          "key": "M7-1987",
+          "line": "METRO 7",
+          "n": 1,
+          "reason": null,
+          "days": 260,
+          "target": 18599,
+          "residents": 31211,
+          "extra": 0,
+          "jobs": 9346,
+          "rail250": [
+            "TRAM 1"
+          ],
+          "sampledAreaKm2": 3.11625,
+          "residentsPerKm2": 10015.56358,
+          "jobsPerKm2": 2999.11753,
+          "employmentIndex": {
+            "fresh": 0,
+            "shared": 8317.68378,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 0,
+            "shared": 27778.08203,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "La Courneuve 8 Mai 1945",
+              "boardableMetroTrips2h": 62,
+              "busLines300m": 3,
+              "entrancePaths": 5,
+              "medianSeconds": 67
+            }
+          ],
+          "walkResidents": 24901,
+          "walkStress": 4550.40345,
+          "residentialPrediction": 6758.65319,
+          "overlapStress": [
+            0,
+            11831.48444
+          ],
+          "before": {
+            "mid": 5915.74222,
+            "low": 4159.75182,
+            "high": 8818.88207
+          },
+          "after": {
+            "mid": 6135.39869,
+            "low": 4159.75182,
+            "high": 8818.88207,
+            "model": "halfJobs"
+          }
+        },
+        {
+          "key": "M10-1980",
+          "line": "METRO 10",
+          "n": 1,
+          "reason": "Couverture statistique insuffisante.",
+          "days": 261,
+          "target": 12624,
+          "residents": 57012,
+          "extra": 6153,
+          "jobs": 41845,
+          "rail250": [],
+          "sampledAreaKm2": 3.12188,
+          "residentsPerKm2": 18262.1021,
+          "jobsPerKm2": 13403.8038,
+          "employmentIndex": {
+            "fresh": 5594.62589,
+            "shared": 33520.21657,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 5477.8143,
+            "shared": 45269.41811,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Boulogne - Jean Jaurès",
+              "boardableMetroTrips2h": 66,
+              "busLines300m": 3,
+              "entrancePaths": 6,
+              "medianSeconds": 61.5
+            }
+          ],
+          "walkResidents": 45043,
+          "walkStress": null,
+          "residentialPrediction": null,
+          "overlapStress": [
+            null,
+            null
+          ],
+          "before": null,
+          "after": null
+        },
+        {
+          "key": "M10-1981",
+          "line": "METRO 10",
+          "n": 1,
+          "reason": null,
+          "days": 261,
+          "target": 9927,
+          "residents": 43448,
+          "extra": 0,
+          "jobs": 30663,
+          "rail250": [],
+          "sampledAreaKm2": 3.1275,
+          "residentsPerKm2": 13892.2462,
+          "jobsPerKm2": 9804.31655,
+          "employmentIndex": {
+            "fresh": 0,
+            "shared": 27289.62761,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 0,
+            "shared": 38668.55869,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Boulogne - Pont de Saint-Cloud",
+              "boardableMetroTrips2h": 33,
+              "busLines300m": 9,
+              "entrancePaths": 6,
+              "medianSeconds": 88
+            }
+          ],
+          "walkResidents": 31221,
+          "walkStress": 7832.61094,
+          "residentialPrediction": 9408.40254,
+          "overlapStress": [
+            0,
+            21619.80047
+          ],
+          "before": {
+            "mid": 10809.90024,
+            "low": 7601.15984,
+            "high": 16114.83934
+          },
+          "after": {
+            "mid": 10049.91582,
+            "low": 7307.70378,
+            "high": 16114.83934,
+            "model": "halfJobs"
+          }
+        }
+      ],
+      "transfer": {
+        "refused": 1,
+        "before": {
+          "n": 5,
+          "lines": 3,
+          "mae": 9744.83752,
+          "bias": -8598.3906,
+          "mdapePct": 41.91962,
+          "mapePct": 40.38461,
+          "wapePct": 48.04768,
+          "min": -20570.83945,
+          "max": 1983.21706,
+          "maxAbsolute": 20570.83945,
+          "worstRelativePct": 68.19322,
+          "covered": 2,
+          "coveragePct": 40,
+          "width": 9201.4818,
+          "rows": [
+            {
+              "key": "M5-1985",
+              "line": "METRO 5",
+              "target": 33885,
+              "mid": 13314.16055,
+              "low": 9362.07183,
+              "high": 19848.06089,
+              "error": -20570.83945,
+              "relativePct": -60.7078
+            },
+            {
+              "key": "M7-1982",
+              "line": "METRO 7",
+              "target": 8930,
+              "mid": 10913.21706,
+              "low": 7673.80877,
+              "high": 16268.8587,
+              "error": 1983.21706,
+              "relativePct": 22.20848
+            },
+            {
+              "key": "M7-1985",
+              "line": "METRO 7",
+              "target": 30067,
+              "mid": 17463.02693,
+              "low": 12279.41574,
+              "high": 26032.976,
+              "error": -12603.97307,
+              "relativePct": -41.91962
+            },
+            {
+              "key": "M7-1987",
+              "line": "METRO 7",
+              "target": 18599,
+              "mid": 5915.74222,
+              "low": 4159.75182,
+              "high": 8818.88207,
+              "error": -12683.25778,
+              "relativePct": -68.19322
+            },
+            {
+              "key": "M10-1981",
+              "line": "METRO 10",
+              "target": 9927,
+              "mid": 10809.90024,
+              "low": 7601.15984,
+              "high": 16114.83934,
+              "error": 882.90024,
+              "relativePct": 8.89393
+            }
+          ]
+        },
+        "after": {
+          "n": 5,
+          "lines": 3,
+          "mae": 9506.16975,
+          "bias": -8766.83094,
+          "mdapePct": 40.83237,
+          "mapePct": 38.04144,
+          "wapePct": 46.87091,
+          "min": -20941.83121,
+          "max": 1725.43121,
+          "maxAbsolute": 20941.83121,
+          "worstRelativePct": 67.01221,
+          "covered": 2,
+          "coveragePct": 40,
+          "width": 9273.02643,
+          "rows": [
+            {
+              "key": "M5-1985",
+              "line": "METRO 5",
+              "target": 33885,
+              "mid": 12943.16879,
+              "low": 9362.07183,
+              "high": 19848.06089,
+              "model": "halfJobs",
+              "error": -20941.83121,
+              "relativePct": -61.80266
+            },
+            {
+              "key": "M7-1982",
+              "line": "METRO 7",
+              "target": 8930,
+              "mid": 10655.43121,
+              "low": 7673.80877,
+              "high": 16268.8587,
+              "model": "halfJobs",
+              "error": 1725.43121,
+              "relativePct": 19.32174
+            },
+            {
+              "key": "M7-1985",
+              "line": "METRO 7",
+              "target": 30067,
+              "mid": 17789.93079,
+              "low": 12279.41574,
+              "high": 26097.24308,
+              "model": "halfJobs",
+              "error": -12277.06921,
+              "relativePct": -40.83237
+            },
+            {
+              "key": "M7-1987",
+              "line": "METRO 7",
+              "target": 18599,
+              "mid": 6135.39869,
+              "low": 4159.75182,
+              "high": 8818.88207,
+              "model": "halfJobs",
+              "error": -12463.60131,
+              "relativePct": -67.01221
+            },
+            {
+              "key": "M10-1981",
+              "line": "METRO 10",
+              "target": 9927,
+              "mid": 10049.91582,
+              "low": 7307.70378,
+              "high": 16114.83934,
+              "model": "halfJobs",
+              "error": 122.91582,
+              "relativePct": 1.2382
+            }
+          ]
+        }
+      },
+      "final": [
+        {
+          "key": "M3-1937",
+          "line": "METRO 3",
+          "n": 3,
+          "reason": null,
+          "days": 252,
+          "target": 36303.5,
+          "s1": 38385,
+          "s1days": 128,
+          "residents": 122274,
+          "extra": 14342,
+          "jobs": 102579,
+          "rail250": [],
+          "sampledAreaKm2": 5.29312,
+          "residentsPerKm2": 23100.53135,
+          "jobsPerKm2": 19379.66702,
+          "employmentIndex": {
+            "fresh": 14223.91582,
+            "shared": 85715.28945,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 12764.21876,
+            "shared": 111454.39883,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Pont de Levallois",
+              "boardableMetroTrips2h": 53,
+              "busLines300m": 5,
+              "entrancePaths": 3,
+              "medianSeconds": 133
+            },
+            {
+              "name": "Anatole France",
+              "boardableMetroTrips2h": 106,
+              "busLines300m": 1,
+              "entrancePaths": 4,
+              "medianSeconds": 21.5
+            },
+            {
+              "name": "Louise Michel",
+              "boardableMetroTrips2h": 105,
+              "busLines300m": 0,
+              "entrancePaths": 2,
+              "medianSeconds": 59
+            }
+          ],
+          "walkResidents": 93947,
+          "walkStress": 34847.90448,
+          "residentialPrediction": 33329.13635,
+          "overlapStress": [
+            8846.18146,
+            73474.5401
+          ],
+          "before": {
+            "mid": 41160.36078,
+            "low": 28942.58733,
+            "high": 61359.73382
+          },
+          "after": {
+            "mid": 37281.6884,
+            "low": 27109.03655,
+            "high": 61359.73382,
+            "model": "halfJobs"
+          }
+        },
+        {
+          "key": "M3-1971",
+          "line": "METRO 3",
+          "n": 2,
+          "reason": "jours",
+          "days": 249,
+          "target": 26037,
+          "s1": 24118,
+          "s1days": 123,
+          "residents": 105853,
+          "extra": 6982,
+          "jobs": 44275,
+          "rail250": [
+            "TRAM 3b"
+          ],
+          "sampledAreaKm2": 4.42687,
+          "residentsPerKm2": 23911.44995,
+          "jobsPerKm2": 10001.41183,
+          "employmentIndex": {
+            "fresh": 1401.7773,
+            "shared": 54689.88731,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 6214.21789,
+            "shared": 123234.02584,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Porte de Bagnolet",
+              "boardableMetroTrips2h": 106,
+              "busLines300m": 4,
+              "entrancePaths": 10,
+              "medianSeconds": 245
+            },
+            {
+              "name": "Gallieni",
+              "boardableMetroTrips2h": 53,
+              "busLines300m": 6,
+              "entrancePaths": 2,
+              "medianSeconds": 94.5
+            }
+          ],
+          "walkResidents": 75177,
+          "walkStress": 23345.03943,
+          "residentialPrediction": 33007.87749,
+          "overlapStress": [
+            2496.37393,
+            60816.34476
+          ],
+          "before": null,
+          "after": null
+        },
+        {
+          "key": "M9-1934",
+          "line": "METRO 9",
+          "n": 3,
+          "reason": null,
+          "days": 259,
+          "target": 41757,
+          "s1": 42751,
+          "s1days": 129,
+          "residents": 91121,
+          "extra": 7692,
+          "jobs": 56868,
+          "rail250": [],
+          "sampledAreaKm2": 5.16937,
+          "residentsPerKm2": 17627.08258,
+          "jobsPerKm2": 11000.94305,
+          "employmentIndex": {
+            "fresh": 3551.23302,
+            "shared": 47997.07377,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 6846.1585,
+            "shared": 74258.70075,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Marcel Sembat",
+              "boardableMetroTrips2h": 101,
+              "busLines300m": 5,
+              "entrancePaths": 14,
+              "medianSeconds": 79
+            },
+            {
+              "name": "Billancourt",
+              "boardableMetroTrips2h": 101,
+              "busLines300m": 3,
+              "entrancePaths": 12,
+              "medianSeconds": 72
+            },
+            {
+              "name": "Pont de Sèvres",
+              "boardableMetroTrips2h": 50,
+              "busLines300m": 9,
+              "entrancePaths": 3,
+              "medianSeconds": 76
+            }
+          ],
+          "walkResidents": 75057,
+          "walkStress": 22077.59643,
+          "residentialPrediction": 21399.26097,
+          "overlapStress": [
+            3408.06112,
+            43481.10739
+          ],
+          "before": {
+            "mid": 23444.58426,
+            "low": 16485.44654,
+            "high": 34949.97182
+          },
+          "after": {
+            "mid": 22188.8427,
+            "low": 16134.41273,
+            "high": 34949.97182,
+            "model": "halfJobs"
+          }
+        },
+        {
+          "key": "M9-1937",
+          "line": "METRO 9",
+          "n": 3,
+          "reason": null,
+          "days": 261,
+          "target": 46605,
+          "s1": 48043,
+          "s1days": 129,
+          "residents": 102260,
+          "extra": 42474,
+          "jobs": 41520,
+          "rail250": [],
+          "sampledAreaKm2": 6.23813,
+          "residentsPerKm2": 16392.74622,
+          "jobsPerKm2": 6655.84611,
+          "employmentIndex": {
+            "fresh": 16486.36249,
+            "shared": 23976.86773,
+            "unknown": false
+          },
+          "residentialIndex": {
+            "fresh": 37801.66446,
+            "shared": 57668.98896,
+            "unknown": false
+          },
+          "service": [
+            {
+              "name": "Robespierre",
+              "boardableMetroTrips2h": 118,
+              "busLines300m": 2,
+              "entrancePaths": 4,
+              "medianSeconds": 123
+            },
+            {
+              "name": "Croix de Chavaux",
+              "boardableMetroTrips2h": 117,
+              "busLines300m": 5,
+              "entrancePaths": 10,
+              "medianSeconds": 72
+            },
+            {
+              "name": "Mairie de Montreuil",
+              "boardableMetroTrips2h": 61,
+              "busLines300m": 7,
+              "entrancePaths": 6,
+              "medianSeconds": 51
+            }
+          ],
+          "walkResidents": 73529,
+          "walkStress": 24405.39657,
+          "residentialPrediction": 32426.33437,
+          "overlapStress": [
+            17794.55101,
+            44556.46231
+          ],
+          "before": {
+            "mid": 31175.50666,
+            "low": 21921.57228,
+            "high": 46474.83049
+          },
+          "after": {
+            "mid": 31073.21904,
+            "low": 21921.57228,
+            "high": 46474.83049,
+            "model": "halfJobs"
+          }
+        }
+      ],
+      "control": {
+        "refused": 1,
+        "before": {
+          "n": 3,
+          "lines": 2,
+          "mae": 12866.25662,
+          "bias": -9628.34943,
+          "mdapePct": 33.10695,
+          "mapePct": 30.11339,
+          "wapePct": 30.96187,
+          "min": -18312.41574,
+          "max": 4856.86078,
+          "maxAbsolute": 18312.41574,
+          "worstRelativePct": 43.85472,
+          "covered": 1,
+          "coveragePct": 33.33333,
+          "width": 25144.97666,
+          "rows": [
+            {
+              "key": "M3-1937",
+              "line": "METRO 3",
+              "target": 36303.5,
+              "mid": 41160.36078,
+              "low": 28942.58733,
+              "high": 61359.73382,
+              "error": 4856.86078,
+              "relativePct": 13.37849
+            },
+            {
+              "key": "M9-1934",
+              "line": "METRO 9",
+              "target": 41757,
+              "mid": 23444.58426,
+              "low": 16485.44654,
+              "high": 34949.97182,
+              "error": -18312.41574,
+              "relativePct": -43.85472
+            },
+            {
+              "key": "M9-1937",
+              "line": "METRO 9",
+              "target": 46605,
+              "mid": 31175.50666,
+              "low": 21921.57228,
+              "high": 46474.83049,
+              "error": -15429.49334,
+              "relativePct": -33.10695
+            }
+          ]
+        },
+        "after": {
+          "n": 3,
+          "lines": 2,
+          "mae": 12026.04222,
+          "bias": -11373.91662,
+          "mdapePct": 33.32643,
+          "mapePct": 27.62763,
+          "wapePct": 28.93994,
+          "min": -19568.1573,
+          "max": 978.1884,
+          "maxAbsolute": 19568.1573,
+          "worstRelativePct": 46.86198,
+          "covered": 1,
+          "coveragePct": 33.33333,
+          "width": 25873.17152,
+          "rows": [
+            {
+              "key": "M3-1937",
+              "line": "METRO 3",
+              "target": 36303.5,
+              "mid": 37281.6884,
+              "low": 27109.03655,
+              "high": 61359.73382,
+              "model": "halfJobs",
+              "error": 978.1884,
+              "relativePct": 2.69447
+            },
+            {
+              "key": "M9-1934",
+              "line": "METRO 9",
+              "target": 41757,
+              "mid": 22188.8427,
+              "low": 16134.41273,
+              "high": 34949.97182,
+              "model": "halfJobs",
+              "error": -19568.1573,
+              "relativePct": -46.86198
+            },
+            {
+              "key": "M9-1937",
+              "line": "METRO 9",
+              "target": 46605,
+              "mid": 31073.21904,
+              "low": 21921.57228,
+              "high": 46474.83049,
+              "model": "halfJobs",
+              "error": -15531.78096,
+              "relativePct": -33.32643
+            }
+          ]
+        }
+      },
+      "repeat": {
+        "refused": 1,
+        "before": {
+          "n": 3,
+          "lines": 2,
+          "mae": 12983.08996,
+          "bias": -11132.84943,
+          "mdapePct": 35.10916,
+          "mapePct": 29.16655,
+          "wapePct": 30.15139,
+          "min": -19306.41574,
+          "max": 2775.36078,
+          "maxAbsolute": 19306.41574,
+          "worstRelativePct": 45.16015,
+          "covered": 1,
+          "coveragePct": 33.33333,
+          "width": 25144.97666,
+          "rows": [
+            {
+              "key": "M3-1937",
+              "line": "METRO 3",
+              "target": 38385,
+              "mid": 41160.36078,
+              "low": 28942.58733,
+              "high": 61359.73382,
+              "error": 2775.36078,
+              "relativePct": 7.23033
+            },
+            {
+              "key": "M9-1934",
+              "line": "METRO 9",
+              "target": 42751,
+              "mid": 23444.58426,
+              "low": 16485.44654,
+              "high": 34949.97182,
+              "error": -19306.41574,
+              "relativePct": -45.16015
+            },
+            {
+              "key": "M9-1937",
+              "line": "METRO 9",
+              "target": 48043,
+              "mid": 31175.50666,
+              "low": 21921.57228,
+              "high": 46474.83049,
+              "error": -16867.49334,
+              "relativePct": -35.10916
+            }
+          ]
+        },
+        "after": {
+          "n": 3,
+          "lines": 2,
+          "mae": 12878.41662,
+          "bias": -12878.41662,
+          "mdapePct": 35.32207,
+          "mapePct": 28.76463,
+          "wapePct": 29.90831,
+          "min": -20562.1573,
+          "max": -1103.3116,
+          "maxAbsolute": 20562.1573,
+          "worstRelativePct": 48.09749,
+          "covered": 1,
+          "coveragePct": 33.33333,
+          "width": 25873.17152,
+          "rows": [
+            {
+              "key": "M3-1937",
+              "line": "METRO 3",
+              "target": 38385,
+              "mid": 37281.6884,
+              "low": 27109.03655,
+              "high": 61359.73382,
+              "model": "halfJobs",
+              "error": -1103.3116,
+              "relativePct": -2.87433
+            },
+            {
+              "key": "M9-1934",
+              "line": "METRO 9",
+              "target": 42751,
+              "mid": 22188.8427,
+              "low": 16134.41273,
+              "high": 34949.97182,
+              "model": "halfJobs",
+              "error": -20562.1573,
+              "relativePct": -48.09749
+            },
+            {
+              "key": "M9-1937",
+              "line": "METRO 9",
+              "target": 48043,
+              "mid": 31073.21904,
+              "low": 21921.57228,
+              "high": 46474.83049,
+              "model": "halfJobs",
+              "error": -16969.78096,
+              "relativePct": -35.32207
+            }
+          ]
+        }
+      }
+    }
+  }
+}

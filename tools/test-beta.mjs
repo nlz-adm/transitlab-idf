@@ -224,3 +224,7 @@ test('Reproduction hors ligne de l’audit figé, sans recalage sur les témoins
   assert.ok(audit.temporal.Tramway800.after.mae<audit.temporal.Tramway800.before.mae);
   assert.equal(Object.values(audit.time).reduce((n,m)=>n+m.fixed.n,0),45);
 });
+
+import './test-beta-audit9.mjs';
+import './test-beta-suburban.mjs';
+import './test-beta-tram.mjs';

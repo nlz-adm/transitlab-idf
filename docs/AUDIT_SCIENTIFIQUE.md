@@ -1,6 +1,8 @@
 # Audit scientifique de la faisabilité · bêta 8
 
-[Essayer la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=8) · [Audit de départ](AUDIT_REFERENCE.md) · [Résultats numériques par cas](audit-beta.json) · [Calcul hors ligne](../tools/audit-beta.mjs)
+> Archive de la bêta 8. Les formules historiques et les comparaisons V7–V8 sont conservées pour la reproduction. Voir le [deuxième audit et les nouvelles méthodes](AUDIT_BETA9.md).
+
+[Ouvrir la bêta actuelle](https://nlz-adm.github.io/transitlab-idf/beta/?v=9) · [Audit de départ](AUDIT_REFERENCE.md) · [Résultats numériques par cas](audit-beta.json) · [Calcul hors ligne](../tools/audit-beta.mjs)
 
 **Portée.** Cette pré-étude permet de comparer des hypothèses et de localiser des besoins d’investigation. Elle ne démontre ni la faisabilité technique, ni la fréquentation future, ni la rentabilité d’une infrastructure. Les résultats pour le tram sont meilleurs à 800 m sur les lignes retenues. Sur de véritables lignes de métro extérieures au réglage, la demande reste sous-estimée. Aucun intervalle de confiance ou de prédiction à 95 % n’est revendiqué.
 

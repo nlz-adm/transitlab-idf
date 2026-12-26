@@ -1,7 +1,8 @@
-import {references,equivalent,trafficFit,validations,trafficSupport} from './beta-calibration.js?v=8';
-import {types,assumptions,variants,demand} from './beta-scenarios.js?v=8';
+import {estimateMetro,names as metroLabels} from './beta-metro.js?v=9';
+import {references,equivalent,trafficFit,validations,trafficSupport} from './beta-calibration.js?v=9';
+import {types,assumptions,variants,demand} from './beta-scenarios.js?v=9';
 import {insertion} from './beta-terrain.js?v=8';
-import {balanceView} from './beta-balance.js?v=8';
+import {balanceView} from './beta-balance.js?v=9';
 
 const money=n=>n>=1000?(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Md€':
   n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?1:0})+' M€';
@@ -80,7 +81,8 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
     const standard=JSON.stringify(defaults.rates)===JSON.stringify(cfg.rates);
     const traffic=evidenceModel();
     const reason=trafficSupport(result,traffic);
-    const estimate=reason||!cfg.showAnalogy?null:validations(result,traffic,cfg);
+    const estimate=reason||!cfg.showAnalogy?null:mode==='Metro'&&traffic.jobs?
+      estimateMetro(result,radius,cfg):validations(result,traffic,cfg);
     const measured=mode==='Metro'?'Entrées / jour':'Validations / jour';
     metric('Travaux HT',selected?money(selected.mid):'À préciser',selected?types[choice]+' · simulation':'Aucune insertion retenue');
     metric(traffic?measured:'Fréquentation',estimate?trips(estimate.mid):'n.d.',
@@ -89,25 +91,31 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       const sites=byMode.filter(r=>r.type===choice);
       const within=key=>value=>value>=Math.min(...sites.map(r=>r[key])) && value<=Math.max(...sites.map(r=>r[key]));
       const local=tuned&&within('km')(length*cfg.lengthFactor/100000)&&within('stops')(stops.length);
-      add(summary,'p',(local&&standard?'Barème dans la plage des trois références, prestations différentes.':!standard?'Prix modifiés à la main.':'Extrapolation ou références insuffisantes.')+' '+money(selected.track)+' de ligne + '+money(selected.platforms)+' pour '+stops.length+' arrêt(s). Hors rames et inflation future.');
+      add(summary,'p',(local&&standard?'Barème dans la plage des trois références, prestations différentes.':!standard?'Prix modifiés à la main.':'Extrapolation ou références insuffisantes.')+' '+money(selected.track)+' pour le linéaire + '+money(selected.platforms)+' au forfait pour '+stops.length+' arrêt(s). Ces forfaits ne ventilent pas les lots réels. Hors rames et inflation future.');
     }
     if(!estimate)add(summary,'p',reason||(cfg.showAnalogy?'Bassin inexploitable. Aucun volume publié.':'Pas de prévision validée. Simulation par analogie disponible dans « Modifier les hypothèses ».'),'benchmark');
     else {
       add(summary,'p','Simulation par analogie IDFM 2025 · '+traffic.tests.length+
         (mode==='Metro'?' prolongements. Entrées directes, hors correspondances internes.':' lignes complètes. Validations embarquées, sans correction de la non-validation.')+
         ' En semaine. Enveloppe exploratoire sans probabilité de couverture.','benchmark');
-      if(mode==='Metro')add(summary,'p',(traffic.jobs?'Emplois répartis uniformément par commune. ':'Résidents seuls. ')+
-        'À 800 m avec emplois, l’enveloppe ne couvre que 2 des 5 cas externes calculables. Un sixième est écarté. La médiane par arrêt fait mieux sur ces cas.');
-      else add(summary,'p',(traffic.jobs?'Avec emplois. ':'Résidents seuls. ')+'Aucun contrôle indépendant de la demande tram. Modèle testé sur sept lignes hors T3.');
+      if(mode==='Metro'){
+        const detail=estimate.model?metroLabels[estimate.model]+'. Emplois répartis uniformément par commune. ':'Résidents seuls. ';
+        const note=radius===500?'Le choix varie fortement selon la ligne écartée.':radius===1000?'Les emplois reçoivent un demi-poids dans le réglage de référence.':'Sur trois phases M3 et M9 réservées, erreur médiane de 31 % et une seule observation dans l’enveloppe.';
+        add(summary,'p',detail+(estimate.model?note:'Variante de sensibilité, hors contrôle du modèle retenu.'));
+      }else add(summary,'p',(traffic.jobs?'Avec emplois. ':'Résidents seuls. ')+'À 800 m avec emplois, 5 lignes sur 7 dans l’enveloppe de contrôle. Le T1 est hors domaine. Aucun prolongement de tram validé.');
     }
     if(projection&&cfg.showEGT)add(summary,'p','Simulation EGT indépendante · '+trips(projection.mid)+' voyages par jour ('+trips(projection.low)+' à '+trips(projection.high)+'). Captation postulée, sans validation externe. Ne pas additionner aux entrées.');
     else if(cfg.showEGT)add(summary,'p','Couverture insuffisante pour la simulation résidentielle.');
     evidence.replaceChildren();
     add(evidence,'summary','Références et précision des tests');
     const info=add(evidence,'a','Méthode et sources ↗');
-    info.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/AUDIT_SCIENTIFIQUE.md';
+    info.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/AUDIT_BETA9.md';
     info.target='_blank';info.rel='noopener';
     add(evidence,'p','Coûts ramenés à décembre 2025 avec l’index TP01. Les longueurs et prestations ne sont pas strictement équivalentes.');
+    const prices=add(evidence,'a','Lots, foncier, rames et contrôles par ouvrage ↗');
+    prices.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/VALIDATION_COUTS.md';
+    prices.target='_blank';prices.rel='noopener';
+    if(!traffic)add(evidence,'p','Les tests suburbains concernent des gares existantes. Ils ne valident pas les entrées d’un projet neuf.');
     for(const r of byMode) {
       const row=add(evidence,'a',r.key+' · '+money(equivalent(r))+' · '+r.km.toLocaleString('fr-FR')+' km ↗','sourceRow');
       row.href=r.url;row.target='_blank';row.rel='noopener';
@@ -118,9 +126,9 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
     }
     if(!Object.keys(cfg.benchmarks).length) add(evidence,'p','Moins de trois références comparables. Les prix de ce mode restent des hypothèses.');
     if(traffic) {
-      add(evidence,'strong','Validations par jour de semaine');
+      add(evidence,'strong','Référence bêta 8 · validations par jour de semaine');
       if(enriched)add(evidence,'p','À '+num(radius)+' m, l’erreur médiane sur les '+traffic.tests.length+' exemples passe de '+(Math.round(initial.error*1000)/10).toLocaleString('fr-FR')+' % avec les résidents seuls à '+(Math.round(enriched.error*1000)/10).toLocaleString('fr-FR')+' % en incluant les emplois. Échantillon exploratoire, sans garantie sur un nouveau projet.');
-      if(mode==='Tramway')add(evidence,'p','Emplois proposés uniquement par défaut à 800 m. T3a et T3b écartés car des arrêts ne sont pas localisés dans les IRIS.');
+      if(mode==='Tramway')add(evidence,'p','Emplois proposés uniquement par défaut à 800 m. T8 possède des branches. T3a et T3b écartés car des arrêts ne sont pas localisés dans les IRIS.');
       const more=add(evidence,'a','Essais avec emplois et correspondances ↗');
       more.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/MOBILITES.md';
       more.target='_blank';more.rel='noopener';
@@ -185,7 +193,7 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
         controls.push([input,()=>cfg.useJobs=input.checked]);
       }
       field(form,'Demande relative (% de la référence)',cfg.intensity,0,300,n=>cfg.intensity=n);
-      add(form,'p','La captation relative des zones déjà desservies agit sur les deux calculs.');
+      add(form,'p',mode==='Metro'&&radius===500?'À 500 m avec emplois, le modèle conserve toutes les zones. La captation ne modifie alors que le scénario résidentiel.':'La captation relative des zones déjà desservies agit sur les deux calculs.');
     }
     add(form,'strong','Scénario résidentiel de voyages');
     const toggle=add(add(form,'label','Simuler la captation EGT'),'input');

@@ -1,5 +1,5 @@
 import {profile} from './beta-terrain.js?v=8';
-import {mobility} from './beta-scenarios.js?v=8';
+import {mobility} from './beta-scenarios.js?v=9';
 // Projection locale et maillage commun à tous les disques pour éviter les doubles comptes.
 const rad = Math.PI / 180;
 const metres = 111320;
@@ -166,5 +166,5 @@ export function catchment(stops,stations,radius,lookup,communes={},extension=nul
     added+=estimate*extra/count;
   }
   return {trips,stops,lines:[...lines],towns:[...towns.values()],unlocated,
-    coverage:covered/cells.size,total:covered?Math.round(total):null,added:covered?Math.round(added):null};
+    sampledAreaKm2:covered*step*step/1e6,coverage:covered/cells.size,total:covered?Math.round(total):null,added:covered?Math.round(added):null};
 }
