@@ -130,7 +130,7 @@ function evaluateCase(capexM,costs,cfg) {
   if(horizonTonnes===null || !nonnegative(annualOpexM) || !nonnegative(capexM))return values;
   const upfrontM=capexM+constructionTonnes*carbonPrice/1e6;
   const terminalM=endTonnes*carbonPrice/1e6;
-  const factors=Array.from({length:horizon},(_,i)=>priceFactor(i+1,cfg.carbonGrowth));
+  const factors=Array.from({length:horizon},(_,i)=>priceFactor(i+1));
   const pvTerminalM=terminalM*factors.at(-1)/(1+discountRate/100)**horizon;
   const pvCo2M=factors.reduce((sum,f,i)=>sum+annualCo2BenefitM*f/(1+discountRate/100)**(i+1),0);
   const pvFactor=annuityFactor(discountRate,horizon);

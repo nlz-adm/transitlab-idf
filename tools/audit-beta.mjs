@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {budget,assumptions} from '../assets/beta-scenarios.js';
 import {trafficFit,equivalent,validations} from '../assets/beta-calibration.js';
-import {socioDefaults,computeSocioEco,operatingCosts} from '../assets/beta-socioeco.js';
+import {socioDefaults,computeSocioEco,operatingCosts} from './fixtures/beta-socioeco-v8.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=f=>readFileSync(root+f);
@@ -115,19 +115,12 @@ const operating=metrics(outside.map(r=>{
 const modalBefore=metrics(outside.map(({key,share})=>({key,target:share,predicted:10})));
 const changes={before:{terrain:old.cases,singleOD:old.singleOD},after:{terrain:current.cases,singleOD:current.singleOD}};
 // Cas arithmétique fictif, prix constants, sans réemploi des témoins.
-// Rejouer exactement les hypothèses retirées de la bêta 8. Elles ne sont
-// jamais proposées dans la carte actuelle.
-const {netVehicleKm,...legacyDefaults}=socioDefaults('Metro');
-const base={...legacyDefaults,carCo2:114,trafficOverride:60000,timeSavingOverride:8,carShare:5,excludedShare:10,
+const base={...socioDefaults('Metro'),trafficOverride:60000,timeSavingOverride:8,carShare:5,excludedShare:10,
   tripLengthKm:8,constructionTonnes:50000,serviceTonnes:400,maintenanceTonnes:100,endTonnes:1000};
 const sensitivities=[{}, {trafficOverride:30000},{trafficOverride:90000},{carShare:0},{carShare:15},
   {serviceTonnes:1500},{timeSavingOverride:4},{timeSavingOverride:12},{discountRate:0},{discountRate:5},
   {constructionTonnes:150000},{opexPerKm:4},{operatingDays:220},{trafficOverride:0}].map(inputs=>{
-    const cfg={...base,...inputs,carbonGrowth:0};
-    const oldGrams=cfg.trafficOverride*cfg.operatingDays*cfg.carShare/100*cfg.tripLengthKm*cfg.carCo2;
-    cfg.carCo2=159;
-    cfg.netVehicleKm=oldGrams/cfg.carCo2;
-    const {mid,low,high}=computeSocioEco({lengthMeters:4000,stopCount:3,capex:{low:600,mid:800,high:1000},cfg});
+    const {mid,low,high}=computeSocioEco({lengthMeters:4000,stopCount:3,capex:{low:600,mid:800,high:1000},cfg:{...base,...inputs}});
     const {hoursSaved,annualCo2Tonnes,horizonTonnes,annualOpexM,vanM,thresholdMin}=mid;
     return {inputs,hoursSaved,annualCo2Tonnes,horizonTonnes,annualOpexM,vanM,thresholdMin,highCost:low.vanM,lowCost:high.vanM};
   });

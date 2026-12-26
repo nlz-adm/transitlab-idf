@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -68,4 +69,15 @@ test('Le délai de compensation du chantier est indépendant du nombre de voyage
   assert.equal(b.horizonTonnes,-800);
   assert.equal(carbonInventory({...cfg,netVehicleKm:null}).carbonPayback,null);
   assert.equal(carbonInventory({...cfg,serviceTonnes:180}).carbonPayback,null);
+});
+
+test('Bilan · comparaison avec le fichier original de la bêta 8, y compris les refus',()=>{
+  const text=readFileSync(new URL('./fixtures/beta-socioeco-v8.mjs',import.meta.url),'utf8').replace(/\r\n/g,'\n');
+  const hash=createHash('sha1').update('blob '+Buffer.byteLength(text)+'\0').update(text).digest('hex');
+  assert.equal(hash,'bb2c23cec7c40be188f998b44fc10159071b3472');
+  const {before,after}=report('balance').sensitivity[0];
+  assert.equal(before.tri,null);
+  assert.ok(before.carbonPayback>30);
+  assert.equal(after.carbonPayback,null);
+  assert.ok(Number.isFinite(after.tri));
 });

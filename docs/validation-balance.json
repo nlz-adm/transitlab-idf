@@ -130,13 +130,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 571.855854,
         "pvCarbonM": 1.47429,
         "vanM": -445.473351,
         "bcr": 0.562749,
         "thresholdMin": 14.231967,
-        "tri": -2.082346
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -162,13 +162,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 571.855854,
         "pvCarbonM": 1.47429,
         "vanM": -245.473351,
         "bcr": 0.700205,
         "thresholdMin": 11.434059,
-        "tri": -0.384522
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -194,13 +194,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 571.855854,
         "pvCarbonM": 1.47429,
         "vanM": -645.473351,
         "bcr": 0.470404,
         "thresholdMin": 17.029875,
-        "tri": -3.304045
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -226,13 +226,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 571.855854,
         "pvCarbonM": 1.47429,
         "vanM": -392.748305,
         "bcr": 0.593461,
         "thresholdMin": 13.494368,
-        "tri": -1.296261
+        "tri": null
       },
       "after": {
         "annualOpexM": 8,
@@ -258,13 +258,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 571.855854,
         "pvCarbonM": 1.47429,
         "vanM": -545.574526,
         "bcr": 0.512403,
         "thresholdMin": 15.632336,
-        "tri": -3.824923
+        "tri": null
       },
       "after": {
         "annualOpexM": 16,
@@ -290,13 +290,13 @@
         "hoursSaved": 986000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 285.927927,
         "pvCarbonM": 1.47429,
         "vanM": -731.401278,
         "bcr": 0.282098,
         "thresholdMin": 14.231967,
-        "tri": -9.313879
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -322,13 +322,13 @@
         "hoursSaved": 2958000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 857.78378,
         "pvCarbonM": 1.47429,
         "vanM": -159.545424,
         "bcr": 0.843399,
         "thresholdMin": 14.231967,
-        "tri": 1.57349
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -354,7 +354,7 @@
         "hoursSaved": 0,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 0,
         "pvCarbonM": 1.47429,
         "vanM": -1017.329205,
@@ -386,7 +386,7 @@
         "hoursSaved": -493000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": -142.963963,
         "pvCarbonM": 1.47429,
         "vanM": -1160.293168,
@@ -424,7 +424,7 @@
         "vanM": -733.394463,
         "bcr": 0.280508,
         "thresholdMin": 28.519701,
-        "tri": -9.416399
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -450,13 +450,13 @@
         "hoursSaved": 2958000,
         "annualCo2Tonnes": 690.16,
         "horizonTonnes": -30295.2,
-        "carbonPayback": null,
+        "carbonPayback": 72.446969,
         "pvTimeM": 857.78378,
         "pvCarbonM": 3.467476,
         "vanM": -157.552239,
         "bcr": 0.845356,
         "thresholdMin": 9.469389,
-        "tri": 1.595086
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -482,13 +482,13 @@
         "hoursSaved": 1508000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 437.301535,
         "pvCarbonM": 1.47429,
         "vanM": -580.02767,
         "bcr": 0.430678,
         "thresholdMin": 18.611034,
-        "tri": -4.535495
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -514,13 +514,13 @@
         "hoursSaved": 1496000,
         "annualCo2Tonnes": 101.92,
         "horizonTonnes": -47942.4,
-        "carbonPayback": null,
+        "carbonPayback": 490.580848,
         "pvTimeM": 433.821682,
         "pvCarbonM": 0.512063,
         "vanM": -584.46975,
         "bcr": 0.426317,
         "thresholdMin": 18.778064,
-        "tri": -4.632758
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -552,7 +552,7 @@
         "vanM": -415.821143,
         "bcr": 0.592857,
         "thresholdMin": 13.493971,
-        "tri": -1.631517
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -584,7 +584,7 @@
         "vanM": -504.777768,
         "bcr": 0.504539,
         "thresholdMin": 16.003156,
-        "tri": -3.066175
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -610,13 +610,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 571.855854,
         "pvCarbonM": 1.47429,
         "vanM": -445.473351,
         "bcr": 0.562749,
         "thresholdMin": 14.231967,
-        "tri": -2.082346
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -642,13 +642,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 571.855854,
         "pvCarbonM": 1.47429,
         "vanM": -445.473351,
         "bcr": 0.562749,
         "thresholdMin": 14.231967,
-        "tri": -2.082346
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -674,13 +674,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 571.855854,
         "pvCarbonM": 1.47429,
         "vanM": -445.473351,
         "bcr": 0.562749,
         "thresholdMin": 14.231967,
-        "tri": -2.082346
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -712,7 +712,7 @@
         "vanM": -450.999929,
         "bcr": 0.559078,
         "thresholdMin": 14.309281,
-        "tri": -2.169108
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -744,7 +744,7 @@
         "vanM": -446.9806,
         "bcr": 0.561283,
         "thresholdMin": 14.253053,
-        "tri": -2.105919
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -770,13 +770,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -142196.8,
-        "carbonPayback": null,
+        "carbonPayback": 511.177754,
         "pvTimeM": 571.855854,
         "pvCarbonM": 1.47429,
         "vanM": -471.773351,
         "bcr": 0.548587,
         "thresholdMin": 14.599892,
-        "tri": -2.264168
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -808,7 +808,7 @@
         "vanM": -433.638351,
         "bcr": 0.569363,
         "thresholdMin": 14.066401,
-        "tri": -1.997994
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -834,13 +834,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 898.0488,
         "pvCarbonM": 2.315242,
         "vanM": -235.848958,
         "bcr": 0.792425,
         "thresholdMin": 10.10099,
-        "tri": -2.082346
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -866,13 +866,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 460.173707,
         "pvCarbonM": 1.186365,
         "vanM": -517.258354,
         "bcr": 0.47144,
         "thresholdMin": 16.992402,
-        "tri": -2.082346
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -898,13 +898,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 376.716636,
         "pvCarbonM": 1.47429,
         "vanM": -640.612569,
         "bcr": 0.371211,
         "thresholdMin": 21.604126,
-        "tri": -6.008862
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -930,13 +930,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 753.433272,
         "pvCarbonM": 1.47429,
         "vanM": -263.895932,
         "bcr": 0.740975,
         "thresholdMin": 10.802063,
-        "tri": 0.384165
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -962,7 +962,7 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -42196.8,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 571.855854,
         "pvCarbonM": 0,
         "vanM": -433.695414,
@@ -994,13 +994,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -48065.6,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 252.764626,
         "pvCarbonM": 0.651647,
         "vanM": -650.780883,
         "bcr": 0.280267,
         "thresholdMin": 28.597214,
-        "tri": -20.211562
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -1026,13 +1026,13 @@
         "hoursSaved": 1972000,
         "annualCo2Tonnes": 293.44,
         "horizonTonnes": -33393.6,
-        "carbonPayback": null,
+        "carbonPayback": 170.392585,
         "pvTimeM": 794.13343,
         "pvCarbonM": 2.047339,
         "vanM": -302.457007,
         "bcr": 0.724698,
         "thresholdMin": 11.046914,
-        "tri": 1.231303
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,
@@ -1060,13 +1060,13 @@
         "hoursSaved": 4437000,
         "annualCo2Tonnes": 690.16,
         "horizonTonnes": -30295.2,
-        "carbonPayback": null,
+        "carbonPayback": 72.446969,
         "pvTimeM": 1286.675671,
         "pvCarbonM": 3.467476,
         "vanM": 471.339652,
         "bcr": 1.575644,
         "thresholdMin": 7.604117,
-        "tri": 8.44612
+        "tri": null
       },
       "after": {
         "annualOpexM": 10.76,

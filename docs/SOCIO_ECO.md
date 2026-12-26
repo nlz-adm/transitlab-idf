@@ -48,7 +48,7 @@ Le gain physique annuel est G = R − S − M. Le solde en tonnes à H ans est H
 Les calculs supposent des prix constants proches de 2025. Les valeurs 2023 sont multipliées par 1,02 puis 1,009 suivant l’IPC. Les coûts de travaux restent des [scénarios paramétriques](ETALONNAGE.md).
 
 - Temps de 15,18 €/h et taux réel de 3,2 % d’après le [dossier IDFM Bus Bords de Marne, tableau 8](https://www.iledefrance-mobilites.fr/medias/portail-idfm-projets/Z3gJPpbqstJ99Bpc_G_Evaluation_socio_economique.pdf#page=25), qui indique 14,75 € de 2023 pour une heure en 2030. Les deux valeurs restent ajustables.
-- Prix du carbone P₀ de 263 €/tCO₂e après conversion de 256 € de 2023. L’[avis du Conseil scientifique du 21 mai 2025, p. 1](https://www.strategie-plan.gouv.fr/files/files/Publications/ESE%20-%20Juin%202025/Avis%20du%20CS%20ESE%20FS%20du%2021%20mai%202025%20-%20VAC%20V2bis.pdf#page=1) prévoit une progression réelle de 3,2 % par an jusqu’en 2060 puis un plateau. Le taux de croissance de ce prix est indépendant du taux d’actualisation testé. La formule continue avec les taux publiés arrondis conduit à 771,0 € de 2023 contre 771,3 dans le tableau institutionnel en 2060.
+- Prix du carbone P₀ de 263 €/tCO₂e après conversion de 256 € de 2023. L’[avis du Conseil scientifique du 21 mai 2025, p. 1](https://www.strategie-plan.gouv.fr/files/files/Publications/ESE%20-%20Juin%202025/Avis%20du%20CS%20ESE%20FS%20du%2021%20mai%202025%20-%20VAC%20V2bis.pdf#page=1) prévoit une progression réelle de 3,2 % par an jusqu’en 2060 puis un plateau. Le taux de croissance de ce prix est indépendant du taux d’actualisation testé. La capitalisation annuelle au taux publié arrondi conduit à 771,0 € de 2023 contre 771,3 dans le tableau institutionnel en 2060.
 
 L’année zéro conventionnelle est 2025. Les travaux et C sont comptés immédiatement. Les flux annuels sont versés en fin d’année dès 2026. H = 30 ans par convention, de 10 à 60 dans l’interface. Les montants suivants sont en M€ et r est un taux réel en fraction.
 
@@ -82,7 +82,7 @@ Les deux versions donnent les mêmes écarts pour les charges directes de T3 Sud
 
 Reproduire les 31 essais par `node tools/research-beta-balance.mjs --json`. Le scénario central de 4 km et trois arrêts suppose 800 M€ de travaux, 10,76 M€ de charges annuelles, 60 000 voyages sur 290 jours, A = 5 %, X = 10 %, 8 minutes gagnées, 8 km par trajet reporté, C = 50 000 t, S = 400 t/an, M = 100 t/an, F = 1 000 t. Les autres paramètres viennent des réglages décrits plus haut.
 
-Pour la seule comparaison, le script reconstruit V8 à 114 g/voyageur-km et valeur carbone constante. Il fournit à V9 un scénario de kilomètres nets égal aux voyageurs-km transférés × fraction de circulation retirée / 1,4 − km routiers ajoutés. La fraction vaut 1 dans le scénario de départ. Ce scénario optimiste ne sert jamais de valeur par défaut dans la carte.
+Pour la seule comparaison, le script exécute la [copie exacte du calcul V8](../tools/fixtures/beta-socioeco-v8.mjs) à 114 g/voyageur-km et valeur carbone constante. L’ancienne fonction renvoyait un délai même au-delà de H et aucun TRI en présence d’une charge terminale. Le délai V8 hors horizon n’était pas affiché dans la carte. Il fournit à V9 un scénario de kilomètres nets égal aux voyageurs-km transférés × fraction de circulation retirée / 1,4 − km routiers ajoutés. La fraction vaut 1 dans le scénario de départ. Ce scénario optimiste ne sert jamais de valeur par défaut dans la carte.
 
 | Hypothèse modifiée | VAN V8 en M€ | VAN V9 en M€ | Gain physique V9 en t sur H |
 | --- | ---: | ---: | ---: |

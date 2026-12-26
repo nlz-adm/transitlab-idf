@@ -1,16 +1,17 @@
 // Comparaisons de périmètre et tests de sensibilité. Le cas chiffré est fictif.
 import {readFileSync} from 'node:fs';
 import {computeSocioEco,annuityFactor,carbonInventory,priceFactor} from '../assets/beta-socioeco.js';
+import {computeSocioEco as computeV8} from './fixtures/beta-socioeco-v8.mjs';
 const original=JSON.parse(readFileSync(new URL('../docs/audit-beta.json',import.meta.url)));
 const base={...original.base};
-const model=(cfg,capex=800)=>computeSocioEco({lengthMeters:4000,lengthFactor:100,stopCount:3,capex:{mid:capex},cfg}).mid;
+const model=(cfg,capex=800,compute=computeSocioEco)=>compute({lengthMeters:4000,lengthFactor:100,stopCount:3,capex:{mid:capex},cfg}).mid;
 function simulate(change){
   const {capex=800,vehicleFraction=1,extraKm=0,...settings}=change;
   const cfg={...base,...settings};
   const shifted=cfg.trafficOverride*cfg.operatingDays*cfg.carShare/100;
   const allocated=shifted*cfg.tripLengthKm;
-  // Équivalence numérique de la formule 8, en voyageurs-km à 114 g.
-  const before=model({...cfg,netVehicleKm:allocated,carCo2:114,carbonGrowth:0},capex);
+  // Exécuter le moteur historique complet, y compris ses règles de publication du TRI.
+  const before=model(cfg,capex,computeV8);
   // Hypothèse de diagnostic, jamais employée pour remplir un champ dans la carte.
   const vehicleKm=vehicleFraction*allocated/1.4-extraKm;
   const after=model({...cfg,netVehicleKm:vehicleKm,carCo2:159},capex);
