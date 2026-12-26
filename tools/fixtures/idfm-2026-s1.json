@@ -1,0 +1,112 @@
+{
+  "source": "© Île-de-France Mobilités, S1 2026, ODbL 1.0",
+  "files": {
+    "audit-surface-1er.csv": {
+      "sha256": "6d7e78b08c452fe0b25a6948d024807212bbec9680a2aeefc38c2e122efe8a89",
+      "rows": 720069,
+      "url": "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/validations-reseau-surface-nombre-validations-par-jour-1er-trimestre/exports/csv?limit=-1&delimiter=%3B"
+    },
+    "audit-surface-2eme.csv": {
+      "sha256": "9b88bd83eea463dc1d2ef486705c19f8dd3405993029e016428aefe7a0f81d0c",
+      "rows": 707734,
+      "url": "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/validations-reseau-surface-nombre-validations-par-jour-2eme-trimestre/exports/csv?limit=-1&delimiter=%3B"
+    },
+    "audit-ferre-1er.csv": {
+      "sha256": "7b9fe20b39195744195cde940a3320be203fbe79d390e3cf3e8724c2e76f39b4",
+      "rows": 458336,
+      "url": "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/validations-reseau-ferre-nombre-validations-par-jour-1er-trimestre/exports/csv?limit=-1&delimiter=%3B"
+    },
+    "audit-ferre-2eme.csv": {
+      "sha256": "1d54a61ccc63a97f6a0a8c71fcc448b45a4a5624ce60fa6f05bc11483581546e",
+      "rows": 464229,
+      "url": "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/validations-reseau-ferre-nombre-validations-par-jour-2eme-trimestre/exports/csv?limit=-1&delimiter=%3B"
+    }
+  },
+  "cases": {
+    "T2": {
+      "days": 129,
+      "expected": 129,
+      "median": 128709
+    },
+    "T5": {
+      "days": 129,
+      "expected": 129,
+      "median": 31043
+    },
+    "T6": {
+      "days": 129,
+      "expected": 129,
+      "median": 56925
+    },
+    "T7": {
+      "days": 129,
+      "expected": 129,
+      "median": 23911
+    },
+    "T8": {
+      "days": 129,
+      "expected": 129,
+      "median": 30634
+    },
+    "T9": {
+      "days": 129,
+      "expected": 129,
+      "median": 66350
+    },
+    "T10": {
+      "days": 129,
+      "expected": 129,
+      "median": 19683
+    },
+    "T3a": {
+      "days": 129,
+      "expected": 129,
+      "median": 142403
+    },
+    "T3b": {
+      "days": 129,
+      "expected": 129,
+      "median": 147313
+    },
+    "M4a": {
+      "days": 129,
+      "expected": 129,
+      "median": 19649
+    },
+    "M4b": {
+      "days": 129,
+      "expected": 129,
+      "median": 18416
+    },
+    "M8": {
+      "days": 127,
+      "expected": 129,
+      "median": 12105
+    },
+    "M11": {
+      "days": 129,
+      "expected": 129,
+      "median": 39772
+    },
+    "M12a": {
+      "days": 129,
+      "expected": 129,
+      "median": 8856
+    },
+    "M12b": {
+      "days": 129,
+      "expected": 129,
+      "median": 14088
+    },
+    "M13": {
+      "days": 129,
+      "expected": 129,
+      "median": 21483
+    },
+    "M14": {
+      "days": 129,
+      "expected": 129,
+      "median": 22527
+    }
+  }
+}

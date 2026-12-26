@@ -88,14 +88,14 @@ test('Relief IGN, interpolation entre bandes et détection de la Seine',()=>{
   assert.equal(part.dense,1);
   assert(part.grade>0 && part.heights.every(Number.isFinite));
 });
-test('L’insertion dépend du mode, des pentes, des densités et de l’eau',()=>{
+test('Le sol seul ne justifie aucune insertion',()=>{
   const choose=(props,mode='Metro')=>insertion({terrain:{...t,...props}},mode).type;
-  assert.equal(choose({}),'surface');
-  assert.equal(choose({dense:.85}),'tunnel');
-  assert.equal(choose({dense:.85},'Tramway'),'surface');
-  assert.equal(choose({water:['La Marne']}),'air');
-  assert.equal(choose({grade:5,heights:[30,10,31]}),'air');
-  assert.equal(choose({grade:5,heights:[30,60,31]}),'tunnel');
+  assert.equal(choose({}),null);
+  assert.equal(choose({dense:.85}),null);
+  assert.equal(choose({dense:.85},'Tramway'),null);
+  assert.equal(choose({water:['La Marne']}),null);
+  assert.equal(choose({grade:5,heights:[30,10,31]}),null);
+  assert.equal(choose({grade:5,heights:[30,60,31]}),null);
   assert.equal(choose({water:null}),null);
   assert.equal(choose({heights:[null,50]}),null);
   assert.equal(choose({coverage:.5}),null);
@@ -135,7 +135,7 @@ test('Calcul complet sur la variante de Vincennes, incluant la zone de recouvrem
   assert(demand(result,assumptions('Metro')).mid>0);
 });
 
-import {equivalent,trafficFit,references,validations} from '../assets/beta-calibration.js';
+import {equivalent,trafficFit,references,validations,trafficSupport} from '../assets/beta-calibration.js';
 import {observations} from '../assets/beta-observed.js';
 
 test('TP01 et coûts observés, sans transfert entre modes',()=>{
@@ -167,8 +167,8 @@ test('Regroupement par ligne, aucune phase de la ligne testée dans la médiane'
       assert.equal(t.predicted,t.base*ratio);
     }
   }
-  assert.equal(Math.round(100*trafficFit('Metro',800).error),25);
-  assert.equal(Math.round(100*trafficFit('Tramway',800).error),14);
+  assert.equal(Math.round(100*trafficFit('Metro',800).error),26);
+  assert.equal(Math.round(100*trafficFit('Tramway',800).error),12);
 });
 test('Les validations et les scénarios de voyages restent distincts',()=>{
   const study={trips:{fresh:12000,shared:10000},stops:[a,b],coverage:1};
@@ -181,4 +181,46 @@ test('Les validations et les scénarios de voyages restent distincts',()=>{
   assert.equal(validations(study,fit,cfg).mid,x.mid/2);
   assert.equal(validations({...study,coverage:.94},fit,cfg),null);
   assert.equal(validations(study,trafficFit('RER',800),cfg),null);
+});
+
+test('Sens du tracé, branches et recouvrement partiel du génie civil',()=>{
+  const f=study({extension:null}),r=study({paths:[[b,a]],extension:null});
+  assert.equal(f.length,r.length);
+  assert.equal(f.total,r.total);
+  assert.equal(f.added,r.added);
+  assert.throws(()=>study({paths:[[a,b,a]]}),/superposés/);
+  const m={lat:(a.lat+b.lat)/2,lng:(a.lng+b.lng)/2};
+  assert.throws(()=>study({paths:[[a,b],[b,m]]}),/superposés/);
+});
+test('Réserver les analogies aux familles observées et aux arrêts localisés',()=>{
+  const r=study(),metro=trafficFit('Metro',800),tram=trafficFit('Tramway',800);
+  assert.equal(trafficSupport(r,metro),null);
+  assert(trafficSupport({...r,branched:true},metro));
+  assert(trafficSupport({...r,extension:null},metro));
+  assert(trafficSupport(r,tram));
+  assert(trafficSupport({...r,extension:null},tram));
+  assert.equal(trafficSupport({...r,extension:null,stops:Array(13).fill(a)},tram),null);
+  assert.equal(validations({...r,unlocated:1},metro,assumptions('Metro')),null);
+  assert.equal(validations({...r,coverage:NaN},metro,assumptions('Metro')),null);
+});
+
+// Même entrée dans la CI existante pour le contrôle numérique du relief.
+import './test-beta-terrain.mjs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+test('Reproduction hors ligne de l’audit figé, sans recalage sur les témoins',()=>{
+  const audit=JSON.parse(execFileSync(process.execPath,['--no-warnings',fileURLToPath(new URL('./audit-beta.mjs',import.meta.url))]));
+  const expected=JSON.parse(read('docs/audit-beta.json'));
+  for(const key of Object.keys(expected))assert.deepEqual(audit[key],expected[key],key);
+  assert.deepEqual(audit.changes.after,{terrain:[null,null,null],singleOD:null});
+  const external=audit.comparison[800];
+  assert.equal(external.after.n,5);
+  assert.equal(external.after.covered,2);
+  assert.deepEqual(external.before.rows.map(r=>r.key),external.after.rows.map(r=>r.key));
+  assert.ok(external.simple.mae<external.after.mae);
+  assert.equal(audit.external.details.filter(r=>r.primary&&r.radius===800&&r.combined===null).length,1);
+  assert.equal(audit.works.external.covered,1);
+  assert.equal(audit.nested[800].rows.filter(r=>r.jobs).length,7);
+  assert.ok(audit.temporal.Tramway800.after.mae<audit.temporal.Tramway800.before.mae);
+  assert.equal(Object.values(audit.time).reduce((n,m)=>n+m.fixed.n,0),45);
 });

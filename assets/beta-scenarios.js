@@ -1,10 +1,10 @@
-import {costFit} from './beta-calibration.js?v=3';
+import {costFit} from './beta-calibration.js?v=8';
 export const types={surface:'Surface',air:'Aérien',tunnel:'Souterrain'};
 // Scénarios de travail en M€ HT, et non prix contractuels. Voir docs/BETA_ETUDES.md.
 export function assumptions(mode) {
   const rates=mode==='Tramway'?[[32,4],[65,14],[130,42]]:
     mode==='Metro'?[[50,18],[85,32],[175,75]]:[[55,24],[100,45],[210,105]];
-  const settings={rates:{},lengthFactor:110,spread:35,age:93,capture:mode==='Tramway'?20:30,overlap:50,other:0,intensity:100,benchmarks:{}};
+  const settings={rates:{},lengthFactor:100,spread:35,age:93,capture:mode==='Tramway'?20:30,overlap:50,other:0,intensity:100,benchmarks:{}};
   for(const [i,type] of Object.keys(types).entries()) {
     const fit=costFit(mode,type,rates[i]);
     settings.rates[type]=rates[i].map(price=>Math.round(price*(fit?.factor??1)*2)/2);
@@ -28,7 +28,7 @@ export function mobility(code) {
   return ['77','78','91','95'].includes(dept) ? .53 : null;
 }
 export function demand({trips,coverage,unlocated},s) {
-  if(!trips || coverage<.95 || unlocated || trips.unknown) return null;
+  if(!trips || !(coverage>=.95) || unlocated || trips.unknown) return null;
   const pool=(trips.fresh+trips.shared*s.overlap/100)*s.age/100;
   const estimate=ratio=>pool*Math.min(100,s.capture*ratio)/100+s.other;
   return {low:estimate(.5),mid:estimate(1),high:estimate(1.5)};

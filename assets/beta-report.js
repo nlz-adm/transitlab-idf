@@ -1,5 +1,5 @@
-import {scenarios} from './beta-estimates.js?v=7';
-import {renderMobility} from './beta-access.js?v=4';
+import {scenarios} from './beta-estimates.js?v=8';
+import {renderMobility} from './beta-access.js?v=8';
 const fmt=n=>n.toLocaleString('fr-FR');
 const km=m=>(m/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' km';
 const residents=n=>n===null?'n.d.':n===0?'0':n<100?'< 100':'≈ '+fmt(Math.round(n/100)*100);
@@ -17,11 +17,11 @@ export function advice({commutes,stops,segments,lengths,coverage,added,total,lin
   if(lengths.unknown) tips.push('Des portions restent sans classe d’exposition. Vérifier les cartes locales et demander des reconnaissances géotechniques.');
   if(!clay && !lengths.carriere && !lengths.gypse && !lengths.unknown) tips.push('Compléter les cartes par des sondages et une étude des nappes, des cavités et des réseaux enterrés.');
   if(coverage<1 || unlocated) tips.push('Couverture statistique partielle. Compléter les secteurs manquants avant de comparer les variantes.');
-  if(total>0 && added!==null && coverage>=.98) tips.push(added*2>total?
+  if(total>0 && added!==null && !unlocated && coverage>=.98) tips.push(added*2>total?
     'La majorité des habitants estimés est hors du rayon du réseau ferré actuel. Vérifier les cheminements piétons et les besoins de rabattement en bus.':
     'Au moins la moitié des habitants estimés est déjà proche du réseau ferré. Comparer les temps de trajet gagnés avec une variante moins redondante.');
-  if(lines.length) tips.push('Raccordement potentiel avec '+lines.join(', ')+'. Mesurer les temps de correspondance et vérifier la capacité des quais.');
-  else tips.push('Aucune autre ligne en service aux arrêts étudiés. Tester une variante desservant un pôle de correspondance.');
+  if(lines.length) tips.push('Autres lignes à 250 m au plus à vol d’oiseau · '+lines.join(', ')+'. Mesurer les temps de correspondance et vérifier la capacité des quais.');
+  else tips.push('Aucune autre ligne repérée à 250 m dans la base. Tester une variante desservant un pôle de correspondance.');
   const jobs=towns.filter(t=>t.jobs!=null).sort((a,b)=>b.jobs-a.jobs)[0];
   const benefit=commutes?.studies.flatMap((s,i)=>s.out.map(o=>({...o,i})))
     .filter(o=>o.n>=200 && o.route?.gain>=5).sort((a,b)=>b.n-a.n||b.route.gain-a.route.gain)[0];
@@ -48,8 +48,8 @@ export function renderReport({host,result,line,radius,map,overlay,closeMobile,re
     const cell=add(metrics,'div');
     add(cell,'strong',value);add(cell,'span',value==='1'?'arrêt étudié':title);
   }
-  add(host,'p','Rayon de '+fmt(radius)+' m à vol d’oiseau'+(line.extension?', départ exclu':'')+'. Population 2022 sur '+fmt(Math.floor(coverage*100))+' % de la surface. Les zones communes sont comptées une fois. « Hors rayon actuel » désigne les habitants proches du projet qui vivent plus loin que ce rayon de toute gare en service, hors bus.');
-  heading('Recommandations');
+  add(host,'p','Rayon de '+fmt(radius)+' m à vol d’oiseau'+(line.extension?', départ exclu':'')+'. Population 2022 sur '+fmt(Math.floor(coverage*100))+' % de la surface. Les zones communes sont comptées une fois. Le décompte porte uniquement sur les cellules documentées. « Hors rayon actuel » désigne les habitants proches du projet qui vivent plus loin que ce rayon de toute gare en service, hors bus.');
+  heading('Points à vérifier');
   const tips=add(host,'ol');
   for(const tip of advice(result)) add(tips,'li',tip);
   heading('Sol par tronçon');
@@ -86,7 +86,7 @@ export function renderReport({host,result,line,radius,map,overlay,closeMobile,re
     add(item,'span',(town.jobs==null?'Emplois n.d.':fmt(town.jobs)+' emplois salariés')+' · '+(town.poverty==null?'Pauvreté n.d.':fmt(town.poverty)+' % de pauvreté'));
   }
   heading('Portée de l’étude');
-  add(host,'p','Échantillons tous les 40 m au plus en ligne droite, sans profondeur. La carte des argiles concerne la surface. Population répartie uniformément dans chaque IRIS, grille de 75 m. Le bilan collectif reste indicatif. Le carbone des travaux est facultatif. Les bus, les effets d’agglomération et les externalités hors CO₂ restent à étudier.');
+  add(host,'p','Échantillons tous les 40 m au plus en ligne droite, sans profondeur. La carte des argiles concerne la surface. Population répartie uniformément dans chaque IRIS, grille de 75 m. La VAN partielle exige un inventaire carbone saisi. Le mode, la capacité et la constructibilité restent à démontrer. Les bus, les effets d’agglomération et les externalités hors CO₂ restent à étudier.');
   const link=add(host,'a','Données, méthode et limites ↗');
   link.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/BETA_ETUDES.md';
   link.target='_blank';link.rel='noopener';

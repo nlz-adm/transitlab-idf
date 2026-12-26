@@ -1,14 +1,14 @@
-import {computeSocioEco,estimateTimeSaving,operatingCosts,socioDefaults} from './beta-socioeco.js?v=7';
+import {computeSocioEco,estimateTimeSaving,operatingCosts,socioDefaults} from './beta-socioeco.js?v=8';
 
 const prefs=new Map();
 const fmt=(n,d=0)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d});
 const sign=n=>n>0?'+':n<0?'−':'';
-const money=n=>Math.abs(n)>=1000?fmt(n/1000,2)+' Md€':
+const money=n=>n==null?'n.d.':Math.abs(n)>=1000?fmt(n/1000,2)+' Md€':
   n!==0 && Math.abs(n)<.1?fmt(n*1000,1)+' k€':fmt(n,Math.abs(n)<1?2:1)+' M€';
 const signed=n=>n==null?'n.d.':sign(n)+money(Math.abs(n));
 const ratio=n=>n==null?'n.d.':n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const rate=n=>n==null?'—':fmt(n,1)+' %';
-const hours=n=>n==null?'n.d.':n>=1e6?fmt(n/1e6,2)+' million'+(n>=2e6?'s':'')+' h':fmt(n)+' h';
+const hours=n=>n==null?'n.d.':Math.abs(n)>=1e6?fmt(n/1e6,2)+' million'+(n>=2e6?'s':'')+' h':fmt(n)+' h';
 const key=l=>JSON.stringify([l.mode,l.extension,l.stops,l.branches]);
 
 // Les projets supprimés ou redessinés ne doivent plus apparaître dans le comparatif.
@@ -28,7 +28,7 @@ export function projectHistory(getLines) {
 }
 
 export function balanceView({panel,add,line,radius,result,record}) {
-  const id=line.id+'|'+line.mode;
+  const id=line.id+'|'+key(line);
   const section=add(panel,'details','','socioeco');
   section.open=true;
   add(section,'summary','Bilan socio-économique');
@@ -43,64 +43,70 @@ export function balanceView({panel,add,line,radius,result,record}) {
   const inferred=estimateTimeSaving(result.commutes,result.zones);
   let cfg=prefs.get(id)||socioDefaults(line.mode),model;
 
-  function central(socio,source) {
+  function central(socio) {
     const {mid:m,low,high}=socio;
     const complete=m.vanM!==null;
     const net=m.annualCo2Tonnes;
-    const years=cfg.horizon+' ans à '+rate(cfg.discountRate);
-    add(results,'div','Scénario central · '+years,'eyebrow');
-    const verdict=add(results,'div','','socioeco-verdict '+(complete&&m.vanM<0?'negative':'positive'));
-    add(verdict,'strong',complete?'VAN collective '+signed(m.vanM):'Temps de référence manquant');
-    add(verdict,'div',!complete?'Renseigne un gain moyen dans « Ajuster le bilan » pour calculer la rentabilité.':
-      m.vanM<0?'Les gains chiffrés ne couvrent pas les coûts.':
-      m.vanM>0?'Les gains chiffrés dépassent les coûts.':'Les coûts et les gains s’équilibrent.');
+    add(results,'div','Simulation partielle · '+cfg.horizon+' ans à '+rate(cfg.discountRate),'eyebrow');
+    const verdict=add(results,'div','','socioeco-verdict');
+    add(verdict,'strong',complete?'VAN partielle '+signed(m.vanM):'Bilan incomplet');
+    const missing=[];
+    if(!model.capex)missing.push('variante de travaux');
+    if(m.annualOpexM===null)missing.push('charges');
+    if(m.carTrips===null)missing.push('report automobile');
+    if(m.comparableTrips===null)missing.push('part non comparable');
+    if(m.hoursSaved===null)missing.push('gain de temps');
+    if(m.carTrips>0 && m.carTonnes===null)missing.push('distance routière');
+    if(!Number.isFinite(cfg.serviceTonnes))missing.push('service');
+    if(!Number.isFinite(cfg.maintenanceTonnes))missing.push('maintenance');
+    if(cfg.constructionTonnes===null)missing.push('chantier');
+    if(cfg.endTonnes===null)missing.push('fin de période');
+    add(verdict,'div',missing.length?'À préciser · '+missing.join(', ')+'.':
+      'Ce solde porte sur les effets saisis. Il ne valide ni le choix du mode ni l’investissement.');
     const container=add(results,'div','','figures');
     function card(title,value,detail) {
       const row=add(container,'div');
       add(row,'span',title);add(row,'strong',value);add(row,'span',detail);
     }
-    card('Exploitation annuelle',money(m.annualOpexM),fmt(m.effectiveKm,2)+' km · '+socio.stopCount+' arrêt'+(socio.stopCount>1?'s':''));
-    card('Temps gagné / an',hours(m.hoursSaved),socio.timeSavingMin===null?'Aucune comparaison':fmt(socio.timeSavingMin,1)+' min par trajet comparable');
-    card(net>=0?'CO₂e évité / an':'Surplus CO₂e / an',fmt(Math.abs(net),Math.abs(net)<10?2:0)+' t','Usage uniquement');
+    card('Charges simulées / an',money(m.annualOpexM),fmt(m.effectiveKm,2)+' km · '+socio.stopCount+' arrêt'+(socio.stopCount>1?'s':''));
+    card(m.hoursSaved<0?'Temps perdu / an':'Temps gagné / an',hours(m.hoursSaved==null?null:Math.abs(m.hoursSaved)),
+      socio.timeSavingMin===null?'Aucune moyenne saisie':fmt(socio.timeSavingMin,1)+' min par trajet comparable');
+    card(net<0?'Surplus CO₂e / an':'CO₂e évité / an',net===null?'n.d.':fmt(Math.abs(net),1)+' t','Service et entretien, hors travaux');
     card('Bénéfices / coûts',ratio(m.bcr),m.bcr===null?'Ratio indisponible':'Équilibre à 1');
-    if(complete){
-      const max=Math.max(m.pvBenefitsM,m.pvCostsM,1e-6);
-      for(const [label,value,cls] of [['Bénéfices',m.pvBenefitsM,'benefit'],['Coûts',m.pvCostsM,'cost']]){
-        const row=add(results,'div','','balance-bar '+cls);
-        add(row,'span',label+' actualisés');add(row,'b',money(value));
-        const track=add(row,'div');add(track,'div').style.width=100*value/max+'%';
-      }
-      if(m.thresholdMin!==null)add(results,'p',m.thresholdMin===0?
-        'Le bilan atteint déjà l’équilibre sans gain de temps.':
-        'À fréquentation constante, l’équilibre demande '+fmt(m.thresholdMin,1)+' min gagnées par trajet comparable.','breakpoint');
+    add(results,'p',fmt(m.dailyTrips)+' voyages/jour saisis · '+fmt(m.annualTrips)+' par an. '+
+      (m.comparableTrips===null?'':fmt(m.comparableTrips)+' trajets comparables par an. ')+
+      'Hors achat et renouvellement financier des rames, décongestion et effets non valorisés.');
+    const emissions=add(results,'details');
+    add(emissions,'summary','Inventaire carbone différentiel');
+    for(const [label,value] of [['Route évitée / an',m.carTonnes],['Service net / an',cfg.serviceTonnes],
+      ['Entretien et renouvellement / an',cfg.maintenanceTonnes],['Chantier et matériel initial',cfg.constructionTonnes],
+      ['Fin de période',cfg.endTonnes]])add(emissions,'p',label+' · '+(value===null?'n.d.':fmt(value,1)+' tCO₂e'));
+    add(emissions,'strong',m.horizonTonnes===null?'Solde physique indisponible':
+      fmt(Math.abs(m.horizonTonnes),1)+' tCO₂e '+(m.horizonTonnes>=0?'évitées':'supplémentaires')+' sur '+cfg.horizon+' ans');
+    if(cfg.constructionTonnes>0 && net!==null)add(emissions,'p',m.carbonPayback!==null&&m.carbonPayback<=cfg.horizon?
+      'Chantier compensé en '+fmt(m.carbonPayback,1)+' ans avant fin de période.':'Chantier non compensé sur cet horizon.');
+    if(m.thresholdMin!==null)add(results,'p','Gain requis pour une VAN au moins nulle · '+fmt(m.thresholdMin,1)+' min par trajet comparable.','breakpoint');
+    if(!complete)return;
+    const max=Math.max(m.pvBenefitsM,m.pvCostsM,1e-6);
+    for(const [label,value,cls] of [['Bénéfices',m.pvBenefitsM,'benefit'],['Coûts',m.pvCostsM,'cost']]){
+      const row=add(results,'div','','balance-bar '+cls);
+      add(row,'span',label+' actualisés');add(row,'b',money(value));
+      const track=add(row,'div');add(track,'div').style.width=100*value/max+'%';
     }
-    const traffic=cfg.trafficOverride!==null?'trafic saisi':source==='validations'?'validations estimées':'scénario résidentiel';
-    add(results,'p',fmt(m.dailyTrips)+' voyages/jour · '+traffic+'. '+(socio.timeSource==='manual'?'Temps saisi.':
-      'Temps comparables sur '+socio.timeSampleCount+' des '+socio.pairCount+' relations retenues. Bus exclus, gain potentiellement surestimé.'));
-    add(results,'p','Pré-bilan partiel. '+(cfg.constructionTonnes===null?'Carbone des travaux exclu. ':'Carbone des travaux inclus. ')+'Hors achat des rames, renouvellement et décongestion.');
     const scenarios=add(results,'details');
-    add(scenarios,'summary','Trois scénarios et rentabilité');
+    add(scenarios,'summary','Sensibilité au coût des travaux');
     const table=add(scenarios,'table');
     const top=add(add(table,'thead'),'tr');
-    for(const label of ['Scénario','VAN','B/C','TRI'])add(top,'th',label);
+    for(const label of ['Devis','VAN','B/C','TRI'])add(top,'th',label);
     const tbody=add(table,'tbody');
-    for(const [label,data] of [['Prudent',low],['Central',m],['Haut',high]]){
+    for(const [label,data] of [['Haut',low],['Central',m],['Bas',high]]){
       const row=add(tbody,'tr','',data===m?'preferred':'');
       add(row,'th',label).scope='row';
       for(const v of [signed(data.vanM),ratio(data.bcr),rate(data.triPct)])add(row,'td',v);
     }
-    add(scenarios,'p','Le scénario prudent combine le devis haut et le trafic bas. Le scénario haut fait l’inverse. Le trafic saisi reste fixe. Le TRI est le taux annulant la VAN. Le tiret indique qu’il n’existe pas de taux calculable.');
-    if(complete){
-      add(scenarios,'p','Solde annuel collectif après exploitation · '+signed(m.annualNetM)+'. '+(m.vanPerEuro===null?'':'VAN par euro de travaux · '+ratio(m.vanPerEuro)+' €. ')+(m.paybackYears===null?'Pas de retour brut sur cet horizon.':'Retour brut en '+fmt(m.paybackYears,1)+' ans avant actualisation.'));
-    }
-    const breakdown=add(results,'details');
-    add(breakdown,'summary','Détail annuel et bilan carbone');
-    add(breakdown,'p',money(m.opexTrackM)+' pour la ligne et '+money(m.opexStopsM)+' de charges par arrêt cumulées. Investissement initial en travaux de '+money(m.capexM)+'.');
-    add(breakdown,'p',fmt(m.annualTrips)+' voyages/an dont '+fmt(m.carTrips)+' venant de la voiture. Temps valorisé sur les '+fmt(m.comparableTrips)+' autres voyages.'+(complete?' Gain collectif de temps de '+money(m.annualTimeBenefitM)+'/an.':''));
-    add(breakdown,'p',fmt(m.carTonnes,1)+' tCO₂e routières évitées, moins '+fmt(m.railTonnes,1)+' tCO₂e pour les voyages sur le tronçon ('+fmt(m.railKm,2)+' km en moyenne). Effet climat annuel de '+signed(m.annualCo2BenefitM)+'.');
-    add(breakdown,'p',m.horizonTonnes===null?'Saisis les émissions des travaux pour évaluer aussi le solde sur la période.':
-      'Sur '+cfg.horizon+' ans, travaux compris · '+fmt(Math.abs(m.horizonTonnes))+' tCO₂e '+(m.horizonTonnes>=0?'évitées.':'supplémentaires.')+
-      (cfg.constructionTonnes===0?'':m.carbonPayback!==null&&m.carbonPayback<=cfg.horizon?' Compensation des travaux en '+fmt(m.carbonPayback,1)+' ans.':' Les économies ne compensent pas les travaux sur cette période.'));
+    add(scenarios,'p','Seuls les travaux varient. TRI non publié si le flux final diffère ou si aucune racine unique n’est calculée.');
+    add(scenarios,'p','Solde courant après exploitation · '+signed(m.annualNetM)+'/an. VAN par euro de travaux · '+ratio(m.vanPerEuro)+' €.');
+    add(scenarios,'p','Effet temps · '+signed(m.annualTimeBenefitM)+'/an. Effet climat courant · '+signed(m.annualCo2BenefitM)+'/an.');
   }
 
   function render() {
@@ -110,10 +116,11 @@ export function balanceView({panel,add,line,radius,result,record}) {
       commutes:result.commutes,zones:result.zones,...model,cfg};
     const output=computeSocioEco(params);
     const m=output?.mid||operatingCosts(params);
-    if(output)central(output,model.source);
+    add(results,'p',model.capex?'Travaux simulés · '+model.label+' · '+money(model.capex.mid)+'.':'Choisis une variante de travaux dans « Modifier les hypothèses » pour simuler la VAN.');
+    if(output)central(output);
     else {
-      add(results,'strong',money(m.annualOpexM)+' d’exploitation par an');
-      add(results,'p','Trafic indisponible. Saisis un volume journalier dans « Ajuster le bilan » pour compléter les autres indicateurs.');
+      add(results,'strong','Charges simulées · '+money(m.annualOpexM)+'/an');
+      add(results,'p','Les validations et les flux de salariés ne mesurent pas les voyages concernés. Renseigne le scénario dans « Ajuster le bilan ». Un champ vide signifie que la valeur est inconnue.');
     }
     const list=record?.(line,{m,radius,rate:cfg.discountRate,horizon:cfg.horizon});
     if(list?.length>1){
@@ -143,20 +150,24 @@ export function balanceView({panel,add,line,radius,result,record}) {
     };
     add(form,'strong','Exploitation et voyages');
     const reference=line.mode==='Metro'?'M13':line.mode==='Tramway'?'T2':null;
-    add(form,'p',reference?'Repère '+reference+' par km, installations comprises. Le supplément par arrêt est facultatif.':'Coûts de scénario à confirmer auprès de l’exploitant.');
-    field('Ligne (M€/km/an)','opexPerKm',0,50,.01);
+    add(form,'p',reference?'Repère '+reference+' par km, installations comprises. Le supplément par arrêt est facultatif.':'Aucun coût d’exploitation étalonné pour ce mode. Renseigner un devis.');
+    field('Ligne (M€/km/an)','opexPerKm',0,50,.01,'n.d.');
     field('Supplément par arrêt (M€/an)','opexPerStop',0,10,.01);
-    field('Voyages par jour','trafficOverride',0,1e7,1,'Auto');
-    field('Jours équivalents par an','operatingDays',1,365);
-    field('Minutes gagnées par trajet hors voiture','timeSavingOverride',0,180,.1,inferred.minutes===null?'n.d.':fmt(inferred.minutes,1));
-    add(form,'p','Efface le trafic ou le gain saisi pour revenir au calcul automatique. Les anciens automobilistes sont exclus du gain de temps faute de trajet routier simulé.');
-    add(form,'strong','Émissions d’usage et de construction');
-    field('Part venant de la voiture (%)','carShare',0,100,.1);
-    field('Distance routière évitée (km)','tripLengthKm',0,300,.1);
-    field('Part moyenne du tracé parcourue (%)','railShare',0,100);
+    field('Voyages simples par jour','trafficOverride',0,1e7,1,'n.d.');
+    field('Jours équivalents par an','operatingDays',1,366);
+    field('Part venant de la voiture (%)','carShare',0,100,.1,'n.d.');
+    field('Autres trajets non comparables (%)','excludedShare',0,100,.1,'n.d.');
+    field('Minutes gagnées par trajet comparable','timeSavingOverride',-180,180,.1,'n.d.');
+    add(form,'p','Deux parts distinctes du trafic total. Exclure aussi les voyages induits ou sans référence. Le gain saisi doit couvrir tous les trajets restants, pertes comprises.');
+    if(inferred.minutes!==null)add(form,'p','Diagnostic rail et marche · '+fmt(inferred.minutes,1)+' min sur '+inferred.sampleCount+'/'+inferred.pairCount+' relations. Cette moyenne partielle ne sert pas au bilan.');
+    add(form,'strong','Carbone par rapport au scénario sans projet');
+    field('Distance routière évitée (km)','tripLengthKm',0,300,.1,'n.d.');
     field('Voiture (gCO₂e/voyageur-km)','carCo2',0,500,.1);
-    field('Ligne (gCO₂e/voyageur-km)','railCo2',0,200,.1);
-    field('Travaux (tCO₂e)','constructionTonnes',0,1e8,1,'Exclus');
+    field('Travaux et rames initiales (tCO₂e)','constructionTonnes',0,1e8,.1,'n.d.');
+    field('Service net (tCO₂e/an)','serviceTonnes',-1e7,1e7,.1,'n.d.');
+    field('Entretien et renouvellement (tCO₂e/an)','maintenanceTonnes',-1e7,1e7,.1,'n.d.');
+    field('Fin de période (tCO₂e)','endTonnes',0,1e8,.1,'n.d.');
+    add(form,'p','Service = traction, gares et variations d’offre des autres transports collectifs. La voiture est déjà comptée séparément. Évite les recouvrements entre postes. Inscris 0 uniquement pour un écart nul documenté.');
     add(form,'strong','Valeurs collectives');
     field('Temps (€/h)','valueOfTime',0,100,.01);
     field('Carbone (€/tCO₂e)','carbonPrice',0,3000,1);
@@ -165,7 +176,10 @@ export function balanceView({panel,add,line,radius,result,record}) {
     const status=add(form,'p');status.setAttribute('role','status');
     form.oninput=()=>{
       if(!form.checkValidity()){status.textContent='Valeur hors limites. Le bilan conserve les dernières valeurs valides.';return;}
-      for(const [field,key] of inputs)cfg[key]=field.value===''?null:field.valueAsNumber;
+      const next={...cfg};
+      for(const [field,key] of inputs)next[key]=field.value===''?null:field.valueAsNumber;
+      if(next.carShare+next.excludedShare>100){status.textContent='Les parts dépassent 100 %. Dernières valeurs valides conservées.';return;}
+      cfg=next;
       prefs.set(id,cfg);render();status.textContent='Bilan actualisé.';
     };
     const reset=add(form,'button','Rétablir les hypothèses du bilan','button small');

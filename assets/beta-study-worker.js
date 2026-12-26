@@ -1,9 +1,9 @@
-import {unpackBand} from './beta-terrain.js?v=2';
-import {analyse,validate} from './beta-study.js?v=4';
+import {unpackBand} from './beta-terrain.js?v=8';
+import {analyse,validate} from './beta-study.js?v=8';
 import {decode} from './rail-motion.js?v=9';
 
-import {commuteStudy} from './beta-commutes.js?v=4';
-import {buildNetwork} from './beta-routing.js?v=4';
+import {commuteStudy} from './beta-commutes.js?v=8';
+import {buildNetwork} from './beta-routing.js?v=8';
 let network;
 const files=new Map();
 function read(path) {
@@ -47,7 +47,7 @@ self.onmessage=async({data})=>{
     } catch { result.commutes=null; }
     self.postMessage({id,result});
   } catch(e) {
-    self.postMessage({id,error:/^(Ajoute|Limite|Tracé|Choisis|Rayon)/.test(e.message)?e.message:
+    self.postMessage({id,error:/^(Ajoute|Limite|Tracé|Tronçons|Coordonnées|Arrêts|Choisis|Rayon)/.test(e.message)?e.message:
       'Données indisponibles. Vérifie ta connexion et réessaie avec un navigateur récent.'});
   }
 };

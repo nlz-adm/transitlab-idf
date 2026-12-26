@@ -1,0 +1,555 @@
+{
+  "traffic": {
+    "Metro500": [
+      {
+        "key": "M4a",
+        "group": "M4",
+        "predicted": 17450.10449434725,
+        "target": 18683,
+        "base": 22302.5,
+        "count": 1,
+        "simple": 8564.5
+      },
+      {
+        "key": "M4b",
+        "group": "M4",
+        "predicted": 20566.515937054803,
+        "target": 17099,
+        "base": 26285.5,
+        "count": 2,
+        "simple": 17129
+      },
+      {
+        "key": "M8",
+        "group": "M8",
+        "predicted": 6745.8607360932165,
+        "target": 8934,
+        "base": 10020,
+        "count": 1,
+        "simple": 8549.5
+      },
+      {
+        "key": "M11",
+        "group": "M11",
+        "predicted": 44861.81813698016,
+        "target": 36054,
+        "base": 53553,
+        "count": 6,
+        "simple": 53604
+      },
+      {
+        "key": "M12a",
+        "group": "M12",
+        "predicted": 5970.134752744811,
+        "target": 8195,
+        "base": 7902.5,
+        "count": 1,
+        "simple": 9642.875
+      },
+      {
+        "key": "M12b",
+        "group": "M12",
+        "predicted": 19624.575185659676,
+        "target": 13885,
+        "base": 25976.5,
+        "count": 2,
+        "simple": 19285.75
+      },
+      {
+        "key": "M13",
+        "group": "M13",
+        "predicted": 14401.941403842922,
+        "target": 20703.5,
+        "base": 21392,
+        "count": 2,
+        "simple": 17099
+      },
+      {
+        "key": "M14",
+        "group": "M14",
+        "predicted": 29523.37042932407,
+        "target": 21908,
+        "base": 35243,
+        "count": 1,
+        "simple": 8549.5
+      }
+    ],
+    "Metro800": [
+      {
+        "key": "M4a",
+        "group": "M4",
+        "predicted": 16909.94358173954,
+        "target": 18683,
+        "base": 40553,
+        "count": 1,
+        "simple": 8564.5
+      },
+      {
+        "key": "M4b",
+        "group": "M4",
+        "predicted": 16496.504155278,
+        "target": 17099,
+        "base": 39561.5,
+        "count": 2,
+        "simple": 17129
+      },
+      {
+        "key": "M8",
+        "group": "M8",
+        "predicted": 8884.141020942077,
+        "target": 8934,
+        "base": 20555,
+        "count": 1,
+        "simple": 8549.5
+      },
+      {
+        "key": "M11",
+        "group": "M11",
+        "predicted": 39242.013670639746,
+        "target": 36054,
+        "base": 90286.5,
+        "count": 6,
+        "simple": 53604
+      },
+      {
+        "key": "M12a",
+        "group": "M12",
+        "predicted": 7340.935404322451,
+        "target": 8195,
+        "base": 16937,
+        "count": 1,
+        "simple": 9642.875
+      },
+      {
+        "key": "M12b",
+        "group": "M12",
+        "predicted": 18675.890986411414,
+        "target": 13885,
+        "base": 43089,
+        "count": 2,
+        "simple": 19285.75
+      },
+      {
+        "key": "M13",
+        "group": "M13",
+        "predicted": 15226.004372938336,
+        "target": 20703.5,
+        "base": 35228,
+        "count": 2,
+        "simple": 17099
+      },
+      {
+        "key": "M14",
+        "group": "M14",
+        "predicted": 29520.665531500854,
+        "target": 21908,
+        "base": 67920,
+        "count": 1,
+        "simple": 8549.5
+      }
+    ],
+    "Metro1000": [
+      {
+        "key": "M4a",
+        "group": "M4",
+        "predicted": 19365.675543336944,
+        "target": 18683,
+        "base": 59643,
+        "count": 1,
+        "simple": 8564.5
+      },
+      {
+        "key": "M4b",
+        "group": "M4",
+        "predicted": 15133.299896448005,
+        "target": 17099,
+        "base": 46608,
+        "count": 2,
+        "simple": 17129
+      },
+      {
+        "key": "M8",
+        "group": "M8",
+        "predicted": 8879.966819402749,
+        "target": 8934,
+        "base": 27432,
+        "count": 1,
+        "simple": 8549.5
+      },
+      {
+        "key": "M11",
+        "group": "M11",
+        "predicted": 35100.826848633274,
+        "target": 36054,
+        "base": 108433.5,
+        "count": 6,
+        "simple": 53604
+      },
+      {
+        "key": "M12a",
+        "group": "M12",
+        "predicted": 8331.201436419895,
+        "target": 8195,
+        "base": 25316,
+        "count": 1,
+        "simple": 9642.875
+      },
+      {
+        "key": "M12b",
+        "group": "M12",
+        "predicted": 16303.03836152005,
+        "target": 13885,
+        "base": 49540,
+        "count": 2,
+        "simple": 19285.75
+      },
+      {
+        "key": "M13",
+        "group": "M13",
+        "predicted": 14161.591878653815,
+        "target": 20703.5,
+        "base": 43748,
+        "count": 2,
+        "simple": 17099
+      },
+      {
+        "key": "M14",
+        "group": "M14",
+        "predicted": 30841.7104111986,
+        "target": 21908,
+        "base": 94700,
+        "count": 1,
+        "simple": 8549.5
+      }
+    ],
+    "Tramway500": [
+      {
+        "key": "T2",
+        "group": "T2",
+        "predicted": 71442.20004528013,
+        "target": 117096,
+        "base": 117042.5,
+        "count": 24,
+        "simple": 53630.588235294126
+      },
+      {
+        "key": "T5",
+        "group": "T5",
+        "predicted": 34674.35048945382,
+        "target": 29691,
+        "base": 50765.5,
+        "count": 16,
+        "simple": 49298.245614035084
+      },
+      {
+        "key": "T6",
+        "group": "T6",
+        "predicted": 40611.74032264046,
+        "target": 54838,
+        "base": 66533.5,
+        "count": 21,
+        "simple": 56792.7120743034
+      },
+      {
+        "key": "T7",
+        "group": "T7",
+        "predicted": 15676.784277189307,
+        "target": 23140,
+        "base": 25683,
+        "count": 18,
+        "simple": 55460.526315789466
+      },
+      {
+        "key": "T8",
+        "group": "T8",
+        "predicted": 35978.93745175807,
+        "target": 31584,
+        "base": 52675.5,
+        "count": 17,
+        "simple": 52379.385964912275
+      },
+      {
+        "key": "T9",
+        "group": "T9",
+        "predicted": 73010.91018852113,
+        "target": 67468,
+        "base": 108610,
+        "count": 19,
+        "simple": 42457.549019607846
+      },
+      {
+        "key": "T10",
+        "group": "T10",
+        "predicted": 22706.643442326043,
+        "target": 18700,
+        "base": 33244,
+        "count": 13,
+        "simple": 40054.824561403504
+      },
+      {
+        "key": "T3a",
+        "group": "T3",
+        "predicted": 113250.70019335236,
+        "target": 135797,
+        "base": 182311,
+        "count": 25,
+        "simple": 46447.05882352941
+      },
+      {
+        "key": "T3b",
+        "group": "T3",
+        "predicted": 154286.84861430808,
+        "target": 133727,
+        "base": 248371,
+        "count": 33,
+        "simple": 61310.117647058825
+      }
+    ],
+    "Tramway800": [
+      {
+        "key": "T2",
+        "group": "T2",
+        "predicted": 88781.06416889538,
+        "target": 117096,
+        "base": 185501,
+        "count": 24,
+        "simple": 53630.588235294126
+      },
+      {
+        "key": "T5",
+        "group": "T5",
+        "predicted": 30628.42791497241,
+        "target": 29691,
+        "base": 62575,
+        "count": 16,
+        "simple": 49298.245614035084
+      },
+      {
+        "key": "T6",
+        "group": "T6",
+        "predicted": 47261.4234188185,
+        "target": 54838,
+        "base": 98749,
+        "count": 21,
+        "simple": 56792.7120743034
+      },
+      {
+        "key": "T7",
+        "group": "T7",
+        "predicted": 17502.458297564455,
+        "target": 23140,
+        "base": 36570,
+        "count": 18,
+        "simple": 55460.526315789466
+      },
+      {
+        "key": "T8",
+        "group": "T8",
+        "predicted": 30224.165817596197,
+        "target": 31584,
+        "base": 63151,
+        "count": 17,
+        "simple": 52379.385964912275
+      },
+      {
+        "key": "T9",
+        "group": "T9",
+        "predicted": 68943.09036183733,
+        "target": 67468,
+        "base": 140910.5,
+        "count": 19,
+        "simple": 42457.549019607846
+      },
+      {
+        "key": "T10",
+        "group": "T10",
+        "predicted": 24150.325742305053,
+        "target": 18700,
+        "base": 49340,
+        "count": 13,
+        "simple": 40054.824561403504
+      },
+      {
+        "key": "T3a",
+        "group": "T3",
+        "predicted": 141965.70632294024,
+        "target": 135797,
+        "base": 283855,
+        "count": 25,
+        "simple": 46447.05882352941
+      },
+      {
+        "key": "T3b",
+        "group": "T3",
+        "predicted": 192529.31418346503,
+        "target": 133727,
+        "base": 384955,
+        "count": 33,
+        "simple": 61310.117647058825
+      }
+    ],
+    "Tramway1000": [
+      {
+        "key": "T2",
+        "group": "T2",
+        "predicted": 101336.75963821968,
+        "target": 117096,
+        "base": 232311.5,
+        "count": 24,
+        "simple": 53630.588235294126
+      },
+      {
+        "key": "T5",
+        "group": "T5",
+        "predicted": 29179.64825933232,
+        "target": 29691,
+        "base": 66854,
+        "count": 16,
+        "simple": 49298.245614035084
+      },
+      {
+        "key": "T6",
+        "group": "T6",
+        "predicted": 48231.81595916668,
+        "target": 54838,
+        "base": 110570,
+        "count": 21,
+        "simple": 56792.7120743034
+      },
+      {
+        "key": "T7",
+        "group": "T7",
+        "predicted": 18818.783469317077,
+        "target": 23140,
+        "base": 43141.5,
+        "count": 18,
+        "simple": 55460.526315789466
+      },
+      {
+        "key": "T8",
+        "group": "T8",
+        "predicted": 30985.790131531572,
+        "target": 31584,
+        "base": 71034,
+        "count": 17,
+        "simple": 52379.385964912275
+      },
+      {
+        "key": "T9",
+        "group": "T9",
+        "predicted": 69999.44065918171,
+        "target": 67468,
+        "base": 157523.5,
+        "count": 19,
+        "simple": 42457.549019607846
+      },
+      {
+        "key": "T10",
+        "group": "T10",
+        "predicted": 25398.229666529314,
+        "target": 18700,
+        "base": 57155,
+        "count": 13,
+        "simple": 40054.824561403504
+      },
+      {
+        "key": "T3a",
+        "group": "T3",
+        "predicted": 158874.40290565082,
+        "target": 135797,
+        "base": 357316.5,
+        "count": 25,
+        "simple": 46447.05882352941
+      },
+      {
+        "key": "T3b",
+        "group": "T3",
+        "predicted": 216332.4368612214,
+        "target": 133727,
+        "base": 486542.5,
+        "count": 33,
+        "simple": 61310.117647058825
+      }
+    ]
+  },
+  "works": [
+    {
+      "key": "T2",
+      "mode": "Tramway",
+      "type": "surface",
+      "target": 142.5816255385105,
+      "predicted": 89.6,
+      "low": 58.239999999999995,
+      "high": 142.5816255385105
+    },
+    {
+      "key": "T5",
+      "mode": "Tramway",
+      "type": "surface",
+      "target": 277.0181747313521,
+      "predicted": 275.2,
+      "low": 178.88,
+      "high": 437.92927843971086
+    },
+    {
+      "key": "T7",
+      "mode": "Tramway",
+      "type": "surface",
+      "target": 470.00845213293655,
+      "predicted": 430.4,
+      "low": 279.76,
+      "high": 684.9010226760594
+    },
+    {
+      "key": "M12",
+      "mode": "Metro",
+      "type": "tunnel",
+      "target": 371.56202976814956,
+      "predicted": 412.5,
+      "low": 210.13817962970916,
+      "high": 556.875
+    },
+    {
+      "key": "M13",
+      "mode": "Metro",
+      "type": "tunnel",
+      "target": 245.7979919305083,
+      "predicted": 482.5,
+      "low": 245.7979919305083,
+      "high": 651.375
+    },
+    {
+      "key": "M14",
+      "mode": "Metro",
+      "type": "tunnel",
+      "target": 210.14839888480395,
+      "predicted": 197.5,
+      "low": 100.61161327725469,
+      "high": 266.625
+    },
+    {
+      "key": "M8",
+      "mode": "Metro",
+      "type": "air",
+      "target": 132.73902846120566,
+      "predicted": 185,
+      "low": 120.25,
+      "high": 249.75000000000003
+    },
+    {
+      "key": "RER E",
+      "mode": "RER",
+      "type": "tunnel",
+      "target": 2077.5868470734,
+      "predicted": 1050,
+      "low": 682.5,
+      "high": 1417.5
+    }
+  ],
+  "cases": [
+    "tunnel",
+    "air",
+    "surface"
+  ],
+  "singleOD": -851.911722398816
+}

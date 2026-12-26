@@ -1,4 +1,4 @@
-import {addProject,compare} from './beta-routing.js?v=4';
+import {addProject,compare} from './beta-routing.js?v=8';
 
 const hubs=[
   ['La Défense','RER A','La Défense'],

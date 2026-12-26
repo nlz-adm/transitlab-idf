@@ -1,76 +1,56 @@
-# Bilan socio-économique des projets
+# Bilan socio-économique conditionnel
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=7) · [Étude de terrain](BETA_ETUDES.md) · [Étalonnage](ETALONNAGE.md) · [Mobilités et temps](MOBILITES.md)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=8) · [Audit et résultats](AUDIT_SCIENTIFIQUE.md) · [Coûts et hypothèses](BETA_ETUDES.md) · [Mobilités](MOBILITES.md)
 
-Choisis un projet dans **Faisabilité**, puis **Analyser le projet**. Le **Bilan socio-économique** présente la valeur actualisée nette (VAN), les charges annuelles, les heures gagnées, les émissions d’usage et le rapport bénéfices/coûts. Ouvre **Ajuster le bilan** pour tester une autre hypothèse. Les réglages de travaux et de fréquentation restent dans **Modifier les hypothèses**.
+**Aucune rentabilité automatique.** Choisir une variante de travaux dans **Modifier les hypothèses**, puis saisir dans **Ajuster le bilan** les écarts entre deux situations cohérentes, avec et sans projet. Documenter les sources du scénario séparément. Les réglages de l’onglet sont temporaires. Un champ vide est inconnu, y compris si la case correspondante valait zéro dans une autre étude. La comparaison entre projets reprend le dernier état de chaque tracé. Vérifier les hypothèses avant de comparer.
 
-Après deux analyses, **Comparer les projets étudiés** reprend le dernier scénario central de chaque projet de l’onglet. La comparaison et les réglages sont temporaires. Vérifie le rayon, le trafic, les paramètres de coût, le taux et l’horizon avant de conclure. Relance le calcul après modification du tracé.
+## Charges directes
 
-**Interprétation.** Le bilan chiffre une partie des effets pour la collectivité. Les recettes tarifaires sont des transferts entre acteurs et ne sont pas ajoutées. Une VAN négative indique que les avantages comptés ici ne compensent pas les charges retenues. Une décision d’investissement exige une évaluation plus complète.
-
-## Coûts d’exploitation annuels
-
-Longueur directe du projet majorée du coefficient de tracé × coût par km, plus supplément par nouvel arrêt. Pour un prolongement, la gare d’origine existante est exclue. Les montants sont des ordres de grandeur en M€ HT par an, avant toute économie de bus.
+La longueur directe en kilomètres est multipliée par le facteur du devis (100 % au départ), puis par le coût annuel au km. Ajouter le nombre d’arrêts neufs multiplié par le supplément par arrêt. Ce sont des simulations de charges brutes avant restructuration des bus. Ne pas ajouter deux fois les installations.
 
 | Mode | M€/km/an | M€/arrêt/an | Justification |
 | --- | ---: | ---: | --- |
 | Métro | 2,69 | 0 | [M13 vers Les Courtilles, bilan LOTI p. 16](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/011857-01_rapport_cle2c4ded-1.pdf#page=16) · 3,94 M€ de charges directes en 2009, pour 1,9 km. |
 | Tramway | 2,19 | 0 | [T2 vers Porte de Versailles, bilan LOTI p. 11](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/015101-01_rapport_2__cle794f1e.pdf#page=11) · 3,95 M€ aux prix de janvier 2010 pour 2,3 km. |
-| RER | 3,8 | 0,8 | Hypothèse de travail conservée, à remplacer par un chiffrage de l’exploitant. |
-| Transilien | 2,8 | 0,4 | Hypothèse de travail conservée, à remplacer par un chiffrage de l’exploitant. |
+| RER et Transilien | indéterminé | 0 | Coût au km requis, devis à fournir. |
 
 Les deux observations incluent exploitation, énergie et entretien du matériel et des installations. Le supplément par arrêt est donc nul au départ. Pour une première conversion aux prix 2025, les variations annuelles de l’[IPC Insee](https://www.insee.fr/fr/statistiques/4268033) donnent des multiplicateurs d’environ 1,296 depuis 2009 et 1,277 depuis 2010. Cette approximation assimile janvier à la moyenne annuelle. L’IPC général ne retrace pas précisément les salaires, les contrats ni les prix de traction. Un seul exemple par mode renseigne mal les écarts de fréquence, de longueur des trains, de profondeur des stations ou d’automatisation.
 
-## Fréquentation et heures économisées
+## Temps et demande
 
-L’outil prend en priorité les validations estimées par jour de semaine, à défaut les voyages du scénario résidentiel. Les deux valeurs ne sont jamais additionnées. Une validation est assimilée à un voyage simple sur le projet, sans doubler les entrées pour créer des retours. Cette convention est particulièrement incertaine pour un prolongement avec trafic de passage. Un trafic saisi remplace les trois volumes. Sans trafic, seules les charges restent disponibles.
+- Le trafic journalier saisi est un nombre de voyages simples. La simulation suppose 290 jours équivalents par an par convention, entre 1 et 366. Ce paramètre exige un calendrier et des comptages. Ni la population, ni les validations directes, ni les actifs ne permettent de le déduire.
+- Sur N voyages annuels, indiquer en pourcentage du même total la part A issue de la voiture et la part X des autres flux sans comparaison, dont la demande induite. Ces groupes disjoints ne peuvent excéder 100 % ensemble. L’absence de règle du demi-surplus implique que les avantages des nouveaux usagers restent hors bilan.
+- Heures annuelles = N × (1 − (A + X) / 100) × gain moyen signé en minutes / 60. Inclure les pertes et trajets inchangés dans la moyenne représentative des usagers comparables. Un gain nul est connu. Si aucun trajet n’est comparable, le terme vaut zéro. Les reports de la voiture restent exclus du temps faute de simulation routière.
+- À titre de diagnostic seulement, une relation domicile-travail orientée reçoit une fois l’effectif Insee. Moyenne arithmétique des accès de la paire dont les gains sont renseignés, puis moyenne des paires pondérée par effectif. Les gains sont plafonnés à 60 min pour ce diagnostic exploratoire, les gains négatifs à zéro car l’ancien trajet reste disponible. Cette moyenne ne détermine aucun avantage annuel.
 
-- Le facteur de 290 jours équivalents s’inspire du [rapport 2024 d’Île-de-France Mobilités, annexe 1](https://www.iledefrance-mobilites.fr/medias/portail-idfm/Zw_C9YF3NbkBXhbj_IDFM-GREEN-BOND-2024-FR.pdf#page=27). C’est une approximation pour des médianes de semaine incluant les vacances. Il ne modifie pas les charges déjà annuelles.
-- Les [trajets comparés](MOBILITES.md) utilisent les départs et arrivées liés au travail, hors liste des dix pôles. Pour une même relation orientée entre territoires, les gains connus aux différents arrêts sont moyennés puis pondérés une seule fois par l’effectif Insee. Les gains sont bornés entre 0 et 60 minutes par trajet simulé. Le rapport indique combien de relations ont une comparaison. Une absence de durée est exclue du calcul. Les trajets sans gain restent inclus.
-- Les heures économisées correspondent aux voyages annuels **hors report automobile**, multipliés par les minutes gagnées puis divisés par 60. Les durées routières sont inconnues. Le modèle suppose que le reste des voyageurs bénéficie en moyenne du gain calculé sur le réseau ferré et la marche. Cette extrapolation à tous les motifs ignore le trafic induit et les bus, et peut surestimer le gain.
-- Un gain de temps saisi remplace la moyenne. Sans comparaison ni saisie, le bilan suspend la VAN si des voyages demandent un gain de temps. La valeur zéro, quand elle est renseignée, est un gain connu.
+## Carbone additionnel
 
-## Émissions de gaz à effet de serre
+Le [guide du ministère sur les émissions de GES](https://www.ecologie.gouv.fr/sites/default/files/documents/Prise%20en%20compte%20des%20%C3%A9missions%20de%20gaz%20%C3%A0%20effet%20de%20serre%20dans%20les%20%C3%A9tudes%20d%E2%80%99impact.pdf#page=16) motive la distinction des postes sur le cycle de vie. Il ne valide aucun facteur propre à cette application.
 
-Le solde annuel en tonnes de CO₂ équivalent vaut **émissions routières évitées moins émissions ferroviaires attribuées au projet**. Il peut être négatif. Les volumes en voyageurs-km multipliés par des grammes par voyageur-km sont divisés par un million.
+| Poste | Calcul ou données à renseigner |
+| --- | --- |
+| Route évitée R | N × A / 100 × kilomètres routiers évités par voyage transféré × gCO₂e/voyageur-km / 10⁶. Si aucun report, R = 0. |
+| Chantier C | Différence initiale en tCO₂e, y compris matériaux, fret, terrassements, gares, dépôts et fabrication initiale des rames. |
+| Service S | tCO₂e/an supplémentaires à l’offre retenue, traction et gares, amont de l’énergie et restructuration des autres transports collectifs inclus. Ne pas réintégrer R. |
+| Entretien M | tCO₂e/an supplémentaires d’entretien et renouvellement, réparties uniformément, sans achat initial ni double compte avec S. |
+| Fin F | tCO₂e en dernière année, démantèlement et fin de vie sur le périmètre retenu. Zéro explicite si aucun écart à cet horizon. |
 
-| Paramètre de départ | Valeur |
-| --- | ---: |
-| Part des voyages venant de la voiture | 10 % |
-| Distance routière évitée par voyage transféré | 10 km |
-| Part moyenne du tracé majoré parcourue par voyage sur le projet | 60 % |
-| Voiture courte distance | 114 gCO₂e/voyageur-km |
-| Métro, tramway, RER et train francilien | 4,3 · 3,8 · 4,9 · 4,9 gCO₂e/voyageur-km |
+Le [facteur routier SNCF Voyageurs 2026](https://data.sncf.com/api/datasets/1.0/info-ges/attachments/sncf_voyageurs_methodologie_generale_infoges_v2026_definitive_pdf/#page=5) de 114 g inclut déjà 1,4 personne par voiture. Il impute des émissions moyennes et ne démontre pas la suppression effective d’un véhicule. Adapter ce facteur et la distance aux déplacements réellement évités, au covoiturage et au parc de référence. Une variation de service doit venir des trains-km, consommations et facteurs d’énergie du scénario. Aucun facteur ferroviaire par passager ne s’y ajoute. S et M peuvent être négatifs. C et F sont limités aux surcroîts ou valeurs nulles.
 
-Les deux premières hypothèses sont des ordres de grandeur inspirés des [prévisions T12 et T13 d’IDFM](https://www.iledefrance-mobilites.fr/medias/portail-idfm/Zw_C9YF3NbkBXhbj_IDFM-GREEN-BOND-2024-FR.pdf#page=28), avec 10 et 12 % de report et des trajets moyens de 11 et 9 km. Les 60 % sont une hypothèse ajustable. Les [facteurs SNCF Voyageurs, édition 2026](https://data.sncf.com/api/datasets/1.0/info-ges/attachments/sncf_voyageurs_methodologie_generale_infoges_v2026_definitive_pdf/#page=4) utilisent les données RATP et la moyenne régionale train/RER. La [valeur voiture](https://data.sncf.com/api/datasets/1.0/info-ges/attachments/sncf_voyageurs_methodologie_generale_infoges_v2026_definitive_pdf/#page=5) inclut déjà 1,4 personne par véhicule. Ne pas appliquer ce diviseur une seconde fois.
+Gain annuel physique G = R − S − M. Bilan physique sur H ans = H × G − C − F, sans actualisation des tonnes. Un solde négatif est un surplus d’émissions. Si G est positif, le délai C / G concerne le seul chantier, avant fin de période. Sans inventaire complet, le solde de période reste indisponible. Un inventaire rempli n’est pas un inventaire vérifié. Ni la décarbonation future, ni la circulation induite sur la voirie libérée, ni l’effet foncier ne sont simulés.
 
-Les kilomètres ferroviaires concernent tous les voyages sur le tronçon. Les facteurs moyens traduisent une allocation par voyageur, sans modéliser la consommation marginale des trains selon leur remplissage. Les émissions des transports collectifs remplacés, des gares et du matériel ne sont pas chiffrées séparément.
-
-**Travaux facultatifs.** Saisis un inventaire de construction en tCO₂e pour déduire ce montant une fois du bilan physique sur la période et le valoriser une fois au démarrage dans la VAN. Le délai de compensation divise les émissions des travaux par le solde annuel positif. Si le champ est vide, la carte indique uniquement le bilan d’usage. Elle ne déduit aucune quantité forfaitaire du mode d’insertion.
-
-## Rentabilité collective
+## Valeurs et actualisation
 
 Les calculs supposent des prix constants proches de 2025. Les valeurs 2023 sont multipliées par 1,02 puis 1,009 suivant l’IPC. Les coûts de travaux restent des [scénarios paramétriques](ETALONNAGE.md).
 
 - Temps de 15,18 €/h et taux réel de 3,2 % d’après le [dossier IDFM Bus Bords de Marne, tableau 8](https://www.iledefrance-mobilites.fr/medias/portail-idfm-projets/Z3gJPpbqstJ99Bpc_G_Evaluation_socio_economique.pdf#page=25), qui indique 14,75 € de 2023 pour une heure en 2030. Le taux et le montant sont des repères ajustables.
 - Carbone de 263 €/tCO₂e après conversion de la valeur 2025 de 256 € de 2023 dans la [synthèse de la commission Quinet, mars 2025](https://www.strategie-plan.gouv.fr/files/files/Publications/2025/2025-03-20%20-%20Valeur%20de%20l%27action%20pour%20le%20climat/FS-2025-NS-Quinet19mars11h.pdf#page=7).
-- Horizon de 30 ans modifiable, flux fixes en fin d’année dès la première année, sans valeur résiduelle. Les travaux et leur éventuel coût climatique sont imputés en année zéro. Le scénario prudent croise le coût haut avec le trafic bas, le scénario haut fait l’inverse. Ces scénarios ne constituent pas des limites statistiques.
 
-Les avantages annuels regroupent le temps et le solde climatique monétisés. Le facteur d’actualisation **F** est la somme de (1 + taux) à la puissance −t pour les années t de 1 à l’horizon. À taux nul, il vaut le nombre d’années.
+Sur H = 30 ans par convention (10 à 60 dans l’interface), r = taux réel en fraction, P = euros par tonne. Les charges et avantages sont constants, versés en fin d’année dès l’ouverture. Montants en M€.
 
-| Indicateur | Calcul |
-| --- | --- |
-| VAN collective | (Avantages annuels − exploitation annuelle) × F − coût initial |
-| Bénéfices / coûts | Avantages actualisés positifs divisés par les charges actualisées et le coût initial. Un excédent d’émissions est compté comme une charge. |
-| VAN par euro de travaux | VAN divisée par le montant initial des travaux |
-| Taux de rentabilité interne (TRI) | Taux annulant la VAN, éventuellement négatif. Un tiret indique qu’aucun taux n’est calculable. |
-| Retour brut | Coût initial divisé par le solde annuel positif avant actualisation, si le retour intervient sur la période |
-| Seuil de temps | Minutes par trajet nécessaires pour couvrir le coût initial annualisé et les charges, déduction faite du bénéfice climatique signé |
+- Facteur a = (1 − (1 + r)⁻ᴴ) / r, ou H à taux nul.
+- Temps annuel T = heures × valeur horaire / 10⁶. Climat annuel K = G × P / 10⁶. Dépense initiale I = travaux + C × P / 10⁶. Dette finale actualisée D = F × P / (10⁶ × (1 + r)ᴴ).
+- VAN partielle = a × (T + K − charges) − I − D. Bénéfices = a × (max(T,0) + max(K,0)). Coûts = I + D + a × (charges + max(−T,0) + max(−K,0)). B/C est le quotient des deux si le dénominateur est positif. Un flux défavorable n’apparaît qu’une fois.
+- Gain minimal non négatif en minutes = max(0, (I + D) / a + charges − K) × 60 × 10⁶ / (voyages comparables × valeur horaire), si dénominateur positif. Les variantes modifient seulement le devis. TRI par dichotomie sur la VAN si le décaissement initial et le flux net constant sont positifs et si le coût terminal est nul. Sinon, aucun TRI publié.
 
-Les prix du carbone et du temps sont constants. Le modèle ignore la montée en charge, les achats de rames, le renouvellement lourd, la durée de construction, le financement, la congestion, les effets de réseau, la pollution locale, le bruit et la sécurité. Il ne reproduit pas l’intégralité d’une évaluation réglementaire.
-
-[Calculs](../assets/beta-socioeco.js) · [Affichage et comparaison](../assets/beta-balance.js) · [Tests](../tools/test-beta-socioeco.mjs)
-
-```sh
-node --test tools/test-beta-socioeco.mjs
-```
+Cette VAN ne couvre pas les coûts financiers des rames et renouvellements, la valeur résiduelle, le phasage des travaux, la montée en charge, le coût des fonds publics, la fiabilité, la sécurité, le bruit, la pollution locale, les effets de réseau, d’agglomération ou de décongestion. Les recettes tarifaires ne sont pas ajoutées aux bénéfices collectifs. Les valeurs constantes ne reproduisent pas une trajectoire tutélaire. Toute conclusion sur la rentabilité collective complète est suspendue.
