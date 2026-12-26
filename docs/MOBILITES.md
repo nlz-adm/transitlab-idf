@@ -1,6 +1,8 @@
 # Domicile-travail, accès aux emplois et fréquentation
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=8) · [Étude de terrain](BETA_ETUDES.md) · [Références de fréquentation et de coût](ETALONNAGE.md)
+> Voir le [deuxième audit scientifique](AUDIT_BETA9.md) pour les résultats par projet, les exclusions et les limites de transfert de la bêta 9.
+
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=9) · [Étude de terrain](BETA_ETUDES.md) · [Références de fréquentation et de coût](ETALONNAGE.md)
 
 Dans **Faisabilité**, analyser un projet puis ouvrir **Domicile-travail · temps simulés**. Choisir un arrêt et une direction. Chaque ligne du tableau s’ouvre pour comparer les trajets et situer les deux points sur la carte.
 
@@ -38,6 +40,8 @@ Un prolongement suppose la continuité avec les missions directes depuis ou vers
 La gare repère est celle du territoire qui offre le plus de lignes à 250 m, départagée par le nombre de liaisons directes dans les deux sens. Sans gare identifiée dans les contours, la ligne conserve son effectif seul. Les dix pôles sont une sélection de gares franciliennes permettant de tester les mêmes points sur chaque variante. Il ne s’agit pas d’un classement des emplois.
 
 ## Test de fréquentation
+
+Le tableau décrit le calcul de la bêta 8. Les [variantes du métro](VALIDATION_METRO.md) et les [contrôles du tramway](VALIDATION_TRAM.md) précisent les changements depuis cette comparaison.
 
 À partir des [15 références IDFM 2025 retenues sur 17](ETALONNAGE.md), le test retire chaque ligne entière avant la prévision. Il compare le modèle résidentiel à trois variantes. Dans la variante avec emplois, le nombre d’emplois salariés par commune du [Comparateur de territoires Insee](https://www.insee.fr/fr/statistiques/2521169) est réparti uniformément sur la surface des IRIS de la commune, Paris compris. Chaque emploi et chaque résident ont le même poids avant correction EGT et recouvrement. Le coefficient de projection et les intervalles sont réestimés sur cette nouvelle base. Le nombre d’emplois à l’adresse d’une gare reste inconnu.
 

@@ -1,9 +1,9 @@
 import {unpackBand} from './beta-terrain.js?v=8';
-import {analyse,validate} from './beta-study.js?v=8';
+import {analyse,validate} from './beta-study.js?v=9';
 import {decode} from './rail-motion.js?v=9';
 
-import {commuteStudy} from './beta-commutes.js?v=8';
-import {buildNetwork} from './beta-routing.js?v=8';
+import {commuteStudy} from './beta-commutes.js?v=9';
+import {buildNetwork} from './beta-routing.js?v=9';
 let network;
 const files=new Map();
 function read(path) {

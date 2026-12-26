@@ -1,0 +1,56 @@
+[
+  {
+    "key": "M3-1937",
+    "source": "METRO 3",
+    "names": [
+      "Pont de Levallois",
+      "Anatole France",
+      "Louise Michel"
+    ],
+    "ids": [
+      "668",
+      "16",
+      "478"
+    ]
+  },
+  {
+    "key": "M3-1971",
+    "source": "METRO 3",
+    "names": [
+      "Porte de Bagnolet",
+      "Gallieni"
+    ],
+    "ids": [
+      "684",
+      "300"
+    ]
+  },
+  {
+    "key": "M9-1934",
+    "source": "METRO 9",
+    "names": [
+      "Marcel Sembat",
+      "Billancourt",
+      "Pont de Sèvres"
+    ],
+    "ids": [
+      "513",
+      "74",
+      "671"
+    ]
+  },
+  {
+    "key": "M9-1937",
+    "source": "METRO 9",
+    "names": [
+      "Robespierre",
+      "Croix de Chavaux",
+      "Mairie de Montreuil"
+    ],
+    "ids": [
+      "741",
+      "228",
+      "492"
+    ]
+  }
+]

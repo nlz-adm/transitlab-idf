@@ -1,6 +1,8 @@
 # Étalonnage de la pré-étude · décembre 2026
 
-[Essayer la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=8) · [Terrain, population et hypothèses de départ](BETA_ETUDES.md)
+> Voir le [deuxième audit scientifique](AUDIT_BETA9.md) pour les résultats par projet, les exclusions et les limites de transfert de la bêta 9.
+
+[Essayer la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=9) · [Terrain, population et hypothèses de départ](BETA_ETUDES.md)
 
 Dans **Faisabilité**, ouvrir **Références et précision des tests**. Les résultats utilisent les observations disponibles dans le navigateur sans nouvelle requête à une API de transport. Les données décrivent des projets en service. Elles ne prédisent ni l’année d’ouverture ni le coût final.
 
@@ -20,9 +22,11 @@ Les observations sont les médianes de 258 à 261 totaux journaliers du lundi au
 
 Pour chaque projet de référence, retirer de la liste des gares existantes les seuls arrêts étudiés sur la ligne concernée. Reconstituer les disques de desserte sur la population IRIS 2022 avec le réseau actuel. Les autres lignes restent en place, y compris les correspondances. Cette approximation décrit la situation récente, sans reconstituer le territoire avant les travaux. Le calcul utilise les mêmes points de référence sur la carte et dans les scripts, hors projets. La position d’un arrêt dessiné peut toutefois être aimantée au centre visuel d’un groupe.
 
-Pour chaque rayon et chaque mode, calculer une base pondérée en déplacements EGT. Elle additionne le potentiel hors desserte existante et 50 % du potentiel près d’une gare. Le coefficient est la médiane des rapports entre validations observées et base pondérée. La projection multiplie la base du projet par ce coefficient et par le réglage de demande relative, fixé à 100 % au départ. La projection reste indisponible sous 95 % de couverture, si un arrêt n’a pas de rattachement IRIS, si le potentiel est nul ou si le département est inconnu. Certains arrêts proches d’une limite IRIS peuvent ne pas être affectés à une commune alors que les disques sont presque entièrement renseignés.
+Pour le calcul historique, à chaque rayon et pour chaque mode, calculer une base pondérée en déplacements EGT. Elle additionne le potentiel hors desserte existante et 50 % du potentiel près d’une gare. Le coefficient est la médiane des rapports entre validations observées et base pondérée. La projection multiplie la base du projet par ce coefficient et par le réglage de demande relative, fixé à 100 % au départ. La projection reste indisponible sous 95 % de couverture, si un arrêt n’a pas de rattachement IRIS, si le potentiel est nul ou si le département est inconnu. Certains arrêts proches d’une limite IRIS peuvent ne pas être affectés à une commune alors que les disques sont presque entièrement renseignés.
 
-La validation croisée retire une **ligne entière** avant chaque calcul, y compris les deux phases de M4 ou M12 . L’erreur présentée est la médiane des écarts absolus divisés par les observations. L’enveloppe inclut les rapports observé / prédit en validation croisée, et leur variation quand on réestime tout le modèle en retirant une ligne supplémentaire. Ce petit échantillon ne permet pas de lui associer une probabilité. La précision ne s’applique pas aux réglages personnalisés.
+La [sélection métro V9](VALIDATION_METRO.md) conserve les poids V8 à 800 m. En simulation avec emplois, elle applique un poids complet aux zones partagées à 500 m et un demi-poids aux emplois à 1 000 m. L’enveloppe inclut celle de V8 pour chaque projet comparable. Le [contrôle tramway](VALIDATION_TRAM.md) reprend les poids V8.
+
+La validation croisée retire une **ligne entière** avant chaque calcul, y compris les deux phases de M4 ou M12. L’erreur présentée est la médiane des écarts absolus divisés par les observations. L’enveloppe inclut les rapports observé / prédit en validation croisée, et leur variation quand on réestime tout le modèle en retirant une ligne supplémentaire. Ce petit échantillon ne permet pas de lui associer une probabilité. La précision ne s’applique pas aux réglages personnalisés.
 
 Le comparateur simple multiplie le nombre d’arrêts par la médiane des validations par arrêt des autres lignes. Les tests utilisent les mêmes coefficients de recouvrement et d’intensité pour chaque cas. Le scénario de voyages résidentiels reste indépendant. Ne jamais le cumuler avec les validations.
 
@@ -51,6 +55,8 @@ Seules les familles métro souterrain et tramway de surface comportent au moins 
 | Tramway de surface | 8 % | 33 % |
 
 L’erreur médiane augmente dans les deux cas. TransitLab conserve donc le montant central initial et élargit la marge de chaque variante pour inclure les rapports extrêmes observés, indépendamment de la marge minimale de l’utilisateur. Le barème initial est une hypothèse sans millésime propre. Ce contrôle compare ses chiffres aux références en euros de décembre 2025. Les faibles effectifs et les différences de périmètre interdisent de présenter les pourcentages comme une précision garantie.
+
+Les [contrôles par insertion et les postes](VALIDATION_COUTS.md) étendent le registre à dix-huit opérations, sans introduire les montants de contrôle dans le réglage de la carte.
 
 ## Reproduction
 

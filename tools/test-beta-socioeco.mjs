@@ -5,7 +5,7 @@ import {
   annuityFactor,
   computeSocioEco,
   estimateTimeSaving,
-  internalRateOfReturn,
+  internalRateOfReturn,annualIRR,priceFactor,
   socioDefaults,
 } from '../assets/beta-socioeco.js';
 
@@ -62,7 +62,7 @@ test('computeSocioEco calcule OPEX, heures économisées, CO2 évité, VAN et BC
     opexPerStop: 0.5,
     valueOfTime: 16,
     carShare: 20,
-    tripLengthKm: 5,
+    netVehicleKm: 18000000,
     trafficOverride:60000,excludedShare:0,constructionTonnes:0,endTonnes:0,maintenanceTonnes:0,
     carCo2: 200,
     serviceTonnes:216,
@@ -86,7 +86,7 @@ test('computeSocioEco calcule OPEX, heures économisées, CO2 évité, VAN et BC
   // 18 millions de voyages dont 20 % venant de la voiture, sans durée routière.
   assert.equal(out.mid.hoursSaved,1440000);
   assert.ok(Math.abs(out.mid.annualTimeBenefitM-23.04)<1e-9);
-  // 3,6 M de voyages routiers évités sur 5 km, 216 t de service données en entrée.
+  // 18 M véhicules-km évités saisis, 216 t de service données en entrée.
   assert.equal(out.mid.carTonnes,3600);
   assert.equal(out.mid.serviceTonnes,216);
   assert.equal(out.mid.annualCo2Tonnes,3384);
@@ -107,7 +107,7 @@ test('computeSocioEco renvoie null si le trafic manque', () => {
   }), null);
 });
 
-const manual={trafficOverride:15000,excludedShare:0,carShare:10,tripLengthKm:10,serviceTonnes:50,
+const manual={trafficOverride:15000,excludedShare:0,carShare:10,netVehicleKm:3000000,serviceTonnes:50,
   constructionTonnes:0,maintenanceTonnes:5,endTonnes:0};
 const scenario=(options={},extra={})=>computeSocioEco({
   lengthMeters:4000,lengthFactor:100,stopCount:3,capex:{low:600,mid:800,high:1000},
@@ -134,10 +134,10 @@ test('Un gain manquant laisse les émissions et les charges disponibles sans don
   assert.ok(known.vanM<0);
 });
 test('Sans report automobile le surcroît ferroviaire est un coût, même à taux nul',()=>{
-  const m=scenario({carShare:0,discountRate:0,timeSavingOverride:0}).mid;
+  const m=scenario({carShare:0,netVehicleKm:0,discountRate:0,timeSavingOverride:0}).mid;
   assert.ok(m.annualCo2Tonnes<0);
   assert.equal(m.bcr,0);
-  assert.ok(Math.abs(m.vanM-(30*m.annualNetM-800))<1e-8);
+  assert.ok(Math.abs(m.vanM-(-800-30*m.annualOpexM+m.pvCo2M))<1e-8);
 });
 test('Compensation carbone, horizon et coût initial des travaux',()=>{
   const base=scenario({timeSavingOverride:9}).mid;
@@ -147,7 +147,7 @@ test('Compensation carbone, horizon et coût initial des travaux',()=>{
   assert.ok(Math.abs(base.vanM-withDebt.vanM-debt*263/1e6)<1e-8);
   assert.equal(scenario({constructionTonnes:null}).mid.horizonTonnes,null);
   assert.equal(withDebt.horizonTonnes,base.annualCo2Tonnes*30-debt);
-  assert.equal(scenario({carShare:0,constructionTonnes:100}).mid.carbonPayback,null);
+  assert.equal(scenario({carShare:0,netVehicleKm:0,constructionTonnes:100}).mid.carbonPayback,null);
 });
 test('Le seuil de minutes correspond bien à une VAN nulle',()=>{
   const required=scenario().mid.thresholdMin;
@@ -156,7 +156,7 @@ test('Le seuil de minutes correspond bien à une VAN nulle',()=>{
   assert.ok(Math.abs(m.triPct-3.2)<1e-7);
 });
 test('Un trafic saisi prime sur les estimations manquantes, y compris zéro',()=>{
-  const s=scenario({trafficOverride:0},{dailyTrips:null});
+  const s=scenario({trafficOverride:0,netVehicleKm:0},{dailyTrips:null});
   assert.equal(s.high.annualTrips,0);
   assert.equal(s.mid.hoursSaved,0);
   assert.equal(s.mid.annualCo2Tonnes,-55);
@@ -198,8 +198,33 @@ test('Exclusions distinctes, pertes de temps et valeur terminale sans double com
   assert.equal(m.hoursSaved,-203000);
   assert.equal(m.triPct,null);
   assert.equal(m.horizonTonnes,30*m.annualCo2Tonnes-600);
-  assert.ok(Math.abs(m.vanM-(-800-100*263/1e6+m.annualNetM*annuityFactor(3.2,30)-500*263/1e6/1.032**30))<1e-8);
+  assert.ok(Math.abs(m.vanM-(-800-100*263/1e6+(m.annualTimeBenefitM-m.annualOpexM)*annuityFactor(3.2,30)+m.annualCo2BenefitM*30-500*263/1e6))<1e-8);
   assert.equal(m.pvBenefitsM-m.pvCostsM,m.vanM);
-  assert.equal(scenario({carShare:0,tripLengthKm:null}).mid.carTonnes,0);
-  assert.equal(scenario({serviceTonnes:-40,carShare:0}).mid.annualCo2Tonnes,35);
+  assert.equal(scenario({carShare:0,netVehicleKm:0}).mid.carTonnes,0);
+  assert.equal(scenario({serviceTonnes:-40,carShare:0,netVehicleKm:0}).mid.annualCo2Tonnes,35);
+});
+
+test('Le trafic de personnes ne crée jamais des kilomètres supprimés',()=>{
+  const base={carShare:15,timeSavingOverride:8,netVehicleKm:null};
+  const u=scenario(base).mid;
+  assert.ok(u.hoursSaved>0);
+  assert.equal(u.carTonnes,null);
+  assert.equal(u.carbonPayback,null);
+  assert.equal(u.vanM,null);
+  assert.equal(scenario({...base,netVehicleKm:0}).mid.annualCo2Tonnes,-55);
+  assert.equal(scenario({...base,netVehicleKm:-1000000}).mid.annualCo2Tonnes,-214);
+  for(const carShare of [0,20,100])assert.equal(scenario({carShare,netVehicleKm:1000000}).mid.carTonnes,159);
+});
+test('Prix carbone en euros constants, plateau et actualisation sans double comptage',()=>{
+  assert.equal(priceFactor(0),1);
+  assert.equal(priceFactor(60),1.032**35);
+  const a=scenario({timeSavingOverride:10,endTonnes:2000}).mid;
+  assert.ok(Math.abs(a.pvCo2M-30*a.annualCo2BenefitM)<1e-9);
+  assert.ok(Math.abs(a.pvTerminalM-.526)<1e-9);
+  assert.equal(annualIRR(100,[120,-1,50]),null);
+  assert.ok(Math.abs(annualIRR(100,[110])-10)<1e-9);
+  assert.equal(scenario({constructionTonnes:1e6}).mid.carbonPayback,null);
+  const b=scenario({timeSavingOverride:10,endTonnes:2000,discountRate:0}).mid;
+  assert.equal(b.horizonTonnes,a.horizonTonnes);
+  assert.ok(b.pvTerminalM>a.pvTerminalM);
 });

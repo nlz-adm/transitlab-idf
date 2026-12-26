@@ -1,0 +1,1120 @@
+{
+  "reference": "fc214b4666a710f282b6f18174b4e84af80df376",
+  "scope": "Fictif, constantes de la bêta 8. Aucun résultat de trafic réel injecté.",
+  "unchanged": {
+    "grossOperatingCosts": {
+      "projects": 2,
+      "mae": 3.025188,
+      "bias": 3.025188,
+      "mdapePct": 27.457696,
+      "min": 1.445469,
+      "max": 4.604907,
+      "maxAbsolute": 4.604907,
+      "covered": null
+    },
+    "METRO": {
+      "journeys": 16,
+      "projects": 0,
+      "mae": 4.46018,
+      "bias": -1.145598,
+      "mdapePct": 12.16567,
+      "min": -6.279296,
+      "max": 21.911578,
+      "maxAbsolute": 21.911578,
+      "covered": null
+    },
+    "RER": {
+      "journeys": 5,
+      "projects": 0,
+      "mae": 5.968141,
+      "bias": 1.974576,
+      "mdapePct": 8.547523,
+      "min": -8.484976,
+      "max": 9.470684,
+      "maxAbsolute": 9.470684,
+      "covered": null
+    },
+    "TRAIN": {
+      "journeys": 9,
+      "projects": 0,
+      "mae": 7.85728,
+      "bias": 2.45106,
+      "mdapePct": 20.758339,
+      "min": -6.175385,
+      "max": 24.193199,
+      "maxAbsolute": 24.193199,
+      "covered": null
+    },
+    "TRAM": {
+      "journeys": 15,
+      "projects": 0,
+      "mae": 10.990994,
+      "bias": 7.968696,
+      "mdapePct": 14.802869,
+      "min": -10.806095,
+      "max": 29.267077,
+      "maxAbsolute": 29.267077,
+      "covered": null
+    }
+  },
+  "climate": {
+    "price2025to2060": [
+      [
+        2025,
+        256
+      ],
+      [
+        2030,
+        299.666677
+      ],
+      [
+        2050,
+        562.642323
+      ],
+      [
+        2060,
+        770.955606
+      ],
+      [
+        2070,
+        770.955606
+      ]
+    ],
+    "netKmForAnnualBalance": 3144654.08805,
+    "netKmForHorizonBalance": 13836477.987421,
+    "missingDelta": {
+      "carTonnes": null,
+      "annualCo2Tonnes": null,
+      "annualCo2BenefitM": null,
+      "carbonPayback": null,
+      "horizonTonnes": null
+    }
+  },
+  "breakEven": {
+    "before": {
+      "capexM": 354.526649,
+      "annualOpexM": -12.55921,
+      "minutes": 14.231967
+    },
+    "after": {
+      "capexM": 355.183292,
+      "annualOpexM": -12.524837,
+      "minutes": 14.222781
+    }
+  },
+  "base": {
+    "opexPerKm": 2.69,
+    "opexPerStop": 0,
+    "horizon": 30,
+    "discountRate": 3.2,
+    "operatingDays": 290,
+    "valueOfTime": 15.18,
+    "carbonPrice": 263,
+    "carShare": 5,
+    "excludedShare": 10,
+    "tripLengthKm": 8,
+    "carCo2": 114,
+    "serviceTonnes": 400,
+    "maintenanceTonnes": 100,
+    "constructionTonnes": 50000,
+    "endTonnes": 1000,
+    "timeSavingOverride": 8,
+    "trafficOverride": 60000
+  },
+  "sensitivity": [
+    {
+      "change": {},
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 1.47429,
+        "vanM": -445.473351,
+        "bcr": 0.562749,
+        "thresholdMin": 14.231967,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 2.291707,
+        "vanM": -444.816708,
+        "bcr": 0.563462,
+        "thresholdMin": 14.222781,
+        "tri": -2.070449
+      }
+    },
+    {
+      "change": {
+        "capex": 600
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 1.47429,
+        "vanM": -245.473351,
+        "bcr": 0.700205,
+        "thresholdMin": 11.434059,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 2.291707,
+        "vanM": -244.816708,
+        "bcr": 0.701065,
+        "thresholdMin": 11.424873,
+        "tri": -0.371884
+      }
+    },
+    {
+      "change": {
+        "capex": 1000
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 1.47429,
+        "vanM": -645.473351,
+        "bcr": 0.470404,
+        "thresholdMin": 17.029875,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 2.291707,
+        "vanM": -644.816708,
+        "bcr": 0.471013,
+        "thresholdMin": 17.020689,
+        "tri": -3.292715
+      }
+    },
+    {
+      "change": {
+        "opexPerKm": 2
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 8,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 1.47429,
+        "vanM": -392.748305,
+        "bcr": 0.593461,
+        "thresholdMin": 13.494368,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 8,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 2.291707,
+        "vanM": -392.091661,
+        "bcr": 0.594209,
+        "thresholdMin": 13.485182,
+        "tri": -1.285549
+      }
+    },
+    {
+      "change": {
+        "opexPerKm": 4
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 16,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 1.47429,
+        "vanM": -545.574526,
+        "bcr": 0.512403,
+        "thresholdMin": 15.632336,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 16,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 2.291707,
+        "vanM": -544.917883,
+        "bcr": 0.51306,
+        "thresholdMin": 15.62315,
+        "tri": -3.809698
+      }
+    },
+    {
+      "change": {
+        "timeSavingOverride": 4
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 986000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 285.927927,
+        "pvCarbonM": 1.47429,
+        "vanM": -731.401278,
+        "bcr": 0.282098,
+        "thresholdMin": 14.231967,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 986000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 285.927927,
+        "pvCarbonM": 2.291707,
+        "vanM": -730.744634,
+        "bcr": 0.282855,
+        "thresholdMin": 14.222781,
+        "tri": -9.276763
+      }
+    },
+    {
+      "change": {
+        "timeSavingOverride": 12
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 2958000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 857.78378,
+        "pvCarbonM": 1.47429,
+        "vanM": -159.545424,
+        "bcr": 0.843399,
+        "thresholdMin": 14.231967,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 2958000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 857.78378,
+        "pvCarbonM": 2.291707,
+        "vanM": -158.888781,
+        "bcr": 0.844068,
+        "thresholdMin": 14.222781,
+        "tri": 1.581035
+      }
+    },
+    {
+      "change": {
+        "timeSavingOverride": 0
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 0,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 0,
+        "pvCarbonM": 1.47429,
+        "vanM": -1017.329205,
+        "bcr": 0.001447,
+        "thresholdMin": 14.231967,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 0,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 0,
+        "pvCarbonM": 2.291707,
+        "vanM": -1016.672561,
+        "bcr": 0.002249,
+        "thresholdMin": 14.222781,
+        "tri": null
+      }
+    },
+    {
+      "change": {
+        "timeSavingOverride": -2
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": -493000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": -142.963963,
+        "pvCarbonM": 1.47429,
+        "vanM": -1160.293168,
+        "bcr": 0.001269,
+        "thresholdMin": 14.231967,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": -493000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": -142.963963,
+        "pvCarbonM": 2.291707,
+        "vanM": -1159.636525,
+        "bcr": 0.001972,
+        "thresholdMin": 14.222781,
+        "tri": null
+      }
+    },
+    {
+      "change": {
+        "trafficOverride": 30000
+      },
+      "vehicleKm": 2485714.285714,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 986000,
+        "annualCo2Tonnes": -103.28,
+        "horizonTonnes": -54098.4,
+        "carbonPayback": null,
+        "pvTimeM": 285.927927,
+        "pvCarbonM": -0.518895,
+        "vanM": -733.394463,
+        "bcr": 0.280508,
+        "thresholdMin": 28.519701,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 986000,
+        "annualCo2Tonnes": -104.771429,
+        "horizonTonnes": -54143.142857,
+        "carbonPayback": null,
+        "pvTimeM": 285.927927,
+        "pvCarbonM": -0.826647,
+        "vanM": -733.862988,
+        "bcr": 0.280379,
+        "thresholdMin": 28.53281,
+        "tri": -9.487055
+      }
+    },
+    {
+      "change": {
+        "trafficOverride": 90000
+      },
+      "vehicleKm": 7457142.857143,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 2958000,
+        "annualCo2Tonnes": 690.16,
+        "horizonTonnes": -30295.2,
+        "carbonPayback": 72.446969,
+        "pvTimeM": 857.78378,
+        "pvCarbonM": 3.467476,
+        "vanM": -157.552239,
+        "bcr": 0.845356,
+        "thresholdMin": 9.469389,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 2958000,
+        "annualCo2Tonnes": 685.685714,
+        "horizonTonnes": -30429.428571,
+        "carbonPayback": null,
+        "pvTimeM": 857.78378,
+        "pvCarbonM": 5.41006,
+        "vanM": -155.770427,
+        "bcr": 0.847129,
+        "thresholdMin": 9.452771,
+        "tri": 1.61602
+      }
+    },
+    {
+      "change": {
+        "excludedShare": 30
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1508000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 437.301535,
+        "pvCarbonM": 1.47429,
+        "vanM": -580.02767,
+        "bcr": 0.430678,
+        "thresholdMin": 18.611034,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1508000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 437.301535,
+        "pvCarbonM": 2.291707,
+        "vanM": -579.371026,
+        "bcr": 0.431412,
+        "thresholdMin": 18.599021,
+        "tri": -4.518569
+      }
+    },
+    {
+      "change": {
+        "operatingDays": 220
+      },
+      "vehicleKm": 3771428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1496000,
+        "annualCo2Tonnes": 101.92,
+        "horizonTonnes": -47942.4,
+        "carbonPayback": 490.580848,
+        "pvTimeM": 433.821682,
+        "pvCarbonM": 0.512063,
+        "vanM": -584.46975,
+        "bcr": 0.426317,
+        "thresholdMin": 18.778064,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1496000,
+        "annualCo2Tonnes": 99.657143,
+        "horizonTonnes": -48010.285714,
+        "carbonPayback": null,
+        "pvTimeM": 433.821682,
+        "pvCarbonM": 0.786295,
+        "vanM": -584.356291,
+        "bcr": 0.426519,
+        "thresholdMin": 18.775972,
+        "tri": -4.633983
+      }
+    },
+    {
+      "change": {
+        "carShare": 0
+      },
+      "vehicleKm": 0,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 2088000,
+        "annualCo2Tonnes": -500,
+        "horizonTonnes": -66000,
+        "carbonPayback": null,
+        "pvTimeM": 605.494433,
+        "pvCarbonM": -2.512081,
+        "vanM": -415.821143,
+        "bcr": 0.592857,
+        "thresholdMin": 13.493971,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 2088000,
+        "annualCo2Tonnes": -500,
+        "horizonTonnes": -66000,
+        "carbonPayback": null,
+        "pvTimeM": 605.494433,
+        "pvCarbonM": -3.945,
+        "vanM": -417.414835,
+        "bcr": 0.591934,
+        "thresholdMin": 13.515028,
+        "tri": -1.664665
+      }
+    },
+    {
+      "change": {
+        "carShare": 15
+      },
+      "vehicleKm": 14914285.714286,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1740000,
+        "annualCo2Tonnes": 1880.32,
+        "horizonTonnes": 5409.6,
+        "carbonPayback": 26.591219,
+        "pvTimeM": 504.578694,
+        "pvCarbonM": 9.447032,
+        "vanM": -504.777768,
+        "bcr": 0.504539,
+        "thresholdMin": 16.003156,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1740000,
+        "annualCo2Tonnes": 1871.371429,
+        "horizonTonnes": 5141.142857,
+        "carbonPayback": 26.718373,
+        "pvTimeM": 504.578694,
+        "pvCarbonM": 14.765121,
+        "vanM": -499.620453,
+        "bcr": 0.509678,
+        "thresholdMin": 15.921388,
+        "tri": -2.94064
+      }
+    },
+    {
+      "change": {
+        "vehicleFraction": 0
+      },
+      "vehicleKm": 0,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 1.47429,
+        "vanM": -445.473351,
+        "bcr": 0.562749,
+        "thresholdMin": 14.231967,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": -500,
+        "horizonTonnes": -66000,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": -3.945,
+        "vanM": -451.053414,
+        "bcr": 0.559048,
+        "thresholdMin": 14.31003,
+        "tri": -2.181259
+      }
+    },
+    {
+      "change": {
+        "vehicleFraction": 0.5
+      },
+      "vehicleKm": 2485714.285714,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 1.47429,
+        "vanM": -445.473351,
+        "bcr": 0.562749,
+        "thresholdMin": 14.231967,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": -104.771429,
+        "horizonTonnes": -54143.142857,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": -0.826647,
+        "vanM": -447.935061,
+        "bcr": 0.560758,
+        "thresholdMin": 14.266405,
+        "tri": -2.125599
+      }
+    },
+    {
+      "change": {
+        "extraKm": 1000000
+      },
+      "vehicleKm": 3971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 1.47429,
+        "vanM": -445.473351,
+        "bcr": 0.562749,
+        "thresholdMin": 14.231967,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 131.457143,
+        "horizonTonnes": -47056.285714,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 1.037197,
+        "vanM": -446.071218,
+        "bcr": 0.562231,
+        "thresholdMin": 14.240331,
+        "tri": -2.092575
+      }
+    },
+    {
+      "change": {
+        "serviceTonnes": 1500
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": -806.56,
+        "horizonTonnes": -75196.8,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": -4.052288,
+        "vanM": -450.999929,
+        "bcr": 0.559078,
+        "thresholdMin": 14.309281,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": -809.542857,
+        "horizonTonnes": -75286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": -6.387293,
+        "vanM": -453.495708,
+        "bcr": 0.557717,
+        "thresholdMin": 14.344196,
+        "tri": -2.225216
+      }
+    },
+    {
+      "change": {
+        "maintenanceTonnes": 400
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": -6.56,
+        "horizonTonnes": -51196.8,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": -0.032959,
+        "vanM": -446.9806,
+        "bcr": 0.561283,
+        "thresholdMin": 14.253053,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": -9.542857,
+        "horizonTonnes": -51286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": -0.075293,
+        "vanM": -447.183708,
+        "bcr": 0.561171,
+        "thresholdMin": 14.255894,
+        "tri": -2.112265
+      }
+    },
+    {
+      "change": {
+        "constructionTonnes": 150000
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -142196.8,
+        "carbonPayback": 511.177754,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 1.47429,
+        "vanM": -471.773351,
+        "bcr": 0.548587,
+        "thresholdMin": 14.599892,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -142286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 2.291707,
+        "vanM": -471.116708,
+        "bcr": 0.549285,
+        "thresholdMin": 14.590706,
+        "tri": -2.252354
+      }
+    },
+    {
+      "change": {
+        "constructionTonnes": 5000
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": 2803.2,
+        "carbonPayback": 17.039258,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 1.47429,
+        "vanM": -433.638351,
+        "bcr": 0.569363,
+        "thresholdMin": 14.066401,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": 2713.714286,
+        "carbonPayback": 17.214244,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 2.291707,
+        "vanM": -432.981708,
+        "bcr": 0.570083,
+        "thresholdMin": 14.057215,
+        "tri": -1.986058
+      }
+    },
+    {
+      "change": {
+        "discountRate": 0
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 898.0488,
+        "pvCarbonM": 2.315242,
+        "vanM": -235.848958,
+        "bcr": 0.792425,
+        "thresholdMin": 10.10099,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 898.0488,
+        "pvCarbonM": 3.874506,
+        "vanM": -234.703317,
+        "bcr": 0.793509,
+        "thresholdMin": 10.090785,
+        "tri": -2.070449
+      }
+    },
+    {
+      "change": {
+        "discountRate": 5
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 460.173707,
+        "pvCarbonM": 1.186365,
+        "vanM": -517.258354,
+        "bcr": 0.47144,
+        "thresholdMin": 16.992402,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 460.173707,
+        "pvCarbonM": 1.772611,
+        "vanM": -516.767811,
+        "bcr": 0.471993,
+        "thresholdMin": 16.983874,
+        "tri": -2.070449
+      }
+    },
+    {
+      "change": {
+        "valueOfTime": 10
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 376.716636,
+        "pvCarbonM": 1.47429,
+        "vanM": -640.612569,
+        "bcr": 0.371211,
+        "thresholdMin": 21.604126,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 376.716636,
+        "pvCarbonM": 2.291707,
+        "vanM": -639.955925,
+        "bcr": 0.371954,
+        "thresholdMin": 21.590181,
+        "tri": -5.987576
+      }
+    },
+    {
+      "change": {
+        "valueOfTime": 20
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 753.433272,
+        "pvCarbonM": 1.47429,
+        "vanM": -263.895932,
+        "bcr": 0.740975,
+        "thresholdMin": 10.802063,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 753.433272,
+        "pvCarbonM": 2.291707,
+        "vanM": -263.239289,
+        "bcr": 0.74166,
+        "thresholdMin": 10.795091,
+        "tri": 0.392836
+      }
+    },
+    {
+      "change": {
+        "carbonPrice": 0
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -42196.8,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 0,
+        "vanM": -433.695414,
+        "bcr": 0.568699,
+        "thresholdMin": 14.067199,
+        "tri": -2.008211
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -42286.285714,
+        "carbonPayback": null,
+        "pvTimeM": 571.855854,
+        "pvCarbonM": 0,
+        "vanM": -433.695414,
+        "bcr": 0.568699,
+        "thresholdMin": 14.067199,
+        "tri": -2.008211
+      }
+    },
+    {
+      "change": {
+        "horizon": 10
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -48065.6,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 252.764626,
+        "pvCarbonM": 0.651647,
+        "vanM": -650.780883,
+        "bcr": 0.280267,
+        "thresholdMin": 28.597214,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -48095.428571,
+        "carbonPayback": null,
+        "pvTimeM": 252.764626,
+        "pvCarbonM": 0.763902,
+        "vanM": -650.739692,
+        "bcr": 0.280369,
+        "thresholdMin": 28.59591,
+        "tri": -20.213265
+      }
+    },
+    {
+      "change": {
+        "horizon": 60
+      },
+      "vehicleKm": 4971428.571429,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 293.44,
+        "horizonTonnes": -33393.6,
+        "carbonPayback": 170.392585,
+        "pvTimeM": 794.13343,
+        "pvCarbonM": 2.047339,
+        "vanM": -302.457007,
+        "bcr": 0.724698,
+        "thresholdMin": 11.046914,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 1972000,
+        "annualCo2Tonnes": 290.457143,
+        "horizonTonnes": -33572.571429,
+        "carbonPayback": null,
+        "pvTimeM": 794.13343,
+        "pvCarbonM": 3.974689,
+        "vanM": -300.609587,
+        "bcr": 0.7264,
+        "thresholdMin": 11.028303,
+        "tri": 1.247708
+      }
+    },
+    {
+      "change": {
+        "capex": 600,
+        "timeSavingOverride": 12,
+        "trafficOverride": 90000
+      },
+      "vehicleKm": 7457142.857143,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 4437000,
+        "annualCo2Tonnes": 690.16,
+        "horizonTonnes": -30295.2,
+        "carbonPayback": 72.446969,
+        "pvTimeM": 1286.675671,
+        "pvCarbonM": 3.467476,
+        "vanM": 471.339652,
+        "bcr": 1.575644,
+        "thresholdMin": 7.604117,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 4437000,
+        "annualCo2Tonnes": 685.685714,
+        "horizonTonnes": -30429.428571,
+        "carbonPayback": null,
+        "pvTimeM": 1286.675671,
+        "pvCarbonM": 5.41006,
+        "vanM": 473.121463,
+        "bcr": 1.577707,
+        "thresholdMin": 7.587499,
+        "tri": 8.459427
+      }
+    },
+    {
+      "change": {
+        "capex": 1000,
+        "timeSavingOverride": 4,
+        "trafficOverride": 30000
+      },
+      "vehicleKm": 2485714.285714,
+      "before": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 493000,
+        "annualCo2Tonnes": -103.28,
+        "horizonTonnes": -54098.4,
+        "carbonPayback": null,
+        "pvTimeM": 142.963963,
+        "pvCarbonM": -0.518895,
+        "vanM": -1076.358427,
+        "bcr": 0.117249,
+        "thresholdMin": 34.115517,
+        "tri": null
+      },
+      "after": {
+        "annualOpexM": 10.76,
+        "hoursSaved": 493000,
+        "annualCo2Tonnes": -104.771429,
+        "horizonTonnes": -54143.142857,
+        "carbonPayback": null,
+        "pvTimeM": 142.963963,
+        "pvCarbonM": -0.826647,
+        "vanM": -1076.826951,
+        "bcr": 0.117204,
+        "thresholdMin": 34.128626,
+        "tri": null
+      }
+    }
+  ]
+}

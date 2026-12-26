@@ -81,12 +81,21 @@ const employment={
   M13:[[2431,2787],[1540,9771],[87,16735]],
   M14:[[3596,11847],[0,39392],[0,61454]]
 };
-export function trafficFit(mode,radius,withJobs=false) {
+export function metroInputs(radius) {
+  const index=[500,800,1000].indexOf(radius);
+  if(index<0)throw Error('Rayon non pris en charge');
+  return observations.filter(o=>o.source.startsWith('METRO ')).map(o=>{
+    const {pools,count}=basins.find(r=>r.key===o.key);
+    const [fresh,shared]=pools[index],[newJobs,oldJobs]=employment[o.key][index];
+    return {key:o.key,group:o.group,count,target:o.observed,fresh,shared,newJobs,oldJobs};
+  });
+}
+export function trafficFit(mode,radius,withJobs=false,omitGroup=null) {
   const jobs=withJobs;
   const index=[500,800,1000].indexOf(radius);
   if(!['Metro','Tramway'].includes(mode) || index<0) return null;
   // Sans IRIS au point de certains arrêts. Appliquer le même refus aux témoins et aux projets.
-  const rows=observations.filter(o=>!['T3a','T3b'].includes(o.key)).filter(r=>r.source.startsWith(mode==='Metro'?'METRO ':'TRAM ')).map(r=>{
+  const rows=observations.filter(o=>o.group!==omitGroup).filter(o=>!['T3a','T3b'].includes(o.key)).filter(r=>r.source.startsWith(mode==='Metro'?'METRO ':'TRAM ')).map(r=>{
     const {pools,count}=basins.find(t=>t.key===r.key);
     const [extra,overlap]=jobs?employment[r.key][index]:[0,0];
     const fresh=pools[index][0]+extra,shared=pools[index][1]+overlap;

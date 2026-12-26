@@ -1,4 +1,4 @@
-import {computeSocioEco,estimateTimeSaving,operatingCosts,socioDefaults} from './beta-socioeco.js?v=8';
+import {carbonInventory,computeSocioEco,estimateTimeSaving,operatingCosts,socioDefaults} from './beta-socioeco.js?v=9';
 
 const prefs=new Map();
 const fmt=(n,d=0)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d});
@@ -43,6 +43,19 @@ export function balanceView({panel,add,line,radius,result,record}) {
   const inferred=estimateTimeSaving(result.commutes,result.zones);
   let cfg=prefs.get(id)||socioDefaults(line.mode),model;
 
+  function inventory(m){
+    const net=m.annualCo2Tonnes;
+    const emissions=add(results,'details');
+    add(emissions,'summary','Inventaire carbone différentiel');
+    for(const [label,value] of [['Route évitée nette / an',m.carTonnes],['Service net / an',cfg.serviceTonnes],
+      ['Entretien et renouvellement / an',cfg.maintenanceTonnes],['Chantier et matériel initial',cfg.constructionTonnes],
+      ['Fin de période',cfg.endTonnes]])add(emissions,'p',label+' · '+(value===null?'n.d.':fmt(value,1)+' tCO₂e'));
+    add(emissions,'strong',m.horizonTonnes===null?'Solde physique indisponible':
+      fmt(Math.abs(m.horizonTonnes),1)+' tCO₂e '+(m.horizonTonnes>=0?'évitées':'supplémentaires')+' sur '+cfg.horizon+' ans');
+    if(cfg.constructionTonnes>0 && net!==null)add(emissions,'p',m.carbonPayback!==null&&m.carbonPayback<=cfg.horizon?
+      'Chantier compensé en '+fmt(m.carbonPayback,1)+' ans avant fin de période.':'Chantier non compensé sur cet horizon.');
+    if(m.carbonPayback!==null&&m.horizonTonnes<0)add(emissions,'p','La fin de période annule la compensation du chantier.');
+  }
   function central(socio) {
     const {mid:m,low,high}=socio;
     const complete=m.vanM!==null;
@@ -56,7 +69,7 @@ export function balanceView({panel,add,line,radius,result,record}) {
     if(m.carTrips===null)missing.push('report automobile');
     if(m.comparableTrips===null)missing.push('part non comparable');
     if(m.hoursSaved===null)missing.push('gain de temps');
-    if(m.carTrips>0 && m.carTonnes===null)missing.push('distance routière');
+    if(m.carTonnes===null)missing.push('véhicules-km nets');
     if(!Number.isFinite(cfg.serviceTonnes))missing.push('service');
     if(!Number.isFinite(cfg.maintenanceTonnes))missing.push('maintenance');
     if(cfg.constructionTonnes===null)missing.push('chantier');
@@ -76,15 +89,7 @@ export function balanceView({panel,add,line,radius,result,record}) {
     add(results,'p',fmt(m.dailyTrips)+' voyages/jour saisis · '+fmt(m.annualTrips)+' par an. '+
       (m.comparableTrips===null?'':fmt(m.comparableTrips)+' trajets comparables par an. ')+
       'Hors achat et renouvellement financier des rames, décongestion et effets non valorisés.');
-    const emissions=add(results,'details');
-    add(emissions,'summary','Inventaire carbone différentiel');
-    for(const [label,value] of [['Route évitée / an',m.carTonnes],['Service net / an',cfg.serviceTonnes],
-      ['Entretien et renouvellement / an',cfg.maintenanceTonnes],['Chantier et matériel initial',cfg.constructionTonnes],
-      ['Fin de période',cfg.endTonnes]])add(emissions,'p',label+' · '+(value===null?'n.d.':fmt(value,1)+' tCO₂e'));
-    add(emissions,'strong',m.horizonTonnes===null?'Solde physique indisponible':
-      fmt(Math.abs(m.horizonTonnes),1)+' tCO₂e '+(m.horizonTonnes>=0?'évitées':'supplémentaires')+' sur '+cfg.horizon+' ans');
-    if(cfg.constructionTonnes>0 && net!==null)add(emissions,'p',m.carbonPayback!==null&&m.carbonPayback<=cfg.horizon?
-      'Chantier compensé en '+fmt(m.carbonPayback,1)+' ans avant fin de période.':'Chantier non compensé sur cet horizon.');
+    inventory(m);
     if(m.thresholdMin!==null)add(results,'p','Gain requis pour une VAN au moins nulle · '+fmt(m.thresholdMin,1)+' min par trajet comparable.','breakpoint');
     if(!complete)return;
     const max=Math.max(m.pvBenefitsM,m.pvCostsM,1e-6);
@@ -104,9 +109,9 @@ export function balanceView({panel,add,line,radius,result,record}) {
       add(row,'th',label).scope='row';
       for(const v of [signed(data.vanM),ratio(data.bcr),rate(data.triPct)])add(row,'td',v);
     }
-    add(scenarios,'p','Seuls les travaux varient. TRI non publié si le flux final diffère ou si aucune racine unique n’est calculée.');
-    add(scenarios,'p','Solde courant après exploitation · '+signed(m.annualNetM)+'/an. VAN par euro de travaux · '+ratio(m.vanPerEuro)+' €.');
-    add(scenarios,'p','Effet temps · '+signed(m.annualTimeBenefitM)+'/an. Effet climat courant · '+signed(m.annualCo2BenefitM)+'/an.');
+    add(scenarios,'p','Seuls les travaux varient. TRI non publié si un flux annuel est négatif ou si aucune racine unique n’est calculée.');
+    add(scenarios,'p','Solde de première année après exploitation · '+signed(m.annualNetM)+'/an. VAN par euro de travaux · '+ratio(m.vanPerEuro)+' €.');
+    add(scenarios,'p','Effet temps · '+signed(m.annualTimeBenefitM)+'/an. Effet climat au prix 2025 · '+signed(m.annualCo2BenefitM)+'/an.');
   }
 
   function render() {
@@ -119,6 +124,8 @@ export function balanceView({panel,add,line,radius,result,record}) {
     add(results,'p',model.capex?'Travaux simulés · '+model.label+' · '+money(model.capex.mid)+'.':'Choisis une variante de travaux dans « Modifier les hypothèses » pour simuler la VAN.');
     if(output)central(output);
     else {
+      const ledger=carbonInventory(cfg);
+      if(ledger.annualCo2Tonnes!==null)inventory(ledger);
       add(results,'strong','Charges simulées · '+money(m.annualOpexM)+'/an');
       add(results,'p','Les validations et les flux de salariés ne mesurent pas les voyages concernés. Renseigne le scénario dans « Ajuster le bilan ». Un champ vide signifie que la valeur est inconnue.');
     }
@@ -161,8 +168,9 @@ export function balanceView({panel,add,line,radius,result,record}) {
     add(form,'p','Deux parts distinctes du trafic total. Exclure aussi les voyages induits ou sans référence. Le gain saisi doit couvrir tous les trajets restants, pertes comprises.');
     if(inferred.minutes!==null)add(form,'p','Diagnostic rail et marche · '+fmt(inferred.minutes,1)+' min sur '+inferred.sampleCount+'/'+inferred.pairCount+' relations. Cette moyenne partielle ne sert pas au bilan.');
     add(form,'strong','Carbone par rapport au scénario sans projet');
-    field('Distance routière évitée (km)','tripLengthKm',0,300,.1,'n.d.');
-    field('Voiture (gCO₂e/voyageur-km)','carCo2',0,500,.1);
+    field('Véhicules-km évités nets / an','netVehicleKm',-1e10,1e10,1,'n.d.');
+    field('Voiture (gCO₂e/véhicule-km)','carCo2',0,500,.1);
+    add(form,'p','Renseigne la circulation automobile sans projet moins celle avec projet. Intègre le covoiturage, les trajets de rabattement et le trafic réinduit. Un report de voyageurs ne prouve pas une baisse du trafic routier. Valeur négative si la circulation augmente.');
     field('Travaux et rames initiales (tCO₂e)','constructionTonnes',0,1e8,.1,'n.d.');
     field('Service net (tCO₂e/an)','serviceTonnes',-1e7,1e7,.1,'n.d.');
     field('Entretien et renouvellement (tCO₂e/an)','maintenanceTonnes',-1e7,1e7,.1,'n.d.');
@@ -170,7 +178,8 @@ export function balanceView({panel,add,line,radius,result,record}) {
     add(form,'p','Service = traction, gares et variations d’offre des autres transports collectifs. La voiture est déjà comptée séparément. Évite les recouvrements entre postes. Inscris 0 uniquement pour un écart nul documenté.');
     add(form,'strong','Valeurs collectives');
     field('Temps (€/h)','valueOfTime',0,100,.01);
-    field('Carbone (€/tCO₂e)','carbonPrice',0,3000,1);
+    field('Carbone de base 2025 (€/tCO₂e)','carbonPrice',0,3000,1);
+    add(form,'p','Année zéro conventionnelle 2025. La valeur réelle du carbone augmente de 3,2 % par an jusqu’en 2060 puis reste fixe. Le taux d’actualisation se règle séparément.');
     field('Horizon (années)','horizon',10,60);
     field('Taux d’actualisation (%)','discountRate',0,15,.1);
     const status=add(form,'p');status.setAttribute('role','status');

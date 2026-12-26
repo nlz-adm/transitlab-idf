@@ -1,0 +1,1524 @@
+{
+  "baseline": "fc214b4666a710f282b6f18174b4e84af80df376",
+  "period": "2025-12",
+  "unit": "M€",
+  "records": [
+    {
+      "key": "M13",
+      "type": "tunnel",
+      "mode": "Metro",
+      "role": "training",
+      "period": "2009-01",
+      "amount": 177.8,
+      "ratio": 1.38244,
+      "target": 245.79799,
+      "before": {
+        "prediction": 482.5,
+        "error": 236.70201,
+        "absolute": 236.70201,
+        "relativePct": 96.29941,
+        "low": 245.79799,
+        "high": 651.375,
+        "inside": true
+      },
+      "after": {
+        "prediction": 482.5,
+        "error": 236.70201,
+        "absolute": 236.70201,
+        "relativePct": 96.29941,
+        "low": 245.79799,
+        "high": 651.375,
+        "inside": true
+      }
+    },
+    {
+      "key": "M12",
+      "type": "tunnel",
+      "mode": "Metro",
+      "role": "training",
+      "period": "2006",
+      "amount": 243,
+      "ratio": 1.52906,
+      "target": 371.56203,
+      "before": {
+        "prediction": 412.5,
+        "error": 40.93797,
+        "absolute": 40.93797,
+        "relativePct": 11.0178,
+        "low": 210.13818,
+        "high": 556.875,
+        "inside": true
+      },
+      "after": {
+        "prediction": 412.5,
+        "error": 40.93797,
+        "absolute": 40.93797,
+        "relativePct": 11.0178,
+        "low": 210.13818,
+        "high": 556.875,
+        "inside": true
+      }
+    },
+    {
+      "key": "M14",
+      "type": "tunnel",
+      "mode": "Metro",
+      "role": "training",
+      "period": "1999-01",
+      "amount": 100.7,
+      "ratio": 2.08688,
+      "target": 210.1484,
+      "before": {
+        "prediction": 197.5,
+        "error": -12.6484,
+        "absolute": 12.6484,
+        "relativePct": -6.01879,
+        "low": 100.61161,
+        "high": 266.625,
+        "inside": true
+      },
+      "after": {
+        "prediction": 197.5,
+        "error": -12.6484,
+        "absolute": 12.6484,
+        "relativePct": -6.01879,
+        "low": 100.61161,
+        "high": 266.625,
+        "inside": true
+      }
+    },
+    {
+      "key": "T2",
+      "type": "surface",
+      "mode": "Tramway",
+      "role": "training",
+      "period": "2010",
+      "amount": 108.7,
+      "ratio": 1.3117,
+      "target": 142.58163,
+      "before": {
+        "prediction": 89.6,
+        "error": -52.98163,
+        "absolute": 52.98163,
+        "relativePct": -37.1588,
+        "low": 58.24,
+        "high": 142.58163,
+        "inside": true
+      },
+      "after": {
+        "prediction": 89.6,
+        "error": -52.98163,
+        "absolute": 52.98163,
+        "relativePct": -37.1588,
+        "low": 58.24,
+        "high": 142.58163,
+        "inside": true
+      }
+    },
+    {
+      "key": "T5",
+      "type": "surface",
+      "mode": "Tramway",
+      "role": "training",
+      "period": "2014",
+      "amount": 227,
+      "ratio": 1.22034,
+      "target": 277.01817,
+      "before": {
+        "prediction": 275.2,
+        "error": -1.81817,
+        "absolute": 1.81817,
+        "relativePct": -0.65634,
+        "low": 178.88,
+        "high": 437.92928,
+        "inside": true
+      },
+      "after": {
+        "prediction": 275.2,
+        "error": -1.81817,
+        "absolute": 1.81817,
+        "relativePct": -0.65634,
+        "low": 178.88,
+        "high": 437.92928,
+        "inside": true
+      }
+    },
+    {
+      "key": "T7",
+      "type": "surface",
+      "mode": "Tramway",
+      "role": "training",
+      "period": "2014-01",
+      "amount": 389.5,
+      "ratio": 1.2067,
+      "target": 470.00845,
+      "before": {
+        "prediction": 430.4,
+        "error": -39.60845,
+        "absolute": 39.60845,
+        "relativePct": -8.42718,
+        "low": 279.76,
+        "high": 684.90102,
+        "inside": true
+      },
+      "after": {
+        "prediction": 430.4,
+        "error": -39.60845,
+        "absolute": 39.60845,
+        "relativePct": -8.42718,
+        "low": 279.76,
+        "high": 684.90102,
+        "inside": true
+      }
+    },
+    {
+      "key": "T3Sud",
+      "type": "surface",
+      "mode": "Tramway",
+      "role": "priorTest",
+      "period": "2007-01",
+      "amount": 229.92,
+      "ratio": 1.50114,
+      "target": 345.1416,
+      "before": {
+        "prediction": 320.8,
+        "error": -24.3416,
+        "absolute": 24.3416,
+        "relativePct": -7.05264,
+        "low": 208.52,
+        "high": 510.49314,
+        "inside": true
+      },
+      "after": {
+        "prediction": 320.8,
+        "error": -24.3416,
+        "absolute": 24.3416,
+        "relativePct": -7.05264,
+        "low": 208.52,
+        "high": 510.49314,
+        "inside": true
+      }
+    },
+    {
+      "key": "T2Nord",
+      "type": "surface",
+      "mode": "Tramway",
+      "role": "priorTest",
+      "period": "2013-01",
+      "amount": 278.5,
+      "ratio": 1.20721,
+      "target": 336.20804,
+      "before": {
+        "prediction": 162.4,
+        "error": -173.80804,
+        "absolute": 173.80804,
+        "relativePct": -51.69657,
+        "low": 105.56,
+        "high": 258.4292,
+        "inside": false
+      },
+      "after": {
+        "prediction": 162.4,
+        "error": -173.80804,
+        "absolute": 173.80804,
+        "relativePct": -51.69657,
+        "low": 105.56,
+        "high": 258.4292,
+        "inside": false
+      }
+    },
+    {
+      "key": "M8",
+      "type": "air",
+      "mode": "Metro",
+      "role": "context",
+      "period": "2012-01",
+      "amount": 108.1,
+      "ratio": 1.22793,
+      "target": 132.73903,
+      "before": {
+        "prediction": 185,
+        "error": 52.26097,
+        "absolute": 52.26097,
+        "relativePct": 39.37122,
+        "low": 120.25,
+        "high": 249.75,
+        "inside": true
+      },
+      "after": {
+        "prediction": 185,
+        "error": 52.26097,
+        "absolute": 52.26097,
+        "relativePct": 39.37122,
+        "low": 120.25,
+        "high": 249.75,
+        "inside": true
+      }
+    },
+    {
+      "key": "EOLE",
+      "type": "tunnel",
+      "mode": "RER",
+      "role": "context",
+      "period": "2003",
+      "amount": 1185,
+      "ratio": 1.75324,
+      "target": 2077.58685,
+      "before": {
+        "prediction": 1050,
+        "error": -1027.58685,
+        "absolute": 1027.58685,
+        "relativePct": -49.4606,
+        "low": 682.5,
+        "high": 1417.5,
+        "inside": false
+      },
+      "after": {
+        "prediction": 1050,
+        "error": -1027.58685,
+        "absolute": 1027.58685,
+        "relativePct": -49.4606,
+        "low": 682.5,
+        "high": 1417.5,
+        "inside": false
+      }
+    },
+    {
+      "key": "Meteor",
+      "type": "tunnel",
+      "mode": "Metro",
+      "role": "added",
+      "period": "2003",
+      "amount": 1186,
+      "ratio": 1.75324,
+      "target": 2079.34008,
+      "before": {
+        "prediction": 2140,
+        "error": 60.65992,
+        "absolute": 60.65992,
+        "relativePct": 2.91727,
+        "low": 1090.1714,
+        "high": 2889,
+        "inside": true
+      },
+      "after": {
+        "prediction": 2140,
+        "error": 60.65992,
+        "absolute": 60.65992,
+        "relativePct": 2.91727,
+        "low": 1090.1714,
+        "high": 2889,
+        "inside": true
+      }
+    },
+    {
+      "key": "RERD",
+      "type": "tunnel",
+      "mode": "RER",
+      "role": "outsideModel",
+      "period": "2003",
+      "amount": 321,
+      "ratio": 1.75324,
+      "target": 562.78935,
+      "before": {
+        "prediction": 525,
+        "error": -37.78935,
+        "absolute": 37.78935,
+        "relativePct": -6.71465,
+        "low": 341.25,
+        "high": 708.75,
+        "inside": true
+      },
+      "after": {
+        "prediction": 525,
+        "error": -37.78935,
+        "absolute": 37.78935,
+        "relativePct": -6.71465,
+        "low": 341.25,
+        "high": 708.75,
+        "inside": true
+      }
+    },
+    {
+      "key": "T9",
+      "type": "surface",
+      "mode": "Tramway",
+      "role": "approved",
+      "period": "2013-01",
+      "amount": 404,
+      "ratio": 1.20721,
+      "target": 487.71292,
+      "before": {
+        "prediction": 396,
+        "error": -91.71292,
+        "absolute": 91.71292,
+        "relativePct": -18.80469,
+        "low": 257.4,
+        "high": 630.15986,
+        "inside": true
+      },
+      "after": {
+        "prediction": 396,
+        "error": -91.71292,
+        "absolute": 91.71292,
+        "relativePct": -18.80469,
+        "low": 257.4,
+        "high": 630.15986,
+        "inside": true
+      }
+    },
+    {
+      "key": "T10",
+      "type": "surface",
+      "mode": "Tramway",
+      "role": "approved",
+      "period": "2011-12",
+      "amount": 351,
+      "ratio": 1.24027,
+      "target": 435.33477,
+      "before": {
+        "prediction": 318.4,
+        "error": -116.93477,
+        "absolute": 116.93477,
+        "relativePct": -26.86088,
+        "low": 206.96,
+        "high": 506.67399,
+        "inside": true
+      },
+      "after": {
+        "prediction": 318.4,
+        "error": -116.93477,
+        "absolute": 116.93477,
+        "relativePct": -26.86088,
+        "low": 206.96,
+        "high": 506.67399,
+        "inside": true
+      }
+    },
+    {
+      "key": "M14SaintOuen",
+      "type": "tunnel",
+      "mode": "Metro",
+      "role": "committed",
+      "period": "2012",
+      "amount": 1331,
+      "ratio": 1.21758,
+      "target": 1620.60241,
+      "before": {
+        "prediction": 1315,
+        "error": -305.60241,
+        "absolute": 305.60241,
+        "relativePct": -18.85733,
+        "low": 669.89505,
+        "high": 1775.25,
+        "inside": true
+      },
+      "after": {
+        "prediction": 1315,
+        "error": -305.60241,
+        "absolute": 305.60241,
+        "relativePct": -18.85733,
+        "low": 669.89505,
+        "high": 1775.25,
+        "inside": true
+      }
+    },
+    {
+      "key": "M14Orly",
+      "type": "tunnel",
+      "mode": "Metro",
+      "role": "objective",
+      "period": "2012",
+      "amount": 2661,
+      "ratio": 1.21758,
+      "target": 3239.98724,
+      "before": {
+        "prediction": 2975,
+        "error": -264.98724,
+        "absolute": 264.98724,
+        "relativePct": -8.17865,
+        "low": 1515.54202,
+        "high": 4016.25,
+        "inside": true
+      },
+      "after": {
+        "prediction": 2975,
+        "error": -264.98724,
+        "absolute": 264.98724,
+        "relativePct": -8.17865,
+        "low": 1515.54202,
+        "high": 4016.25,
+        "inside": true
+      }
+    },
+    {
+      "key": "M14Pleyel",
+      "type": "tunnel",
+      "mode": "Metro",
+      "role": "objective",
+      "period": "2012",
+      "amount": 169,
+      "ratio": 1.21758,
+      "target": 205.77146,
+      "before": {
+        "prediction": 355,
+        "error": 149.22854,
+        "absolute": 149.22854,
+        "relativePct": 72.5215,
+        "low": 180.84619,
+        "high": 479.25,
+        "inside": true
+      },
+      "after": {
+        "prediction": 355,
+        "error": 149.22854,
+        "absolute": 149.22854,
+        "relativePct": 72.5215,
+        "low": 180.84619,
+        "high": 479.25,
+        "inside": true
+      }
+    },
+    {
+      "key": "M11",
+      "type": "mixed",
+      "mode": "Metro",
+      "role": "approved",
+      "period": "2014-01",
+      "amount": 1084,
+      "ratio": 1.2067,
+      "target": 1308.05947,
+      "before": {
+        "prediction": 1403,
+        "error": 94.94053,
+        "absolute": 94.94053,
+        "relativePct": 7.25812,
+        "low": 726.39217,
+        "high": 1894.05,
+        "inside": true
+      },
+      "after": {
+        "prediction": 1403,
+        "error": 94.94053,
+        "absolute": 94.94053,
+        "relativePct": 7.25812,
+        "low": 726.39217,
+        "high": 1894.05,
+        "inside": true
+      }
+    }
+  ],
+  "groups": [
+    {
+      "mode": "Metro",
+      "type": "tunnel",
+      "role": "training",
+      "keys": [
+        "M13",
+        "M12",
+        "M14"
+      ],
+      "before": {
+        "n": 3,
+        "mae": 96.76279,
+        "mdapePct": 11.0178,
+        "bias": 88.33053,
+        "meanBiasPct": 33.76614,
+        "mapePct": 37.77867,
+        "minError": -12.6484,
+        "maxError": 236.70201,
+        "minRelativePct": -6.01879,
+        "maxRelativePct": 96.29941,
+        "maxAbsolute": 236.70201,
+        "covered": 3,
+        "coveragePct": 100
+      },
+      "after": {
+        "n": 3,
+        "mae": 96.76279,
+        "mdapePct": 11.0178,
+        "bias": 88.33053,
+        "meanBiasPct": 33.76614,
+        "mapePct": 37.77867,
+        "minError": -12.6484,
+        "maxError": 236.70201,
+        "minRelativePct": -6.01879,
+        "maxRelativePct": 96.29941,
+        "maxAbsolute": 236.70201,
+        "covered": 3,
+        "coveragePct": 100
+      }
+    },
+    {
+      "mode": "Tramway",
+      "type": "surface",
+      "role": "training",
+      "keys": [
+        "T2",
+        "T5",
+        "T7"
+      ],
+      "before": {
+        "n": 3,
+        "mae": 31.46942,
+        "mdapePct": 8.42718,
+        "bias": -31.46942,
+        "meanBiasPct": -15.41411,
+        "mapePct": 15.41411,
+        "minError": -52.98163,
+        "maxError": -1.81817,
+        "minRelativePct": -37.1588,
+        "maxRelativePct": -0.65634,
+        "maxAbsolute": 52.98163,
+        "covered": 3,
+        "coveragePct": 100
+      },
+      "after": {
+        "n": 3,
+        "mae": 31.46942,
+        "mdapePct": 8.42718,
+        "bias": -31.46942,
+        "meanBiasPct": -15.41411,
+        "mapePct": 15.41411,
+        "minError": -52.98163,
+        "maxError": -1.81817,
+        "minRelativePct": -37.1588,
+        "maxRelativePct": -0.65634,
+        "maxAbsolute": 52.98163,
+        "covered": 3,
+        "coveragePct": 100
+      }
+    },
+    {
+      "mode": "Tramway",
+      "type": "surface",
+      "role": "priorTest",
+      "keys": [
+        "T3Sud",
+        "T2Nord"
+      ],
+      "before": {
+        "n": 2,
+        "mae": 99.07482,
+        "mdapePct": 29.37461,
+        "bias": -99.07482,
+        "meanBiasPct": -29.37461,
+        "mapePct": 29.37461,
+        "minError": -173.80804,
+        "maxError": -24.3416,
+        "minRelativePct": -51.69657,
+        "maxRelativePct": -7.05264,
+        "maxAbsolute": 173.80804,
+        "covered": 1,
+        "coveragePct": 50
+      },
+      "after": {
+        "n": 2,
+        "mae": 99.07482,
+        "mdapePct": 29.37461,
+        "bias": -99.07482,
+        "meanBiasPct": -29.37461,
+        "mapePct": 29.37461,
+        "minError": -173.80804,
+        "maxError": -24.3416,
+        "minRelativePct": -51.69657,
+        "maxRelativePct": -7.05264,
+        "maxAbsolute": 173.80804,
+        "covered": 1,
+        "coveragePct": 50
+      }
+    },
+    {
+      "mode": "Metro",
+      "type": "air",
+      "role": "context",
+      "keys": [
+        "M8"
+      ],
+      "before": {
+        "n": 1,
+        "mae": 52.26097,
+        "mdapePct": 39.37122,
+        "bias": 52.26097,
+        "meanBiasPct": 39.37122,
+        "mapePct": 39.37122,
+        "minError": 52.26097,
+        "maxError": 52.26097,
+        "minRelativePct": 39.37122,
+        "maxRelativePct": 39.37122,
+        "maxAbsolute": 52.26097,
+        "covered": 1,
+        "coveragePct": 100
+      },
+      "after": {
+        "n": 1,
+        "mae": 52.26097,
+        "mdapePct": 39.37122,
+        "bias": 52.26097,
+        "meanBiasPct": 39.37122,
+        "mapePct": 39.37122,
+        "minError": 52.26097,
+        "maxError": 52.26097,
+        "minRelativePct": 39.37122,
+        "maxRelativePct": 39.37122,
+        "maxAbsolute": 52.26097,
+        "covered": 1,
+        "coveragePct": 100
+      }
+    },
+    {
+      "mode": "RER",
+      "type": "tunnel",
+      "role": "context",
+      "keys": [
+        "EOLE"
+      ],
+      "before": {
+        "n": 1,
+        "mae": 1027.58685,
+        "mdapePct": 49.4606,
+        "bias": -1027.58685,
+        "meanBiasPct": -49.4606,
+        "mapePct": 49.4606,
+        "minError": -1027.58685,
+        "maxError": -1027.58685,
+        "minRelativePct": -49.4606,
+        "maxRelativePct": -49.4606,
+        "maxAbsolute": 1027.58685,
+        "covered": 0,
+        "coveragePct": 0
+      },
+      "after": {
+        "n": 1,
+        "mae": 1027.58685,
+        "mdapePct": 49.4606,
+        "bias": -1027.58685,
+        "meanBiasPct": -49.4606,
+        "mapePct": 49.4606,
+        "minError": -1027.58685,
+        "maxError": -1027.58685,
+        "minRelativePct": -49.4606,
+        "maxRelativePct": -49.4606,
+        "maxAbsolute": 1027.58685,
+        "covered": 0,
+        "coveragePct": 0
+      }
+    },
+    {
+      "mode": "Metro",
+      "type": "tunnel",
+      "role": "added",
+      "keys": [
+        "Meteor"
+      ],
+      "before": {
+        "n": 1,
+        "mae": 60.65992,
+        "mdapePct": 2.91727,
+        "bias": 60.65992,
+        "meanBiasPct": 2.91727,
+        "mapePct": 2.91727,
+        "minError": 60.65992,
+        "maxError": 60.65992,
+        "minRelativePct": 2.91727,
+        "maxRelativePct": 2.91727,
+        "maxAbsolute": 60.65992,
+        "covered": 1,
+        "coveragePct": 100
+      },
+      "after": {
+        "n": 1,
+        "mae": 60.65992,
+        "mdapePct": 2.91727,
+        "bias": 60.65992,
+        "meanBiasPct": 2.91727,
+        "mapePct": 2.91727,
+        "minError": 60.65992,
+        "maxError": 60.65992,
+        "minRelativePct": 2.91727,
+        "maxRelativePct": 2.91727,
+        "maxAbsolute": 60.65992,
+        "covered": 1,
+        "coveragePct": 100
+      }
+    },
+    {
+      "mode": "RER",
+      "type": "tunnel",
+      "role": "outsideModel",
+      "keys": [
+        "RERD"
+      ],
+      "before": {
+        "n": 1,
+        "mae": 37.78935,
+        "mdapePct": 6.71465,
+        "bias": -37.78935,
+        "meanBiasPct": -6.71465,
+        "mapePct": 6.71465,
+        "minError": -37.78935,
+        "maxError": -37.78935,
+        "minRelativePct": -6.71465,
+        "maxRelativePct": -6.71465,
+        "maxAbsolute": 37.78935,
+        "covered": 1,
+        "coveragePct": 100
+      },
+      "after": {
+        "n": 1,
+        "mae": 37.78935,
+        "mdapePct": 6.71465,
+        "bias": -37.78935,
+        "meanBiasPct": -6.71465,
+        "mapePct": 6.71465,
+        "minError": -37.78935,
+        "maxError": -37.78935,
+        "minRelativePct": -6.71465,
+        "maxRelativePct": -6.71465,
+        "maxAbsolute": 37.78935,
+        "covered": 1,
+        "coveragePct": 100
+      }
+    },
+    {
+      "mode": "Tramway",
+      "type": "surface",
+      "role": "approved",
+      "keys": [
+        "T9",
+        "T10"
+      ],
+      "before": {
+        "n": 2,
+        "mae": 104.32385,
+        "mdapePct": 22.83279,
+        "bias": -104.32385,
+        "meanBiasPct": -22.83279,
+        "mapePct": 22.83279,
+        "minError": -116.93477,
+        "maxError": -91.71292,
+        "minRelativePct": -26.86088,
+        "maxRelativePct": -18.80469,
+        "maxAbsolute": 116.93477,
+        "covered": 2,
+        "coveragePct": 100
+      },
+      "after": {
+        "n": 2,
+        "mae": 104.32385,
+        "mdapePct": 22.83279,
+        "bias": -104.32385,
+        "meanBiasPct": -22.83279,
+        "mapePct": 22.83279,
+        "minError": -116.93477,
+        "maxError": -91.71292,
+        "minRelativePct": -26.86088,
+        "maxRelativePct": -18.80469,
+        "maxAbsolute": 116.93477,
+        "covered": 2,
+        "coveragePct": 100
+      }
+    },
+    {
+      "mode": "Metro",
+      "type": "tunnel",
+      "role": "committed",
+      "keys": [
+        "M14SaintOuen"
+      ],
+      "before": {
+        "n": 1,
+        "mae": 305.60241,
+        "mdapePct": 18.85733,
+        "bias": -305.60241,
+        "meanBiasPct": -18.85733,
+        "mapePct": 18.85733,
+        "minError": -305.60241,
+        "maxError": -305.60241,
+        "minRelativePct": -18.85733,
+        "maxRelativePct": -18.85733,
+        "maxAbsolute": 305.60241,
+        "covered": 1,
+        "coveragePct": 100
+      },
+      "after": {
+        "n": 1,
+        "mae": 305.60241,
+        "mdapePct": 18.85733,
+        "bias": -305.60241,
+        "meanBiasPct": -18.85733,
+        "mapePct": 18.85733,
+        "minError": -305.60241,
+        "maxError": -305.60241,
+        "minRelativePct": -18.85733,
+        "maxRelativePct": -18.85733,
+        "maxAbsolute": 305.60241,
+        "covered": 1,
+        "coveragePct": 100
+      }
+    },
+    {
+      "mode": "Metro",
+      "type": "tunnel",
+      "role": "objective",
+      "keys": [
+        "M14Orly",
+        "M14Pleyel"
+      ],
+      "before": {
+        "n": 2,
+        "mae": 207.10789,
+        "mdapePct": 40.35008,
+        "bias": -57.87935,
+        "meanBiasPct": 32.17142,
+        "mapePct": 40.35008,
+        "minError": -264.98724,
+        "maxError": 149.22854,
+        "minRelativePct": -8.17865,
+        "maxRelativePct": 72.5215,
+        "maxAbsolute": 264.98724,
+        "covered": 2,
+        "coveragePct": 100
+      },
+      "after": {
+        "n": 2,
+        "mae": 207.10789,
+        "mdapePct": 40.35008,
+        "bias": -57.87935,
+        "meanBiasPct": 32.17142,
+        "mapePct": 40.35008,
+        "minError": -264.98724,
+        "maxError": 149.22854,
+        "minRelativePct": -8.17865,
+        "maxRelativePct": 72.5215,
+        "maxAbsolute": 264.98724,
+        "covered": 2,
+        "coveragePct": 100
+      }
+    },
+    {
+      "mode": "Metro",
+      "type": "mixed",
+      "role": "approved",
+      "keys": [
+        "M11"
+      ],
+      "before": {
+        "n": 1,
+        "mae": 94.94053,
+        "mdapePct": 7.25812,
+        "bias": 94.94053,
+        "meanBiasPct": 7.25812,
+        "mapePct": 7.25812,
+        "minError": 94.94053,
+        "maxError": 94.94053,
+        "minRelativePct": 7.25812,
+        "maxRelativePct": 7.25812,
+        "maxAbsolute": 94.94053,
+        "covered": 1,
+        "coveragePct": 100
+      },
+      "after": {
+        "n": 1,
+        "mae": 94.94053,
+        "mdapePct": 7.25812,
+        "bias": 94.94053,
+        "meanBiasPct": 7.25812,
+        "mapePct": 7.25812,
+        "minError": 94.94053,
+        "maxError": 94.94053,
+        "minRelativePct": 7.25812,
+        "maxRelativePct": 7.25812,
+        "maxAbsolute": 94.94053,
+        "covered": 1,
+        "coveragePct": 100
+      }
+    }
+  ],
+  "scope": [
+    {
+      "label": "Sans amélioration urbaine non nécessaire au transport",
+      "key": "T5",
+      "type": "surface",
+      "mode": "Tramway",
+      "role": "training",
+      "period": "2014",
+      "amount": 184.8,
+      "ratio": 1.22034,
+      "target": 225.51964,
+      "before": {
+        "prediction": 275.2,
+        "error": 49.68036,
+        "absolute": 49.68036,
+        "relativePct": 22.02928,
+        "low": 178.88,
+        "high": 437.92928,
+        "inside": true
+      },
+      "after": {
+        "prediction": 275.2,
+        "error": 49.68036,
+        "absolute": 49.68036,
+        "relativePct": 22.02928,
+        "low": 178.88,
+        "high": 437.92928,
+        "inside": true
+      }
+    },
+    {
+      "label": "Avec requalification",
+      "key": "T3Sud",
+      "type": "surface",
+      "mode": "Tramway",
+      "role": "priorTest",
+      "period": "2007-01",
+      "amount": 264.54,
+      "ratio": 1.50114,
+      "target": 397.11099,
+      "before": {
+        "prediction": 320.8,
+        "error": -76.31099,
+        "absolute": 76.31099,
+        "relativePct": -19.21654,
+        "low": 208.52,
+        "high": 510.49314,
+        "inside": true
+      },
+      "after": {
+        "prediction": 320.8,
+        "error": -76.31099,
+        "absolute": 76.31099,
+        "relativePct": -19.21654,
+        "low": 208.52,
+        "high": 510.49314,
+        "inside": true
+      }
+    },
+    {
+      "label": "Avec système Ouragan",
+      "key": "M13",
+      "type": "tunnel",
+      "mode": "Metro",
+      "role": "training",
+      "period": "2009-01",
+      "amount": 213.2,
+      "ratio": 1.38244,
+      "target": 294.7364,
+      "before": {
+        "prediction": 482.5,
+        "error": 187.7636,
+        "absolute": 187.7636,
+        "relativePct": 63.7056,
+        "low": 245.79799,
+        "high": 651.375,
+        "inside": true
+      },
+      "after": {
+        "prediction": 482.5,
+        "error": 187.7636,
+        "absolute": 187.7636,
+        "relativePct": 63.7056,
+        "low": 245.79799,
+        "high": 651.375,
+        "inside": true
+      }
+    },
+    {
+      "label": "Total officiel avec foncier et redressement",
+      "key": "M8",
+      "type": "air",
+      "mode": "Metro",
+      "role": "context",
+      "period": "2012-01",
+      "amount": 109.7,
+      "ratio": 1.22793,
+      "target": 134.70371,
+      "before": {
+        "prediction": 185,
+        "error": 50.29629,
+        "absolute": 50.29629,
+        "relativePct": 37.33846,
+        "low": 120.25,
+        "high": 249.75,
+        "inside": true
+      },
+      "after": {
+        "prediction": 185,
+        "error": 50.29629,
+        "absolute": 50.29629,
+        "relativePct": 37.33846,
+        "low": 120.25,
+        "high": 249.75,
+        "inside": true
+      }
+    },
+    {
+      "label": "Hors terrains et indemnités",
+      "key": "EOLE",
+      "type": "tunnel",
+      "mode": "RER",
+      "role": "context",
+      "period": "2003",
+      "amount": 1089,
+      "ratio": 1.75324,
+      "target": 1909.27601,
+      "before": {
+        "prediction": 1050,
+        "error": -859.27601,
+        "absolute": 859.27601,
+        "relativePct": -45.00533,
+        "low": 682.5,
+        "high": 1417.5,
+        "inside": false
+      },
+      "after": {
+        "prediction": 1050,
+        "error": -859.27601,
+        "absolute": 859.27601,
+        "relativePct": -45.00533,
+        "low": 682.5,
+        "high": 1417.5,
+        "inside": false
+      }
+    },
+    {
+      "label": "Sans les deux postes fonciers isolés",
+      "key": "T2Nord",
+      "type": "surface",
+      "mode": "Tramway",
+      "role": "priorTest",
+      "period": "2013-01",
+      "amount": 244.7,
+      "ratio": 1.20721,
+      "target": 295.40433,
+      "before": {
+        "prediction": 162.4,
+        "error": -133.00433,
+        "absolute": 133.00433,
+        "relativePct": -45.0245,
+        "low": 105.56,
+        "high": 258.4292,
+        "inside": false
+      },
+      "after": {
+        "prediction": 162.4,
+        "error": -133.00433,
+        "absolute": 133.00433,
+        "relativePct": -45.0245,
+        "low": 105.56,
+        "high": 258.4292,
+        "inside": false
+      }
+    }
+  ],
+  "breakdown": [
+    {
+      "key": "M13",
+      "price2025": {
+        "knownItems": {
+          "civilIncludingStations": 163.681,
+          "stationFitOut": 26.68111,
+          "lineEquipment": 21.84257,
+          "rail": 7.05045,
+          "busHub": 0.13824,
+          "land": 1.93542,
+          "engineering": 16.3128,
+          "control": 2.21191,
+          "owner": 6.08274
+        },
+        "unassigned": 0,
+        "rollingStock": 0,
+        "excluded": {
+          "Ouragan": 48.93841
+        }
+      },
+      "unassigned": 0,
+      "excessRounding": 0.1,
+      "rollingStock": 0,
+      "knownItems": {
+        "civilIncludingStations": 118.4,
+        "stationFitOut": 19.3,
+        "lineEquipment": 15.8,
+        "rail": 5.1,
+        "busHub": 0.1,
+        "land": 1.4,
+        "engineering": 11.8,
+        "control": 1.6,
+        "owner": 4.4
+      },
+      "excluded": {
+        "Ouragan": 35.4
+      }
+    },
+    {
+      "key": "M12",
+      "price2025": {
+        "knownItems": {},
+        "unassigned": 371.56203,
+        "rollingStock": null,
+        "excluded": {}
+      },
+      "unassigned": 243,
+      "excessRounding": 0,
+      "rollingStock": null,
+      "knownItems": {},
+      "excluded": {}
+    },
+    {
+      "key": "M14",
+      "price2025": {
+        "knownItems": {
+          "preIncident": 194.70552,
+          "incidentCapex": 15.44288
+        },
+        "unassigned": 0,
+        "rollingStock": null,
+        "excluded": {
+          "incidentOpex": 9.59963,
+          "contractorLoss": 20.66007
+        }
+      },
+      "unassigned": 0,
+      "excessRounding": 0,
+      "rollingStock": null,
+      "knownItems": {
+        "preIncident": 93.3,
+        "incidentCapex": 7.4
+      },
+      "excluded": {
+        "incidentOpex": 4.6,
+        "contractorLoss": 9.9
+      }
+    },
+    {
+      "key": "T2",
+      "price2025": {
+        "knownItems": {
+          "reconstructedSNCF": 39.35095,
+          "city": 20.20016,
+          "operator": 83.03051
+        },
+        "unassigned": 0,
+        "rollingStock": 47.08998,
+        "excluded": {}
+      },
+      "unassigned": 0,
+      "excessRounding": 0,
+      "rollingStock": 35.9,
+      "knownItems": {
+        "reconstructedSNCF": 30,
+        "city": 15.4,
+        "operator": 63.3
+      },
+      "excluded": {}
+    },
+    {
+      "key": "T5",
+      "price2025": {
+        "knownItems": {
+          "transport": 225.51964,
+          "urbanEnhancement": 51.49853
+        },
+        "unassigned": 0,
+        "rollingStock": 58.57653,
+        "excluded": {}
+      },
+      "unassigned": 0,
+      "excessRounding": 0,
+      "rollingStock": 48,
+      "knownItems": {
+        "transport": 184.8,
+        "urbanEnhancement": 42.2
+      },
+      "excluded": {}
+    },
+    {
+      "key": "T7",
+      "price2025": {
+        "knownItems": {
+          "lineAndRelated": 152.04381,
+          "structures": 29.68474,
+          "depot": 49.11256,
+          "landRATP": 23.77193,
+          "landCD94": 53.93935,
+          "landIDFM": 1.08603
+        },
+        "unassigned": 160.37002,
+        "rollingStock": 65.40297,
+        "excluded": {}
+      },
+      "unassigned": 132.9,
+      "excessRounding": 0,
+      "rollingStock": 54.2,
+      "knownItems": {
+        "lineAndRelated": 126,
+        "structures": 24.6,
+        "depot": 40.7,
+        "landRATP": 19.7,
+        "landCD94": 44.7,
+        "landIDFM": 0.9
+      },
+      "excluded": {}
+    },
+    {
+      "key": "T3Sud",
+      "price2025": {
+        "knownItems": {
+          "city": 179.59612,
+          "operator": 165.54547
+        },
+        "unassigned": 0,
+        "rollingStock": 103.92377,
+        "excluded": {
+          "urbanEnhancement": 51.96939
+        }
+      },
+      "unassigned": 0,
+      "excessRounding": 0,
+      "rollingStock": 69.23,
+      "knownItems": {
+        "city": 119.64,
+        "operator": 110.28
+      },
+      "excluded": {
+        "urbanEnhancement": 34.62
+      }
+    },
+    {
+      "key": "T2Nord",
+      "price2025": {
+        "knownItems": {
+          "landCD92": 34.88837,
+          "landRATP": 5.91533,
+          "structureRFF": 16.78022,
+          "worksCD92": 62.17133,
+          "worksCD95": 45.87399
+        },
+        "unassigned": 170.5788,
+        "rollingStock": 45.63255,
+        "excluded": {}
+      },
+      "unassigned": 141.3,
+      "excessRounding": 0,
+      "rollingStock": 37.8,
+      "knownItems": {
+        "landCD92": 28.9,
+        "landRATP": 4.9,
+        "structureRFF": 13.9,
+        "worksCD92": 51.5,
+        "worksCD95": 38
+      },
+      "excluded": {}
+    },
+    {
+      "key": "M8",
+      "price2025": {
+        "knownItems": {
+          "lineAndStation": 75.51758,
+          "reinstatement": 2.82423,
+          "roadsAndStructures": 54.39722
+        },
+        "unassigned": 0,
+        "rollingStock": 0,
+        "excluded": {
+          "land": 0.73676,
+          "rectifier": 1.10514
+        }
+      },
+      "unassigned": 0,
+      "excessRounding": 0,
+      "rollingStock": 0,
+      "knownItems": {
+        "lineAndStation": 61.5,
+        "reinstatement": 2.3,
+        "roadsAndStructures": 44.3
+      },
+      "excluded": {
+        "land": 0.6,
+        "rectifier": 0.9
+      }
+    },
+    {
+      "key": "EOLE",
+      "price2025": {
+        "knownItems": {
+          "land": 168.31083,
+          "civil": 1348.2399,
+          "buildings": 196.36264,
+          "railEquipment": 82.40218,
+          "projectManagement": 282.27129
+        },
+        "unassigned": 0,
+        "rollingStock": null,
+        "excluded": {
+          "parisEst": 217.40149,
+          "additional": 40.32447,
+          "sales": -17.53238
+        }
+      },
+      "unassigned": 0,
+      "excessRounding": 0,
+      "rollingStock": null,
+      "knownItems": {
+        "land": 96,
+        "civil": 769,
+        "buildings": 112,
+        "railEquipment": 47,
+        "projectManagement": 161
+      },
+      "excluded": {
+        "parisEst": 124,
+        "additional": 23,
+        "sales": -10
+      }
+    },
+    {
+      "key": "Meteor",
+      "price2025": {
+        "knownItems": {},
+        "unassigned": 2079.34008,
+        "rollingStock": 233.18063,
+        "excluded": {}
+      },
+      "unassigned": 1186,
+      "excessRounding": 0,
+      "rollingStock": 133,
+      "knownItems": {},
+      "excluded": {}
+    },
+    {
+      "key": "RERD",
+      "price2025": {
+        "knownItems": {},
+        "unassigned": 562.78935,
+        "rollingStock": 36.81799,
+        "excluded": {}
+      },
+      "unassigned": 321,
+      "excessRounding": 0,
+      "rollingStock": 21,
+      "knownItems": {},
+      "excluded": {}
+    },
+    {
+      "key": "T9",
+      "price2025": {
+        "knownItems": {},
+        "unassigned": 487.71292,
+        "rollingStock": null,
+        "excluded": {}
+      },
+      "unassigned": 404,
+      "excessRounding": 0,
+      "rollingStock": null,
+      "knownItems": {},
+      "excluded": {}
+    },
+    {
+      "key": "T10",
+      "price2025": {
+        "knownItems": {
+          "urban": 215.80698,
+          "transport": 219.52779
+        },
+        "unassigned": 0,
+        "rollingStock": 43.40945,
+        "excluded": {}
+      },
+      "unassigned": 0,
+      "excessRounding": 0,
+      "rollingStock": 35,
+      "knownItems": {
+        "urban": 174,
+        "transport": 177
+      },
+      "excluded": {}
+    },
+    {
+      "key": "M14SaintOuen",
+      "price2025": {
+        "knownItems": {},
+        "unassigned": 1620.60241,
+        "rollingStock": null,
+        "excluded": {}
+      },
+      "unassigned": 1331,
+      "excessRounding": 0,
+      "rollingStock": null,
+      "knownItems": {},
+      "excluded": {}
+    },
+    {
+      "key": "M14Orly",
+      "price2025": {
+        "knownItems": {},
+        "unassigned": 3239.98724,
+        "rollingStock": null,
+        "excluded": {}
+      },
+      "unassigned": 2661,
+      "excessRounding": 0,
+      "rollingStock": null,
+      "knownItems": {},
+      "excluded": {}
+    },
+    {
+      "key": "M14Pleyel",
+      "price2025": {
+        "knownItems": {},
+        "unassigned": 205.77146,
+        "rollingStock": null,
+        "excluded": {}
+      },
+      "unassigned": 169,
+      "excessRounding": 0,
+      "rollingStock": null,
+      "knownItems": {},
+      "excluded": {}
+    },
+    {
+      "key": "M11",
+      "price2025": {
+        "knownItems": {
+          "civilIncludingStations": 598.52167,
+          "stationEquipment": 108.60272,
+          "utilities": 84.46878,
+          "systems": 63.95494,
+          "depot": 57.92145,
+          "land": 45.85448,
+          "track": 56.71476,
+          "energy": 30.16742,
+          "related": 27.75403,
+          "owner": 50.68127,
+          "engineering": 82.05539,
+          "contingency": 101.36254
+        },
+        "unassigned": 0,
+        "rollingStock": null,
+        "excluded": {
+          "existingLine": 258.23314
+        }
+      },
+      "unassigned": 0,
+      "excessRounding": 0,
+      "rollingStock": null,
+      "knownItems": {
+        "civilIncludingStations": 496,
+        "stationEquipment": 90,
+        "utilities": 70,
+        "systems": 53,
+        "depot": 48,
+        "land": 38,
+        "track": 47,
+        "energy": 25,
+        "related": 23,
+        "owner": 42,
+        "engineering": 68,
+        "contingency": 84
+      },
+      "excluded": {
+        "existingLine": 214
+      }
+    }
+  ]
+}

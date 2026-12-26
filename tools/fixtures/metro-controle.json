@@ -1,0 +1,383 @@
+{
+  "source": "© Île-de-France Mobilités · validations ODbL 1.0, horaires Licence Mobilité",
+  "sha256": {
+    "cal-ferre.zip": "4d2ad8d00d974cf6e4d24bcf4256e658acd160d68a32272c7286b6bf765eaefc",
+    "audit-ferre-1er.csv": "7b9fe20b39195744195cde940a3320be203fbe79d390e3cf3e8724c2e76f39b4",
+    "audit-ferre-2eme.csv": "1d54a61ccc63a97f6a0a8c71fcc448b45a4a5624ce60fa6f05bc11483581546e",
+    "gtfs-idfm.zip": "7ac63e51c039e8e1f52ad5c799ba533b603430637ac108d530493b5c7ec8bda0"
+  },
+  "control": {
+    "M3-1937": {
+      "labels": {
+        "668": [
+          "PONT LEVALLOIS"
+        ],
+        "16": [
+          "ANATOLE FRANCE"
+        ],
+        "478": [
+          "LOUISE MICHEL"
+        ]
+      },
+      "days": 252,
+      "observed": 36303.5,
+      "s1days": 128,
+      "s1": 38385.0
+    },
+    "M3-1971": {
+      "labels": {
+        "684": [
+          "PTE D.BAGNOLET"
+        ],
+        "300": [
+          "GALLIENI"
+        ]
+      },
+      "days": 249,
+      "observed": 26037.0,
+      "s1days": 123,
+      "s1": 24118
+    },
+    "M9-1934": {
+      "labels": {
+        "513": [
+          "MARCEL SEMBAT"
+        ],
+        "74": [
+          "BILLANCOURT"
+        ],
+        "671": [
+          "PONT DE SEVRES"
+        ]
+      },
+      "days": 259,
+      "observed": 41757.0,
+      "s1days": 129,
+      "s1": 42751
+    },
+    "M9-1937": {
+      "labels": {
+        "741": [
+          "ROBESPIERRE"
+        ],
+        "228": [
+          "CRX.DE CHAVAUX"
+        ],
+        "492": [
+          "MAIRIE D.MONT"
+        ]
+      },
+      "days": 261,
+      "observed": 46605.0,
+      "s1days": 129,
+      "s1": 48043
+    }
+  },
+  "service": {
+    "M4a": [
+      {
+        "name": "Mairie de Montrouge",
+        "boardableMetroTrips2h": 108,
+        "busLines300m": 5,
+        "entrancePaths": 14,
+        "medianSeconds": 38.5
+      }
+    ],
+    "M4b": [
+      {
+        "name": "Barbara",
+        "boardableMetroTrips2h": 108,
+        "busLines300m": 3,
+        "entrancePaths": 4,
+        "medianSeconds": 55.5
+      },
+      {
+        "name": "Bagneux - Lucie Aubrac",
+        "boardableMetroTrips2h": 53,
+        "busLines300m": 5,
+        "entrancePaths": 5,
+        "medianSeconds": 100
+      }
+    ],
+    "M8": [
+      {
+        "name": "Créteil - Pointe du Lac",
+        "boardableMetroTrips2h": 50,
+        "busLines300m": 4,
+        "entrancePaths": 4,
+        "medianSeconds": 42.0
+      }
+    ],
+    "M11": [
+      {
+        "name": "Serge Gainsbourg",
+        "boardableMetroTrips2h": 108,
+        "busLines300m": 2,
+        "entrancePaths": 8,
+        "medianSeconds": 62.0
+      },
+      {
+        "name": "Romainville - Carnot",
+        "boardableMetroTrips2h": 108,
+        "busLines300m": 4,
+        "entrancePaths": 8,
+        "medianSeconds": 65.5
+      },
+      {
+        "name": "Montreuil - Hôpital",
+        "boardableMetroTrips2h": 108,
+        "busLines300m": 5,
+        "entrancePaths": 8,
+        "medianSeconds": 50.5
+      },
+      {
+        "name": "La Dhuys",
+        "boardableMetroTrips2h": 108,
+        "busLines300m": 5,
+        "entrancePaths": 6,
+        "medianSeconds": 46.5
+      },
+      {
+        "name": "Coteaux Beauclair",
+        "boardableMetroTrips2h": 107,
+        "busLines300m": 3,
+        "entrancePaths": 2,
+        "medianSeconds": 41.0
+      },
+      {
+        "name": "Rosny-Bois-Perrier",
+        "boardableMetroTrips2h": 56,
+        "busLines300m": 6,
+        "entrancePaths": 1,
+        "medianSeconds": 49
+      }
+    ],
+    "M12a": [
+      {
+        "name": "Front Populaire",
+        "boardableMetroTrips2h": 96,
+        "busLines300m": 2,
+        "entrancePaths": 6,
+        "medianSeconds": 79.5
+      }
+    ],
+    "M12b": [
+      {
+        "name": "Aimé Césaire",
+        "boardableMetroTrips2h": 96,
+        "busLines300m": 3,
+        "entrancePaths": 8,
+        "medianSeconds": 85.5
+      },
+      {
+        "name": "Mairie d'Aubervilliers",
+        "boardableMetroTrips2h": 53,
+        "busLines300m": 3,
+        "entrancePaths": 6,
+        "medianSeconds": 92.5
+      }
+    ],
+    "M13": [
+      {
+        "name": "Les Agnettes",
+        "boardableMetroTrips2h": 68,
+        "busLines300m": 3,
+        "entrancePaths": 4,
+        "medianSeconds": 45.0
+      },
+      {
+        "name": "Les Courtilles",
+        "boardableMetroTrips2h": 35,
+        "busLines300m": 6,
+        "entrancePaths": 2,
+        "medianSeconds": 51.0
+      }
+    ],
+    "M14": [
+      {
+        "name": "Olympiades",
+        "boardableMetroTrips2h": 119,
+        "busLines300m": 5,
+        "entrancePaths": 8,
+        "medianSeconds": 119.5
+      }
+    ],
+    "M1-1992": [
+      {
+        "name": "Esplanade de la Défense",
+        "boardableMetroTrips2h": 141,
+        "busLines300m": 6,
+        "entrancePaths": 8,
+        "medianSeconds": 78.5
+      },
+      {
+        "name": "La Défense",
+        "boardableMetroTrips2h": 70,
+        "busLines300m": 3,
+        "entrancePaths": 9,
+        "medianSeconds": 224
+      }
+    ],
+    "M5-1985": [
+      {
+        "name": "Bobigny-Pantin - Raymond Queneau",
+        "boardableMetroTrips2h": 116,
+        "busLines300m": 4,
+        "entrancePaths": 4,
+        "medianSeconds": 115.0
+      },
+      {
+        "name": "Bobigny Pablo Picasso",
+        "boardableMetroTrips2h": 62,
+        "busLines300m": 9,
+        "entrancePaths": 11,
+        "medianSeconds": 104
+      }
+    ],
+    "M7-1982": [
+      {
+        "name": "Le Kremlin-Bicêtre",
+        "boardableMetroTrips2h": 62,
+        "busLines300m": 4,
+        "entrancePaths": 4,
+        "medianSeconds": 27.0
+      }
+    ],
+    "M7-1985": [
+      {
+        "name": "Villejuif - Léo Lagrange",
+        "boardableMetroTrips2h": 62,
+        "busLines300m": 2,
+        "entrancePaths": 8,
+        "medianSeconds": 35.5
+      },
+      {
+        "name": "Villejuif Paul Vaillant-Couturier",
+        "boardableMetroTrips2h": 62,
+        "busLines300m": 3,
+        "entrancePaths": 6,
+        "medianSeconds": 20.0
+      },
+      {
+        "name": "Villejuif - Louis Aragon",
+        "boardableMetroTrips2h": 33,
+        "busLines300m": 7,
+        "entrancePaths": 3,
+        "medianSeconds": 58
+      }
+    ],
+    "M7-1987": [
+      {
+        "name": "La Courneuve 8 Mai 1945",
+        "boardableMetroTrips2h": 62,
+        "busLines300m": 3,
+        "entrancePaths": 5,
+        "medianSeconds": 67
+      }
+    ],
+    "M10-1980": [
+      {
+        "name": "Boulogne - Jean Jaurès",
+        "boardableMetroTrips2h": 66,
+        "busLines300m": 3,
+        "entrancePaths": 6,
+        "medianSeconds": 61.5
+      }
+    ],
+    "M10-1981": [
+      {
+        "name": "Boulogne - Pont de Saint-Cloud",
+        "boardableMetroTrips2h": 33,
+        "busLines300m": 9,
+        "entrancePaths": 6,
+        "medianSeconds": 88.0
+      }
+    ],
+    "M3-1937": [
+      {
+        "name": "Pont de Levallois",
+        "boardableMetroTrips2h": 53,
+        "busLines300m": 5,
+        "entrancePaths": 3,
+        "medianSeconds": 133
+      },
+      {
+        "name": "Anatole France",
+        "boardableMetroTrips2h": 106,
+        "busLines300m": 1,
+        "entrancePaths": 4,
+        "medianSeconds": 21.5
+      },
+      {
+        "name": "Louise Michel",
+        "boardableMetroTrips2h": 105,
+        "busLines300m": 0,
+        "entrancePaths": 2,
+        "medianSeconds": 59.0
+      }
+    ],
+    "M3-1971": [
+      {
+        "name": "Porte de Bagnolet",
+        "boardableMetroTrips2h": 106,
+        "busLines300m": 4,
+        "entrancePaths": 10,
+        "medianSeconds": 245.0
+      },
+      {
+        "name": "Gallieni",
+        "boardableMetroTrips2h": 53,
+        "busLines300m": 6,
+        "entrancePaths": 2,
+        "medianSeconds": 94.5
+      }
+    ],
+    "M9-1934": [
+      {
+        "name": "Marcel Sembat",
+        "boardableMetroTrips2h": 101,
+        "busLines300m": 5,
+        "entrancePaths": 14,
+        "medianSeconds": 79.0
+      },
+      {
+        "name": "Billancourt",
+        "boardableMetroTrips2h": 101,
+        "busLines300m": 3,
+        "entrancePaths": 12,
+        "medianSeconds": 72.0
+      },
+      {
+        "name": "Pont de Sèvres",
+        "boardableMetroTrips2h": 50,
+        "busLines300m": 9,
+        "entrancePaths": 3,
+        "medianSeconds": 76
+      }
+    ],
+    "M9-1937": [
+      {
+        "name": "Robespierre",
+        "boardableMetroTrips2h": 118,
+        "busLines300m": 2,
+        "entrancePaths": 4,
+        "medianSeconds": 123.0
+      },
+      {
+        "name": "Croix de Chavaux",
+        "boardableMetroTrips2h": 117,
+        "busLines300m": 5,
+        "entrancePaths": 10,
+        "medianSeconds": 72.0
+      },
+      {
+        "name": "Mairie de Montreuil",
+        "boardableMetroTrips2h": 61,
+        "busLines300m": 7,
+        "entrancePaths": 6,
+        "medianSeconds": 51.0
+      }
+    ]
+  },
+  "serviceDate": "20270112"
+}

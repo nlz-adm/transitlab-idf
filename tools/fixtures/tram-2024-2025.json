@@ -1,0 +1,150 @@
+{
+  "source": "© Île-de-France Mobilités · réseau de surface · ODbL 1.0",
+  "years": [
+    {
+      "file": "audit-tram-2024.zip",
+      "sha256": "d5fb38ea0e88732645fd49eaeaeba70b1c849c58b534c37d56d90f1194f06e63",
+      "A01191": {
+        "100/100/933": {
+          "days": 72,
+          "median": 1056.5,
+          "quarters": [
+            {
+              "days": 0,
+              "median": null
+            },
+            {
+              "days": 0,
+              "median": null
+            },
+            {
+              "days": 6,
+              "median": 6
+            },
+            {
+              "days": 66,
+              "median": 1094.5
+            }
+          ]
+        },
+        "100/112/11": {
+          "days": 262,
+          "median": 63662.5,
+          "quarters": [
+            {
+              "days": 65,
+              "median": 73283
+            },
+            {
+              "days": 65,
+              "median": 69189
+            },
+            {
+              "days": 66,
+              "median": 59034.5
+            },
+            {
+              "days": 66,
+              "median": 40083.5
+            }
+          ]
+        },
+        "all": {
+          "days": 262,
+          "median": 63662.5,
+          "quarters": [
+            {
+              "days": 65,
+              "median": 73283
+            },
+            {
+              "days": 65,
+              "median": 69189
+            },
+            {
+              "days": 66,
+              "median": 59034.5
+            },
+            {
+              "days": 66,
+              "median": 41573
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "cal-surface.zip",
+      "sha256": "3401047487abe2ef79472b0b6df140d8fc9f9d61478f925c321049a014264059",
+      "A01191": {
+        "100/100/933": {
+          "days": 163,
+          "median": 519,
+          "quarters": [
+            {
+              "days": 64,
+              "median": 972
+            },
+            {
+              "days": 47,
+              "median": 322
+            },
+            {
+              "days": 28,
+              "median": 80
+            },
+            {
+              "days": 24,
+              "median": 8
+            }
+          ]
+        },
+        "100/112/011": {
+          "days": 246,
+          "median": 15126.5,
+          "quarters": [
+            {
+              "days": 64,
+              "median": 26445
+            },
+            {
+              "days": 65,
+              "median": 20466
+            },
+            {
+              "days": 63,
+              "median": 5768
+            },
+            {
+              "days": 54,
+              "median": 2570.5
+            }
+          ]
+        },
+        "all": {
+          "days": 254,
+          "median": 12244.5,
+          "quarters": [
+            {
+              "days": 64,
+              "median": 27318
+            },
+            {
+              "days": 65,
+              "median": 20676
+            },
+            {
+              "days": 65,
+              "median": 5708
+            },
+            {
+              "days": 60,
+              "median": 1933.5
+            }
+          ]
+        }
+      },
+      "candidateLabels": []
+    }
+  ]
+}

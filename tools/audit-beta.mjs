@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {budget,assumptions} from '../assets/beta-scenarios.js';
 import {trafficFit,equivalent,validations} from '../assets/beta-calibration.js';
-import {socioDefaults,computeSocioEco,operatingCosts} from '../assets/beta-socioeco.js';
+import {socioDefaults,computeSocioEco,operatingCosts} from './fixtures/beta-socioeco-v8.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=f=>readFileSync(root+f);
