@@ -7,7 +7,7 @@
 - **Couverture.** Sur les deux lignes entièrement réservées, le nombre de stations calculables passe de 1 à 7 sur 7. La seule station comparable se dégrade. Les six autres ont une erreur relative médiane de 55,3 % avec le calcul fin, sans référence communale calculable.
 - **Précision.** Sur les 28 stations comparables de six lignes déjà connues, la MAE descend de 23 096 à 10 985 validations par jour. L’erreur baisse pour 13 stations seulement. Deux stations portent 88,3 % de la réduction nette de la somme des erreurs absolues.
 - **Simplicité.** Sur les 27 cas communs à toutes les méthodes dans ce deuxième groupe, le simple bassin résidentiel et le calcul IRIS ont presque la même MAE (10 811 et 10 819). Leur erreur relative et leur biais diffèrent beaucoup. Aucun des deux ne permet de prévoir l’ouverture d’une ligne.
-- **Coût.** Raffiner seulement dix zones double presque le temps de l’affectation régionale. Le calcul à la demande et les indicateurs d’accessibilité de V10 restent disponibles sans changement de la carte. Aucun coefficient, scénario par défaut ou intervalle affiché n’a été modifié.
+- **Coût.** Raffiner seulement dix zones multiplie par 7,7 le nombre d’évaluations de destinations et par 1,53 celui des recherches horaires. Les durées varient avec la charge. Le calcul à la demande et les indicateurs d’accessibilité de V10 restent disponibles sans changement de la carte. Aucun coefficient, scénario par défaut ou intervalle affiché n’a été modifié.
 
 ## 1. Ce qui a été testé
 
@@ -28,7 +28,7 @@ Les deux groupes de contrôle nouveaux utilisent les critères de V10. Sur 182 e
 | Dont zones affinées | 26 | 26 | 26 | 26 | 8 | 26 | 26 | 26 | 8 |
 | Dont hors zones affinées | 37 | 36 | 36 | 36 | 20 | 26 | 25 | 27 | 19 |
 
-Les deux dernières lignes ventilent les 63 stations inédites des lignes 1, 3, 5, 7, 9 et 10. Les cibles sont nouvelles par station, mais ces lignes ont déjà figuré dans les études précédentes. M3 bis et M7 bis sont entièrement étrangères aux réglages et contrôles précédents du métro. Elles restent deux petites lignes parisiennes. Les destinations et le millésime de mesure sont partagés avec les autres groupes. Une phase historique et une station isolée ne sont jamais regroupées dans la même erreur.
+Les deux dernières lignes ventilent les 63 stations inédites des lignes 1, 3, 5, 7, 9 et 10. Les cibles sont nouvelles par station, mais ces lignes ont déjà figuré dans les études précédentes. M3 bis et M7 bis sont entièrement étrangères aux réglages et contrôles précédents du métro. Elles restent deux petites lignes parisiennes. Les destinations et le millésime de mesure sont partagés avec les autres groupes. Les erreurs d’une phase historique et d’une station isolée ne sont jamais agrégées ensemble.
 
 Un indice d’affectation manquant ou nul pour **une seule** station entraîne un refus sur toute la phase. Une station calculable peut n’avoir qu’un flux minuscule. La couverture numérique surestime alors la couverture scientifiquement exploitable. Aucune absence n’est transformée en zéro validation.
 
@@ -36,16 +36,22 @@ Un indice d’affectation manquant ou nul pour **une seule** station entraîne u
 
 1. **Bassin résidentiel.** Rayon de 800 m, composantes issues du maillage V8 et des pondérations de mobilité. Indice égal au potentiel résidentiel nouveau plus la moitié du potentiel partagé. Ajustement par la médiane des rapports sur les huit opérations historiques de développement.
 2. **V8 et V9.** Ajout des emplois avec la même pondération de recouvrement. V9 a retenu la spécification V8 à ce rayon. Les valeurs centrales sont donc identiques. Les bornes V9 incluent aussi les choix obtenus en retirant chaque ligne du développement. Pour une station isolée, la règle de V10 applique l’analogie d’un prolongement à un arrêt. Sa forte surestimation en petite station interdit d’en tirer une conclusion sur les vraies extensions. Voir le [détail des bassins](VALIDATION_METRO.md).
-3. **V10 et variantes fines.** Même jour théorique du 5 janvier 2027, départs à 7 h 30, 8 h et 8 h 30, même graphe orienté, marche directe, correspondances GTFS et fenêtre de 90 minutes. Pour chaque départ, un tiers du flux domicile-travail interzone est porté à la première montée et à la dernière descente ferroviaire du meilleur trajet, une seule fois à quai identique. La descente représente l’hypothèse d’une entrée au retour. Multiplier la somme des indices par **1,95362**, médiane des rapports sur les six opérations exploitables de V10. Le calcul utilise la valeur non arrondie. Ni ce facteur ni la demi-largeur de **81 995** validations ne changent entre les variantes. [Détail du moteur](MOBILITE_BETA10.md).
-4. **Résolution.** Seuls les repères changent. Pour un flux observé de la zone A à la zone B, le poids du couple de points i et j vaut `flux(A,B) × part(i|A) × part(j|B)`. Un centre unique reçoit le poids 1. Dans une zone affinée, la part d’un IRIS est sa fraction de la population résidente de la zone. La répartition conditionnelle suppose l’indépendance des deux extrémités. À l’arrivée, le poids résidentiel sert uniquement de perturbation géographique contrôlée. Les emplois ne sont pas observés à cette échelle. Les calculs parcourent les fractions à la volée, sans créer de matrice régionale exhaustive.
+3. **V10 et variantes fines.** Même jour théorique du 5 janvier 2027, départs à 7 h 30, 8 h et 8 h 30, même graphe orienté, marche directe, correspondances GTFS et fenêtre de 90 minutes. Pour chaque départ, un tiers du flux domicile-travail interzone est porté à la première montée et à la dernière descente ferroviaire du meilleur trajet, une seule fois à quai identique. Seuls les trajets qui empruntent le rail alimentent cet indice. La descente représente l’hypothèse d’une entrée au retour. Multiplier la somme des indices par **1,95362**, médiane des rapports sur les six opérations exploitables de V10. Le calcul utilise la valeur non arrondie. Ni ce facteur ni la demi-largeur de **81 995** validations ne changent entre les variantes. [Détail du moteur](MOBILITE_BETA10.md).
+4. **Résolution.** Seuls les repères changent. La zone correspond ici à la commune ou, à Paris, à l’arrondissement. Un [IRIS](https://www.insee.fr/fr/metadonnees/definition/c1523) est une maille statistique de l’Insee. Le « centre » de V10 est le point d’un IRIS habité le plus proche du barycentre des points pondérés par la population de la zone. La [préparation géographique](../tools/beta10/places.py) prend le centroïde de chaque IRIS ou un point intérieur si ce centroïde sort du polygone. Pour un flux observé de la zone A à la zone B, le poids du couple de points i et j vaut `flux(A,B) × part(i|A) × part(j|B)`. Un centre unique reçoit le poids 1. Dans une zone affinée, la part d’un IRIS est sa fraction de la population résidente de la zone. La répartition conditionnelle suppose l’indépendance des deux extrémités. À l’arrivée, le poids résidentiel sert uniquement de perturbation géographique contrôlée. Les emplois ne sont pas observés à cette échelle. Les calculs parcourent les fractions à la volée, sans créer de matrice régionale exhaustive.
 
 Les dix territoires sont Bobigny, La Courneuve, Villejuif, Boulogne-Billancourt et les 11ᵉ, 13ᵉ, 14ᵉ, 16ᵉ, 19ᵉ et 20ᵉ arrondissements de Paris. Sur 513 IRIS habités, 511 sont raccordés. Les poids de 2 449 habitants sur 1 261 547 restent au centre initial, dont 2 110 à Bobigny et 339 dans le 19ᵉ. Les autres territoires gardent leur point V10. La masse de départ reste 4 283 402 actifs interzones dans les quatre calculs. La somme des fractions sans solution passe d’environ 1 285 842 à 1 187 495. Les petites relations Insee sont fragiles, y compris lorsqu’elles suffisent à rendre un indice positif.
+
+### Contrôle des poids par des statistiques locales
+
+Un [contrôle descriptif complémentaire](SOURCES_BETA11.md#contrôle-des-pondérations-géographiques), effectué après l’évaluation et sans nouvelle prévision, rapproche les 522 IRIS des dix territoires du recensement 2022. Selon la zone, déplacer entre 6,3 et 8,7 % du poids résidentiel suffirait à retrouver la répartition des actifs déclarant les transports collectifs pour aller travailler. Il s’agit d’une distance entre distributions marginales. Elle ne donne ni l’erreur des flux vers une destination donnée ni l’effet sur le trafic.
+
+Pour les destinations, les données Insee des quartiers du Grand Paris Express indiquent environ 36 emplois salariés pour 100 habitants à Villejuif – Louis Aragon, 114 à Bobigny – Pablo Picasso et 143 à Pont de Sèvres. Ces chiffres éclairent les différences entre quartiers. Les rayons publiés ne coïncident pas avec les IRIS. Ils ne permettent pas de vérifier la ventilation des emplois au sein d’une même commune. Aucun chiffre n’a été transposé de La Courneuve Six Routes à La Courneuve 8 Mai 1945.
 
 ### Mesures et décisions d’arrêt
 
 Les erreurs sont signées **estimation moins observation**. La MAE est la moyenne des erreurs absolues. La MdAPE est la médiane des erreurs absolues divisées par les observations positives, en pourcentage. Le biais est la moyenne signée. Une station ou phase vaut une voix. Les bandes rapportées sont celles des modèles, avec une borne basse non négative. Elles ne constituent pas des intervalles de confiance. La largeur et la proportion de cibles couvertes sont données ensemble.
 
-Le critère de poursuite demandait au moins 20 paires sur trois lignes entièrement inédites, avec amélioration simultanée de MAE et MdAPE, stabilité par ligne et absence de perte de couverture. Ce seuil est une condition nécessaire de prudence. On ne disposait que de deux lignes intactes, ce qui excluait d’avance une adoption mais permettait de tester le mécanisme. Aucun essai supplémentaire destiné à optimiser les poids après examen des résultats.
+Le critère de poursuite demandait au moins 20 paires sur trois lignes entièrement inédites, avec amélioration simultanée de MAE et MdAPE, stabilité par ligne et absence de perte de couverture. Ce seuil est une condition nécessaire de prudence. On ne disposait que de deux lignes intactes, ce qui excluait d’avance une adoption mais permettait de tester le mécanisme. Après examen des résultats, aucun essai n’a servi à optimiser les poids.
 
 ## 2. Contrôle géographique prioritaire
 
@@ -78,7 +84,7 @@ Pré Saint-Gervais est la seule paire. Son erreur absolue passe de 552 à 1 366.
 
 Dans le second groupe, les dix zones affinées contiennent 26 stations. Huit étaient déjà calculables. Six des huit s’améliorent. Les 18 nouvellement couvertes y présentent une MdAPE de 38,1 %. Hors de ces zones, les 20 paires se dégradent en MAE et les sept nouvelles estimations ont une MdAPE de 98,8 %. Le repère d’une station extérieure ne change pas, mais l’autre extrémité de certains flux change.
 
-Laumière (178 043 → 14 045 pour 12 541 observées) et Voltaire (154 952 → 19 624 pour 14 535) apportent ensemble 299 325 validations de réduction d’erreur absolue sur un gain net de 339 107. La réduction médiane appariée vaut **−69**. Les deux médianes relatives du tableau ne mesurent pas la médiane des différences appariées. Cette décomposition d’influence est descriptive. Aucune station n’a été retirée du calcul.
+Laumière (178 043 → 14 045 pour 12 541 observées) et Voltaire (154 952 → 19 624 pour 14 535) apportent ensemble 299 325 validations de réduction d’erreur absolue sur un gain net de 339 107. La réduction médiane appariée vaut **−69**. Les deux médianes relatives du tableau ne mesurent pas la médiane des différences appariées. Sur une station typique de cette comparaison, l’erreur absolue augmente donc légèrement. Cette décomposition d’influence est descriptive. Aucune station n’a été retirée du calcul.
 
 | Ligne | Calculables centres → IRIS | Paires | MAE centres | MAE IRIS |
 | --- | ---: | ---: | ---: | ---: |
@@ -175,11 +181,11 @@ Les comparaisons suivantes sont **des diagnostics sur quatre cas déjà connus**
 | Villejuif | 10 743 | 12 396 | 15 239 | 28 123 | 31 030 | 59 % |
 | La Courneuve | 22 | 153 | 22 | 6 466 | 6 466 | 74,6 % |
 | Pont de Sèvres | 132 567 | 130 500 | 160 123 | 65 597 | 71 279 | 47 % |
-| MAE sur quatre cas | 32 891 | 32 921 | 39 363 | 12 841 | 14 017 |
+| MAE sur quatre cas | 32 891 | 32 921 | 39 363 | 12 841 | 14 017 | Sans objet |
 
 ### Flux internes
 
-Dans les dix zones seulement, répartir les flux domicile-travail internes entre IRIS selon les mêmes poids. Un trajet au même point vaut zéro minute de marche. Ce contraste réintroduit 197 903 actifs déclarés, dont 73 900 équivalents de flux affectés au rail sous ces hypothèses. Les autres territoires ne changent pas. La MAE augmente de 12 841 à 14 017. Les résultats s’améliorent à Villejuif, se dégradent à Boulogne-Billancourt et restent inchangés à Bobigny et La Courneuve. **Abandonner l’ajout mécanique.** La répartition testée suppose l’indépendance des deux adresses au sein de la commune. Les données disponibles ne permettent pas de vérifier cette hypothèse.
+Dans les dix zones seulement, répartir les flux domicile-travail internes entre IRIS selon les mêmes poids. Un trajet au même point vaut zéro minute de marche. Ce contraste réintroduit 197 903 actifs déclarés, dont 73 900 équivalents de flux affectés au rail sous ces hypothèses. À Paris, un déplacement entre deux arrondissements est déjà interzone dans le calcul initial. Ce test n’ajoute donc pas tous les déplacements internes à une commune au sens administratif. Les autres territoires ne changent pas. La MAE augmente de 12 841 à 14 017. Les résultats s’améliorent à Villejuif, se dégradent à Boulogne-Billancourt et restent inchangés à Bobigny et La Courneuve. **Abandonner l’ajout mécanique.** La répartition testée suppose l’indépendance des deux adresses au sein de la commune. Les données disponibles ne permettent pas de vérifier cette hypothèse.
 
 ### Concentration sur le meilleur itinéraire
 
@@ -200,6 +206,8 @@ Les quatre colonnes de volumes sont des contributions à l’indice communal ava
 
 ### Motifs manquants et incompatibilité des unités
 
+**Choix du mode.** Les flux Insee d’actifs occupés couvrent tous les modes. Dans cet essai, le meilleur chemin est cherché parmi la marche et les transports collectifs. La voiture et le vélo ne sont pas en concurrence dans cette attribution. La régression de part modale de V10 est un test séparé. Le facteur global peut absorber une différence de niveau moyen, mais il n’identifie aucune probabilité locale d’emprunter le métro. La [répartition des actifs par mode au lieu de résidence](SOURCES_BETA11.md#contrôle-des-pondérations-géographiques) ne fournit pas cette probabilité pour un couple origine–destination et une station précis. **Ne pas appliquer une part régionale uniforme.**
+
 Le [complément sur les motifs](MOTIFS_BETA11.md) fait passer séparément les flux scolaires interzones dans le même moteur communal. Le tableau montre l’effet d’une addition brute avec le coefficient du travail inchangé. La MAE monte à 39 363. Le risque de double compte des étudiants qui travaillent, l’absence d’information de mode et la diversité des âges empêchent toute interprétation comme trafic supplémentaire. **Abandonner cette addition.** Les études n’épuisent pas les déplacements hors travail.
 
 Les médianes du week-end représentent 47 à 75 % de celles de semaine. Les horaires, motifs et jours de présence diffèrent. On ne peut pas soustraire cette part aux entrées de semaine pour retrouver le travail. Le RP donne des stocks d’actifs, les horaires des possibilités de trajet et les validations des enregistrements à l’entrée. Un actif présent plusieurs jours, un changement sans revalidation ou un trajet non professionnel n’ont pas la même signification dans les trois sources. **Reporter la décomposition causale par motif et la conversion des descentes en retours.** Il manque une observation reliant trajet, motif et entrée. Voir [l’inventaire et les limites d’identification](SOURCES_BETA11.md).
@@ -215,7 +223,19 @@ Mesures locales sur AMD Ryzen 5 5500U with Radeon Graphics, Windows, Node.js v24
 | IRIS à l’arrivée | 2 784 | 1 050 126 | 71 s | 73,2 s | 898 Mio |
 | IRIS aux deux bouts | 4 248 | 2 122 278 | 139,2 s | 141,9 s | 922 Mio |
 
-Le calcul fin demande 7,7 fois plus d’évaluations de destination et 1,53 fois plus de recherches horaires. Il ajoute 75 Mio au pic du processus. Un balayage horaire peut servir à de nombreuses destinations. Cela explique que raffiner les origines soit plus coûteux que raffiner seulement les arrivées. Aucun de ces rapports ne peut être extrapolé linéairement à toute la région.
+Sur cette série de référence, le calcul fin porte le temps écoulé de 69,8 à 139,2 secondes et ajoute 75 Mio au pic du processus. Le nombre d’évaluations de destinations est multiplié par 7,7 et celui de recherches horaires par 1,53. Un balayage horaire peut servir à de nombreuses destinations. Cela explique que raffiner les origines soit plus coûteux que raffiner seulement les arrivées. Aucun de ces rapports ne peut être extrapolé linéairement à toute la région.
+
+### Stabilité des mesures informatiques
+
+La reproduction complète a retrouvé les mêmes résultats bruts dans les neuf variantes, y compris les contributions par quai. Elle a aussi révélé un temps très variable pour le calcul communal. Une dernière mesure a donc inversé l’ordre des deux résolutions avec les mêmes entrées. Elle ne sert pas au choix des paramètres.
+
+| Série hors ligne | Centres | IRIS | Processeur centres | Processeur IRIS | Pics mémoire centres / IRIS |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Série initiale, centres puis IRIS | 69,8 s | 139,2 s | 76,3 s | 141,9 s | 847 / 922 Mio |
+| Reproduction, centres puis IRIS | 607,1 s | 154,9 s | 329,9 s | 157,4 s | 583 / 882 Mio |
+| Vérification, IRIS puis centres | 65,2 s | 149,8 s | 70,6 s | 153,3 s | 885 / 890 Mio |
+
+Les trois mesures sont conservées, y compris les 607,1 secondes de la deuxième série. La cause du ralentissement n’est pas identifiée. Le rapport des durées ne donne donc pas de multiplicateur fiable. Les trois séries retrouvent les mêmes sorties, 2 781 et 4 248 recherches horaires et 276 183 et 2 122 278 évaluations de destinations respectivement. Ces compteurs donnent une comparaison plus stable du travail du moteur.
 
 Sur l’autre tâche, le calcul des seuls bassins des huit opérations, médiane de cinq passages après échauffement, nécessite 36,8 ms avec les résidents, 61,2 ms avec les emplois et 64,9 ms avec la sélection V9 en cache. Pics des processus de 144, 146 et 147 Mio, chargement des données géographiques exclu du chronométrage des passages. Ce périmètre est différent de l’affectation régionale. Les [mesures brutes](../tools/beta11/costs.json) distinguent ces deux tâches.
 

@@ -127,5 +127,158 @@
     ],
     "medianMs": 64.88,
     "peakMiB": 147
+  },
+  "repeat": {
+    "cpu": "AMD Ryzen 5 5500U with Radeon Graphics",
+    "node": "v24.15.0",
+    "platform": "win32",
+    "centre": {
+      "scans": 2781,
+      "queries": 276183,
+      "loadMs": 19457,
+      "walkMs": 24611,
+      "routeMs": 563031,
+      "elapsedMs": 607098,
+      "cpuMs": 329921,
+      "peakMiB": 583
+    },
+    "both": {
+      "scans": 4248,
+      "queries": 2122278,
+      "loadMs": 2188,
+      "walkMs": 7811,
+      "routeMs": 144895,
+      "elapsedMs": 154894,
+      "cpuMs": 157437,
+      "peakMiB": 882
+    },
+    "origin": {
+      "scans": 4248,
+      "queries": 703074,
+      "loadMs": 1515,
+      "walkMs": 5270,
+      "routeMs": 141955,
+      "elapsedMs": 148740,
+      "cpuMs": 152062,
+      "peakMiB": 900
+    },
+    "destination": {
+      "scans": 2784,
+      "queries": 1050126,
+      "loadMs": 1418,
+      "walkMs": 5414,
+      "routeMs": 66375,
+      "elapsedMs": 73207,
+      "cpuMs": 75376,
+      "peakMiB": 906
+    },
+    "local": {
+      "scans": 1539,
+      "queries": 96021,
+      "loadMs": 1385,
+      "walkMs": 5638,
+      "routeMs": 74177,
+      "elapsedMs": 81200,
+      "cpuMs": 92719,
+      "peakMiB": 912
+    },
+    "noBus": {
+      "scans": 2781,
+      "queries": 276183,
+      "loadMs": 1364,
+      "walkMs": 1456,
+      "routeMs": 43159,
+      "elapsedMs": 45979,
+      "cpuMs": 48204,
+      "peakMiB": 616
+    },
+    "noChange": {
+      "scans": 2781,
+      "queries": 276183,
+      "loadMs": 1287,
+      "walkMs": 1587,
+      "routeMs": 72073,
+      "elapsedMs": 74947,
+      "cpuMs": 75484,
+      "peakMiB": 827
+    },
+    "split": {
+      "scans": 2781,
+      "queries": 276183,
+      "loadMs": 1435,
+      "walkMs": 1430,
+      "routeMs": 63859,
+      "elapsedMs": 66724,
+      "cpuMs": 72454,
+      "peakMiB": 861
+    },
+    "school": {
+      "scans": 2778,
+      "queries": 99651,
+      "loadMs": 1323,
+      "walkMs": 1416,
+      "routeMs": 74254,
+      "elapsedMs": 76993,
+      "cpuMs": 83032,
+      "peakMiB": 844
+    },
+    "residents": {
+      "initMs": 162.75,
+      "times": [
+        21.42,
+        14.38,
+        16.31,
+        16.64,
+        11.87
+      ],
+      "medianMs": 16.31,
+      "peakMiB": 143
+    },
+    "v8": {
+      "initMs": 157.47,
+      "times": [
+        31.33,
+        26.87,
+        22.36,
+        26.98,
+        25.91
+      ],
+      "medianMs": 26.87,
+      "peakMiB": 143
+    },
+    "v9": {
+      "initMs": 157.56,
+      "times": [
+        36.54,
+        29.43,
+        26.19,
+        28.48,
+        24.48
+      ],
+      "medianMs": 28.48,
+      "peakMiB": 143
+    }
+  },
+  "reverse": {
+    "centre": {
+      "scans": 2781,
+      "queries": 276183,
+      "loadMs": 1695,
+      "walkMs": 1491,
+      "routeMs": 62039,
+      "elapsedMs": 65225,
+      "cpuMs": 70625,
+      "peakMiB": 885
+    },
+    "both": {
+      "scans": 4248,
+      "queries": 2122278,
+      "loadMs": 1753,
+      "walkMs": 6477,
+      "routeMs": 141607,
+      "elapsedMs": 149837,
+      "cpuMs": 153251,
+      "peakMiB": 890
+    }
   }
 }

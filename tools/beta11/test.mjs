@@ -14,6 +14,28 @@ test('Bêta 11 · conserver les fractions non raccordées sans les redistribuer'
   iris.a.population++;
   assert.throws(()=>weights(zones,iris,['z']));
 });
+
+test('Bêta 11 · contrôler les poids sans attribuer les emplois des quartiers aux stations',()=>{
+  const data=json('../beta11/geography.json');
+  const {support}=evidence();
+  assert.equal(data.kind,'derived');
+  assert.equal(data.year,2022);
+  assert.deepEqual(Object.keys(data.zones),plan.focus);
+  let iris=0;
+  for(const [zone,z] of Object.entries(data.zones)){
+    iris+=z.iris;
+    assert.equal(z.inhabited,support[zone].total);
+    assert.equal(z.population,support[zone].population);
+    assert.ok(z.iris>=z.inhabited);
+    assert.deepEqual(Object.keys(z.variationPct).sort(),['C22_ACTOCC15P_TCOM','P22_ACTOCC15P']);
+    for(const d of Object.values(z.variationPct))assert.ok(Number.isFinite(d)&&d>=0&&d<=100);
+  }
+  assert.equal(iris,522);
+  assert.deepEqual(Object.keys(data.districts800m).sort(),['BPP','PDS','VLA']);
+  for(const d of Object.values(data.districts800m)){
+    assert.equal(d.paidJobsPer100Residents,Math.round(100000*d.paidJobs/d.population)/1000);
+  }
+});
 test('Bêta 11 · la seconde descente est distincte et ne duplique pas le flux',()=>{
   const best={steps:[{to:1}],duration:50};
   const exits=[[1,4],[2,5]];
@@ -71,6 +93,10 @@ test('Bêta 11 · recalculer tous les contrôles avec les coefficients figés',(
 test('Bêta 11 · les fractions et les coûts restent distincts des observations',()=>{
   const cost=json('../beta11/costs.json');
   for(const name of ['origin','destination','both'])assert.ok(cost[name].queries>=cost.centre.queries);
+  for(const name of ['centre','both'])for(const series of [cost.repeat,cost.reverse]){
+    assert.equal(series[name].scans,cost[name].scans);
+    assert.equal(series[name].queries,cost[name].queries);
+  }
   const r=json('../../docs/validation-beta11.json');
   assert.equal(r.cohorts.inside.n+r.cohorts.outside.n,r.cohorts.additional.n);
   for(const g of Object.values(r.cohorts)){
