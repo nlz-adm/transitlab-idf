@@ -165,3 +165,64 @@ test('Diagnostic · mêmes paramètres des deux côtés et distinction des sourc
   iris.assumptions.sameStopSeconds=1;
   assert.throws(()=>mobilityContext(data,iris,['93001']),/incompatibles/);
 });
+
+// Vérification algorithmique sur de petits réseaux fictifs, indépendante des calculs de fréquentation.
+// L'oracle énumère les embarquements et descentes, sans tri global ni étiquette de meilleure arrivée.
+test('Comparaison exhaustive de 3 600 choix de destination, avec et sans bus',()=>{
+  let state=1731;
+  function pick(n){
+    state=(Math.imul(state,1664525)+1013904223)>>>0;
+    return Math.floor(n*state/4294967296);
+  }
+  for(let k=0;k<600;k++){
+    const size=5,departure=pick(6),limit=12+pick(35),sameStopSeconds=1+pick(4);
+    const transfers=[];
+    for(let i=0;i<size;i++)for(let j=0;j<size;j++)
+      if(i!==j&&pick(5)===0)transfers.push([i,j,1+pick(8)]);
+    const access=[[pick(size),pick(8)],[pick(size),pick(4)]];
+    const services=Array.from({length:6},(_,id)=>{
+      const bus=pick(2),stops=[];
+      let t=pick(28);
+      for(let j=0;j<4;j++){
+        const arr=t+pick(5),dep=arr+pick(3);
+        stops.push({i:pick(size),arr,dep,up:!!pick(4),down:!!pick(4)});
+        t=dep;
+      }
+      return {id,bus,stops};
+    });
+    const segments=services.flatMap(({id,bus,stops})=>stops.slice(1).map((b,j)=>{
+      const a=stops[j];
+      return [a.dep,b.arr,a.i,b.i,id,+a.up+2*b.down+4*bus];
+    })).sort((a,b)=>a[0]-b[0]);
+    const network=timetable({size,runs:services.length,transfers,sameStopSeconds,events:segments.flat()});
+    const targets=Array.from({length:3},()=>({exit:[[pick(size),pick(7)],[pick(size),pick(5)]],
+      direct:pick(3)===0?pick(50):null}));
+    for(const allowBus of [false,true]){
+      const fastest=scan(network,access,departure,limit,allowBus);
+      const arrivals=[];
+      function enumerate(stop,ready){
+        for(const {bus,stops} of services){
+          if(bus&&!allowBus)continue;
+          for(let i=0;i<stops.length-1;i++){
+            const start=stops[i];
+            if(start.i!==stop||!start.up||start.dep<ready)continue;
+            for(const dest of stops.slice(i+1)){
+              if(!dest.down||dest.arr>departure+limit)continue;
+              arrivals.push(dest);
+              // Les durées de changement strictement positives bornent la récursion.
+              enumerate(dest.i,dest.arr+sameStopSeconds);
+              for(const [a,b,t] of transfers)if(a===dest.i)enumerate(b,dest.arr+t);
+            }
+          }
+        }
+      }
+      for(const [stop,walk] of access)enumerate(stop,departure+walk);
+      for(const {exit,direct} of targets){
+        let best=direct??Infinity;
+        for(const {i,arr} of arrivals)for(const [stop,walk] of exit)
+          if(i===stop)best=Math.min(best,arr+walk-departure);
+        assert.equal(fastest(exit,direct)?.duration??null,best<=limit?best:null,'cas '+k+' bus '+allowBus);
+      }
+    }
+  }
+});
