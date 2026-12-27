@@ -1,5 +1,7 @@
 # Bêta 10 · mobilité et données dérivées
 
+> [Bêta 11 · comparaison des méthodes et test de la répartition par IRIS](AUDIT_BETA11.md). Le routage décrit ici reste inchangé.
+
 [Résultats et limites](VALIDATION_BETA10.md) · [Protocole](PROTOCOLE_BETA10.md) · [Bêta indépendante](https://nlz-adm.github.io/transitlab-idf/beta/?v=10) · [Code de production](../tools/beta10/)
 
 **Ce que l’on peut étudier** — Comment l’accès à pied, les bus et les correspondances changent-ils les destinations accessibles le matin ? Quelle perte de temps simuler si une ligne est retirée ? Quelle part du territoire le calcul représente-t-il ?

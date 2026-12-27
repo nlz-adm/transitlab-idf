@@ -1,0 +1,33 @@
+{
+  "ref": "6fc9e46291f7d85446ce46806e9ef2589917c2ab",
+  "focus": [
+    "75111",
+    "75113",
+    "75114",
+    "75116",
+    "75119",
+    "75120",
+    "92012",
+    "93008",
+    "93027",
+    "94076"
+  ],
+  "unseen": [
+    "METRO 3bis",
+    "METRO 7bis"
+  ],
+  "additional": [
+    "METRO 1",
+    "METRO 3",
+    "METRO 5",
+    "METRO 7",
+    "METRO 9",
+    "METRO 10"
+  ],
+  "gap": 300,
+  "share": 0.5,
+  "minDays": 250,
+  "radius": 800,
+  "minPairs": 20,
+  "minLines": 3
+}

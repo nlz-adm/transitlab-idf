@@ -95,3 +95,5 @@ test('Un doublon de coordonnées ne crée pas une attente fictive, une boucle re
 });
 
 import './beta10/test.mjs';
+
+import './beta11/test.mjs';

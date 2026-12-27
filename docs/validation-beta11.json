@@ -1,0 +1,8400 @@
+{
+  "reference": "6fc9e46291f7d85446ce46806e9ef2589917c2ab",
+  "signature": "3e0330326c50d2c7de32131b01841b0b942603c724529ffa632382e19c964ac7",
+  "scale": 1.95362,
+  "band": 81994.8039,
+  "sampleSufficient": false,
+  "support": {
+    "75111": {
+      "population": 139951,
+      "fallback": 0,
+      "linked": 63,
+      "total": 63
+    },
+    "75113": {
+      "population": 177699,
+      "fallback": 0,
+      "linked": 71,
+      "total": 71
+    },
+    "75114": {
+      "population": 137549,
+      "fallback": 0,
+      "linked": 59,
+      "total": 59
+    },
+    "75116": {
+      "population": 159697,
+      "fallback": 0,
+      "linked": 79,
+      "total": 79
+    },
+    "75119": {
+      "population": 178336,
+      "fallback": 339,
+      "linked": 71,
+      "total": 72
+    },
+    "75120": {
+      "population": 187656,
+      "fallback": 0,
+      "linked": 73,
+      "total": 73
+    },
+    "92012": {
+      "population": 120185,
+      "fallback": 0,
+      "linked": 42,
+      "total": 42
+    },
+    "93008": {
+      "population": 55262,
+      "fallback": 2110,
+      "linked": 18,
+      "total": 19
+    },
+    "93027": {
+      "population": 47080,
+      "fallback": 0,
+      "linked": 14,
+      "total": 14
+    },
+    "94076": {
+      "population": 58132,
+      "fallback": 0,
+      "linked": 21,
+      "total": 21
+    }
+  },
+  "exclusions": {
+    "ambiguousOrAbsent": 1,
+    "badCode": 5,
+    "incomplete": 6,
+    "knownCode": 17,
+    "sharedOrMissingZone": 83
+  },
+  "totals": {
+    "centre": {
+      "total": 4283402.46379,
+      "reached": 2997560.28032,
+      "rail": 2396278.81513,
+      "split": 0
+    },
+    "both": {
+      "total": 4283402.46379,
+      "reached": 3095907.83997,
+      "rail": 2496268.61861,
+      "split": 0
+    },
+    "origin": {
+      "total": 4283402.46379,
+      "reached": 3035993.1469,
+      "rail": 2436522.94813,
+      "split": 0
+    },
+    "destination": {
+      "total": 4283402.46379,
+      "reached": 3058122.55229,
+      "rail": 2457264.36507,
+      "split": 0
+    },
+    "local": {
+      "total": 197902.89152,
+      "reached": 185003.4113,
+      "rail": 73900.43361,
+      "split": 0
+    },
+    "noBus": {
+      "total": 4283402.46379,
+      "reached": 2206178.17529,
+      "rail": 2169000.72329,
+      "split": 0
+    },
+    "noChange": {
+      "total": 4283402.46379,
+      "reached": 1456299.32817,
+      "rail": 786374.49583,
+      "split": 0
+    },
+    "split": {
+      "total": 4283402.46379,
+      "reached": 2997560.28032,
+      "rail": 2380215.91244,
+      "split": 2379162.38206
+    },
+    "school": {
+      "total": 1231114.84642,
+      "reached": 897159.27907,
+      "rail": 613577.72331,
+      "split": 0
+    }
+  },
+  "cohorts": {
+    "history": {
+      "n": 8,
+      "stability": {
+        "improved": 5,
+        "netReduction": 86765.3928,
+        "largest": [
+          {
+            "name": "M9-1934",
+            "reduction": 66970.13813
+          },
+          {
+            "name": "M7-1985",
+            "reduction": 17380.29346
+          }
+        ],
+        "medianReduction": 5725.86928
+      },
+      "available": {
+        "residents": 8,
+        "v8": 8,
+        "v9": 8,
+        "centre": 6,
+        "origin": 6,
+        "destination": 6,
+        "both": 7
+      },
+      "common": {
+        "n": 6,
+        "keys": [
+          "M5-1985",
+          "M7-1982",
+          "M7-1985",
+          "M7-1987",
+          "M10-1981",
+          "M9-1934"
+        ],
+        "lines": [
+          "METRO 10",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "residents": {
+            "n": 6,
+            "mae": 9962.3149,
+            "mdape": 33.82829,
+            "relativeN": 6,
+            "bias": -9962.3149,
+            "min": -21479.045,
+            "max": -217.69913,
+            "covered": 4,
+            "coverage": 66.66667,
+            "band": null,
+            "meanWidth": 12764.42247
+          },
+          "v8": {
+            "n": 6,
+            "mae": 9711.45708,
+            "mdape": 34.11931,
+            "relativeN": 6,
+            "bias": -9711.45708,
+            "min": -20880.12593,
+            "max": -141.41102,
+            "covered": 2,
+            "coverage": 33.33333,
+            "band": null,
+            "meanWidth": 10136.06602
+          },
+          "v9": {
+            "n": 6,
+            "mae": 9711.45708,
+            "mdape": 34.11931,
+            "relativeN": 6,
+            "bias": -9711.45708,
+            "min": -20880.12593,
+            "max": -141.41102,
+            "covered": 2,
+            "coverage": 33.33333,
+            "band": null,
+            "meanWidth": 10710.96681
+          },
+          "centre": {
+            "n": 6,
+            "mae": 23784.16833,
+            "mdape": 75.16077,
+            "relativeN": 6,
+            "bias": 6485.80538,
+            "min": -19324.00994,
+            "max": 90809.92116,
+            "covered": 5,
+            "coverage": 83.33333,
+            "band": null,
+            "meanWidth": 103912.75641
+          },
+          "origin": {
+            "n": 6,
+            "mae": 18617.78702,
+            "mdape": 31.91074,
+            "relativeN": 6,
+            "bias": 5849.99031,
+            "min": -14210.03858,
+            "max": 73403.33198,
+            "covered": 6,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 106178.03953
+          },
+          "destination": {
+            "n": 6,
+            "mae": 13341.42673,
+            "mdape": 30.04005,
+            "relativeN": 6,
+            "bias": 490.4384,
+            "min": -16630.98281,
+            "max": 41495.59538,
+            "covered": 6,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 106136.44372
+          },
+          "both": {
+            "n": 6,
+            "mae": 9323.26953,
+            "mdape": 37.65182,
+            "relativeN": 6,
+            "bias": -198.22533,
+            "min": -13449.01196,
+            "max": 23839.78303,
+            "covered": 6,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 105657.41191
+          }
+        }
+      },
+      "legacy": {
+        "n": 8,
+        "keys": [
+          "M5-1985",
+          "M7-1982",
+          "M7-1985",
+          "M7-1987",
+          "M10-1981",
+          "M3-1937",
+          "M9-1934",
+          "M9-1937"
+        ],
+        "lines": [
+          "METRO 10",
+          "METRO 3",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "residents": {
+            "n": 8,
+            "mae": 9613.23928,
+            "mdape": 32.02926,
+            "relativeN": 8,
+            "bias": -9613.23928,
+            "min": -21479.045,
+            "max": -217.69913,
+            "covered": 6,
+            "coverage": 75,
+            "band": null,
+            "meanWidth": 17124.4699
+          },
+          "v8": {
+            "n": 8,
+            "mae": 10288.55589,
+            "mdape": 32.86445,
+            "relativeN": 8,
+            "bias": -8305.867,
+            "min": -20880.12593,
+            "max": 7930.75555,
+            "covered": 3,
+            "coverage": 37.5,
+            "band": null,
+            "meanWidth": 14293.78725
+          },
+          "v9": {
+            "n": 8,
+            "mae": 10288.55589,
+            "mdape": 32.86445,
+            "relativeN": 8,
+            "bias": -8305.867,
+            "min": -20880.12593,
+            "max": 7930.75555,
+            "covered": 3,
+            "coverage": 37.5,
+            "band": null,
+            "meanWidth": 15294.30666
+          }
+        }
+      },
+      "paired": {
+        "n": 6,
+        "keys": [
+          "M5-1985",
+          "M7-1982",
+          "M7-1985",
+          "M7-1987",
+          "M10-1981",
+          "M9-1934"
+        ],
+        "lines": [
+          "METRO 10",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "centre": {
+            "n": 6,
+            "mae": 23784.16833,
+            "mdape": 75.16077,
+            "relativeN": 6,
+            "bias": 6485.80538,
+            "min": -19324.00994,
+            "max": 90809.92116,
+            "covered": 5,
+            "coverage": 83.33333,
+            "band": null,
+            "meanWidth": 103912.75641
+          },
+          "both": {
+            "n": 6,
+            "mae": 9323.26953,
+            "mdape": 37.65182,
+            "relativeN": 6,
+            "bias": -198.22533,
+            "min": -13449.01196,
+            "max": 23839.78303,
+            "covered": 6,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 105657.41191
+          }
+        }
+      },
+      "allGeo": {
+        "n": 6,
+        "keys": [
+          "M5-1985",
+          "M7-1982",
+          "M7-1985",
+          "M7-1987",
+          "M10-1981",
+          "M9-1934"
+        ],
+        "lines": [
+          "METRO 10",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "centre": {
+            "n": 6,
+            "mae": 23784.16833,
+            "mdape": 75.16077,
+            "relativeN": 6,
+            "bias": 6485.80538,
+            "min": -19324.00994,
+            "max": 90809.92116,
+            "covered": 5,
+            "coverage": 83.33333,
+            "band": null,
+            "meanWidth": 103912.75641
+          },
+          "origin": {
+            "n": 6,
+            "mae": 18617.78702,
+            "mdape": 31.91074,
+            "relativeN": 6,
+            "bias": 5849.99031,
+            "min": -14210.03858,
+            "max": 73403.33198,
+            "covered": 6,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 106178.03953
+          },
+          "destination": {
+            "n": 6,
+            "mae": 13341.42673,
+            "mdape": 30.04005,
+            "relativeN": 6,
+            "bias": 490.4384,
+            "min": -16630.98281,
+            "max": 41495.59538,
+            "covered": 6,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 106136.44372
+          },
+          "both": {
+            "n": 6,
+            "mae": 9323.26953,
+            "mdape": 37.65182,
+            "relativeN": 6,
+            "bias": -198.22533,
+            "min": -13449.01196,
+            "max": 23839.78303,
+            "covered": 6,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 105657.41191
+          }
+        }
+      },
+      "acquired": {
+        "n": 1,
+        "keys": [
+          "M9-1937"
+        ],
+        "lines": [
+          "METRO 9"
+        ],
+        "results": {
+          "both": {
+            "n": 1,
+            "mae": 52685.88933,
+            "mdape": 113.04772,
+            "relativeN": 1,
+            "bias": 52685.88933,
+            "min": 52685.88933,
+            "max": 52685.88933,
+            "covered": 1,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 163989.6078
+          }
+        }
+      },
+      "lost": {
+        "n": 0,
+        "keys": [],
+        "lines": [],
+        "results": {
+          "centre": {
+            "n": 0,
+            "mae": null,
+            "mdape": null,
+            "bias": null,
+            "min": null,
+            "max": null,
+            "coverage": null,
+            "covered": 0,
+            "meanWidth": null
+          }
+        }
+      },
+      "perLine": {
+        "METRO 10": {
+          "n": 1,
+          "centre": 1,
+          "both": 1,
+          "paired": {
+            "n": 1,
+            "keys": [
+              "M10-1981"
+            ],
+            "lines": [
+              "METRO 10"
+            ],
+            "results": {
+              "centre": {
+                "n": 1,
+                "mae": 8542.35298,
+                "mdape": 86.05171,
+                "relativeN": 1,
+                "bias": -8542.35298,
+                "min": -8542.35298,
+                "max": -8542.35298,
+                "covered": 1,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 83379.45092
+              },
+              "both": {
+                "n": 1,
+                "mae": 3535.34959,
+                "mdape": 35.61347,
+                "relativeN": 1,
+                "bias": 3535.34959,
+                "min": 3535.34959,
+                "max": 3535.34959,
+                "covered": 1,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 95457.15349
+              }
+            }
+          }
+        },
+        "METRO 3": {
+          "n": 1,
+          "centre": 0,
+          "both": 0,
+          "paired": {
+            "n": 0,
+            "keys": [],
+            "lines": [],
+            "results": {
+              "centre": {
+                "n": 0,
+                "mae": null,
+                "mdape": null,
+                "bias": null,
+                "min": null,
+                "max": null,
+                "coverage": null,
+                "covered": 0,
+                "meanWidth": null
+              },
+              "both": {
+                "n": 0,
+                "mae": null,
+                "mdape": null,
+                "bias": null,
+                "min": null,
+                "max": null,
+                "coverage": null,
+                "covered": 0,
+                "meanWidth": null
+              }
+            }
+          }
+        },
+        "METRO 5": {
+          "n": 1,
+          "centre": 1,
+          "both": 1,
+          "paired": {
+            "n": 1,
+            "keys": [
+              "M5-1985"
+            ],
+            "lines": [
+              "METRO 5"
+            ],
+            "results": {
+              "centre": {
+                "n": 1,
+                "mae": 2851.91817,
+                "mdape": 8.41646,
+                "relativeN": 1,
+                "bias": -2851.91817,
+                "min": -2851.91817,
+                "max": -2851.91817,
+                "covered": 1,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 113027.88573
+              },
+              "both": {
+                "n": 1,
+                "mae": 13449.01196,
+                "mdape": 39.69016,
+                "relativeN": 1,
+                "bias": -13449.01196,
+                "min": -13449.01196,
+                "max": -13449.01196,
+                "covered": 1,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 102430.79194
+              }
+            }
+          }
+        },
+        "METRO 7": {
+          "n": 3,
+          "centre": 3,
+          "both": 3,
+          "paired": {
+            "n": 3,
+            "keys": [
+              "M7-1982",
+              "M7-1985",
+              "M7-1987"
+            ],
+            "lines": [
+              "METRO 7"
+            ],
+            "results": {
+              "centre": {
+                "n": 3,
+                "mae": 13500.27257,
+                "mdape": 64.26983,
+                "relativeN": 3,
+                "bias": -13500.27257,
+                "min": -19324.00994,
+                "max": -2599.35618,
+                "covered": 3,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 87693.198
+              },
+              "both": {
+                "n": 3,
+                "mae": 5038.49088,
+                "mdape": 11.63538,
+                "relativeN": 3,
+                "bias": -5038.49088,
+                "min": -12132.71641,
+                "max": -1039.03974,
+                "covered": 3,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 96154.97969
+              }
+            }
+          }
+        },
+        "METRO 9": {
+          "n": 2,
+          "centre": 1,
+          "both": 2,
+          "paired": {
+            "n": 1,
+            "keys": [
+              "M9-1934"
+            ],
+            "lines": [
+              "METRO 9"
+            ],
+            "results": {
+              "centre": {
+                "n": 1,
+                "mae": 90809.92116,
+                "mdape": 217.47233,
+                "relativeN": 1,
+                "bias": 90809.92116,
+                "min": 90809.92116,
+                "max": 90809.92116,
+                "covered": 0,
+                "coverage": 0,
+                "band": null,
+                "meanWidth": 163989.6078
+              },
+              "both": {
+                "n": 1,
+                "mae": 23839.78303,
+                "mdape": 57.0917,
+                "relativeN": 1,
+                "bias": 23839.78303,
+                "min": 23839.78303,
+                "max": 23839.78303,
+                "covered": 1,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 147591.58693
+              }
+            }
+          }
+        }
+      }
+    },
+    "previous": {
+      "n": 27,
+      "stability": {
+        "improved": 3,
+        "netReduction": 5437.33023,
+        "largest": [
+          {
+            "name": "Saint-Jacques",
+            "reduction": 4739.4016
+          },
+          {
+            "name": "Anvers",
+            "reduction": 401.91804
+          }
+        ],
+        "medianReduction": 376.3647
+      },
+      "available": {
+        "residents": 26,
+        "v8": 26,
+        "v9": 26,
+        "centre": 4,
+        "origin": 20,
+        "destination": 19,
+        "both": 21
+      },
+      "common": {
+        "n": 4,
+        "keys": [
+          "552",
+          "768",
+          "21",
+          "59"
+        ],
+        "lines": [
+          "METRO 2",
+          "METRO 6"
+        ],
+        "results": {
+          "residents": {
+            "n": 4,
+            "mae": 16552.36491,
+            "mdape": 224.77176,
+            "relativeN": 4,
+            "bias": 16552.36491,
+            "min": 12404.88755,
+            "max": 19749.67831,
+            "covered": 0,
+            "coverage": 0,
+            "band": null,
+            "meanWidth": 22755.3436
+          },
+          "v8": {
+            "n": 4,
+            "mae": 17250.16422,
+            "mdape": 242.65303,
+            "relativeN": 4,
+            "bias": 17250.16422,
+            "min": 14866.74195,
+            "max": 19694.92538,
+            "covered": 0,
+            "coverage": 0,
+            "band": null,
+            "meanWidth": 18249.24348
+          },
+          "v9": {
+            "n": 4,
+            "mae": 17250.16422,
+            "mdape": 242.65303,
+            "relativeN": 4,
+            "bias": 17250.16422,
+            "min": 14866.74195,
+            "max": 19694.92538,
+            "covered": 1,
+            "coverage": 25,
+            "band": null,
+            "meanWidth": 24633.40071
+          },
+          "centre": {
+            "n": 4,
+            "mae": 4540.55176,
+            "mdape": 57.81944,
+            "relativeN": 4,
+            "bias": -4540.55176,
+            "min": -7509.95547,
+            "max": -731.92248,
+            "covered": 4,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 85679.00214
+          },
+          "origin": {
+            "n": 4,
+            "mae": 3683.64117,
+            "mdape": 48.91311,
+            "relativeN": 4,
+            "bias": -3670.98128,
+            "min": -7108.03743,
+            "max": 25.31978,
+            "covered": 4,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 86548.57262
+          },
+          "destination": {
+            "n": 4,
+            "mae": 3749.92258,
+            "mdape": 51.42771,
+            "relativeN": 4,
+            "bias": -3735.18209,
+            "min": -7509.95547,
+            "max": 29.48099,
+            "covered": 4,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 86484.37181
+          },
+          "both": {
+            "n": 4,
+            "mae": 3181.2192,
+            "mdape": 33.77087,
+            "relativeN": 4,
+            "bias": -2787.85757,
+            "min": -7108.03743,
+            "max": 786.72326,
+            "covered": 4,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 87431.69633
+          }
+        }
+      },
+      "legacy": {
+        "n": 26,
+        "keys": [
+          "244",
+          "389",
+          "250",
+          "850",
+          "552",
+          "641",
+          "892",
+          "76",
+          "84",
+          "245",
+          "183",
+          "800",
+          "717",
+          "768",
+          "195",
+          "21",
+          "218",
+          "212",
+          "331",
+          "626",
+          "220",
+          "533",
+          "11",
+          "59",
+          "587",
+          "746"
+        ],
+        "lines": [
+          "METRO 2",
+          "METRO 6"
+        ],
+        "results": {
+          "residents": {
+            "n": 26,
+            "mae": 13269.08005,
+            "mdape": 175.61124,
+            "relativeN": 26,
+            "bias": 13269.08005,
+            "min": 1261.47046,
+            "max": 27517.063,
+            "covered": 5,
+            "coverage": 19.23077,
+            "band": null,
+            "meanWidth": 20365.20658
+          },
+          "v8": {
+            "n": 26,
+            "mae": 14793.70768,
+            "mdape": 171.77006,
+            "relativeN": 26,
+            "bias": 14793.70768,
+            "min": 7077.71402,
+            "max": 24764.30849,
+            "covered": 0,
+            "coverage": 0,
+            "band": null,
+            "meanWidth": 16977.22353
+          },
+          "v9": {
+            "n": 26,
+            "mae": 14793.70768,
+            "mdape": 171.77006,
+            "relativeN": 26,
+            "bias": 14793.70768,
+            "min": 7077.71402,
+            "max": 24764.30849,
+            "covered": 6,
+            "coverage": 23.07692,
+            "band": null,
+            "meanWidth": 22531.65455
+          }
+        }
+      },
+      "paired": {
+        "n": 4,
+        "keys": [
+          "552",
+          "768",
+          "21",
+          "59"
+        ],
+        "lines": [
+          "METRO 2",
+          "METRO 6"
+        ],
+        "results": {
+          "centre": {
+            "n": 4,
+            "mae": 4540.55176,
+            "mdape": 57.81944,
+            "relativeN": 4,
+            "bias": -4540.55176,
+            "min": -7509.95547,
+            "max": -731.92248,
+            "covered": 4,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 85679.00214
+          },
+          "both": {
+            "n": 4,
+            "mae": 3181.2192,
+            "mdape": 33.77087,
+            "relativeN": 4,
+            "bias": -2787.85757,
+            "min": -7108.03743,
+            "max": 786.72326,
+            "covered": 4,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 87431.69633
+          }
+        }
+      },
+      "allGeo": {
+        "n": 4,
+        "keys": [
+          "552",
+          "768",
+          "21",
+          "59"
+        ],
+        "lines": [
+          "METRO 2",
+          "METRO 6"
+        ],
+        "results": {
+          "centre": {
+            "n": 4,
+            "mae": 4540.55176,
+            "mdape": 57.81944,
+            "relativeN": 4,
+            "bias": -4540.55176,
+            "min": -7509.95547,
+            "max": -731.92248,
+            "covered": 4,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 85679.00214
+          },
+          "origin": {
+            "n": 4,
+            "mae": 3683.64117,
+            "mdape": 48.91311,
+            "relativeN": 4,
+            "bias": -3670.98128,
+            "min": -7108.03743,
+            "max": 25.31978,
+            "covered": 4,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 86548.57262
+          },
+          "destination": {
+            "n": 4,
+            "mae": 3749.92258,
+            "mdape": 51.42771,
+            "relativeN": 4,
+            "bias": -3735.18209,
+            "min": -7509.95547,
+            "max": 29.48099,
+            "covered": 4,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 86484.37181
+          },
+          "both": {
+            "n": 4,
+            "mae": 3181.2192,
+            "mdape": 33.77087,
+            "relativeN": 4,
+            "bias": -2787.85757,
+            "min": -7108.03743,
+            "max": 786.72326,
+            "covered": 4,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 87431.69633
+          }
+        }
+      },
+      "acquired": {
+        "n": 17,
+        "keys": [
+          "244",
+          "389",
+          "250",
+          "641",
+          "892",
+          "84",
+          "245",
+          "717",
+          "195",
+          "212",
+          "331",
+          "626",
+          "220",
+          "533",
+          "640",
+          "11",
+          "587"
+        ],
+        "lines": [
+          "METRO 2",
+          "METRO 6"
+        ],
+        "results": {
+          "both": {
+            "n": 17,
+            "mae": 4171.12983,
+            "mdape": 46.91774,
+            "relativeN": 17,
+            "bias": -1207.29044,
+            "min": -11603.87484,
+            "max": 7100.19127,
+            "covered": 17,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 89569.51346
+          }
+        }
+      },
+      "lost": {
+        "n": 0,
+        "keys": [],
+        "lines": [],
+        "results": {
+          "centre": {
+            "n": 0,
+            "mae": null,
+            "mdape": null,
+            "bias": null,
+            "min": null,
+            "max": null,
+            "coverage": null,
+            "covered": 0,
+            "meanWidth": null
+          }
+        }
+      },
+      "perLine": {
+        "METRO 2": {
+          "n": 12,
+          "centre": 2,
+          "both": 8,
+          "paired": {
+            "n": 2,
+            "keys": [
+              "552",
+              "21"
+            ],
+            "lines": [
+              "METRO 2"
+            ],
+            "results": {
+              "centre": {
+                "n": 2,
+                "mae": 4120.93898,
+                "mdape": 34.68616,
+                "relativeN": 2,
+                "bias": -4120.93898,
+                "min": -7509.95547,
+                "max": -731.92248,
+                "covered": 2,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 87233.36492
+              },
+              "both": {
+                "n": 2,
+                "mae": 3947.38034,
+                "mdape": 33.77087,
+                "relativeN": 2,
+                "bias": -3160.65708,
+                "min": -7108.03743,
+                "max": 786.72326,
+                "covered": 2,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 88193.64682
+              }
+            }
+          }
+        },
+        "METRO 6": {
+          "n": 15,
+          "centre": 2,
+          "both": 13,
+          "paired": {
+            "n": 2,
+            "keys": [
+              "768",
+              "59"
+            ],
+            "lines": [
+              "METRO 6"
+            ],
+            "results": {
+              "centre": {
+                "n": 2,
+                "mae": 4960.16455,
+                "mdape": 70.42211,
+                "relativeN": 2,
+                "bias": -4960.16455,
+                "min": -5390.51686,
+                "max": -4529.81223,
+                "covered": 2,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 84124.63935
+              },
+              "both": {
+                "n": 2,
+                "mae": 2415.05806,
+                "mdape": 32.93022,
+                "relativeN": 2,
+                "bias": -2415.05806,
+                "min": -4179.00086,
+                "max": -651.11527,
+                "covered": 2,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 86669.74584
+              }
+            }
+          }
+        }
+      }
+    },
+    "unseen": {
+      "n": 7,
+      "stability": {
+        "improved": 0,
+        "netReduction": -813.52268,
+        "largest": [
+          {
+            "name": "Pré Saint-Gervais",
+            "reduction": -813.52268
+          }
+        ],
+        "medianReduction": -813.52268
+      },
+      "available": {
+        "residents": 7,
+        "v8": 7,
+        "v9": 7,
+        "centre": 1,
+        "origin": 7,
+        "destination": 7,
+        "both": 7
+      },
+      "common": {
+        "n": 1,
+        "keys": [
+          "709"
+        ],
+        "lines": [
+          "METRO 7bis"
+        ],
+        "results": {
+          "residents": {
+            "n": 1,
+            "mae": 22884.5128,
+            "mdape": 1897.55496,
+            "relativeN": 1,
+            "bias": 22884.5128,
+            "min": 22884.5128,
+            "max": 22884.5128,
+            "covered": 0,
+            "coverage": 0,
+            "band": null,
+            "meanWidth": 22124.76708
+          },
+          "v8": {
+            "n": 1,
+            "mae": 22683.14933,
+            "mdape": 1880.85815,
+            "relativeN": 1,
+            "bias": 22683.14933,
+            "min": 22683.14933,
+            "max": 22683.14933,
+            "covered": 0,
+            "coverage": 0,
+            "band": null,
+            "meanWidth": 17113.26284
+          },
+          "v9": {
+            "n": 1,
+            "mae": 22683.14933,
+            "mdape": 1880.85815,
+            "relativeN": 1,
+            "bias": 22683.14933,
+            "min": 22683.14933,
+            "max": 22683.14933,
+            "covered": 0,
+            "coverage": 0,
+            "band": null,
+            "meanWidth": 22710.47599
+          },
+          "centre": {
+            "n": 1,
+            "mae": 552.18232,
+            "mdape": 45.78626,
+            "relativeN": 1,
+            "bias": -552.18232,
+            "min": -552.18232,
+            "max": -552.18232,
+            "covered": 1,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 82648.62158
+          },
+          "origin": {
+            "n": 1,
+            "mae": 466.72768,
+            "mdape": 38.70047,
+            "relativeN": 1,
+            "bias": 466.72768,
+            "min": 466.72768,
+            "max": 466.72768,
+            "covered": 1,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 83667.53158
+          },
+          "destination": {
+            "n": 1,
+            "mae": 254.07625,
+            "mdape": 21.06768,
+            "relativeN": 1,
+            "bias": 254.07625,
+            "min": 254.07625,
+            "max": 254.07625,
+            "covered": 1,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 83454.88015
+          },
+          "both": {
+            "n": 1,
+            "mae": 1365.705,
+            "mdape": 113.24254,
+            "relativeN": 1,
+            "bias": 1365.705,
+            "min": 1365.705,
+            "max": 1365.705,
+            "covered": 1,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 84566.5089
+          }
+        }
+      },
+      "legacy": {
+        "n": 7,
+        "keys": [
+          "232",
+          "709",
+          "88",
+          "120",
+          "630",
+          "93",
+          "764"
+        ],
+        "lines": [
+          "METRO 3bis",
+          "METRO 7bis"
+        ],
+        "results": {
+          "residents": {
+            "n": 7,
+            "mae": 25601.84722,
+            "mdape": 1373.12206,
+            "relativeN": 7,
+            "bias": 25601.84722,
+            "min": 22701.77721,
+            "max": 30135.40289,
+            "covered": 0,
+            "coverage": 0,
+            "band": null,
+            "meanWidth": 25076.81717
+          },
+          "v8": {
+            "n": 7,
+            "mae": 25158.2847,
+            "mdape": 1366.95894,
+            "relativeN": 7,
+            "bias": 25158.2847,
+            "min": 22683.14933,
+            "max": 28819.96439,
+            "covered": 0,
+            "coverage": 0,
+            "band": null,
+            "meanWidth": 19242.38569
+          },
+          "v9": {
+            "n": 7,
+            "mae": 25158.2847,
+            "mdape": 1366.95894,
+            "relativeN": 7,
+            "bias": 25158.2847,
+            "min": 22683.14933,
+            "max": 28819.96439,
+            "covered": 0,
+            "coverage": 0,
+            "band": null,
+            "meanWidth": 26279.72852
+          }
+        }
+      },
+      "paired": {
+        "n": 1,
+        "keys": [
+          "709"
+        ],
+        "lines": [
+          "METRO 7bis"
+        ],
+        "results": {
+          "centre": {
+            "n": 1,
+            "mae": 552.18232,
+            "mdape": 45.78626,
+            "relativeN": 1,
+            "bias": -552.18232,
+            "min": -552.18232,
+            "max": -552.18232,
+            "covered": 1,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 82648.62158
+          },
+          "both": {
+            "n": 1,
+            "mae": 1365.705,
+            "mdape": 113.24254,
+            "relativeN": 1,
+            "bias": 1365.705,
+            "min": 1365.705,
+            "max": 1365.705,
+            "covered": 1,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 84566.5089
+          }
+        }
+      },
+      "allGeo": {
+        "n": 1,
+        "keys": [
+          "709"
+        ],
+        "lines": [
+          "METRO 7bis"
+        ],
+        "results": {
+          "centre": {
+            "n": 1,
+            "mae": 552.18232,
+            "mdape": 45.78626,
+            "relativeN": 1,
+            "bias": -552.18232,
+            "min": -552.18232,
+            "max": -552.18232,
+            "covered": 1,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 82648.62158
+          },
+          "origin": {
+            "n": 1,
+            "mae": 466.72768,
+            "mdape": 38.70047,
+            "relativeN": 1,
+            "bias": 466.72768,
+            "min": 466.72768,
+            "max": 466.72768,
+            "covered": 1,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 83667.53158
+          },
+          "destination": {
+            "n": 1,
+            "mae": 254.07625,
+            "mdape": 21.06768,
+            "relativeN": 1,
+            "bias": 254.07625,
+            "min": 254.07625,
+            "max": 254.07625,
+            "covered": 1,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 83454.88015
+          },
+          "both": {
+            "n": 1,
+            "mae": 1365.705,
+            "mdape": 113.24254,
+            "relativeN": 1,
+            "bias": 1365.705,
+            "min": 1365.705,
+            "max": 1365.705,
+            "covered": 1,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 84566.5089
+          }
+        }
+      },
+      "acquired": {
+        "n": 6,
+        "keys": [
+          "232",
+          "88",
+          "120",
+          "630",
+          "93",
+          "764"
+        ],
+        "lines": [
+          "METRO 3bis",
+          "METRO 7bis"
+        ],
+        "results": {
+          "both": {
+            "n": 6,
+            "mae": 1114.07719,
+            "mdape": 55.3196,
+            "relativeN": 6,
+            "bias": 910.8805,
+            "min": -609.59008,
+            "max": 3302.10719,
+            "covered": 6,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 84691.51773
+          }
+        }
+      },
+      "lost": {
+        "n": 0,
+        "keys": [],
+        "lines": [],
+        "results": {
+          "centre": {
+            "n": 0,
+            "mae": null,
+            "mdape": null,
+            "bias": null,
+            "min": null,
+            "max": null,
+            "coverage": null,
+            "covered": 0,
+            "meanWidth": null
+          }
+        }
+      },
+      "perLine": {
+        "METRO 3bis": {
+          "n": 2,
+          "centre": 0,
+          "both": 2,
+          "paired": {
+            "n": 0,
+            "keys": [],
+            "lines": [],
+            "results": {
+              "centre": {
+                "n": 0,
+                "mae": null,
+                "mdape": null,
+                "bias": null,
+                "min": null,
+                "max": null,
+                "coverage": null,
+                "covered": 0,
+                "meanWidth": null
+              },
+              "both": {
+                "n": 0,
+                "mae": null,
+                "mdape": null,
+                "bias": null,
+                "min": null,
+                "max": null,
+                "coverage": null,
+                "covered": 0,
+                "meanWidth": null
+              }
+            }
+          }
+        },
+        "METRO 7bis": {
+          "n": 5,
+          "centre": 1,
+          "both": 5,
+          "paired": {
+            "n": 1,
+            "keys": [
+              "709"
+            ],
+            "lines": [
+              "METRO 7bis"
+            ],
+            "results": {
+              "centre": {
+                "n": 1,
+                "mae": 552.18232,
+                "mdape": 45.78626,
+                "relativeN": 1,
+                "bias": -552.18232,
+                "min": -552.18232,
+                "max": -552.18232,
+                "covered": 1,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 82648.62158
+              },
+              "both": {
+                "n": 1,
+                "mae": 1365.705,
+                "mdape": 113.24254,
+                "relativeN": 1,
+                "bias": 1365.705,
+                "min": 1365.705,
+                "max": 1365.705,
+                "covered": 1,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 84566.5089
+              }
+            }
+          }
+        }
+      }
+    },
+    "additional": {
+      "n": 63,
+      "stability": {
+        "improved": 13,
+        "netReduction": 339106.88087,
+        "largest": [
+          {
+            "name": "Laumière",
+            "reduction": 163997.19327
+          },
+          {
+            "name": "Voltaire",
+            "reduction": 135327.71695
+          }
+        ],
+        "medianReduction": -69.41752
+      },
+      "available": {
+        "residents": 62,
+        "v8": 62,
+        "v9": 62,
+        "centre": 28,
+        "origin": 52,
+        "destination": 51,
+        "both": 53
+      },
+      "common": {
+        "n": 27,
+        "keys": [
+          "509",
+          "695",
+          "426",
+          "160",
+          "669",
+          "722",
+          "920",
+          "923",
+          "736",
+          "227",
+          "496",
+          "486",
+          "348",
+          "673",
+          "122",
+          "125",
+          "506",
+          "35",
+          "655",
+          "674",
+          "855",
+          "481",
+          "772",
+          "43",
+          "718",
+          "253",
+          "842"
+        ],
+        "lines": [
+          "METRO 1",
+          "METRO 10",
+          "METRO 3",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "residents": {
+            "n": 27,
+            "mae": 10810.93033,
+            "mdape": 126.34386,
+            "relativeN": 27,
+            "bias": 8478.72599,
+            "min": -12156.39962,
+            "max": 26942.33515,
+            "covered": 8,
+            "coverage": 29.62963,
+            "band": null,
+            "meanWidth": 16904.5127
+          },
+          "v8": {
+            "n": 27,
+            "mae": 11878.52426,
+            "mdape": 185.10136,
+            "relativeN": 27,
+            "bias": 10218.63891,
+            "min": -7528.2325,
+            "max": 25364.88821,
+            "covered": 7,
+            "coverage": 25.92593,
+            "band": null,
+            "meanWidth": 14432.0741
+          },
+          "v9": {
+            "n": 27,
+            "mae": 11878.52426,
+            "mdape": 185.10136,
+            "relativeN": 27,
+            "bias": 10218.63891,
+            "min": -7528.2325,
+            "max": 25364.88821,
+            "covered": 10,
+            "coverage": 37.03704,
+            "band": null,
+            "meanWidth": 18481.58344
+          },
+          "centre": {
+            "n": 27,
+            "mae": 23335.3834,
+            "mdape": 86.74559,
+            "relativeN": 27,
+            "bias": 16164.03051,
+            "min": -13615.8387,
+            "max": 165501.6786,
+            "covered": 25,
+            "coverage": 92.59259,
+            "band": null,
+            "meanWidth": 101066.06466
+          },
+          "origin": {
+            "n": 27,
+            "mae": 16555.06639,
+            "mdape": 77.38478,
+            "relativeN": 27,
+            "bias": 10881.49822,
+            "min": -13805.91149,
+            "max": 83191.17692,
+            "covered": 26,
+            "coverage": 96.2963,
+            "band": null,
+            "meanWidth": 101348.33439
+          },
+          "destination": {
+            "n": 27,
+            "mae": 17639.8636,
+            "mdape": 78.13263,
+            "relativeN": 27,
+            "bias": 11727.4413,
+            "min": -13535.84319,
+            "max": 88301.47309,
+            "covered": 26,
+            "coverage": 96.2963,
+            "band": null,
+            "meanWidth": 101760.41849
+          },
+          "both": {
+            "n": 27,
+            "mae": 10818.59422,
+            "mdape": 46.90421,
+            "relativeN": 27,
+            "bias": 6011.56014,
+            "min": -13805.91149,
+            "max": 82288.38477,
+            "covered": 26,
+            "coverage": 96.2963,
+            "band": null,
+            "meanWidth": 97087.62031
+          }
+        }
+      },
+      "legacy": {
+        "n": 62,
+        "keys": [
+          "25",
+          "98",
+          "359",
+          "509",
+          "695",
+          "751",
+          "759",
+          "426",
+          "659",
+          "160",
+          "669",
+          "14",
+          "722",
+          "920",
+          "923",
+          "370",
+          "736",
+          "124",
+          "227",
+          "127",
+          "496",
+          "372",
+          "278",
+          "486",
+          "614",
+          "348",
+          "673",
+          "290",
+          "122",
+          "329",
+          "864",
+          "778",
+          "156",
+          "251",
+          "125",
+          "525",
+          "791",
+          "149",
+          "683",
+          "506",
+          "107",
+          "773",
+          "35",
+          "642",
+          "655",
+          "674",
+          "739",
+          "209",
+          "855",
+          "65",
+          "463",
+          "481",
+          "772",
+          "758",
+          "43",
+          "155",
+          "871",
+          "275",
+          "718",
+          "253",
+          "459",
+          "842"
+        ],
+        "lines": [
+          "METRO 1",
+          "METRO 10",
+          "METRO 3",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "residents": {
+            "n": 62,
+            "mae": 11275.44676,
+            "mdape": 129.82355,
+            "relativeN": 62,
+            "bias": 9217.19171,
+            "min": -12156.39962,
+            "max": 26942.33515,
+            "covered": 14,
+            "coverage": 22.58065,
+            "band": null,
+            "meanWidth": 16817.39929
+          },
+          "v8": {
+            "n": 62,
+            "mae": 12392.31907,
+            "mdape": 163.15295,
+            "relativeN": 62,
+            "bias": 11305.32672,
+            "min": -7528.2325,
+            "max": 25364.88821,
+            "covered": 13,
+            "coverage": 20.96774,
+            "band": null,
+            "meanWidth": 14613.57772
+          },
+          "v9": {
+            "n": 62,
+            "mae": 12392.31907,
+            "mdape": 163.15295,
+            "relativeN": 62,
+            "bias": 11305.32672,
+            "min": -7528.2325,
+            "max": 25364.88821,
+            "covered": 18,
+            "coverage": 29.03226,
+            "band": null,
+            "meanWidth": 18750.61904
+          }
+        }
+      },
+      "paired": {
+        "n": 28,
+        "keys": [
+          "777",
+          "509",
+          "695",
+          "426",
+          "160",
+          "669",
+          "722",
+          "920",
+          "923",
+          "736",
+          "227",
+          "496",
+          "486",
+          "348",
+          "673",
+          "122",
+          "125",
+          "506",
+          "35",
+          "655",
+          "674",
+          "855",
+          "481",
+          "772",
+          "43",
+          "718",
+          "253",
+          "842"
+        ],
+        "lines": [
+          "METRO 1",
+          "METRO 10",
+          "METRO 3",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "centre": {
+            "n": 28,
+            "mae": 23095.94129,
+            "mdape": 88.93469,
+            "relativeN": 28,
+            "bias": 16180.70814,
+            "min": -13615.8387,
+            "max": 165501.6786,
+            "covered": 26,
+            "coverage": 92.85714,
+            "band": null,
+            "meanWidth": 101630.73408
+          },
+          "both": {
+            "n": 28,
+            "mae": 10984.98126,
+            "mdape": 52.90469,
+            "relativeN": 28,
+            "bias": 6349.62697,
+            "min": -13805.91149,
+            "max": 82288.38477,
+            "covered": 27,
+            "coverage": 96.42857,
+            "band": null,
+            "meanWidth": 97753.17798
+          }
+        }
+      },
+      "allGeo": {
+        "n": 28,
+        "keys": [
+          "777",
+          "509",
+          "695",
+          "426",
+          "160",
+          "669",
+          "722",
+          "920",
+          "923",
+          "736",
+          "227",
+          "496",
+          "486",
+          "348",
+          "673",
+          "122",
+          "125",
+          "506",
+          "35",
+          "655",
+          "674",
+          "855",
+          "481",
+          "772",
+          "43",
+          "718",
+          "253",
+          "842"
+        ],
+        "lines": [
+          "METRO 1",
+          "METRO 10",
+          "METRO 3",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "centre": {
+            "n": 28,
+            "mae": 23095.94129,
+            "mdape": 88.93469,
+            "relativeN": 28,
+            "bias": 16180.70814,
+            "min": -13615.8387,
+            "max": 165501.6786,
+            "covered": 26,
+            "coverage": 92.85714,
+            "band": null,
+            "meanWidth": 101630.73408
+          },
+          "origin": {
+            "n": 28,
+            "mae": 16518.43188,
+            "mdape": 80.86744,
+            "relativeN": 28,
+            "bias": 11047.49114,
+            "min": -13805.91149,
+            "max": 83191.17692,
+            "covered": 27,
+            "coverage": 96.42857,
+            "band": null,
+            "meanWidth": 101863.57616
+          },
+          "destination": {
+            "n": 28,
+            "mae": 17601.99302,
+            "mdape": 82.13534,
+            "relativeN": 28,
+            "bias": 11900.72866,
+            "min": -13535.84319,
+            "max": 88301.47309,
+            "covered": 27,
+            "coverage": 96.42857,
+            "band": null,
+            "meanWidth": 102298.44966
+          },
+          "both": {
+            "n": 28,
+            "mae": 10984.98126,
+            "mdape": 52.90469,
+            "relativeN": 28,
+            "bias": 6349.62697,
+            "min": -13805.91149,
+            "max": 82288.38477,
+            "covered": 27,
+            "coverage": 96.42857,
+            "band": null,
+            "meanWidth": 97753.17798
+          }
+        }
+      },
+      "acquired": {
+        "n": 25,
+        "keys": [
+          "25",
+          "98",
+          "359",
+          "751",
+          "659",
+          "14",
+          "370",
+          "124",
+          "127",
+          "372",
+          "278",
+          "614",
+          "290",
+          "329",
+          "156",
+          "251",
+          "149",
+          "683",
+          "107",
+          "773",
+          "739",
+          "209",
+          "463",
+          "758",
+          "459"
+        ],
+        "lines": [
+          "METRO 1",
+          "METRO 10",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "both": {
+            "n": 25,
+            "mae": 5819.51037,
+            "mdape": 56.95779,
+            "relativeN": 25,
+            "bias": -3315.11064,
+            "min": -19643.84625,
+            "max": 9412.55941,
+            "covered": 25,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 87633.65326
+          }
+        }
+      },
+      "lost": {
+        "n": 0,
+        "keys": [],
+        "lines": [],
+        "results": {
+          "centre": {
+            "n": 0,
+            "mae": null,
+            "mdape": null,
+            "bias": null,
+            "min": null,
+            "max": null,
+            "coverage": null,
+            "covered": 0,
+            "meanWidth": null
+          }
+        }
+      },
+      "perLine": {
+        "METRO 1": {
+          "n": 10,
+          "centre": 5,
+          "both": 8,
+          "paired": {
+            "n": 5,
+            "keys": [
+              "777",
+              "160",
+              "669",
+              "481",
+              "772"
+            ],
+            "lines": [
+              "METRO 1"
+            ],
+            "results": {
+              "centre": {
+                "n": 5,
+                "mae": 22496.52565,
+                "mdape": 80.11642,
+                "relativeN": 5,
+                "bias": 17498.98972,
+                "min": -10322.19984,
+                "max": 79981.84447,
+                "covered": 5,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 111553.8855
+              },
+              "both": {
+                "n": 5,
+                "mae": 23069.04934,
+                "mdape": 75.40099,
+                "relativeN": 5,
+                "bias": 18108.26488,
+                "min": -9714.6634,
+                "max": 82288.38477,
+                "covered": 4,
+                "coverage": 80,
+                "band": null,
+                "meanWidth": 111701.8526
+              }
+            }
+          }
+        },
+        "METRO 10": {
+          "n": 10,
+          "centre": 3,
+          "both": 6,
+          "paired": {
+            "n": 3,
+            "keys": [
+              "486",
+              "125",
+              "43"
+            ],
+            "lines": [
+              "METRO 10"
+            ],
+            "results": {
+              "centre": {
+                "n": 3,
+                "mae": 9757.83078,
+                "mdape": 99.76165,
+                "relativeN": 3,
+                "bias": 6701.97919,
+                "min": -4583.77739,
+                "max": 19588.90168,
+                "covered": 3,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 93729.78309
+              },
+              "both": {
+                "n": 3,
+                "mae": 11028.98556,
+                "mdape": 123.16687,
+                "relativeN": 3,
+                "bias": 8037.68154,
+                "min": -4486.95603,
+                "max": 22302.4785,
+                "covered": 3,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 95065.48544
+              }
+            }
+          }
+        },
+        "METRO 3": {
+          "n": 3,
+          "centre": 2,
+          "both": 2,
+          "paired": {
+            "n": 2,
+            "keys": [
+              "923",
+              "506"
+            ],
+            "lines": [
+              "METRO 3"
+            ],
+            "results": {
+              "centre": {
+                "n": 2,
+                "mae": 1857.8158,
+                "mdape": 27.54137,
+                "relativeN": 2,
+                "bias": 647.76352,
+                "min": -1210.05228,
+                "max": 2505.57932,
+                "covered": 2,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 89447.56742
+              },
+              "both": {
+                "n": 2,
+                "mae": 1725.76092,
+                "mdape": 25.65118,
+                "relativeN": 2,
+                "bias": 795.66224,
+                "min": -930.09868,
+                "max": 2521.42317,
+                "covered": 2,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 89595.46614
+              }
+            }
+          }
+        },
+        "METRO 5": {
+          "n": 10,
+          "centre": 5,
+          "both": 10,
+          "paired": {
+            "n": 5,
+            "keys": [
+              "426",
+              "736",
+              "348",
+              "718",
+              "253"
+            ],
+            "lines": [
+              "METRO 5"
+            ],
+            "results": {
+              "centre": {
+                "n": 5,
+                "mae": 38645.62027,
+                "mdape": 93.77749,
+                "relativeN": 5,
+                "bias": 27555.05117,
+                "min": -13535.84319,
+                "max": 165501.6786,
+                "covered": 4,
+                "coverage": 80,
+                "band": null,
+                "meanWidth": 100330.18013
+              },
+              "both": {
+                "n": 5,
+                "mae": 6100.396,
+                "mdape": 85.79982,
+                "relativeN": 5,
+                "bias": -5107.55601,
+                "min": -13805.91149,
+                "max": 1504.48533,
+                "covered": 5,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 86877.14789
+              }
+            }
+          }
+        },
+        "METRO 7": {
+          "n": 16,
+          "centre": 9,
+          "both": 15,
+          "paired": {
+            "n": 9,
+            "keys": [
+              "227",
+              "496",
+              "673",
+              "122",
+              "35",
+              "655",
+              "674",
+              "855",
+              "842"
+            ],
+            "lines": [
+              "METRO 7"
+            ],
+            "results": {
+              "centre": {
+                "n": 9,
+                "mae": 12948.48441,
+                "mdape": 84.81362,
+                "relativeN": 9,
+                "bias": 5249.1372,
+                "min": -12272.53025,
+                "max": 55037.58017,
+                "covered": 9,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 96311.32999
+              },
+              "both": {
+                "n": 9,
+                "mae": 12872.98037,
+                "mdape": 46.90421,
+                "relativeN": 9,
+                "bias": 8718.20454,
+                "min": -7092.54618,
+                "max": 59413.00301,
+                "covered": 9,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 99780.39733
+              }
+            }
+          }
+        },
+        "METRO 9": {
+          "n": 14,
+          "centre": 4,
+          "both": 12,
+          "paired": {
+            "n": 4,
+            "keys": [
+              "509",
+              "695",
+              "722",
+              "920"
+            ],
+            "lines": [
+              "METRO 9"
+            ],
+            "results": {
+              "centre": {
+                "n": 4,
+                "mae": 47862.53572,
+                "mdape": 268.15105,
+                "relativeN": 4,
+                "bias": 39786.48103,
+                "min": -13615.8387,
+                "max": 140417.17165,
+                "covered": 3,
+                "coverage": 75,
+                "band": null,
+                "meanWidth": 114838.44299
+              },
+              "both": {
+                "n": 4,
+                "mae": 2334.2367,
+                "mdape": 20.47969,
+                "relativeN": 4,
+                "bias": 2154.45022,
+                "min": -359.57296,
+                "max": 5089.4547,
+                "covered": 4,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 95445.75412
+              }
+            }
+          }
+        }
+      }
+    },
+    "inside": {
+      "n": 26,
+      "stability": {
+        "improved": 6,
+        "netReduction": 359096.17392,
+        "largest": [
+          {
+            "name": "Laumière",
+            "reduction": 163997.19327
+          },
+          {
+            "name": "Voltaire",
+            "reduction": 135327.71695
+          }
+        ],
+        "medianReduction": 10428.56788
+      },
+      "available": {
+        "residents": 26,
+        "v8": 26,
+        "v9": 26,
+        "centre": 8,
+        "origin": 26,
+        "destination": 26,
+        "both": 26
+      },
+      "common": {
+        "n": 8,
+        "keys": [
+          "509",
+          "695",
+          "426",
+          "722",
+          "920",
+          "736",
+          "227",
+          "855"
+        ],
+        "lines": [
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "residents": {
+            "n": 8,
+            "mae": 14940.9061,
+            "mdape": 135.69026,
+            "relativeN": 8,
+            "bias": 14940.9061,
+            "min": 35.91,
+            "max": 21745.54961,
+            "covered": 1,
+            "coverage": 12.5,
+            "band": null,
+            "meanWidth": 23769.87087
+          },
+          "v8": {
+            "n": 8,
+            "mae": 15120.67531,
+            "mdape": 149.94111,
+            "relativeN": 8,
+            "bias": 15120.67531,
+            "min": 2850.2793,
+            "max": 21219.19537,
+            "covered": 1,
+            "coverage": 12.5,
+            "band": null,
+            "meanWidth": 18669.4869
+          },
+          "v9": {
+            "n": 8,
+            "mae": 15120.67531,
+            "mdape": 149.94111,
+            "relativeN": 8,
+            "bias": 15120.67531,
+            "min": 2850.2793,
+            "max": 21219.19537,
+            "covered": 4,
+            "coverage": 50,
+            "band": null,
+            "meanWidth": 25346.5543
+          },
+          "centre": {
+            "n": 8,
+            "mae": 47079.14613,
+            "mdape": 89.97365,
+            "relativeN": 8,
+            "bias": 38120.7819,
+            "min": -13615.8387,
+            "max": 165501.6786,
+            "covered": 6,
+            "coverage": 75,
+            "band": null,
+            "meanWidth": 109930.8055
+          },
+          "origin": {
+            "n": 8,
+            "mae": 22508.29897,
+            "mdape": 48.73705,
+            "relativeN": 8,
+            "bias": 18374.84629,
+            "min": -7324.79473,
+            "max": 83191.17692,
+            "covered": 7,
+            "coverage": 87.5,
+            "band": null,
+            "meanWidth": 109189.38022
+          },
+          "destination": {
+            "n": 8,
+            "mae": 26887.80107,
+            "mdape": 53.16979,
+            "relativeN": 8,
+            "bias": 22353.88471,
+            "min": -9291.85464,
+            "max": 88301.47309,
+            "covered": 7,
+            "coverage": 87.5,
+            "band": null,
+            "meanWidth": 111545.85257
+          },
+          "both": {
+            "n": 8,
+            "mae": 2192.12439,
+            "mdape": 18.44655,
+            "relativeN": 8,
+            "bias": 1151.58717,
+            "min": -3802.57592,
+            "max": 5089.4547,
+            "covered": 8,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 94087.26607
+          }
+        }
+      },
+      "legacy": {
+        "n": 26,
+        "keys": [
+          "25",
+          "98",
+          "359",
+          "509",
+          "695",
+          "751",
+          "426",
+          "722",
+          "920",
+          "736",
+          "124",
+          "227",
+          "372",
+          "278",
+          "614",
+          "156",
+          "251",
+          "149",
+          "683",
+          "107",
+          "773",
+          "739",
+          "209",
+          "855",
+          "758",
+          "459"
+        ],
+        "lines": [
+          "METRO 1",
+          "METRO 10",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "residents": {
+            "n": 26,
+            "mae": 14520.2659,
+            "mdape": 165.77936,
+            "relativeN": 26,
+            "bias": 14520.2659,
+            "min": 35.91,
+            "max": 23505.26341,
+            "covered": 2,
+            "coverage": 7.69231,
+            "band": null,
+            "meanWidth": 21101.29958
+          },
+          "v8": {
+            "n": 26,
+            "mae": 15797.71337,
+            "mdape": 187.38645,
+            "relativeN": 26,
+            "bias": 15797.71337,
+            "min": 2850.2793,
+            "max": 22904.76131,
+            "covered": 1,
+            "coverage": 3.84615,
+            "band": null,
+            "meanWidth": 17374.31221
+          },
+          "v9": {
+            "n": 26,
+            "mae": 15797.71337,
+            "mdape": 187.38645,
+            "relativeN": 26,
+            "bias": 15797.71337,
+            "min": 2850.2793,
+            "max": 22904.76131,
+            "covered": 5,
+            "coverage": 19.23077,
+            "band": null,
+            "meanWidth": 23191.20283
+          }
+        }
+      },
+      "paired": {
+        "n": 8,
+        "keys": [
+          "509",
+          "695",
+          "426",
+          "722",
+          "920",
+          "736",
+          "227",
+          "855"
+        ],
+        "lines": [
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "centre": {
+            "n": 8,
+            "mae": 47079.14613,
+            "mdape": 89.97365,
+            "relativeN": 8,
+            "bias": 38120.7819,
+            "min": -13615.8387,
+            "max": 165501.6786,
+            "covered": 6,
+            "coverage": 75,
+            "band": null,
+            "meanWidth": 109930.8055
+          },
+          "both": {
+            "n": 8,
+            "mae": 2192.12439,
+            "mdape": 18.44655,
+            "relativeN": 8,
+            "bias": 1151.58717,
+            "min": -3802.57592,
+            "max": 5089.4547,
+            "covered": 8,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 94087.26607
+          }
+        }
+      },
+      "allGeo": {
+        "n": 8,
+        "keys": [
+          "509",
+          "695",
+          "426",
+          "722",
+          "920",
+          "736",
+          "227",
+          "855"
+        ],
+        "lines": [
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "centre": {
+            "n": 8,
+            "mae": 47079.14613,
+            "mdape": 89.97365,
+            "relativeN": 8,
+            "bias": 38120.7819,
+            "min": -13615.8387,
+            "max": 165501.6786,
+            "covered": 6,
+            "coverage": 75,
+            "band": null,
+            "meanWidth": 109930.8055
+          },
+          "origin": {
+            "n": 8,
+            "mae": 22508.29897,
+            "mdape": 48.73705,
+            "relativeN": 8,
+            "bias": 18374.84629,
+            "min": -7324.79473,
+            "max": 83191.17692,
+            "covered": 7,
+            "coverage": 87.5,
+            "band": null,
+            "meanWidth": 109189.38022
+          },
+          "destination": {
+            "n": 8,
+            "mae": 26887.80107,
+            "mdape": 53.16979,
+            "relativeN": 8,
+            "bias": 22353.88471,
+            "min": -9291.85464,
+            "max": 88301.47309,
+            "covered": 7,
+            "coverage": 87.5,
+            "band": null,
+            "meanWidth": 111545.85257
+          },
+          "both": {
+            "n": 8,
+            "mae": 2192.12439,
+            "mdape": 18.44655,
+            "relativeN": 8,
+            "bias": 1151.58717,
+            "min": -3802.57592,
+            "max": 5089.4547,
+            "covered": 8,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 94087.26607
+          }
+        }
+      },
+      "acquired": {
+        "n": 18,
+        "keys": [
+          "25",
+          "98",
+          "359",
+          "751",
+          "124",
+          "372",
+          "278",
+          "614",
+          "156",
+          "251",
+          "149",
+          "683",
+          "107",
+          "773",
+          "739",
+          "209",
+          "758",
+          "459"
+        ],
+        "lines": [
+          "METRO 1",
+          "METRO 10",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "both": {
+            "n": 18,
+            "mae": 3199.84539,
+            "mdape": 38.13066,
+            "relativeN": 18,
+            "bias": 278.48756,
+            "min": -9501.93748,
+            "max": 9412.55941,
+            "covered": 18,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 89624.68035
+          }
+        }
+      },
+      "lost": {
+        "n": 0,
+        "keys": [],
+        "lines": [],
+        "results": {
+          "centre": {
+            "n": 0,
+            "mae": null,
+            "mdape": null,
+            "bias": null,
+            "min": null,
+            "max": null,
+            "coverage": null,
+            "covered": 0,
+            "meanWidth": null
+          }
+        }
+      },
+      "perLine": {
+        "METRO 1": {
+          "n": 1,
+          "centre": 0,
+          "both": 1,
+          "paired": {
+            "n": 0,
+            "keys": [],
+            "lines": [],
+            "results": {
+              "centre": {
+                "n": 0,
+                "mae": null,
+                "mdape": null,
+                "bias": null,
+                "min": null,
+                "max": null,
+                "coverage": null,
+                "covered": 0,
+                "meanWidth": null
+              },
+              "both": {
+                "n": 0,
+                "mae": null,
+                "mdape": null,
+                "bias": null,
+                "min": null,
+                "max": null,
+                "coverage": null,
+                "covered": 0,
+                "meanWidth": null
+              }
+            }
+          }
+        },
+        "METRO 10": {
+          "n": 3,
+          "centre": 0,
+          "both": 3,
+          "paired": {
+            "n": 0,
+            "keys": [],
+            "lines": [],
+            "results": {
+              "centre": {
+                "n": 0,
+                "mae": null,
+                "mdape": null,
+                "bias": null,
+                "min": null,
+                "max": null,
+                "coverage": null,
+                "covered": 0,
+                "meanWidth": null
+              },
+              "both": {
+                "n": 0,
+                "mae": null,
+                "mdape": null,
+                "bias": null,
+                "min": null,
+                "max": null,
+                "coverage": null,
+                "covered": 0,
+                "meanWidth": null
+              }
+            }
+          }
+        },
+        "METRO 5": {
+          "n": 6,
+          "centre": 2,
+          "both": 6,
+          "paired": {
+            "n": 2,
+            "keys": [
+              "426",
+              "736"
+            ],
+            "lines": [
+              "METRO 5"
+            ],
+            "results": {
+              "centre": {
+                "n": 2,
+                "mae": 82801.52387,
+                "mdape": 660.57635,
+                "relativeN": 2,
+                "bias": 82700.15474,
+                "min": -101.36913,
+                "max": 165501.6786,
+                "covered": 1,
+                "coverage": 50,
+                "band": null,
+                "meanWidth": 126394.52128
+              },
+              "both": {
+                "n": 2,
+                "mae": 1241.04999,
+                "mdape": 13.07628,
+                "relativeN": 2,
+                "bias": 1241.04999,
+                "min": 977.61465,
+                "max": 1504.48533,
+                "covered": 2,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 92959.35389
+              }
+            }
+          }
+        },
+        "METRO 7": {
+          "n": 5,
+          "centre": 2,
+          "both": 5,
+          "paired": {
+            "n": 2,
+            "keys": [
+              "227",
+              "855"
+            ],
+            "lines": [
+              "METRO 7"
+            ],
+            "results": {
+              "centre": {
+                "n": 2,
+                "mae": 9789.98919,
+                "mdape": 85.7796,
+                "relativeN": 2,
+                "bias": -9789.98919,
+                "min": -12272.53025,
+                "max": -7307.44812,
+                "covered": 2,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 83651.81471
+              },
+              "both": {
+                "n": 2,
+                "mae": 2858.97415,
+                "mdape": 24.50806,
+                "relativeN": 2,
+                "bias": -943.60178,
+                "min": -3802.57592,
+                "max": 1915.37237,
+                "covered": 2,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 92498.20212
+              }
+            }
+          }
+        },
+        "METRO 9": {
+          "n": 11,
+          "centre": 4,
+          "both": 11,
+          "paired": {
+            "n": 4,
+            "keys": [
+              "509",
+              "695",
+              "722",
+              "920"
+            ],
+            "lines": [
+              "METRO 9"
+            ],
+            "results": {
+              "centre": {
+                "n": 4,
+                "mae": 47862.53572,
+                "mdape": 268.15105,
+                "relativeN": 4,
+                "bias": 39786.48103,
+                "min": -13615.8387,
+                "max": 140417.17165,
+                "covered": 3,
+                "coverage": 75,
+                "band": null,
+                "meanWidth": 114838.44299
+              },
+              "both": {
+                "n": 4,
+                "mae": 2334.2367,
+                "mdape": 20.47969,
+                "relativeN": 4,
+                "bias": 2154.45022,
+                "min": -359.57296,
+                "max": 5089.4547,
+                "covered": 4,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 95445.75412
+              }
+            }
+          }
+        }
+      }
+    },
+    "outside": {
+      "n": 37,
+      "stability": {
+        "improved": 7,
+        "netReduction": -19989.29305,
+        "largest": [
+          {
+            "name": "Saint-Paul",
+            "reduction": 1153.57296
+          },
+          {
+            "name": "Pont Neuf",
+            "reduction": 927.7346
+          }
+        ],
+        "medianReduction": -392.86302
+      },
+      "available": {
+        "residents": 36,
+        "v8": 36,
+        "v9": 36,
+        "centre": 20,
+        "origin": 26,
+        "destination": 25,
+        "both": 27
+      },
+      "common": {
+        "n": 19,
+        "keys": [
+          "160",
+          "669",
+          "923",
+          "496",
+          "486",
+          "348",
+          "673",
+          "122",
+          "125",
+          "506",
+          "35",
+          "655",
+          "674",
+          "481",
+          "772",
+          "43",
+          "718",
+          "253",
+          "842"
+        ],
+        "lines": [
+          "METRO 1",
+          "METRO 10",
+          "METRO 3",
+          "METRO 5",
+          "METRO 7"
+        ],
+        "results": {
+          "residents": {
+            "n": 19,
+            "mae": 9071.99317,
+            "mdape": 126.34386,
+            "relativeN": 19,
+            "bias": 5757.80806,
+            "min": -12156.39962,
+            "max": 26942.33515,
+            "covered": 7,
+            "coverage": 36.84211,
+            "band": null,
+            "meanWidth": 14013.83558
+          },
+          "v8": {
+            "n": 19,
+            "mae": 10513.40802,
+            "mdape": 192.51504,
+            "relativeN": 19,
+            "bias": 8154.62358,
+            "min": -7528.2325,
+            "max": 25364.88821,
+            "covered": 6,
+            "coverage": 31.57895,
+            "band": null,
+            "meanWidth": 12647.90029
+          },
+          "v9": {
+            "n": 19,
+            "mae": 10513.40802,
+            "mdape": 192.51504,
+            "relativeN": 19,
+            "bias": 8154.62358,
+            "min": -7528.2325,
+            "max": 25364.88821,
+            "covered": 6,
+            "coverage": 31.57895,
+            "band": null,
+            "meanWidth": 15591.06939
+          },
+          "centre": {
+            "n": 19,
+            "mae": 13338.00962,
+            "mdape": 84.68818,
+            "relativeN": 19,
+            "bias": 6919.08255,
+            "min": -13535.84319,
+            "max": 79981.84447,
+            "covered": 19,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 97333.54221
+          },
+          "origin": {
+            "n": 19,
+            "mae": 14048.44215,
+            "mdape": 84.35009,
+            "relativeN": 19,
+            "bias": 7726.4043,
+            "min": -13805.91149,
+            "max": 81768.27278,
+            "covered": 19,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 98046.84141
+          },
+          "destination": {
+            "n": 19,
+            "mae": 13745.99519,
+            "mdape": 86.13806,
+            "relativeN": 19,
+            "bias": 7253.14934,
+            "min": -13535.84319,
+            "max": 80501.93693,
+            "covered": 19,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 97640.23572
+          },
+          "both": {
+            "n": 19,
+            "mae": 14450.79204,
+            "mdape": 85.79982,
+            "relativeN": 19,
+            "bias": 8057.86455,
+            "min": -13805.91149,
+            "max": 82288.38477,
+            "covered": 18,
+            "coverage": 94.73684,
+            "band": null,
+            "meanWidth": 98350.92736
+          }
+        }
+      },
+      "legacy": {
+        "n": 36,
+        "keys": [
+          "759",
+          "659",
+          "160",
+          "669",
+          "14",
+          "923",
+          "370",
+          "127",
+          "496",
+          "486",
+          "348",
+          "673",
+          "290",
+          "122",
+          "329",
+          "864",
+          "778",
+          "125",
+          "525",
+          "791",
+          "506",
+          "35",
+          "642",
+          "655",
+          "674",
+          "65",
+          "463",
+          "481",
+          "772",
+          "43",
+          "155",
+          "871",
+          "275",
+          "718",
+          "253",
+          "842"
+        ],
+        "lines": [
+          "METRO 1",
+          "METRO 10",
+          "METRO 3",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "residents": {
+            "n": 36,
+            "mae": 8931.96627,
+            "mdape": 117.74799,
+            "relativeN": 36,
+            "bias": 5387.19369,
+            "min": -12156.39962,
+            "max": 26942.33515,
+            "covered": 12,
+            "coverage": 33.33333,
+            "band": null,
+            "meanWidth": 13723.4713
+          },
+          "v8": {
+            "n": 36,
+            "mae": 9932.86762,
+            "mdape": 124.7978,
+            "relativeN": 36,
+            "bias": 8060.82525,
+            "min": -7528.2325,
+            "max": 25364.88821,
+            "covered": 12,
+            "coverage": 33.33333,
+            "band": null,
+            "meanWidth": 12619.71392
+          },
+          "v9": {
+            "n": 36,
+            "mae": 9932.86762,
+            "mdape": 124.7978,
+            "relativeN": 36,
+            "bias": 8060.82525,
+            "min": -7528.2325,
+            "max": 25364.88821,
+            "covered": 13,
+            "coverage": 36.11111,
+            "band": null,
+            "meanWidth": 15543.53074
+          }
+        }
+      },
+      "paired": {
+        "n": 20,
+        "keys": [
+          "777",
+          "160",
+          "669",
+          "923",
+          "496",
+          "486",
+          "348",
+          "673",
+          "122",
+          "125",
+          "506",
+          "35",
+          "655",
+          "674",
+          "481",
+          "772",
+          "43",
+          "718",
+          "253",
+          "842"
+        ],
+        "lines": [
+          "METRO 1",
+          "METRO 10",
+          "METRO 3",
+          "METRO 5",
+          "METRO 7"
+        ],
+        "results": {
+          "centre": {
+            "n": 20,
+            "mae": 13502.65936,
+            "mdape": 87.90599,
+            "relativeN": 20,
+            "bias": 7404.67864,
+            "min": -13535.84319,
+            "max": 79981.84447,
+            "covered": 20,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 98310.70551
+          },
+          "both": {
+            "n": 20,
+            "mae": 14502.12401,
+            "mdape": 85.30151,
+            "relativeN": 20,
+            "bias": 8428.8429,
+            "min": -13805.91149,
+            "max": 82288.38477,
+            "covered": 19,
+            "coverage": 95,
+            "band": null,
+            "meanWidth": 99219.54275
+          }
+        }
+      },
+      "allGeo": {
+        "n": 20,
+        "keys": [
+          "777",
+          "160",
+          "669",
+          "923",
+          "496",
+          "486",
+          "348",
+          "673",
+          "122",
+          "125",
+          "506",
+          "35",
+          "655",
+          "674",
+          "481",
+          "772",
+          "43",
+          "718",
+          "253",
+          "842"
+        ],
+        "lines": [
+          "METRO 1",
+          "METRO 10",
+          "METRO 3",
+          "METRO 5",
+          "METRO 7"
+        ],
+        "results": {
+          "centre": {
+            "n": 20,
+            "mae": 13502.65936,
+            "mdape": 87.90599,
+            "relativeN": 20,
+            "bias": 7404.67864,
+            "min": -13535.84319,
+            "max": 79981.84447,
+            "covered": 20,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 98310.70551
+          },
+          "origin": {
+            "n": 20,
+            "mae": 14122.48504,
+            "mdape": 84.71874,
+            "relativeN": 20,
+            "bias": 8116.54908,
+            "min": -13805.91149,
+            "max": 81768.27278,
+            "covered": 20,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 98933.25454
+          },
+          "destination": {
+            "n": 20,
+            "mae": 13887.6698,
+            "mdape": 88.48979,
+            "relativeN": 20,
+            "bias": 7719.46625,
+            "min": -13535.84319,
+            "max": 80501.93693,
+            "covered": 20,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 98599.4885
+          },
+          "both": {
+            "n": 20,
+            "mae": 14502.12401,
+            "mdape": 85.30151,
+            "relativeN": 20,
+            "bias": 8428.8429,
+            "min": -13805.91149,
+            "max": 82288.38477,
+            "covered": 19,
+            "coverage": 95,
+            "band": null,
+            "meanWidth": 99219.54275
+          }
+        }
+      },
+      "acquired": {
+        "n": 7,
+        "keys": [
+          "659",
+          "14",
+          "370",
+          "127",
+          "290",
+          "329",
+          "463"
+        ],
+        "lines": [
+          "METRO 1",
+          "METRO 5",
+          "METRO 7",
+          "METRO 9"
+        ],
+        "results": {
+          "both": {
+            "n": 7,
+            "mae": 12555.79173,
+            "mdape": 98.80159,
+            "relativeN": 7,
+            "bias": -12555.79173,
+            "min": -19643.84625,
+            "max": -7353.65566,
+            "covered": 7,
+            "coverage": 100,
+            "band": null,
+            "meanWidth": 82513.86931
+          }
+        }
+      },
+      "lost": {
+        "n": 0,
+        "keys": [],
+        "lines": [],
+        "results": {
+          "centre": {
+            "n": 0,
+            "mae": null,
+            "mdape": null,
+            "bias": null,
+            "min": null,
+            "max": null,
+            "coverage": null,
+            "covered": 0,
+            "meanWidth": null
+          }
+        }
+      },
+      "perLine": {
+        "METRO 1": {
+          "n": 9,
+          "centre": 5,
+          "both": 7,
+          "paired": {
+            "n": 5,
+            "keys": [
+              "777",
+              "160",
+              "669",
+              "481",
+              "772"
+            ],
+            "lines": [
+              "METRO 1"
+            ],
+            "results": {
+              "centre": {
+                "n": 5,
+                "mae": 22496.52565,
+                "mdape": 80.11642,
+                "relativeN": 5,
+                "bias": 17498.98972,
+                "min": -10322.19984,
+                "max": 79981.84447,
+                "covered": 5,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 111553.8855
+              },
+              "both": {
+                "n": 5,
+                "mae": 23069.04934,
+                "mdape": 75.40099,
+                "relativeN": 5,
+                "bias": 18108.26488,
+                "min": -9714.6634,
+                "max": 82288.38477,
+                "covered": 4,
+                "coverage": 80,
+                "band": null,
+                "meanWidth": 111701.8526
+              }
+            }
+          }
+        },
+        "METRO 10": {
+          "n": 7,
+          "centre": 3,
+          "both": 3,
+          "paired": {
+            "n": 3,
+            "keys": [
+              "486",
+              "125",
+              "43"
+            ],
+            "lines": [
+              "METRO 10"
+            ],
+            "results": {
+              "centre": {
+                "n": 3,
+                "mae": 9757.83078,
+                "mdape": 99.76165,
+                "relativeN": 3,
+                "bias": 6701.97919,
+                "min": -4583.77739,
+                "max": 19588.90168,
+                "covered": 3,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 93729.78309
+              },
+              "both": {
+                "n": 3,
+                "mae": 11028.98556,
+                "mdape": 123.16687,
+                "relativeN": 3,
+                "bias": 8037.68154,
+                "min": -4486.95603,
+                "max": 22302.4785,
+                "covered": 3,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 95065.48544
+              }
+            }
+          }
+        },
+        "METRO 3": {
+          "n": 3,
+          "centre": 2,
+          "both": 2,
+          "paired": {
+            "n": 2,
+            "keys": [
+              "923",
+              "506"
+            ],
+            "lines": [
+              "METRO 3"
+            ],
+            "results": {
+              "centre": {
+                "n": 2,
+                "mae": 1857.8158,
+                "mdape": 27.54137,
+                "relativeN": 2,
+                "bias": 647.76352,
+                "min": -1210.05228,
+                "max": 2505.57932,
+                "covered": 2,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 89447.56742
+              },
+              "both": {
+                "n": 2,
+                "mae": 1725.76092,
+                "mdape": 25.65118,
+                "relativeN": 2,
+                "bias": 795.66224,
+                "min": -930.09868,
+                "max": 2521.42317,
+                "covered": 2,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 89595.46614
+              }
+            }
+          }
+        },
+        "METRO 5": {
+          "n": 4,
+          "centre": 3,
+          "both": 4,
+          "paired": {
+            "n": 3,
+            "keys": [
+              "348",
+              "718",
+              "253"
+            ],
+            "lines": [
+              "METRO 5"
+            ],
+            "results": {
+              "centre": {
+                "n": 3,
+                "mae": 9208.35121,
+                "mdape": 93.77749,
+                "relativeN": 3,
+                "bias": -9208.35121,
+                "min": -13535.84319,
+                "max": -3352.4435,
+                "covered": 3,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 82953.95269
+              },
+              "both": {
+                "n": 3,
+                "mae": 9339.96001,
+                "mdape": 95.64855,
+                "relativeN": 3,
+                "bias": -9339.96001,
+                "min": -13805.91149,
+                "max": -3336.26754,
+                "covered": 3,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 82822.34389
+              }
+            }
+          }
+        },
+        "METRO 7": {
+          "n": 11,
+          "centre": 7,
+          "both": 10,
+          "paired": {
+            "n": 7,
+            "keys": [
+              "496",
+              "673",
+              "122",
+              "35",
+              "655",
+              "674",
+              "842"
+            ],
+            "lines": [
+              "METRO 7"
+            ],
+            "results": {
+              "centre": {
+                "n": 7,
+                "mae": 13850.91162,
+                "mdape": 64.89053,
+                "relativeN": 7,
+                "bias": 9546.03046,
+                "min": -5929.90843,
+                "max": 55037.58017,
+                "covered": 7,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 99928.33436
+              },
+              "both": {
+                "n": 7,
+                "mae": 15734.125,
+                "mdape": 68.52046,
+                "relativeN": 7,
+                "bias": 11478.72064,
+                "min": -7092.54618,
+                "max": 59413.00301,
+                "covered": 7,
+                "coverage": 100,
+                "band": null,
+                "meanWidth": 101861.02454
+              }
+            }
+          }
+        },
+        "METRO 9": {
+          "n": 3,
+          "centre": 0,
+          "both": 1,
+          "paired": {
+            "n": 0,
+            "keys": [],
+            "lines": [],
+            "results": {
+              "centre": {
+                "n": 0,
+                "mae": null,
+                "mdape": null,
+                "bias": null,
+                "min": null,
+                "max": null,
+                "coverage": null,
+                "covered": 0,
+                "meanWidth": null
+              },
+              "both": {
+                "n": 0,
+                "mae": null,
+                "mdape": null,
+                "bias": null,
+                "min": null,
+                "max": null,
+                "coverage": null,
+                "covered": 0,
+                "meanWidth": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "anomalies": {
+    "M5-1985": {
+      "target": 33885,
+      "levels": {
+        "residents": 12405.955,
+        "v8": 13004.87407,
+        "v9": 13004.87407,
+        "centre": 31033.08183,
+        "origin": 25247.90798,
+        "destination": 26712.28218,
+        "both": 20435.98804,
+        "noBus": null,
+        "noChange": null,
+        "split": 27060.61245,
+        "within": 20435.98804,
+        "study": 39564.84867
+      },
+      "centre": {
+        "first": 7958.65701,
+        "last": 7926.26216,
+        "busIn": 879.58699,
+        "change": 13638.53374,
+        "od": 306,
+        "peak": 5.41108,
+        "top5": 18.84334
+      },
+      "both": {
+        "first": 5232.54747,
+        "last": 5228.03257,
+        "busIn": 1306.7448,
+        "change": 9286.98154,
+        "od": 396,
+        "peak": 5.09551,
+        "top5": 16.31059
+      },
+      "weekend": {
+        "median": 20203.5,
+        "n": 104
+      },
+      "weekendPct": 59.62373,
+      "stops": [
+        {
+          "name": "Bobigny-Pantin - Raymond Queneau",
+          "code": "80",
+          "observed": 10004,
+          "morning": 21.24,
+          "evening": 25.7575,
+          "centre": 117.82,
+          "both": 322.16,
+          "noBus": null,
+          "noChange": null
+        },
+        {
+          "name": "Bobigny Pablo Picasso",
+          "code": "79",
+          "observed": 23908,
+          "morning": 24.9475,
+          "evening": 20.1025,
+          "centre": 15767.1,
+          "both": 10138.42,
+          "noBus": 19754.03,
+          "noChange": 3620.78
+        }
+      ]
+    },
+    "M7-1985": {
+      "target": 30067,
+      "levels": {
+        "residents": 20451.30879,
+        "v8": 18919.78679,
+        "v9": 18919.78679,
+        "centre": 10742.99006,
+        "origin": 19337.76111,
+        "destination": 19496.41451,
+        "both": 28123.28352,
+        "noBus": null,
+        "noChange": null,
+        "split": 12396.20108,
+        "within": 31029.79975,
+        "study": 15238.77536
+      },
+      "centre": {
+        "first": 3701.65037,
+        "last": 1797.3611,
+        "busIn": 1516.13153,
+        "change": 4765.15855,
+        "od": 67,
+        "peak": 17.38798,
+        "top5": 50.20113
+      },
+      "both": {
+        "first": 8806.85937,
+        "last": 5588.62237,
+        "busIn": 166.77467,
+        "change": 11822.54785,
+        "od": 483,
+        "peak": 5.37206,
+        "top5": 18.15314
+      },
+      "weekend": {
+        "median": 17737,
+        "n": 104
+      },
+      "weekendPct": 58.99159,
+      "stops": [
+        {
+          "name": "Villejuif Paul Vaillant-Couturier",
+          "code": "898",
+          "observed": 6772,
+          "morning": 27.1025,
+          "evening": 21.43,
+          "centre": 2657.57,
+          "both": 274.7,
+          "noBus": null,
+          "noChange": null
+        },
+        {
+          "name": "Villejuif - Louis Aragon",
+          "code": "897",
+          "observed": 14857,
+          "morning": 25.9325,
+          "evening": 20.935,
+          "centre": 2812.43,
+          "both": 7837.64,
+          "noBus": 5627.94,
+          "noChange": 2573.56
+        },
+        {
+          "name": "Villejuif - Léo Lagrange",
+          "code": "896",
+          "observed": 8518,
+          "morning": 26.74,
+          "evening": 23.1425,
+          "centre": 29.02,
+          "both": 6283.14,
+          "noBus": null,
+          "noChange": null
+        }
+      ]
+    },
+    "M7-1987": {
+      "target": 18599,
+      "levels": {
+        "residents": 6655.71822,
+        "v8": 5667.70207,
+        "v9": 5667.70207,
+        "centre": 21.54842,
+        "origin": 4388.96142,
+        "destination": 1968.01719,
+        "both": 6466.28359,
+        "noBus": null,
+        "noChange": null,
+        "split": 152.53857,
+        "within": 6466.28359,
+        "study": 22.3494
+      },
+      "centre": {
+        "first": 8.49391,
+        "last": 2.54318,
+        "busIn": 8.49391,
+        "change": 11.03708,
+        "od": 2,
+        "peak": 76.95789,
+        "top5": 100
+      },
+      "both": {
+        "first": 2306.89234,
+        "last": 1003.01238,
+        "busIn": 53.86672,
+        "change": 2751.39756,
+        "od": 314,
+        "peak": 5.01738,
+        "top5": 21.20428
+      },
+      "weekend": {
+        "median": 13878,
+        "n": 104
+      },
+      "weekendPct": 74.61691,
+      "stops": [
+        {
+          "name": "La Courneuve 8 Mai 1945",
+          "code": "412",
+          "observed": 18599,
+          "morning": 21.965,
+          "evening": 20.0775,
+          "centre": 11.03,
+          "both": 3309.9,
+          "noBus": null,
+          "noChange": null
+        }
+      ]
+    },
+    "M9-1934": {
+      "target": 41757,
+      "levels": {
+        "residents": 26859.90195,
+        "v8": 28743.83144,
+        "v9": 28743.83144,
+        "centre": 132566.92116,
+        "origin": 115160.33198,
+        "destination": 83252.59538,
+        "both": 65596.78303,
+        "noBus": null,
+        "noChange": null,
+        "split": 130499.66012,
+        "within": 71278.74719,
+        "study": 160123.49887
+      },
+      "centre": {
+        "first": 25364.2202,
+        "last": 42492.87533,
+        "busIn": 4287.3596,
+        "change": 53960.80863,
+        "od": 378,
+        "peak": 4.53668,
+        "top5": 18.8428
+      },
+      "both": {
+        "first": 14482.93042,
+        "last": 19094.11937,
+        "busIn": 2142.21146,
+        "change": 26324.26824,
+        "od": 476,
+        "peak": 4.78207,
+        "top5": 19.05756
+      },
+      "weekend": {
+        "median": 19637,
+        "n": 103
+      },
+      "weekendPct": 47.02685,
+      "stops": [
+        {
+          "name": "Marcel Sembat",
+          "code": "513",
+          "observed": 17189,
+          "morning": 18.8725,
+          "evening": 28.6525,
+          "centre": 34592,
+          "both": 15684.45,
+          "noBus": 45194.65,
+          "noChange": 7218.9
+        },
+        {
+          "name": "Billancourt",
+          "code": "74",
+          "observed": 9029,
+          "morning": 20.5825,
+          "evening": 33.3975,
+          "centre": 26749.89,
+          "both": 10451.47,
+          "noBus": 34710.17,
+          "noChange": 11664.76
+        },
+        {
+          "name": "Pont de Sèvres",
+          "code": "671",
+          "observed": 15587,
+          "morning": 20.185,
+          "evening": 30.0875,
+          "centre": 6515.21,
+          "both": 7441.14,
+          "noBus": null,
+          "noChange": null
+        }
+      ]
+    }
+  },
+  "sensitivity": {
+    "residents": {
+      "n": 4,
+      "mae": 14483.77901,
+      "mdape": 49.53188,
+      "relativeN": 4,
+      "bias": -14483.77901,
+      "min": -21479.045,
+      "max": -9615.69121,
+      "covered": null,
+      "coverage": null,
+      "band": null,
+      "meanWidth": null
+    },
+    "v8": {
+      "n": 4,
+      "mae": 14492.95141,
+      "mdape": 49.34757,
+      "relativeN": 4,
+      "bias": -14492.95141,
+      "min": -20880.12593,
+      "max": -11147.21321,
+      "covered": null,
+      "coverage": null,
+      "band": null,
+      "meanWidth": null
+    },
+    "v9": {
+      "n": 4,
+      "mae": 14492.95141,
+      "mdape": 49.34757,
+      "relativeN": 4,
+      "bias": -14492.95141,
+      "min": -20880.12593,
+      "max": -11147.21321,
+      "covered": null,
+      "coverage": null,
+      "band": null,
+      "meanWidth": null
+    },
+    "centre": {
+      "n": 4,
+      "mae": 32890.82521,
+      "mdape": 82.07699,
+      "relativeN": 4,
+      "bias": 12514.13537,
+      "min": -19324.00994,
+      "max": 90809.92116,
+      "covered": null,
+      "coverage": null,
+      "band": null,
+      "meanWidth": null
+    },
+    "origin": {
+      "n": 4,
+      "mae": 26744.92537,
+      "mdape": 56.0433,
+      "relativeN": 4,
+      "bias": 9956.74062,
+      "min": -14210.03858,
+      "max": 73403.33198,
+      "covered": null,
+      "coverage": null,
+      "band": null,
+      "meanWidth": null
+    },
+    "destination": {
+      "n": 4,
+      "mae": 18967.47037,
+      "mdape": 62.28773,
+      "relativeN": 4,
+      "bias": 1780.32732,
+      "min": -16630.98281,
+      "max": 41495.59538,
+      "covered": null,
+      "coverage": null,
+      "band": null,
+      "meanWidth": null
+    },
+    "both": {
+      "n": 4,
+      "mae": 12841.30697,
+      "mdape": 48.39093,
+      "relativeN": 4,
+      "bias": -921.41545,
+      "min": -13449.01196,
+      "max": 23839.78303,
+      "covered": null,
+      "coverage": null,
+      "band": null,
+      "meanWidth": null
+    },
+    "noBus": {
+      "n": 0,
+      "mae": null,
+      "mdape": null,
+      "bias": null,
+      "min": null,
+      "max": null,
+      "coverage": null
+    },
+    "noChange": {
+      "n": 0,
+      "mae": null,
+      "mdape": null,
+      "bias": null,
+      "min": null,
+      "max": null,
+      "coverage": null
+    },
+    "split": {
+      "n": 4,
+      "mae": 32921.077,
+      "mdape": 78.97563,
+      "relativeN": 4,
+      "bias": 11450.25306,
+      "min": -18446.46143,
+      "max": 88742.66012,
+      "covered": null,
+      "coverage": null,
+      "band": null,
+      "meanWidth": null
+    },
+    "within": {
+      "n": 4,
+      "mae": 14016.56883,
+      "mdape": 52.46166,
+      "relativeN": 4,
+      "bias": 1225.70464,
+      "min": -13449.01196,
+      "max": 29521.74719,
+      "covered": null,
+      "coverage": null,
+      "band": null,
+      "meanWidth": null
+    },
+    "study": {
+      "n": 4,
+      "mae": 39362.80569,
+      "mdape": 74.59855,
+      "relativeN": 4,
+      "bias": 22660.36808,
+      "min": -18576.6506,
+      "max": 118366.49887,
+      "covered": null,
+      "coverage": null,
+      "band": null,
+      "meanWidth": null
+    }
+  },
+  "rows": [
+    {
+      "key": "M5-1985",
+      "line": "METRO 5",
+      "target": 33885,
+      "pred": {
+        "residents": {
+          "mid": 12405.955,
+          "low": 7987.34584,
+          "high": 19380.99558
+        },
+        "v8": {
+          "mid": 13004.87407,
+          "low": 9306.35882,
+          "high": 18622.54773
+        },
+        "v9": {
+          "mid": 13004.87407,
+          "low": 9306.35882,
+          "high": 19456.37611,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 31033.08183,
+          "low": 0,
+          "high": 113027.88573
+        },
+        "origin": {
+          "mid": 25247.90798,
+          "low": 0,
+          "high": 107242.71188
+        },
+        "destination": {
+          "mid": 26712.28218,
+          "low": 0,
+          "high": 108707.08608
+        },
+        "both": {
+          "mid": 20435.98804,
+          "low": 0,
+          "high": 102430.79194
+        }
+      },
+      "set": "history"
+    },
+    {
+      "key": "M7-1982",
+      "line": "METRO 7",
+      "target": 8930,
+      "pred": {
+        "residents": {
+          "mid": 8712.30087,
+          "low": 5609.2546,
+          "high": 13610.64622
+        },
+        "v8": {
+          "mid": 8774.47415,
+          "low": 6279.06156,
+          "high": 12564.75555
+        },
+        "v9": {
+          "mid": 8774.47415,
+          "low": 6279.06156,
+          "high": 12564.75555,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 6330.64382,
+          "low": 0,
+          "high": 88325.44772
+        },
+        "origin": {
+          "mid": 6996.14414,
+          "low": 0,
+          "high": 88990.94804
+        },
+        "destination": {
+          "mid": 7225.45994,
+          "low": 0,
+          "high": 89220.26384
+        },
+        "both": {
+          "mid": 7890.96026,
+          "low": 0,
+          "high": 89885.76416
+        }
+      },
+      "set": "history"
+    },
+    {
+      "key": "M7-1985",
+      "line": "METRO 7",
+      "target": 30067,
+      "pred": {
+        "residents": {
+          "mid": 20451.30879,
+          "low": 13167.19884,
+          "high": 31949.71489
+        },
+        "v8": {
+          "mid": 18919.78679,
+          "low": 13539.10262,
+          "high": 27092.50629
+        },
+        "v9": {
+          "mid": 18919.78679,
+          "low": 13539.10262,
+          "high": 28741.71151,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 10742.99006,
+          "low": 0,
+          "high": 92737.79396
+        },
+        "origin": {
+          "mid": 19337.76111,
+          "low": 0,
+          "high": 101332.56501
+        },
+        "destination": {
+          "mid": 19496.41451,
+          "low": 0,
+          "high": 101491.21841
+        },
+        "both": {
+          "mid": 28123.28352,
+          "low": 0,
+          "high": 110118.08742
+        }
+      },
+      "set": "history"
+    },
+    {
+      "key": "M7-1987",
+      "line": "METRO 7",
+      "target": 18599,
+      "pred": {
+        "residents": {
+          "mid": 6655.71822,
+          "low": 4285.1617,
+          "high": 10397.7844
+        },
+        "v8": {
+          "mid": 5667.70207,
+          "low": 4055.83852,
+          "high": 8115.96113
+        },
+        "v9": {
+          "mid": 5667.70207,
+          "low": 4055.83852,
+          "high": 9082.33227,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 21.54842,
+          "low": 0,
+          "high": 82016.35232
+        },
+        "origin": {
+          "mid": 4388.96142,
+          "low": 0,
+          "high": 86383.76532
+        },
+        "destination": {
+          "mid": 1968.01719,
+          "low": 0,
+          "high": 83962.82109
+        },
+        "both": {
+          "mid": 6466.28359,
+          "low": 0,
+          "high": 88461.08749
+        }
+      },
+      "set": "history"
+    },
+    {
+      "key": "M10-1981",
+      "line": "METRO 10",
+      "target": 9927,
+      "pred": {
+        "residents": {
+          "mid": 8305.92575,
+          "low": 5347.61746,
+          "high": 12975.7935
+        },
+        "v8": {
+          "mid": 9785.58898,
+          "low": 7002.62085,
+          "high": 14012.6384
+        },
+        "v9": {
+          "mid": 9785.58898,
+          "low": 7002.62085,
+          "high": 14012.6384,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 1384.64702,
+          "low": 0,
+          "high": 83379.45092
+        },
+        "origin": {
+          "mid": 7133.83521,
+          "low": 0,
+          "high": 89128.63911
+        },
+        "destination": {
+          "mid": 7452.8612,
+          "low": 0,
+          "high": 89447.6651
+        },
+        "both": {
+          "mid": 13462.34959,
+          "low": 0,
+          "high": 95457.15349
+        }
+      },
+      "set": "history"
+    },
+    {
+      "key": "M3-1937",
+      "line": "METRO 3",
+      "target": 36303.5,
+      "pred": {
+        "residents": {
+          "mid": 34121.26242,
+          "low": 21968.34694,
+          "high": 53305.37118
+        },
+        "v8": {
+          "mid": 44234.25555,
+          "low": 31654.27454,
+          "high": 63341.98477
+        },
+        "v9": {
+          "mid": 44234.25555,
+          "low": 27099.52406,
+          "high": 63341.98477,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      },
+      "set": "history"
+    },
+    {
+      "key": "M9-1934",
+      "line": "METRO 9",
+      "target": 41757,
+      "pred": {
+        "residents": {
+          "mid": 26859.90195,
+          "low": 17293.25362,
+          "high": 41961.43231
+        },
+        "v8": {
+          "mid": 28743.83144,
+          "low": 20569.24256,
+          "high": 41160.21194
+        },
+        "v9": {
+          "mid": 28743.83144,
+          "low": 20569.24256,
+          "high": 41160.21194,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 132566.92116,
+          "low": 50572.11726,
+          "high": 214561.72506
+        },
+        "origin": {
+          "mid": 115160.33198,
+          "low": 33165.52808,
+          "high": 197155.13588
+        },
+        "destination": {
+          "mid": 83252.59538,
+          "low": 1257.79148,
+          "high": 165247.39928
+        },
+        "both": {
+          "mid": 65596.78303,
+          "low": 0,
+          "high": 147591.58693
+        }
+      },
+      "set": "history"
+    },
+    {
+      "key": "M9-1937",
+      "line": "METRO 9",
+      "target": 46605,
+      "pred": {
+        "residents": {
+          "mid": 31655.21276,
+          "low": 20380.62625,
+          "high": 49452.82637
+        },
+        "v8": {
+          "mid": 30496.05095,
+          "low": 21823.14039,
+          "high": 43669.33208
+        },
+        "v9": {
+          "mid": 30496.05095,
+          "low": 21823.14039,
+          "high": 43669.33208,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": {
+          "mid": 99290.88933,
+          "low": 17296.08543,
+          "high": 181285.69323
+        }
+      },
+      "set": "history"
+    },
+    {
+      "set": "previous",
+      "key": "244",
+      "name": "Dugommier",
+      "line": "METRO 6",
+      "target": 7262,
+      "pred": {
+        "residents": {
+          "mid": 20186.54573,
+          "low": 12996.73602,
+          "high": 31536.09324
+        },
+        "v8": {
+          "mid": 22329.35487,
+          "low": 15979.00814,
+          "high": 31974.89453
+        },
+        "v9": {
+          "mid": 22329.35487,
+          "low": 11116.2873,
+          "high": 31974.89453,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 8.47871,
+          "low": 0,
+          "high": 82003.28261
+        },
+        "destination": null,
+        "both": {
+          "mid": 8.47871,
+          "low": 0,
+          "high": 82003.28261
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "389",
+      "name": "Kléber",
+      "line": "METRO 6",
+      "target": 4114,
+      "pred": {
+        "residents": {
+          "mid": 12947.19154,
+          "low": 8335.81103,
+          "high": 20226.5333
+        },
+        "v8": {
+          "mid": 17424.63382,
+          "low": 12469.16301,
+          "high": 24951.4969
+        },
+        "v9": {
+          "mid": 17424.63382,
+          "low": 9819.8195,
+          "high": 24951.4969,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 628.69414,
+          "low": 0,
+          "high": 82623.49804
+        },
+        "destination": {
+          "mid": 901.22399,
+          "low": 0,
+          "high": 82896.02789
+        },
+        "both": {
+          "mid": 1540.46767,
+          "low": 0,
+          "high": 83535.27157
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "250",
+      "name": "Edgar Quinet",
+      "line": "METRO 6",
+      "target": 5933,
+      "pred": {
+        "residents": {
+          "mid": 18943.00408,
+          "low": 12196.10461,
+          "high": 29593.39111
+        },
+        "v8": {
+          "mid": 21505.41694,
+          "low": 15389.39366,
+          "high": 30795.04279
+        },
+        "v9": {
+          "mid": 21505.41694,
+          "low": 10909.26794,
+          "high": 30795.04279,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 1022.75863,
+          "low": 0,
+          "high": 83017.56253
+        },
+        "destination": {
+          "mid": 1561.00021,
+          "low": 0,
+          "high": 83555.80411
+        },
+        "both": {
+          "mid": 3149.37061,
+          "low": 0,
+          "high": 85144.17451
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "850",
+      "name": "Ternes",
+      "line": "METRO 2",
+      "target": 9304,
+      "pred": {
+        "residents": {
+          "mid": 19001.54143,
+          "low": 12233.7928,
+          "high": 29684.8401
+        },
+        "v8": {
+          "mid": 21567.27289,
+          "low": 15433.65812,
+          "high": 30883.61845
+        },
+        "v9": {
+          "mid": 21567.27289,
+          "low": 10924.94581,
+          "high": 30883.61845,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "previous",
+      "key": "552",
+      "name": "Monceau",
+      "line": "METRO 2",
+      "target": 4993,
+      "pred": {
+        "residents": {
+          "mid": 20686.0325,
+          "low": 13318.32138,
+          "high": 32316.40809
+        },
+        "v8": {
+          "mid": 22787.96052,
+          "low": 16307.18884,
+          "high": 32631.60259
+        },
+        "v9": {
+          "mid": 22787.96052,
+          "low": 11229.8616,
+          "high": 32631.60259,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 4261.07752,
+          "low": 0,
+          "high": 86255.88142
+        },
+        "origin": {
+          "mid": 5018.31978,
+          "low": 0,
+          "high": 87013.12368
+        },
+        "destination": {
+          "mid": 5022.48099,
+          "low": 0,
+          "high": 87017.28489
+        },
+        "both": {
+          "mid": 5779.72326,
+          "low": 0,
+          "high": 87774.52716
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "641",
+      "name": "Picpus",
+      "line": "METRO 6",
+      "target": 4672,
+      "pred": {
+        "residents": {
+          "mid": 26484.62978,
+          "low": 17051.64154,
+          "high": 41375.16964
+        },
+        "v8": {
+          "mid": 26589.00457,
+          "low": 19027.2367,
+          "high": 38074.57143
+        },
+        "v9": {
+          "mid": 26589.00457,
+          "low": 12130.33275,
+          "high": 38074.57143,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 121.22206,
+          "low": 0,
+          "high": 82116.02596
+        },
+        "destination": {
+          "mid": 72.16669,
+          "low": 0,
+          "high": 82066.97059
+        },
+        "both": {
+          "mid": 256.70554,
+          "low": 0,
+          "high": 82251.50944
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "892",
+      "name": "Victor Hugo",
+      "line": "METRO 2",
+      "target": 12288,
+      "pred": {
+        "residents": {
+          "mid": 15911.03661,
+          "low": 10244.02814,
+          "high": 24856.75067
+        },
+        "v8": {
+          "mid": 19430.11915,
+          "low": 13904.29924,
+          "high": 27823.28528
+        },
+        "v9": {
+          "mid": 19430.11915,
+          "low": 10369.53798,
+          "high": 27823.28528,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 3538.98085,
+          "low": 0,
+          "high": 85533.78475
+        },
+        "destination": {
+          "mid": 6803.20473,
+          "low": 0,
+          "high": 88798.00863
+        },
+        "both": {
+          "mid": 10509.8647,
+          "low": 0,
+          "high": 92504.6686
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "76",
+      "name": "Blanche",
+      "line": "METRO 2",
+      "target": 9920,
+      "pred": {
+        "residents": {
+          "mid": 26937.34687,
+          "low": 17343.11511,
+          "high": 42082.41934
+        },
+        "v8": {
+          "mid": 26849.368,
+          "low": 19213.55419,
+          "high": 38447.40322
+        },
+        "v9": {
+          "mid": 26849.368,
+          "low": 12189.57906,
+          "high": 38447.40322,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "previous",
+      "key": "84",
+      "name": "Boissière",
+      "line": "METRO 6",
+      "target": 7147,
+      "pred": {
+        "residents": {
+          "mid": 12837.25158,
+          "low": 8265.02821,
+          "high": 20054.78145
+        },
+        "v8": {
+          "mid": 17350.80281,
+          "low": 12416.32913,
+          "high": 24845.77334
+        },
+        "v9": {
+          "mid": 17350.80281,
+          "low": 9798.99333,
+          "high": 24845.77334,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 2581.10191,
+          "low": 0,
+          "high": 84575.90581
+        },
+        "destination": {
+          "mid": 3706.42554,
+          "low": 0,
+          "high": 85701.22944
+        },
+        "both": {
+          "mid": 6545.89357,
+          "low": 0,
+          "high": 88540.69747
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "245",
+      "name": "Dupleix",
+      "line": "METRO 6",
+      "target": 11604.5,
+      "pred": {
+        "residents": {
+          "mid": 23998.3705,
+          "low": 15450.90925,
+          "high": 37491.05269
+        },
+        "v8": {
+          "mid": 24875.37399,
+          "low": 17800.95331,
+          "high": 35620.70936
+        },
+        "v9": {
+          "mid": 24875.37399,
+          "low": 11732.93013,
+          "high": 35620.70936,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": {
+          "mid": 0.62516,
+          "low": 0,
+          "high": 81995.42906
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "183",
+      "name": "Chevaleret",
+      "line": "METRO 6",
+      "target": 11533,
+      "pred": {
+        "residents": {
+          "mid": 16882.54254,
+          "low": 10869.51436,
+          "high": 26374.46955
+        },
+        "v8": {
+          "mid": 20090.65969,
+          "low": 14376.98566,
+          "high": 28769.1574
+        },
+        "v9": {
+          "mid": 20090.65969,
+          "low": 10544.32476,
+          "high": 28769.1574,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "previous",
+      "key": "800",
+      "name": "Sèvres-Lecourbe",
+      "line": "METRO 6",
+      "target": 7476,
+      "pred": {
+        "residents": {
+          "mid": 22326.02047,
+          "low": 14374.19746,
+          "high": 34878.45184
+        },
+        "v8": {
+          "mid": 23823.09795,
+          "low": 17047.93884,
+          "high": 34113.88502
+        },
+        "v9": {
+          "mid": 23823.09795,
+          "low": 11482.08594,
+          "high": 34113.88502,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "previous",
+      "key": "717",
+      "name": "Quai de la Gare",
+      "line": "METRO 6",
+      "target": 7574,
+      "pred": {
+        "residents": {
+          "mid": 8835.47046,
+          "low": 5688.55508,
+          "high": 13803.06587
+        },
+        "v8": {
+          "mid": 14651.71402,
+          "low": 10484.84647,
+          "high": 20980.76784
+        },
+        "v9": {
+          "mid": 14651.71402,
+          "low": 9004.6304,
+          "high": 20980.76784,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 2156.38514,
+          "low": 0,
+          "high": 84151.18904
+        },
+        "destination": {
+          "mid": 2721.21547,
+          "low": 0,
+          "high": 84716.01937
+        },
+        "both": {
+          "mid": 4882.68001,
+          "low": 0,
+          "high": 86877.48391
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "768",
+      "name": "Saint-Jacques",
+      "line": "METRO 6",
+      "target": 6745,
+      "pred": {
+        "residents": {
+          "mid": 19149.88755,
+          "low": 12329.30272,
+          "high": 29916.59135
+        },
+        "v8": {
+          "mid": 21611.74195,
+          "low": 15465.48041,
+          "high": 30947.29666
+        },
+        "v9": {
+          "mid": 21611.74195,
+          "low": 10936.20296,
+          "high": 30947.29666,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 1354.48314,
+          "low": 0,
+          "high": 83349.28704
+        },
+        "origin": {
+          "mid": 3639.53362,
+          "low": 0,
+          "high": 85634.33752
+        },
+        "destination": {
+          "mid": 3497.8181,
+          "low": 0,
+          "high": 85492.622
+        },
+        "both": {
+          "mid": 6093.88473,
+          "low": 0,
+          "high": 88088.68863
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "195",
+      "name": "Colonel Fabien",
+      "line": "METRO 2",
+      "target": 12451,
+      "pred": {
+        "residents": {
+          "mid": 26647.95754,
+          "low": 17156.79711,
+          "high": 41630.3257
+        },
+        "v8": {
+          "mid": 26650.96001,
+          "low": 19071.57235,
+          "high": 38163.28956
+        },
+        "v9": {
+          "mid": 26650.96001,
+          "low": 12144.45706,
+          "high": 38163.28956,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 3880.61021,
+          "low": 0,
+          "high": 85875.41411
+        },
+        "destination": {
+          "mid": 2845.70007,
+          "low": 0,
+          "high": 84840.50397
+        },
+        "both": {
+          "mid": 6776.26432,
+          "low": 0,
+          "high": 88771.06822
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "21",
+      "name": "Anvers",
+      "line": "METRO 2",
+      "target": 13726,
+      "pred": {
+        "residents": {
+          "mid": 32087.86125,
+          "low": 20659.17902,
+          "high": 50128.72424
+        },
+        "v8": {
+          "mid": 30370.02902,
+          "low": 21732.95842,
+          "high": 43488.87286
+        },
+        "v9": {
+          "mid": 30370.02902,
+          "low": 12964.1569,
+          "high": 43488.87286,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 6216.04453,
+          "low": 0,
+          "high": 88210.84843
+        },
+        "origin": {
+          "mid": 6617.96257,
+          "low": 0,
+          "high": 88612.76647
+        },
+        "destination": {
+          "mid": 6216.04453,
+          "low": 0,
+          "high": 88210.84843
+        },
+        "both": {
+          "mid": 6617.96257,
+          "low": 0,
+          "high": 88612.76647
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "218",
+      "name": "Courcelles",
+      "line": "METRO 2",
+      "target": 8404,
+      "pred": {
+        "residents": {
+          "mid": 17754.30353,
+          "low": 11430.78163,
+          "high": 27736.36356
+        },
+        "v8": {
+          "mid": 20758.22696,
+          "low": 14854.70044,
+          "high": 29725.09156
+        },
+        "v9": {
+          "mid": 20758.22696,
+          "low": 10718.07528,
+          "high": 29725.09156,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "previous",
+      "key": "212",
+      "name": "Corvisart",
+      "line": "METRO 6",
+      "target": 7667,
+      "pred": {
+        "residents": {
+          "mid": 25435.7686,
+          "low": 16376.35157,
+          "high": 39736.60382
+        },
+        "v8": {
+          "mid": 25938.24158,
+          "low": 18561.54715,
+          "high": 37142.70044
+        },
+        "v9": {
+          "mid": 25938.24158,
+          "low": 11980.96888,
+          "high": 37142.70044,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 5808.61729,
+          "low": 0,
+          "high": 87803.42119
+        },
+        "destination": {
+          "mid": 8636.79339,
+          "low": 0,
+          "high": 90631.59729
+        },
+        "both": {
+          "mid": 14767.19127,
+          "low": 0,
+          "high": 96761.99517
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "331",
+      "name": "Glacière",
+      "line": "METRO 6",
+      "target": 14457.5,
+      "pred": {
+        "residents": {
+          "mid": 22061.35848,
+          "low": 14203.79971,
+          "high": 34464.98808
+        },
+        "v8": {
+          "mid": 23661.60214,
+          "low": 16932.37155,
+          "high": 33882.62838
+        },
+        "v9": {
+          "mid": 23661.60214,
+          "low": 11443.10146,
+          "high": 33882.62838,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 6577.79617,
+          "low": 0,
+          "high": 88572.60007
+        },
+        "destination": {
+          "mid": 9188.26097,
+          "low": 0,
+          "high": 91183.06487
+        },
+        "both": {
+          "mid": 15524.49215,
+          "low": 0,
+          "high": 97519.29605
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "626",
+      "name": "Passy",
+      "line": "METRO 6",
+      "target": 11566,
+      "pred": {
+        "residents": {
+          "mid": 16691.06103,
+          "low": 10746.23251,
+          "high": 26075.33075
+        },
+        "v8": {
+          "mid": 20092.11879,
+          "low": 14378.0298,
+          "high": 28771.24678
+        },
+        "v9": {
+          "mid": 20092.11879,
+          "low": 10544.70765,
+          "high": 28771.24678,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 5865.07688,
+          "low": 0,
+          "high": 87859.88078
+        },
+        "destination": {
+          "mid": 8874.78326,
+          "low": 0,
+          "high": 90869.58716
+        },
+        "both": {
+          "mid": 15436.50114,
+          "low": 0,
+          "high": 97431.30504
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "220",
+      "name": "Couronnes",
+      "line": "METRO 2",
+      "target": 8004,
+      "pred": {
+        "residents": {
+          "mid": 35521.063,
+          "low": 22869.58279,
+          "high": 55492.18622
+        },
+        "v8": {
+          "mid": 32768.30849,
+          "low": 23449.18029,
+          "high": 46923.12941
+        },
+        "v9": {
+          "mid": 32768.30849,
+          "low": 13466.31244,
+          "high": 46923.12941,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 6242.65282,
+          "low": 0,
+          "high": 88237.45672
+        },
+        "destination": {
+          "mid": 6318.57046,
+          "low": 0,
+          "high": 88313.37436
+        },
+        "both": {
+          "mid": 12727.31997,
+          "low": 0,
+          "high": 94722.12387
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "533",
+      "name": "Ménilmontant",
+      "line": "METRO 2",
+      "target": 11500,
+      "pred": {
+        "residents": {
+          "mid": 32963.77476,
+          "low": 21223.11981,
+          "high": 51497.10545
+        },
+        "v8": {
+          "mid": 31047.46605,
+          "low": 22217.73605,
+          "high": 44458.94019
+        },
+        "v9": {
+          "mid": 31047.46605,
+          "low": 13107.94937,
+          "high": 44458.94019,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 3865.13755,
+          "low": 0,
+          "high": 85859.94145
+        },
+        "destination": {
+          "mid": 2841.57794,
+          "low": 0,
+          "high": 84836.38184
+        },
+        "both": {
+          "mid": 6993.60444,
+          "low": 0,
+          "high": 88988.40834
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "640",
+      "name": "Philippe Auguste",
+      "line": "METRO 2",
+      "target": 5237,
+      "pred": {
+        "residents": null,
+        "v8": null,
+        "v9": null,
+        "centre": null,
+        "origin": {
+          "mid": 3853.63073,
+          "low": 0,
+          "high": 85848.43463
+        },
+        "destination": {
+          "mid": 4238.57182,
+          "low": 0,
+          "high": 86233.37572
+        },
+        "both": {
+          "mid": 8157.7074,
+          "low": 0,
+          "high": 90152.5113
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "11",
+      "name": "Alexandre Dumas",
+      "line": "METRO 2",
+      "target": 9931,
+      "pred": {
+        "residents": {
+          "mid": 27136.20507,
+          "low": 17471.1463,
+          "high": 42393.08224
+        },
+        "v8": {
+          "mid": 27099.82961,
+          "low": 19392.78588,
+          "high": 38806.05593
+        },
+        "v9": {
+          "mid": 27099.82961,
+          "low": 12246.30171,
+          "high": 38806.05593,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 3979.13122,
+          "low": 0,
+          "high": 85973.93512
+        },
+        "destination": {
+          "mid": 3791.95498,
+          "low": 0,
+          "high": 85786.75888
+        },
+        "both": {
+          "mid": 8095.97304,
+          "low": 0,
+          "high": 90090.77694
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "59",
+      "name": "Bel-Air",
+      "line": "METRO 6",
+      "target": 7435,
+      "pred": {
+        "residents": {
+          "mid": 27184.67831,
+          "low": 17502.3549,
+          "high": 42468.80874
+        },
+        "v8": {
+          "mid": 27129.92538,
+          "low": 19414.32258,
+          "high": 38849.15207
+        },
+        "v9": {
+          "mid": 27129.92538,
+          "low": 12253.09991,
+          "high": 38849.15207,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 2905.18777,
+          "low": 0,
+          "high": 84899.99167
+        },
+        "origin": {
+          "mid": 2939.25889,
+          "low": 0,
+          "high": 84934.06279
+        },
+        "destination": {
+          "mid": 3221.92802,
+          "low": 0,
+          "high": 85216.73192
+        },
+        "both": {
+          "mid": 3255.99914,
+          "low": 0,
+          "high": 85250.80304
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "587",
+      "name": "Nationale",
+      "line": "METRO 6",
+      "target": 7886,
+      "pred": {
+        "residents": {
+          "mid": 22777.387,
+          "low": 14664.8015,
+          "high": 35583.59166
+        },
+        "v8": {
+          "mid": 24070.31348,
+          "low": 17224.84762,
+          "high": 34467.88945
+        },
+        "v9": {
+          "mid": 24070.31348,
+          "low": 11541.50776,
+          "high": 34467.88945,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 5558.49544,
+          "low": 0,
+          "high": 87553.29934
+        },
+        "destination": {
+          "mid": 7387.08284,
+          "low": 0,
+          "high": 89381.88674
+        },
+        "both": {
+          "mid": 13396.92289,
+          "low": 0,
+          "high": 95391.72679
+        }
+      }
+    },
+    {
+      "set": "previous",
+      "key": "746",
+      "name": "Rome",
+      "line": "METRO 2",
+      "target": 7951,
+      "pred": {
+        "residents": {
+          "mid": 25151.79114,
+          "low": 16193.51791,
+          "high": 39292.96479
+        },
+        "v8": {
+          "mid": 25706.85693,
+          "low": 18395.96703,
+          "high": 36811.3653
+        },
+        "v9": {
+          "mid": 25706.85693,
+          "low": 11927.41046,
+          "high": 36811.3653,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "additional",
+      "key": "25",
+      "name": "Argentine",
+      "line": "METRO 1",
+      "focus": [
+        "75116"
+      ],
+      "target": 10089,
+      "pred": {
+        "residents": {
+          "mid": 16211.01982,
+          "low": 10437.16681,
+          "high": 25325.39441
+        },
+        "v8": {
+          "mid": 19694.83603,
+          "low": 14093.73208,
+          "high": 28202.35106
+        },
+        "v9": {
+          "mid": 19694.83603,
+          "low": 10439.93656,
+          "high": 28202.35106,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 255.70919,
+          "low": 0,
+          "high": 82250.51309
+        },
+        "destination": {
+          "mid": 223.1619,
+          "low": 0,
+          "high": 82217.9658
+        },
+        "both": {
+          "mid": 587.06252,
+          "low": 0,
+          "high": 82581.86642
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "777",
+      "name": "Saint-Paul",
+      "line": "METRO 1",
+      "focus": [],
+      "target": 18251,
+      "pred": {
+        "residents": null,
+        "v8": null,
+        "v9": null,
+        "centre": {
+          "mid": 34882.00434,
+          "low": 0,
+          "high": 116876.80824
+        },
+        "origin": {
+          "mid": 33780.29997,
+          "low": 0,
+          "high": 115775.10387
+        },
+        "destination": {
+          "mid": 34830.48741,
+          "low": 0,
+          "high": 116825.29131
+        },
+        "both": {
+          "mid": 33728.43138,
+          "low": 0,
+          "high": 115723.23528
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "98",
+      "name": "Rue des Boulets",
+      "line": "METRO 9",
+      "focus": [
+        "75111"
+      ],
+      "target": 7579.5,
+      "pred": {
+        "residents": {
+          "mid": 30859.91791,
+          "low": 19868.59029,
+          "high": 48210.3903
+        },
+        "v8": {
+          "mid": 29599.15923,
+          "low": 21181.31979,
+          "high": 42385.01293
+        },
+        "v9": {
+          "mid": 29599.15923,
+          "low": 12798.56747,
+          "high": 42385.01293,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 4252.14948,
+          "low": 0,
+          "high": 86246.95338
+        },
+        "destination": {
+          "mid": 4762.68873,
+          "low": 0,
+          "high": 86757.49263
+        },
+        "both": {
+          "mid": 9403.11999,
+          "low": 0,
+          "high": 91397.92389
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "359",
+      "name": "Iéna",
+      "line": "METRO 9",
+      "focus": [
+        "75116"
+      ],
+      "target": 8306,
+      "pred": {
+        "residents": {
+          "mid": 9417.79839,
+          "low": 6063.4762,
+          "high": 14712.79793
+        },
+        "v8": {
+          "mid": 15011.46768,
+          "low": 10742.28815,
+          "high": 21495.92314
+        },
+        "v9": {
+          "mid": 15011.46768,
+          "low": 9114.50847,
+          "high": 21495.92314,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 1473.63436,
+          "low": 0,
+          "high": 83468.43826
+        },
+        "destination": {
+          "mid": 1891.20089,
+          "low": 0,
+          "high": 83886.00479
+        },
+        "both": {
+          "mid": 3293.58677,
+          "low": 0,
+          "high": 85288.39067
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "509",
+      "name": "Maraîchers",
+      "line": "METRO 9",
+      "focus": [
+        "75120"
+      ],
+      "target": 8170,
+      "pred": {
+        "residents": {
+          "mid": 27649.84111,
+          "low": 17801.84142,
+          "high": 43195.50155
+        },
+        "v8": {
+          "mid": 27311.4449,
+          "low": 19544.21894,
+          "high": 39109.08199
+        },
+        "v9": {
+          "mid": 27311.4449,
+          "low": 12294.02278,
+          "high": 39109.08199,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 5633.72931,
+          "low": 0,
+          "high": 87628.53321
+        },
+        "origin": {
+          "mid": 9193.22316,
+          "low": 0,
+          "high": 91188.02706
+        },
+        "destination": {
+          "mid": 7438.56071,
+          "low": 0,
+          "high": 89433.36461
+        },
+        "both": {
+          "mid": 10829.26188,
+          "low": 0,
+          "high": 92824.06578
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "695",
+      "name": "Porte de Saint-Cloud",
+      "line": "METRO 9",
+      "focus": [
+        "75116"
+      ],
+      "target": 14609,
+      "pred": {
+        "residents": {
+          "mid": 14644.91,
+          "low": 9428.85582,
+          "high": 22878.76555
+        },
+        "v8": {
+          "mid": 17459.2793,
+          "low": 12493.9555,
+          "high": 25001.10808
+        },
+        "v9": {
+          "mid": 17459.2793,
+          "low": 9829.57705,
+          "high": 25001.10808,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 993.1613,
+          "low": 0,
+          "high": 82987.9652
+        },
+        "origin": {
+          "mid": 7284.20527,
+          "low": 0,
+          "high": 89279.00917
+        },
+        "destination": {
+          "mid": 10045.23549,
+          "low": 0,
+          "high": 92040.03939
+        },
+        "both": {
+          "mid": 15837.65727,
+          "low": 0,
+          "high": 97832.46117
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "751",
+      "name": "Rue de la Pompe",
+      "line": "METRO 9",
+      "focus": [
+        "75116"
+      ],
+      "target": 11256,
+      "pred": {
+        "residents": {
+          "mid": 20370.11356,
+          "low": 13114.92279,
+          "high": 31822.86901
+        },
+        "v8": {
+          "mid": 22448.0914,
+          "low": 16063.97665,
+          "high": 32144.92131
+        },
+        "v9": {
+          "mid": 22448.0914,
+          "low": 11145.8036,
+          "high": 32144.92131,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 4594.87286,
+          "low": 0,
+          "high": 86589.67676
+        },
+        "destination": {
+          "mid": 6881.05645,
+          "low": 0,
+          "high": 88875.86035
+        },
+        "both": {
+          "mid": 11681.35235,
+          "low": 0,
+          "high": 93676.15625
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "759",
+      "name": "Saint-Augustin",
+      "line": "METRO 9",
+      "focus": [],
+      "target": 8312,
+      "pred": {
+        "residents": {
+          "mid": 10030.62713,
+          "low": 6458.0347,
+          "high": 15670.17936
+        },
+        "v8": {
+          "mid": 15485.86155,
+          "low": 11081.76699,
+          "high": 22175.23941
+        },
+        "v9": {
+          "mid": 15485.86155,
+          "low": 9257.40707,
+          "high": 22175.23941,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "additional",
+      "key": "426",
+      "name": "Laumière",
+      "line": "METRO 5",
+      "focus": [
+        "75119"
+      ],
+      "target": 12541,
+      "pred": {
+        "residents": {
+          "mid": 27159.56926,
+          "low": 17486.18891,
+          "high": 42429.58255
+        },
+        "v8": {
+          "mid": 26935.66675,
+          "low": 19275.31004,
+          "high": 38570.98015
+        },
+        "v9": {
+          "mid": 26935.66675,
+          "low": 12209.15311,
+          "high": 38570.98015,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 178042.6786,
+          "low": 96047.8747,
+          "high": 260037.4825
+        },
+        "origin": {
+          "mid": 95732.17692,
+          "low": 13737.37302,
+          "high": 177726.98082
+        },
+        "destination": {
+          "mid": 100842.47309,
+          "low": 18847.66919,
+          "high": 182837.27699
+        },
+        "both": {
+          "mid": 14045.48533,
+          "low": 0,
+          "high": 96040.28923
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "659",
+      "name": "Poissonnière",
+      "line": "METRO 7",
+      "focus": [],
+      "target": 10381,
+      "pred": {
+        "residents": {
+          "mid": 25821.6468,
+          "low": 16624.79215,
+          "high": 40339.43557
+        },
+        "v8": {
+          "mid": 26059.34896,
+          "low": 18648.21225,
+          "high": 37316.12218
+        },
+        "v9": {
+          "mid": 26059.34896,
+          "low": 12008.90628,
+          "high": 37316.12218,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 103.58088,
+          "low": 0,
+          "high": 82098.38478
+        },
+        "destination": {
+          "mid": 20.82558,
+          "low": 0,
+          "high": 82015.62948
+        },
+        "both": {
+          "mid": 124.40646,
+          "low": 0,
+          "high": 82119.21036
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "160",
+      "name": "Château de Vincennes",
+      "line": "METRO 1",
+      "focus": [],
+      "target": 12884,
+      "pred": {
+        "residents": {
+          "mid": 8659.5429,
+          "low": 5575.28735,
+          "high": 13528.22597
+        },
+        "v8": {
+          "mid": 14892.82641,
+          "low": 10657.38781,
+          "high": 21326.03277
+        },
+        "v9": {
+          "mid": 14892.82641,
+          "low": 9078.41932,
+          "high": 21326.03277,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 2561.80016,
+          "low": 0,
+          "high": 84556.60406
+        },
+        "origin": {
+          "mid": 2913.74462,
+          "low": 0,
+          "high": 84908.54852
+        },
+        "destination": {
+          "mid": 2817.39213,
+          "low": 0,
+          "high": 84812.19603
+        },
+        "both": {
+          "mid": 3169.3366,
+          "low": 0,
+          "high": 85164.1405
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "669",
+      "name": "Pont de Neuilly",
+      "line": "METRO 1",
+      "focus": [],
+      "target": 22561,
+      "pred": {
+        "residents": {
+          "mid": 10404.60038,
+          "low": 6698.8105,
+          "high": 16254.41282
+        },
+        "v8": {
+          "mid": 15032.7675,
+          "low": 10757.53042,
+          "high": 21526.42377
+        },
+        "v9": {
+          "mid": 15032.7675,
+          "low": 9120.97248,
+          "high": 21526.42377,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 102542.84447,
+          "low": 20548.04057,
+          "high": 184537.64837
+        },
+        "origin": {
+          "mid": 104329.27278,
+          "low": 22334.46888,
+          "high": 186324.07668
+        },
+        "destination": {
+          "mid": 103062.93693,
+          "low": 21068.13303,
+          "high": 185057.74083
+        },
+        "both": {
+          "mid": 104849.38477,
+          "low": 22854.58087,
+          "high": 186844.18867
+        }
+      }
+    },
+    {
+      "set": "unseen",
+      "key": "232",
+      "name": "Danube",
+      "line": "METRO 7bis",
+      "focus": [
+        "75119"
+      ],
+      "target": 1837,
+      "pred": {
+        "residents": {
+          "mid": 24538.77721,
+          "low": 15798.84017,
+          "high": 38335.29403
+        },
+        "v8": {
+          "mid": 24715.68883,
+          "low": 17686.68173,
+          "high": 35392.04551
+        },
+        "v9": {
+          "mid": 24715.68883,
+          "low": 11695.21026,
+          "high": 35392.04551,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 2365.26608,
+          "low": 0,
+          "high": 84360.06998
+        },
+        "destination": {
+          "mid": 49.79775,
+          "low": 0,
+          "high": 82044.60165
+        },
+        "both": {
+          "mid": 2601.5563,
+          "low": 0,
+          "high": 84596.3602
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "14",
+      "name": "Alma-Marceau",
+      "line": "METRO 9",
+      "focus": [],
+      "target": 13681,
+      "pred": {
+        "residents": {
+          "mid": 7554.30535,
+          "low": 4863.70049,
+          "high": 11801.58711
+        },
+        "v8": {
+          "mid": 13643.57346,
+          "low": 9763.41558,
+          "high": 19537.14404
+        },
+        "v9": {
+          "mid": 13643.57346,
+          "low": 8689.31901,
+          "high": 19537.14404,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 222.18509,
+          "low": 0,
+          "high": 82216.98899
+        },
+        "destination": {
+          "mid": 531.85324,
+          "low": 0,
+          "high": 82526.65714
+        },
+        "both": {
+          "mid": 796.92027,
+          "low": 0,
+          "high": 82791.72417
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "722",
+      "name": "Ranelagh",
+      "line": "METRO 9",
+      "focus": [
+        "75116"
+      ],
+      "target": 7872,
+      "pred": {
+        "residents": {
+          "mid": 20018.11966,
+          "low": 12888.29799,
+          "high": 31272.97243
+        },
+        "v8": {
+          "mid": 22443.1791,
+          "low": 16060.46137,
+          "high": 32137.88705
+        },
+        "v9": {
+          "mid": 22443.1791,
+          "low": 11144.58401,
+          "high": 32137.88705,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 42752.86187,
+          "low": 0,
+          "high": 124747.66577
+        },
+        "origin": {
+          "mid": 15191.77129,
+          "low": 0,
+          "high": 97186.57519
+        },
+        "destination": {
+          "mid": 35859.96649,
+          "low": 0,
+          "high": 117854.77039
+        },
+        "both": {
+          "mid": 7512.42704,
+          "low": 0,
+          "high": 89507.23094
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "920",
+      "name": "Voltaire",
+      "line": "METRO 9",
+      "focus": [
+        "75111"
+      ],
+      "target": 14535,
+      "pred": {
+        "residents": {
+          "mid": 31553.34912,
+          "low": 20315.04322,
+          "high": 49293.6916
+        },
+        "v8": {
+          "mid": 30076.05587,
+          "low": 21522.58963,
+          "high": 43067.91307
+        },
+        "v9": {
+          "mid": 30076.05587,
+          "low": 12901.25966,
+          "high": 43067.91307,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 154952.17165,
+          "low": 72957.36775,
+          "high": 236946.97555
+        },
+        "origin": {
+          "mid": 85226.59065,
+          "low": 3231.78675,
+          "high": 167221.39455
+        },
+        "destination": {
+          "mid": 93096.82301,
+          "low": 11102.01911,
+          "high": 175091.62691
+        },
+        "both": {
+          "mid": 19624.4547,
+          "low": 0,
+          "high": 101619.2586
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "923",
+      "name": "Wagram",
+      "line": "METRO 3",
+      "focus": [],
+      "target": 6966,
+      "pred": {
+        "residents": {
+          "mid": 24264.87954,
+          "low": 15622.49619,
+          "high": 37907.40198
+        },
+        "v8": {
+          "mid": 25239.79013,
+          "low": 18061.73149,
+          "high": 36142.54117
+        },
+        "v9": {
+          "mid": 25239.79013,
+          "low": 11818.55946,
+          "high": 36142.54117,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 5755.94772,
+          "low": 0,
+          "high": 87750.75162
+        },
+        "origin": {
+          "mid": 5755.94772,
+          "low": 0,
+          "high": 87750.75162
+        },
+        "destination": {
+          "mid": 6035.90132,
+          "low": 0,
+          "high": 88030.70522
+        },
+        "both": {
+          "mid": 6035.90132,
+          "low": 0,
+          "high": 88030.70522
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "370",
+      "name": "Jacques Bonsergent",
+      "line": "METRO 5",
+      "focus": [],
+      "target": 7356,
+      "pred": {
+        "residents": {
+          "mid": 25116.9286,
+          "low": 16171.0723,
+          "high": 39238.50136
+        },
+        "v8": {
+          "mid": 25617.68889,
+          "low": 18332.1579,
+          "high": 36683.67964
+        },
+        "v9": {
+          "mid": 25617.68889,
+          "low": 11906.7065,
+          "high": 36683.67964,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": {
+          "mid": 2.34434,
+          "low": 0,
+          "high": 81997.14824
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "736",
+      "name": "Richard Lenoir",
+      "line": "METRO 5",
+      "focus": [
+        "75111"
+      ],
+      "target": 6906,
+      "pred": {
+        "residents": {
+          "mid": 28651.54961,
+          "low": 18446.773,
+          "high": 44760.40388
+        },
+        "v8": {
+          "mid": 28125.19537,
+          "low": 20126.54321,
+          "high": 40274.34563
+        },
+        "v9": {
+          "mid": 28125.19537,
+          "low": 12475.83002,
+          "high": 40274.34563,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 6804.63087,
+          "low": 0,
+          "high": 88799.43477
+        },
+        "origin": {
+          "mid": 8212.819,
+          "low": 0,
+          "high": 90207.6229
+        },
+        "destination": {
+          "mid": 9021.48052,
+          "low": 0,
+          "high": 91016.28442
+        },
+        "both": {
+          "mid": 7883.61465,
+          "low": 0,
+          "high": 89878.41855
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "124",
+      "name": "Campo Formio",
+      "line": "METRO 5",
+      "focus": [
+        "75113"
+      ],
+      "target": 4332.5,
+      "pred": {
+        "residents": {
+          "mid": 22682.67921,
+          "low": 14603.82563,
+          "high": 35435.63599
+        },
+        "v8": {
+          "mid": 24039.99643,
+          "low": 17203.15257,
+          "high": 34424.47643
+        },
+        "v9": {
+          "mid": 24039.99643,
+          "low": 11534.23709,
+          "high": 34424.47643,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 1847.02957,
+          "low": 0,
+          "high": 83841.83347
+        },
+        "destination": {
+          "mid": 5461.90852,
+          "low": 0,
+          "high": 87456.71242
+        },
+        "both": {
+          "mid": 6800.19615,
+          "low": 0,
+          "high": 88795.00005
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "227",
+      "name": "Crimée",
+      "line": "METRO 7",
+      "focus": [
+        "75119"
+      ],
+      "target": 14470,
+      "pred": {
+        "residents": {
+          "mid": 28399.01391,
+          "low": 18284.18254,
+          "high": 44365.88421
+        },
+        "v8": {
+          "mid": 27856.98487,
+          "low": 19934.61031,
+          "high": 39890.2771
+        },
+        "v9": {
+          "mid": 27856.98487,
+          "low": 12416.20084,
+          "high": 39890.2771,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 2197.46975,
+          "low": 0,
+          "high": 84192.27365
+        },
+        "origin": {
+          "mid": 7620.59893,
+          "low": 0,
+          "high": 89615.40283
+        },
+        "destination": {
+          "mid": 5178.14536,
+          "low": 0,
+          "high": 87172.94926
+        },
+        "both": {
+          "mid": 10667.42408,
+          "low": 0,
+          "high": 92662.22798
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "127",
+      "name": "Censier-Daubenton",
+      "line": "METRO 7",
+      "focus": [],
+      "target": 9845,
+      "pred": {
+        "residents": {
+          "mid": 21936.77997,
+          "low": 14123.59212,
+          "high": 34270.36738
+        },
+        "v8": {
+          "mid": 23504.20136,
+          "low": 16819.73469,
+          "high": 33657.23569
+        },
+        "v9": {
+          "mid": 23504.20136,
+          "low": 11404.97728,
+          "high": 33657.23569,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 8.79129,
+          "low": 0,
+          "high": 82003.59519
+        },
+        "destination": null,
+        "both": {
+          "mid": 7.85355,
+          "low": 0,
+          "high": 82002.65745
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "496",
+      "name": "Mairie d'Ivry",
+      "line": "METRO 7",
+      "focus": [],
+      "target": 8728,
+      "pred": {
+        "residents": {
+          "mid": 8416.36338,
+          "low": 5418.72069,
+          "high": 13148.32284
+        },
+        "v8": {
+          "mid": 7751.98699,
+          "low": 5547.36417,
+          "high": 11100.5879
+        },
+        "v9": {
+          "mid": 7751.98699,
+          "low": 5547.36417,
+          "high": 11100.5879,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 10784.11374,
+          "low": 0,
+          "high": 92778.91764
+        },
+        "origin": {
+          "mid": 12162.93897,
+          "low": 0,
+          "high": 94157.74287
+        },
+        "destination": {
+          "mid": 13329.64025,
+          "low": 0,
+          "high": 95324.44415
+        },
+        "both": {
+          "mid": 14708.46548,
+          "low": 0,
+          "high": 96703.26938
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "372",
+      "name": "Jasmin",
+      "line": "METRO 9",
+      "focus": [
+        "75116"
+      ],
+      "target": 7243,
+      "pred": {
+        "residents": {
+          "mid": 20740.69468,
+          "low": 13353.51462,
+          "high": 32401.80317
+        },
+        "v8": {
+          "mid": 22735.30431,
+          "low": 16269.50777,
+          "high": 32556.20066
+        },
+        "v9": {
+          "mid": 22735.30431,
+          "low": 11216.87966,
+          "high": 32556.20066,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 5698.66761,
+          "low": 0,
+          "high": 87693.47151
+        },
+        "destination": {
+          "mid": 11116.22897,
+          "low": 0,
+          "high": 93111.03287
+        },
+        "both": {
+          "mid": 16655.55941,
+          "low": 0,
+          "high": 98650.36331
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "278",
+      "name": "Exelmans",
+      "line": "METRO 9",
+      "focus": [
+        "75116"
+      ],
+      "target": 6947,
+      "pred": {
+        "residents": {
+          "mid": 16207.57545,
+          "low": 10434.94922,
+          "high": 25320.0135
+        },
+        "v8": {
+          "mid": 19415.33895,
+          "low": 13893.72245,
+          "high": 27802.12053
+        },
+        "v9": {
+          "mid": 19415.33895,
+          "low": 10365.59326,
+          "high": 27802.12053,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 3579.81149,
+          "low": 0,
+          "high": 85574.61539
+        },
+        "destination": {
+          "mid": 6456.55457,
+          "low": 0,
+          "high": 88451.35847
+        },
+        "both": {
+          "mid": 9685.00768,
+          "low": 0,
+          "high": 91679.81158
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "486",
+      "name": "Mabillon",
+      "line": "METRO 10",
+      "focus": [],
+      "target": 4908,
+      "pred": {
+        "residents": {
+          "mid": 12740.41589,
+          "low": 8202.68234,
+          "high": 19903.50151
+        },
+        "v8": {
+          "mid": 17230.53573,
+          "low": 12330.26535,
+          "high": 24673.55488
+        },
+        "v9": {
+          "mid": 17230.53573,
+          "low": 9764.97341,
+          "high": 24673.55488,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 324.22261,
+          "low": 0,
+          "high": 82319.02651
+        },
+        "origin": {
+          "mid": 421.04397,
+          "low": 0,
+          "high": 82415.84787
+        },
+        "destination": {
+          "mid": 324.22261,
+          "low": 0,
+          "high": 82319.02651
+        },
+        "both": {
+          "mid": 421.04397,
+          "low": 0,
+          "high": 82415.84787
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "614",
+      "name": "Ourcq",
+      "line": "METRO 5",
+      "focus": [
+        "75119"
+      ],
+      "target": 11771,
+      "pred": {
+        "residents": {
+          "mid": 24352.88499,
+          "low": 15679.15688,
+          "high": 38044.88702
+        },
+        "v8": {
+          "mid": 25098.38015,
+          "low": 17960.53773,
+          "high": 35940.04677
+        },
+        "v9": {
+          "mid": 25098.38015,
+          "low": 11785.40527,
+          "high": 35940.04677,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 8511.03894,
+          "low": 0,
+          "high": 90505.84284
+        },
+        "destination": {
+          "mid": 7151.59361,
+          "low": 0,
+          "high": 89146.39751
+        },
+        "both": {
+          "mid": 15916.17322,
+          "low": 0,
+          "high": 97910.97712
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "348",
+      "name": "Hoche",
+      "line": "METRO 5",
+      "focus": [],
+      "target": 14434,
+      "pred": {
+        "residents": {
+          "mid": 11739.56417,
+          "low": 7558.30237,
+          "high": 18339.93765
+        },
+        "v8": {
+          "mid": 11977.55198,
+          "low": 8571.20153,
+          "high": 17151.45662
+        },
+        "v9": {
+          "mid": 11977.55198,
+          "low": 8141.52399,
+          "high": 17151.45662,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 898.15681,
+          "low": 0,
+          "high": 82892.96071
+        },
+        "origin": {
+          "mid": 628.08851,
+          "low": 0,
+          "high": 82622.89241
+        },
+        "destination": {
+          "mid": 898.15681,
+          "low": 0,
+          "high": 82892.96071
+        },
+        "both": {
+          "mid": 628.08851,
+          "low": 0,
+          "high": 82622.89241
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "673",
+      "name": "Pont Marie",
+      "line": "METRO 7",
+      "focus": [],
+      "target": 4332,
+      "pred": {
+        "residents": {
+          "mid": 14808.06018,
+          "low": 9533.89707,
+          "high": 23133.6442
+        },
+        "v8": {
+          "mid": 18589.1847,
+          "low": 13302.52196,
+          "high": 26619.09508
+        },
+        "v9": {
+          "mid": 18589.1847,
+          "low": 10142.6595,
+          "high": 26619.09508,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 27796.87285,
+          "low": 0,
+          "high": 109791.67675
+        },
+        "origin": {
+          "mid": 30445.45277,
+          "low": 0,
+          "high": 112440.25667
+        },
+        "destination": {
+          "mid": 28377.97683,
+          "low": 0,
+          "high": 110372.78073
+        },
+        "both": {
+          "mid": 30948.17755,
+          "low": 0,
+          "high": 112942.98145
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "290",
+      "name": "Fort d'Aubervilliers",
+      "line": "METRO 7",
+      "focus": [],
+      "target": 11032,
+      "pred": {
+        "residents": {
+          "mid": 10313.95461,
+          "low": 6640.44989,
+          "high": 16112.80298
+        },
+        "v8": {
+          "mid": 10061.95303,
+          "low": 7200.38847,
+          "high": 14408.38255
+        },
+        "v9": {
+          "mid": 10061.95303,
+          "low": 7200.38847,
+          "high": 14408.38255,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 1098.71534,
+          "low": 0,
+          "high": 83093.51924
+        },
+        "destination": {
+          "mid": 941.93741,
+          "low": 0,
+          "high": 82936.74131
+        },
+        "both": {
+          "mid": 2169.47438,
+          "low": 0,
+          "high": 84164.27828
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "122",
+      "name": "Cadet",
+      "line": "METRO 7",
+      "focus": [],
+      "target": 8494,
+      "pred": {
+        "residents": {
+          "mid": 24274.8774,
+          "low": 15628.93313,
+          "high": 37923.02096
+        },
+        "v8": {
+          "mid": 24846.22712,
+          "low": 17780.09565,
+          "high": 35578.972
+        },
+        "v9": {
+          "mid": 24846.22712,
+          "low": 11726.05428,
+          "high": 35578.972,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 9824.73051,
+          "low": 0,
+          "high": 91819.53441
+        },
+        "origin": {
+          "mid": 11695.98495,
+          "low": 0,
+          "high": 93690.78885
+        },
+        "destination": {
+          "mid": 9858.05925,
+          "low": 0,
+          "high": 91852.86315
+        },
+        "both": {
+          "mid": 11729.31369,
+          "low": 0,
+          "high": 93724.11759
+        }
+      }
+    },
+    {
+      "set": "unseen",
+      "key": "709",
+      "name": "Pré Saint-Gervais",
+      "line": "METRO 7bis",
+      "focus": [
+        "75119"
+      ],
+      "target": 1206,
+      "pred": {
+        "residents": {
+          "mid": 24090.5128,
+          "low": 15510.23337,
+          "high": 37635.00045
+        },
+        "v8": {
+          "mid": 23889.14933,
+          "low": 17095.20556,
+          "high": 34208.4684
+        },
+        "v9": {
+          "mid": 23889.14933,
+          "low": 11497.99241,
+          "high": 34208.4684,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 653.81768,
+          "low": 0,
+          "high": 82648.62158
+        },
+        "origin": {
+          "mid": 1672.72768,
+          "low": 0,
+          "high": 83667.53158
+        },
+        "destination": {
+          "mid": 1460.07625,
+          "low": 0,
+          "high": 83454.88015
+        },
+        "both": {
+          "mid": 2571.705,
+          "low": 0,
+          "high": 84566.5089
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "329",
+      "name": "George V",
+      "line": "METRO 1",
+      "focus": [],
+      "target": 19456,
+      "pred": {
+        "residents": {
+          "mid": 9514.36451,
+          "low": 6125.64851,
+          "high": 14863.65672
+        },
+        "v8": {
+          "mid": 15004.86511,
+          "low": 10737.56331,
+          "high": 21486.46847
+        },
+        "v9": {
+          "mid": 15004.86511,
+          "low": 9112.5038,
+          "high": 21486.46847,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 206.38031,
+          "low": 0,
+          "high": 82201.18421
+        },
+        "destination": {
+          "mid": 151.40547,
+          "low": 0,
+          "high": 82146.20937
+        },
+        "both": {
+          "mid": 403.30511,
+          "low": 0,
+          "high": 82398.10901
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "864",
+      "name": "Tuileries",
+      "line": "METRO 1",
+      "focus": [],
+      "target": 6785,
+      "pred": {
+        "residents": {
+          "mid": 5139.88162,
+          "low": 3309.2182,
+          "high": 8029.69404
+        },
+        "v8": {
+          "mid": 12037.88587,
+          "low": 8614.37679,
+          "high": 17237.85275
+        },
+        "v9": {
+          "mid": 12037.88587,
+          "low": 8162.00367,
+          "high": 17237.85275,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "unseen",
+      "key": "88",
+      "name": "Bolivar",
+      "line": "METRO 7bis",
+      "focus": [
+        "75119"
+      ],
+      "target": 1829,
+      "pred": {
+        "residents": {
+          "mid": 26943.40251,
+          "low": 17347.01392,
+          "high": 42091.87966
+        },
+        "v8": {
+          "mid": 26830.67904,
+          "low": 19200.18027,
+          "high": 38420.64125
+        },
+        "v9": {
+          "mid": 26830.67904,
+          "low": 12185.33594,
+          "high": 38420.64125,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 904.89679,
+          "low": 0,
+          "high": 82899.70069
+        },
+        "destination": {
+          "mid": 250.21952,
+          "low": 0,
+          "high": 82245.02342
+        },
+        "both": {
+          "mid": 1219.40992,
+          "low": 0,
+          "high": 83214.21382
+        }
+      }
+    },
+    {
+      "set": "unseen",
+      "key": "120",
+      "name": "Buttes-Chaumont",
+      "line": "METRO 7bis",
+      "focus": [
+        "75119"
+      ],
+      "target": 1378.5,
+      "pred": {
+        "residents": {
+          "mid": 29029.0938,
+          "low": 18689.84788,
+          "high": 45350.21597
+        },
+        "v8": {
+          "mid": 28302.27341,
+          "low": 20253.26122,
+          "high": 40527.9155
+        },
+        "v9": {
+          "mid": 28302.27341,
+          "low": 12515.04271,
+          "high": 40527.9155,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 989.31267,
+          "low": 0,
+          "high": 82984.11657
+        },
+        "destination": {
+          "mid": 1431.29944,
+          "low": 0,
+          "high": 83426.10334
+        },
+        "both": {
+          "mid": 2525.69728,
+          "low": 0,
+          "high": 84520.50118
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "778",
+      "name": "Saint-Philippe du Roule",
+      "line": "METRO 9",
+      "focus": [],
+      "target": 9668.5,
+      "pred": {
+        "residents": {
+          "mid": 6193.37143,
+          "low": 3987.48823,
+          "high": 9675.49086
+        },
+        "v8": {
+          "mid": 12848.03204,
+          "low": 9194.12181,
+          "high": 18397.95516
+        },
+        "v9": {
+          "mid": 12848.03204,
+          "low": 8432.18217,
+          "high": 18397.95516,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "additional",
+      "key": "156",
+      "name": "Charonne",
+      "line": "METRO 9",
+      "focus": [
+        "75111"
+      ],
+      "target": 11086,
+      "pred": {
+        "residents": {
+          "mid": 30737.43269,
+          "low": 19789.73043,
+          "high": 48019.03981
+        },
+        "v8": {
+          "mid": 29507.77579,
+          "low": 21115.9253,
+          "high": 42254.15487
+        },
+        "v9": {
+          "mid": 29507.77579,
+          "low": 12778.79527,
+          "high": 42254.15487,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 8818.61672,
+          "low": 0,
+          "high": 90813.42062
+        },
+        "destination": {
+          "mid": 5992.90217,
+          "low": 0,
+          "high": 87987.70607
+        },
+        "both": {
+          "mid": 15319.79194,
+          "low": 0,
+          "high": 97314.59584
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "251",
+      "name": "Église d'Auteuil",
+      "line": "METRO 10",
+      "focus": [
+        "75116"
+      ],
+      "target": 573,
+      "pred": {
+        "residents": {
+          "mid": 21796.29388,
+          "low": 14033.14274,
+          "high": 34050.89535
+        },
+        "v8": {
+          "mid": 23477.76131,
+          "low": 16800.81405,
+          "high": 33619.37442
+        },
+        "v9": {
+          "mid": 23477.76131,
+          "low": 11398.5607,
+          "high": 33619.37442,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 297.32128,
+          "low": 0,
+          "high": 82292.12518
+        },
+        "destination": {
+          "mid": 3553.24227,
+          "low": 0,
+          "high": 85548.04617
+        },
+        "both": {
+          "mid": 4259.78813,
+          "low": 0,
+          "high": 86254.59203
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "125",
+      "name": "Cardinal Lemoine",
+      "line": "METRO 10",
+      "focus": [],
+      "target": 5113,
+      "pred": {
+        "residents": {
+          "mid": 16194.86225,
+          "low": 10426.76406,
+          "high": 25300.15253
+        },
+        "v8": {
+          "mid": 19520.00137,
+          "low": 13968.61945,
+          "high": 27951.99363
+        },
+        "v9": {
+          "mid": 19520.00137,
+          "low": 10393.49465,
+          "high": 27951.99363,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 10213.81328,
+          "low": 0,
+          "high": 92208.61718
+        },
+        "origin": {
+          "mid": 11174.03656,
+          "low": 0,
+          "high": 93168.84046
+        },
+        "destination": {
+          "mid": 10450.27932,
+          "low": 0,
+          "high": 92445.08322
+        },
+        "both": {
+          "mid": 11410.52214,
+          "low": 0,
+          "high": 93405.32604
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "525",
+      "name": "Maubert-Mutualité",
+      "line": "METRO 10",
+      "focus": [],
+      "target": 5627,
+      "pred": {
+        "residents": {
+          "mid": 14905.78828,
+          "low": 9596.8175,
+          "high": 23286.31829
+        },
+        "v8": {
+          "mid": 18959.53781,
+          "low": 13567.54867,
+          "high": 27149.42843
+        },
+        "v9": {
+          "mid": 18959.53781,
+          "low": 10243.19753,
+          "high": 27149.42843,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "additional",
+      "key": "791",
+      "name": "Ségur",
+      "line": "METRO 10",
+      "focus": [],
+      "target": 5354,
+      "pred": {
+        "residents": {
+          "mid": 21469.63944,
+          "low": 13822.83229,
+          "high": 33540.58491
+        },
+        "v8": {
+          "mid": 23211.91156,
+          "low": 16610.57052,
+          "high": 33238.6864
+        },
+        "v9": {
+          "mid": 23211.91156,
+          "low": 11333.84133,
+          "high": 33238.6864,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "additional",
+      "key": "149",
+      "name": "Chardon Lagache",
+      "line": "METRO 10",
+      "focus": [
+        "75116"
+      ],
+      "target": 2482,
+      "pred": {
+        "residents": {
+          "mid": 20670.61741,
+          "low": 13308.39666,
+          "high": 32292.32611
+        },
+        "v8": {
+          "mid": 22714.02955,
+          "low": 16254.28344,
+          "high": 32525.73591
+        },
+        "v9": {
+          "mid": 22714.02955,
+          "low": 11211.63029,
+          "high": 32525.73591,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 1000.76088,
+          "low": 0,
+          "high": 82995.56478
+        },
+        "destination": {
+          "mid": 263.91439,
+          "low": 0,
+          "high": 82258.71829
+        },
+        "both": {
+          "mid": 1403.46037,
+          "low": 0,
+          "high": 83398.26427
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "683",
+      "name": "Porte d'Auteuil",
+      "line": "METRO 10",
+      "focus": [
+        "75116"
+      ],
+      "target": 1247,
+      "pred": {
+        "residents": {
+          "mid": 12019.98861,
+          "low": 7738.84848,
+          "high": 18778.02604
+        },
+        "v8": {
+          "mid": 18518.61301,
+          "low": 13252.02048,
+          "high": 26518.03876
+        },
+        "v9": {
+          "mid": 18518.61301,
+          "low": 10123.38848,
+          "high": 26518.03876,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 182.52662,
+          "low": 0,
+          "high": 82177.33052
+        },
+        "destination": {
+          "mid": 1375.58222,
+          "low": 0,
+          "high": 83370.38612
+        },
+        "both": {
+          "mid": 1721.74398,
+          "low": 0,
+          "high": 83716.54788
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "506",
+      "name": "Malesherbes",
+      "line": "METRO 3",
+      "focus": [],
+      "target": 6644,
+      "pred": {
+        "residents": {
+          "mid": 22827.70354,
+          "low": 14697.19687,
+          "high": 35662.19782
+        },
+        "v8": {
+          "mid": 24216.88665,
+          "low": 17329.73618,
+          "high": 34677.77736
+        },
+        "v9": {
+          "mid": 24216.88665,
+          "low": 11576.59472,
+          "high": 34677.77736,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 9149.57932,
+          "low": 0,
+          "high": 91144.38322
+        },
+        "origin": {
+          "mid": 9009.46576,
+          "low": 0,
+          "high": 91004.26966
+        },
+        "destination": {
+          "mid": 9305.53672,
+          "low": 0,
+          "high": 91300.34062
+        },
+        "both": {
+          "mid": 9165.42317,
+          "low": 0,
+          "high": 91160.22707
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "107",
+      "name": "Bréguet-Sabin",
+      "line": "METRO 5",
+      "focus": [
+        "75111"
+      ],
+      "target": 7219,
+      "pred": {
+        "residents": {
+          "mid": 25329.14804,
+          "low": 16307.70588,
+          "high": 39570.03762
+        },
+        "v8": {
+          "mid": 25914.49699,
+          "low": 18544.55539,
+          "high": 37108.69898
+        },
+        "v9": {
+          "mid": 25914.49699,
+          "low": 11975.48377,
+          "high": 37108.69898,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 2735.96529,
+          "low": 0,
+          "high": 84730.76919
+        },
+        "destination": {
+          "mid": 3615.67994,
+          "low": 0,
+          "high": 85610.48384
+        },
+        "both": {
+          "mid": 6663.30607,
+          "low": 0,
+          "high": 88658.10997
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "773",
+      "name": "Saint-Marcel",
+      "line": "METRO 5",
+      "focus": [
+        "75113"
+      ],
+      "target": 8107.5,
+      "pred": {
+        "residents": {
+          "mid": 16390.79644,
+          "low": 10552.91268,
+          "high": 25606.24744
+        },
+        "v8": {
+          "mid": 19765.97654,
+          "low": 14144.64062,
+          "high": 28304.2219
+        },
+        "v9": {
+          "mid": 19765.97654,
+          "low": 10458.77482,
+          "high": 28304.2219,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 1286.92699,
+          "low": 0,
+          "high": 83281.73089
+        },
+        "destination": {
+          "mid": 2182.52456,
+          "low": 0,
+          "high": 84177.32846
+        },
+        "both": {
+          "mid": 3438.44762,
+          "low": 0,
+          "high": 85433.25152
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "35",
+      "name": "Aubervilliers Pantin - Quatre Chemins",
+      "line": "METRO 7",
+      "focus": [],
+      "target": 17321.5,
+      "pred": {
+        "residents": {
+          "mid": 12700.10322,
+          "low": 8176.72777,
+          "high": 19840.52372
+        },
+        "v8": {
+          "mid": 12743.27465,
+          "low": 9119.15685,
+          "high": 18247.94606
+        },
+        "v9": {
+          "mid": 12743.27465,
+          "low": 8397.7356,
+          "high": 18247.94606,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 11391.59157,
+          "low": 0,
+          "high": 93386.39547
+        },
+        "origin": {
+          "mid": 10840.00678,
+          "low": 0,
+          "high": 92834.81068
+        },
+        "destination": {
+          "mid": 10776.65092,
+          "low": 0,
+          "high": 92771.45482
+        },
+        "both": {
+          "mid": 10228.95382,
+          "low": 0,
+          "high": 92223.75772
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "642",
+      "name": "Pierre et Marie Curie",
+      "line": "METRO 7",
+      "focus": [],
+      "target": 4897,
+      "pred": {
+        "residents": {
+          "mid": 8893.29366,
+          "low": 5725.78348,
+          "high": 13893.39918
+        },
+        "v8": {
+          "mid": 9089.29465,
+          "low": 6504.34883,
+          "high": 13015.56805
+        },
+        "v9": {
+          "mid": 9089.29465,
+          "low": 6504.34883,
+          "high": 13015.56805,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "additional",
+      "key": "655",
+      "name": "Place Monge",
+      "line": "METRO 7",
+      "focus": [],
+      "target": 8583,
+      "pred": {
+        "residents": {
+          "mid": 20143.05815,
+          "low": 12968.73734,
+          "high": 31468.15549
+        },
+        "v8": {
+          "mid": 22327.33246,
+          "low": 15977.56089,
+          "high": 31971.99851
+        },
+        "v9": {
+          "mid": 22327.33246,
+          "low": 11115.78388,
+          "high": 31971.99851,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 63620.58017,
+          "low": 0,
+          "high": 145615.38407
+        },
+        "origin": {
+          "mid": 66210.57105,
+          "low": 0,
+          "high": 148205.37495
+        },
+        "destination": {
+          "mid": 65406.01213,
+          "low": 0,
+          "high": 147400.81603
+        },
+        "both": {
+          "mid": 67996.00301,
+          "low": 0,
+          "high": 149990.80691
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "674",
+      "name": "Pont Neuf",
+      "line": "METRO 7",
+      "focus": [],
+      "target": 5158,
+      "pred": {
+        "residents": {
+          "mid": 11390.05465,
+          "low": 7333.2771,
+          "high": 17793.92226
+        },
+        "v8": {
+          "mid": 16372.65594,
+          "low": 11716.36189,
+          "high": 23445.09951
+        },
+        "v9": {
+          "mid": 16372.65594,
+          "low": 9518.77897,
+          "high": 23445.09951,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 1810.94622,
+          "low": 0,
+          "high": 83805.75012
+        },
+        "origin": {
+          "mid": 2636.33072,
+          "low": 0,
+          "high": 84631.13462
+        },
+        "destination": {
+          "mid": 1913.29632,
+          "low": 0,
+          "high": 83908.10022
+        },
+        "both": {
+          "mid": 2738.68082,
+          "low": 0,
+          "high": 84733.48472
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "739",
+      "name": "Riquet",
+      "line": "METRO 7",
+      "focus": [
+        "75119"
+      ],
+      "target": 5936,
+      "pred": {
+        "residents": {
+          "mid": 29441.26341,
+          "low": 18955.2157,
+          "high": 45994.12105
+        },
+        "v8": {
+          "mid": 28593.34833,
+          "low": 20461.55603,
+          "high": 40944.72513
+        },
+        "v9": {
+          "mid": 28593.34833,
+          "low": 12579.23361,
+          "high": 40944.72513,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 2808.69853,
+          "low": 0,
+          "high": 84803.50243
+        },
+        "destination": {
+          "mid": 3244.78537,
+          "low": 0,
+          "high": 85239.58927
+        },
+        "both": {
+          "mid": 6313.21754,
+          "low": 0,
+          "high": 88308.02144
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "209",
+      "name": "Corentin Cariou",
+      "line": "METRO 7",
+      "focus": [
+        "75119"
+      ],
+      "target": 6992.5,
+      "pred": {
+        "residents": {
+          "mid": 17209.88152,
+          "low": 11080.26554,
+          "high": 26885.84938
+        },
+        "v8": {
+          "mid": 20255.28269,
+          "low": 14494.79078,
+          "high": 29004.89207
+        },
+        "v9": {
+          "mid": 20255.28269,
+          "low": 10587.43676,
+          "high": 29004.89207,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 2654.28448,
+          "low": 0,
+          "high": 84649.08838
+        },
+        "destination": {
+          "mid": 2598.72356,
+          "low": 0,
+          "high": 84593.52746
+        },
+        "both": {
+          "mid": 5412.44288,
+          "low": 0,
+          "high": 87407.24678
+        }
+      }
+    },
+    {
+      "set": "unseen",
+      "key": "630",
+      "name": "Pelleport",
+      "line": "METRO 3bis",
+      "focus": [
+        "75120"
+      ],
+      "target": 998,
+      "pred": {
+        "residents": {
+          "mid": 31133.40289,
+          "low": 20044.66856,
+          "high": 48637.63763
+        },
+        "v8": {
+          "mid": 29817.96439,
+          "low": 21337.89796,
+          "high": 42698.33465
+        },
+        "v9": {
+          "mid": 29817.96439,
+          "low": 12845.78565,
+          "high": 42698.33465,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 572.23455,
+          "low": 0,
+          "high": 82567.03845
+        },
+        "destination": {
+          "mid": 1003.22244,
+          "low": 0,
+          "high": 82998.02634
+        },
+        "both": {
+          "mid": 1686.81327,
+          "low": 0,
+          "high": 83681.61717
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "855",
+      "name": "Tolbiac",
+      "line": "METRO 7",
+      "focus": [
+        "75113"
+      ],
+      "target": 8424,
+      "pred": {
+        "residents": {
+          "mid": 28977.89612,
+          "low": 18656.88519,
+          "high": 45270.23325
+        },
+        "v8": {
+          "mid": 28284.59635,
+          "low": 20240.61142,
+          "high": 40502.60255
+        },
+        "v9": {
+          "mid": 28284.59635,
+          "low": 12511.13377,
+          "high": 40502.60255,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 1116.55188,
+          "low": 0,
+          "high": 83111.35578
+        },
+        "origin": {
+          "mid": 6064.38509,
+          "low": 0,
+          "high": 88059.18899
+        },
+        "destination": {
+          "mid": 4875.39302,
+          "low": 0,
+          "high": 86870.19692
+        },
+        "both": {
+          "mid": 10339.37237,
+          "low": 0,
+          "high": 92334.17627
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "65",
+      "name": "Bérault",
+      "line": "METRO 1",
+      "focus": [],
+      "target": 9155,
+      "pred": {
+        "residents": {
+          "mid": 9420.13522,
+          "low": 6064.98072,
+          "high": 14716.44859
+        },
+        "v8": {
+          "mid": 11200.38346,
+          "low": 8015.05549,
+          "high": 16038.57711
+        },
+        "v9": {
+          "mid": 11200.38346,
+          "low": 7872.96137,
+          "high": 16038.57711,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "additional",
+      "key": "463",
+      "name": "Les Sablons",
+      "line": "METRO 1",
+      "focus": [],
+      "target": 19773,
+      "pred": {
+        "residents": {
+          "mid": 9358.47456,
+          "low": 6025.28164,
+          "high": 14620.12026
+        },
+        "v8": {
+          "mid": 13943.2979,
+          "low": 9977.90003,
+          "high": 19966.33949
+        },
+        "v9": {
+          "mid": 13943.2979,
+          "low": 8784.24475,
+          "high": 19966.33949,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 39.61939,
+          "low": 0,
+          "high": 82034.42329
+        },
+        "destination": {
+          "mid": 81.81756,
+          "low": 0,
+          "high": 82076.62146
+        },
+        "both": {
+          "mid": 129.15375,
+          "low": 0,
+          "high": 82123.95765
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "481",
+      "name": "Louvre-Rivoli",
+      "line": "METRO 1",
+      "focus": [],
+      "target": 8789.5,
+      "pred": {
+        "residents": {
+          "mid": 11769.94481,
+          "low": 7577.86239,
+          "high": 18387.3993
+        },
+        "v8": {
+          "mid": 16633.99099,
+          "low": 11903.37468,
+          "high": 23819.32263
+        },
+        "v9": {
+          "mid": 16633.99099,
+          "low": 9594.44607,
+          "high": 23819.32263,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 12165.4396,
+          "low": 0,
+          "high": 94160.2435
+        },
+        "origin": {
+          "mid": 14162.81969,
+          "low": 0,
+          "high": 96157.62359
+        },
+        "destination": {
+          "mid": 11969.55022,
+          "low": 0,
+          "high": 93964.35412
+        },
+        "both": {
+          "mid": 13966.96938,
+          "low": 0,
+          "high": 95961.77328
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "772",
+      "name": "Saint-Mandé",
+      "line": "METRO 1",
+      "focus": [],
+      "target": 18363,
+      "pred": {
+        "residents": {
+          "mid": 13190.93228,
+          "low": 8492.73902,
+          "high": 20607.3132
+        },
+        "v8": {
+          "mid": 14241.91044,
+          "low": 10191.58879,
+          "high": 20393.94272
+        },
+        "v9": {
+          "mid": 14241.91044,
+          "low": 8877.80906,
+          "high": 20393.94272,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 16191.36,
+          "low": 0,
+          "high": 98186.1639
+        },
+        "origin": {
+          "mid": 16160.08256,
+          "low": 0,
+          "high": 98154.88646
+        },
+        "destination": {
+          "mid": 15706.9797,
+          "low": 0,
+          "high": 97701.7836
+        },
+        "both": {
+          "mid": 15675.70226,
+          "low": 0,
+          "high": 97670.50616
+        }
+      }
+    },
+    {
+      "set": "unseen",
+      "key": "93",
+      "name": "Botzaris",
+      "line": "METRO 7bis",
+      "focus": [
+        "75119"
+      ],
+      "target": 2623,
+      "pred": {
+        "residents": {
+          "mid": 28034.48413,
+          "low": 18049.48675,
+          "high": 43796.40367
+        },
+        "v8": {
+          "mid": 27595.86893,
+          "low": 19747.75433,
+          "high": 39516.36776
+        },
+        "v9": {
+          "mid": 27595.86893,
+          "low": 12357.87254,
+          "high": 39516.36776,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 1242.59938,
+          "low": 0,
+          "high": 83237.40328
+        },
+        "destination": {
+          "mid": 1412.66191,
+          "low": 0,
+          "high": 83407.46581
+        },
+        "both": {
+          "mid": 2795.19902,
+          "low": 0,
+          "high": 84790.00292
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "758",
+      "name": "Saint-Ambroise",
+      "line": "METRO 9",
+      "focus": [
+        "75111"
+      ],
+      "target": 9630,
+      "pred": {
+        "residents": {
+          "mid": 31257.17831,
+          "low": 20124.35909,
+          "high": 48831.00372
+        },
+        "v8": {
+          "mid": 29982.9303,
+          "low": 21455.94846,
+          "high": 42934.56035
+        },
+        "v9": {
+          "mid": 29982.9303,
+          "low": 12881.27086,
+          "high": 42934.56035,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 6224.05437,
+          "low": 0,
+          "high": 88218.85827
+        },
+        "destination": {
+          "mid": 4541.79303,
+          "low": 0,
+          "high": 86536.59693
+        },
+        "both": {
+          "mid": 11150.04612,
+          "low": 0,
+          "high": 93144.85002
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "43",
+      "name": "Avenue Émile Zola",
+      "line": "METRO 10",
+      "focus": [],
+      "target": 5078,
+      "pred": {
+        "residents": {
+          "mid": 32020.33515,
+          "low": 20615.70358,
+          "high": 50023.23271
+        },
+        "v8": {
+          "mid": 30442.88821,
+          "low": 21785.09685,
+          "high": 43593.20481
+        },
+        "v9": {
+          "mid": 30442.88821,
+          "low": 12979.6984,
+          "high": 43593.20481,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 24666.90168,
+          "low": 0,
+          "high": 106661.70558
+        },
+        "origin": {
+          "mid": 25992.99873,
+          "low": 0,
+          "high": 107987.80263
+        },
+        "destination": {
+          "mid": 26054.38144,
+          "low": 0,
+          "high": 108049.18534
+        },
+        "both": {
+          "mid": 27380.4785,
+          "low": 0,
+          "high": 109375.2824
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "155",
+      "name": "Charles Michels",
+      "line": "METRO 10",
+      "focus": [],
+      "target": 13050,
+      "pred": {
+        "residents": {
+          "mid": 28014.81378,
+          "low": 18036.82235,
+          "high": 43765.67399
+        },
+        "v8": {
+          "mid": 27516.32543,
+          "low": 19690.83256,
+          "high": 39402.4641
+        },
+        "v9": {
+          "mid": 27516.32543,
+          "low": 12340.04926,
+          "high": 39402.4641,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "additional",
+      "key": "871",
+      "name": "Vaneau",
+      "line": "METRO 10",
+      "focus": [],
+      "target": 3554,
+      "pred": {
+        "residents": {
+          "mid": 16658.12225,
+          "low": 10725.02549,
+          "high": 26023.87271
+        },
+        "v8": {
+          "mid": 19903.11178,
+          "low": 14242.77535,
+          "high": 28500.59502
+        },
+        "v9": {
+          "mid": 19903.11178,
+          "low": 10494.99331,
+          "high": 28500.59502,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "additional",
+      "key": "275",
+      "name": "Europe",
+      "line": "METRO 3",
+      "focus": [],
+      "target": 5553,
+      "pred": {
+        "residents": {
+          "mid": 17677.99251,
+          "low": 11381.65019,
+          "high": 27617.14795
+        },
+        "v8": {
+          "mid": 20644.0882,
+          "low": 14773.02212,
+          "high": 29561.64864
+        },
+        "v9": {
+          "mid": 20644.0882,
+          "low": 10688.56808,
+          "high": 29561.64864,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": null,
+        "destination": null,
+        "both": null
+      }
+    },
+    {
+      "set": "additional",
+      "key": "718",
+      "name": "Quai de la Rapée",
+      "line": "METRO 5",
+      "focus": [],
+      "target": 3390.5,
+      "pred": {
+        "residents": {
+          "mid": 10202.9981,
+          "low": 6569.01258,
+          "high": 15939.46303
+        },
+        "v8": {
+          "mid": 15591.64544,
+          "low": 11157.46652,
+          "high": 22326.71841
+        },
+        "v9": {
+          "mid": 15591.64544,
+          "low": 9288.97192,
+          "high": 22326.71841,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 38.0565,
+          "low": 0,
+          "high": 82032.8604
+        },
+        "origin": {
+          "mid": 54.23246,
+          "low": 0,
+          "high": 82049.03636
+        },
+        "destination": {
+          "mid": 38.0565,
+          "low": 0,
+          "high": 82032.8604
+        },
+        "both": {
+          "mid": 54.23246,
+          "low": 0,
+          "high": 82049.03636
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "253",
+      "name": "Église de Pantin",
+      "line": "METRO 5",
+      "focus": [],
+      "target": 12678,
+      "pred": {
+        "residents": {
+          "mid": 10373.63512,
+          "low": 6678.87409,
+          "high": 16206.03786
+        },
+        "v8": {
+          "mid": 9929.55627,
+          "low": 7105.64463,
+          "high": 14218.79479
+        },
+        "v9": {
+          "mid": 9929.55627,
+          "low": 7105.64463,
+          "high": 14218.79479,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 1941.23307,
+          "low": 0,
+          "high": 83936.03697
+        },
+        "origin": {
+          "mid": 1984.09548,
+          "low": 0,
+          "high": 83978.89938
+        },
+        "destination": {
+          "mid": 1757.41706,
+          "low": 0,
+          "high": 83752.22096
+        },
+        "both": {
+          "mid": 1800.299,
+          "low": 0,
+          "high": 83795.1029
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "459",
+      "name": "Les Gobelins",
+      "line": "METRO 7",
+      "focus": [
+        "75113"
+      ],
+      "target": 11528,
+      "pred": {
+        "residents": {
+          "mid": 24629.38035,
+          "low": 15857.17333,
+          "high": 38476.83727
+        },
+        "v8": {
+          "mid": 25327.35644,
+          "low": 18124.39441,
+          "high": 36267.93321
+        },
+        "v9": {
+          "mid": 25327.35644,
+          "low": 11839.04322,
+          "high": 36267.93321,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 3368.64481,
+          "low": 0,
+          "high": 85363.44871
+        },
+        "destination": {
+          "mid": 3809.77199,
+          "low": 0,
+          "high": 85804.57589
+        },
+        "both": {
+          "mid": 7633.47328,
+          "low": 0,
+          "high": 89628.27718
+        }
+      }
+    },
+    {
+      "set": "additional",
+      "key": "842",
+      "name": "Sully-Morland",
+      "line": "METRO 7",
+      "focus": [],
+      "target": 6096,
+      "pred": {
+        "residents": {
+          "mid": 13797.92196,
+          "low": 8883.53816,
+          "high": 21555.57267
+        },
+        "v8": {
+          "mid": 17878.33512,
+          "low": 12793.83413,
+          "high": 25601.18209
+        },
+        "v9": {
+          "mid": 17878.33512,
+          "low": 9946.84182,
+          "high": 25601.18209,
+          "model": "v8"
+        },
+        "centre": {
+          "mid": 305.87813,
+          "low": 0,
+          "high": 82300.68203
+        },
+        "origin": {
+          "mid": 746.06757,
+          "low": 0,
+          "high": 82740.87147
+        },
+        "destination": {
+          "mid": 248.89106,
+          "low": 0,
+          "high": 82243.69496
+        },
+        "both": {
+          "mid": 713.95007,
+          "low": 0,
+          "high": 82708.75397
+        }
+      }
+    },
+    {
+      "set": "unseen",
+      "key": "764",
+      "name": "Saint-Fargeau",
+      "line": "METRO 3bis",
+      "focus": [
+        "75120"
+      ],
+      "target": 2049.5,
+      "pred": {
+        "residents": {
+          "mid": 27364.25723,
+          "low": 17617.97349,
+          "high": 42749.3529
+        },
+        "v8": {
+          "mid": 26877.36898,
+          "low": 19233.59184,
+          "high": 38487.49969
+        },
+        "v9": {
+          "mid": 26877.36898,
+          "low": 12195.93361,
+          "high": 38487.49969,
+          "model": "v8"
+        },
+        "centre": null,
+        "origin": {
+          "mid": 3825.77213,
+          "low": 0,
+          "high": 85820.57603
+        },
+        "destination": {
+          "mid": 1471.01651,
+          "low": 0,
+          "high": 83465.82041
+        },
+        "both": {
+          "mid": 5351.60719,
+          "low": 0,
+          "high": 87346.41109
+        }
+      }
+    }
+  ]
+}

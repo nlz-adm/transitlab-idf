@@ -1,0 +1,120 @@
+{
+  "kind": "derived",
+  "year": 2022,
+  "inputs": {
+    "residents11.zip": "f4aefb7fab425b9f7eb802e2afb475908bbf2186e0d88f542cf7a67fc70623cb",
+    "FST2026_D2.xlsx": "4fdfdf6b64bd39b623018e86f322e7ed18b9af88633addee00cb68a6ddd89883"
+  },
+  "zones": {
+    "75111": {
+      "iris": 63,
+      "inhabited": 63,
+      "population": 139951,
+      "variationPct": {
+        "P22_ACTOCC15P": 3.5263,
+        "C22_ACTOCC15P_TCOM": 6.2905
+      }
+    },
+    "75113": {
+      "iris": 73,
+      "inhabited": 71,
+      "population": 177699,
+      "variationPct": {
+        "P22_ACTOCC15P": 4.5145,
+        "C22_ACTOCC15P_TCOM": 7.3786
+      }
+    },
+    "75114": {
+      "iris": 59,
+      "inhabited": 59,
+      "population": 137549,
+      "variationPct": {
+        "P22_ACTOCC15P": 5.3866,
+        "C22_ACTOCC15P_TCOM": 7.1548
+      }
+    },
+    "75116": {
+      "iris": 83,
+      "inhabited": 79,
+      "population": 159697,
+      "variationPct": {
+        "P22_ACTOCC15P": 3.032,
+        "C22_ACTOCC15P_TCOM": 7.407
+      }
+    },
+    "75119": {
+      "iris": 75,
+      "inhabited": 72,
+      "population": 178336,
+      "variationPct": {
+        "P22_ACTOCC15P": 5.3838,
+        "C22_ACTOCC15P_TCOM": 6.7612
+      }
+    },
+    "75120": {
+      "iris": 73,
+      "inhabited": 73,
+      "population": 187656,
+      "variationPct": {
+        "P22_ACTOCC15P": 6.1192,
+        "C22_ACTOCC15P_TCOM": 6.5407
+      }
+    },
+    "92012": {
+      "iris": 42,
+      "inhabited": 42,
+      "population": 120185,
+      "variationPct": {
+        "P22_ACTOCC15P": 3.5101,
+        "C22_ACTOCC15P_TCOM": 7.3606
+      }
+    },
+    "93008": {
+      "iris": 19,
+      "inhabited": 19,
+      "population": 55262,
+      "variationPct": {
+        "P22_ACTOCC15P": 4.61,
+        "C22_ACTOCC15P_TCOM": 8.7292
+      }
+    },
+    "93027": {
+      "iris": 14,
+      "inhabited": 14,
+      "population": 47080,
+      "variationPct": {
+        "P22_ACTOCC15P": 4.8373,
+        "C22_ACTOCC15P_TCOM": 7.2114
+      }
+    },
+    "94076": {
+      "iris": 21,
+      "inhabited": 21,
+      "population": 58132,
+      "variationPct": {
+        "P22_ACTOCC15P": 5.3158,
+        "C22_ACTOCC15P_TCOM": 8.7404
+      }
+    }
+  },
+  "districts800m": {
+    "BPP": {
+      "name": "Bobigny – Pablo Picasso",
+      "population": 23000,
+      "paidJobs": 26198,
+      "paidJobsPer100Residents": 113.904
+    },
+    "PDS": {
+      "name": "Pont de Sèvres",
+      "population": 23940,
+      "paidJobs": 34256,
+      "paidJobsPer100Residents": 143.091
+    },
+    "VLA": {
+      "name": "Villejuif – Louis Aragon",
+      "population": 26700,
+      "paidJobs": 9543,
+      "paidJobsPer100Residents": 35.742
+    }
+  }
+}
