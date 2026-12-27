@@ -1,0 +1,131 @@
+{
+  "cpu": "AMD Ryzen 5 5500U with Radeon Graphics",
+  "node": "v24.15.0",
+  "platform": "win32",
+  "centre": {
+    "scans": 2781,
+    "queries": 276183,
+    "loadMs": 1647,
+    "walkMs": 1798,
+    "routeMs": 66382,
+    "elapsedMs": 69827,
+    "cpuMs": 76281,
+    "peakMiB": 847
+  },
+  "both": {
+    "scans": 4248,
+    "queries": 2122278,
+    "loadMs": 1422,
+    "walkMs": 5386,
+    "routeMs": 132415,
+    "elapsedMs": 139222,
+    "cpuMs": 141891,
+    "peakMiB": 922
+  },
+  "origin": {
+    "scans": 4248,
+    "queries": 703074,
+    "loadMs": 1484,
+    "walkMs": 5279,
+    "routeMs": 130199,
+    "elapsedMs": 136962,
+    "cpuMs": 139329,
+    "peakMiB": 907
+  },
+  "destination": {
+    "scans": 2784,
+    "queries": 1050126,
+    "loadMs": 1433,
+    "walkMs": 5468,
+    "routeMs": 64138,
+    "elapsedMs": 71040,
+    "cpuMs": 73187,
+    "peakMiB": 898
+  },
+  "local": {
+    "scans": 1539,
+    "queries": 96021,
+    "loadMs": 1782,
+    "walkMs": 8096,
+    "routeMs": 99704,
+    "elapsedMs": 109582,
+    "cpuMs": 111125,
+    "peakMiB": 827
+  },
+  "noBus": {
+    "scans": 2781,
+    "queries": 276183,
+    "loadMs": 2261,
+    "walkMs": 2450,
+    "routeMs": 58838,
+    "elapsedMs": 63549,
+    "cpuMs": 66265,
+    "peakMiB": 841
+  },
+  "noChange": {
+    "scans": 2781,
+    "queries": 276183,
+    "loadMs": 1516,
+    "walkMs": 1763,
+    "routeMs": 72775,
+    "elapsedMs": 76054,
+    "cpuMs": 76844,
+    "peakMiB": 825
+  },
+  "split": {
+    "scans": 2781,
+    "queries": 276183,
+    "loadMs": 2250,
+    "walkMs": 2030,
+    "routeMs": 79502,
+    "elapsedMs": 83783,
+    "cpuMs": 90297,
+    "peakMiB": 881
+  },
+  "school": {
+    "scans": 2778,
+    "queries": 99651,
+    "loadMs": 2363,
+    "walkMs": 1800,
+    "routeMs": 118258,
+    "elapsedMs": 122421,
+    "cpuMs": 129469,
+    "peakMiB": 858
+  },
+  "residents": {
+    "initMs": 278.11,
+    "times": [
+      56.58,
+      45.83,
+      36.75,
+      33.94,
+      27.84
+    ],
+    "medianMs": 36.75,
+    "peakMiB": 144
+  },
+  "v8": {
+    "initMs": 252.63,
+    "times": [
+      74.1,
+      64.47,
+      61.16,
+      59.62,
+      55
+    ],
+    "medianMs": 61.16,
+    "peakMiB": 146
+  },
+  "v9": {
+    "initMs": 263.61,
+    "times": [
+      64.88,
+      67.88,
+      76.3,
+      62.82,
+      43.94
+    ],
+    "medianMs": 64.88,
+    "peakMiB": 147
+  }
+}
