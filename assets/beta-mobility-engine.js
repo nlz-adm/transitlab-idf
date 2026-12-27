@@ -96,3 +96,56 @@ export function scan(network, access, departure, limit, allowBus=true) {
       bus:steps.some(s=>s.bus),steps,kind:'simulated'};
   };
 }
+
+/**
+ * Variante de service explicite, sans supposer la desserte d’un tracé projeté.
+ * IDs de quais existants ou nouveaux indices contigus à partir de size.
+ * Fournir les temps d’accès et de sortie pour tout nouveau point concerné.
+ */
+export function scenario(base, additions){
+  const {newStops=0,transfers=[],services=[],removedRuns=[]}=additions;
+  if(!Number.isSafeInteger(newStops)||newStops<0)throw Error('Nombre de quais invalide');
+  const removed=new Set(removedRuns);
+  for(const id of removed)if(!Number.isInteger(id)||id<0||id>=base.runs)throw Error('Mission inconnue');
+  const edges=[];
+  for(const [k,{bus,stops}] of services.entries()){
+    if(typeof bus!=='boolean'||stops.length<2)throw Error('Mission de projet incomplète');
+    for(let i=1;i<stops.length;i++){
+      const a=stops[i-1],b=stops[i];
+      if(![a.dep,b.arr].every(Number.isSafeInteger)||!Number.isInteger(a.stop)||!Number.isInteger(b.stop)||
+         a.stop<0||b.stop<0||a.stop>=base.size+newStops||b.stop>=base.size+newStops||
+         b.arr<a.dep||i>1&&a.dep<a.arr||a.dep<0||b.arr>0xffffffff)throw Error('Chronologie du projet invalide');
+      edges.push([a.dep,b.arr,a.stop,b.stop,base.runs+k,(bus?4:0)+(a.pickup===false?0:1)+(b.drop===false?0:2)]);
+    }
+  }
+  edges.sort((a,b)=>a[0]-b[0]);
+  const result=new Uint32Array(base.events.length+6*edges.length);
+  let i=0,k=0,next=0;
+  while(i<base.events.length||k<edges.length){
+    if(i===base.events.length||k<edges.length&&edges[k][0]<base.events[i]){
+      result.set(edges[k++],next);next+=6;
+    }else{
+      if(!removed.has(base.events[i+4])){
+        for(let j=0;j<6;j++)result[next++]=base.events[i+j];
+      }
+      i+=6;
+    }
+  }
+  // Aucun remplacement implicite des minima GTFS existants.
+  if(transfers.some(([u,v])=>u<base.size&&v<base.size))throw Error('Transfert entre quais existants');
+  return timetable({size:base.size+newStops,runs:base.runs+services.length,
+    events:result.subarray(0,next),transfers:base.transfers.concat(transfers),sameStopSeconds:base.sameStopSeconds});
+}
+
+export function compareServices(base,plan,query){
+  const before=timetable(base),after=scenario(base,plan);
+  const {access,exit,direct=null,addedAccess=[],addedExit=[],departures,limit}=query;
+  if(!departures?.length)throw Error('Départs requis');
+  for(const [id] of [...addedAccess,...addedExit])if(id<base.size)
+    throw Error('Les raccordements du scénario ne concernent que les nouveaux quais');
+  return departures.map(departure=>{
+    const a=scan(before,access,departure,limit)(exit,direct);
+    const b=scan(after,access.concat(addedAccess),departure,limit)(exit.concat(addedExit),direct);
+    return {departure,before:a,after:b,secondsSaved:a&&b?a.duration-b.duration:null,kind:'simulated'};
+  });
+}

@@ -1,8 +1,10 @@
 # Étalonnage de la pré-étude · décembre 2026
 
+> **Bêta 10** · [Calcul des itinéraires et données dérivées](MOBILITE_BETA10.md) · [Contrôles sur les observations](VALIDATION_BETA10.md). Ces diagnostics expérimentaux restent séparés des estimations affichées ci-dessous.
+
 > Voir le [deuxième audit scientifique](AUDIT_BETA9.md) pour les résultats par projet, les exclusions et les limites de transfert de la bêta 9.
 
-[Essayer la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=9) · [Terrain, population et hypothèses de départ](BETA_ETUDES.md)
+[Essayer la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=10) · [Terrain, population et hypothèses de départ](BETA_ETUDES.md)
 
 Dans **Faisabilité**, ouvrir **Références et précision des tests**. Les résultats utilisent les observations disponibles dans le navigateur sans nouvelle requête à une API de transport. Les données décrivent des projets en service. Elles ne prédisent ni l’année d’ouverture ni le coût final.
 

@@ -1,6 +1,8 @@
 # Bilan socio-économique conditionnel
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=9) · [Audit et résultats](AUDIT_BETA9.md) · [Coûts et hypothèses](BETA_ETUDES.md) · [Mobilités](MOBILITES.md)
+> **Bêta 10** · [Calcul des itinéraires et données dérivées](MOBILITE_BETA10.md) · [Contrôles sur les observations](VALIDATION_BETA10.md). Ces diagnostics expérimentaux restent séparés des estimations affichées ci-dessous.
+
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=10) · [Audit et résultats](AUDIT_BETA9.md) · [Coûts et hypothèses](BETA_ETUDES.md) · [Mobilités](MOBILITES.md)
 
 **Aucune rentabilité automatique.** Choisir une variante de travaux dans **Modifier les hypothèses**, puis saisir dans **Ajuster le bilan** les écarts entre deux situations cohérentes, avec et sans projet. Documenter les sources du scénario séparément. Les réglages de l’onglet sont temporaires. Un champ vide est inconnu, y compris si la case correspondante valait zéro dans une autre étude. La comparaison entre projets reprend le dernier état de chaque tracé. Vérifier les hypothèses avant de comparer.
 

@@ -1,8 +1,10 @@
 # Domicile-travail, accès aux emplois et fréquentation
 
+> **Bêta 10** · [Calcul des itinéraires et données dérivées](MOBILITE_BETA10.md) · [Contrôles sur les observations](VALIDATION_BETA10.md). Ces diagnostics expérimentaux restent séparés des estimations affichées ci-dessous.
+
 > Voir le [deuxième audit scientifique](AUDIT_BETA9.md) pour les résultats par projet, les exclusions et les limites de transfert de la bêta 9.
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=9) · [Étude de terrain](BETA_ETUDES.md) · [Références de fréquentation et de coût](ETALONNAGE.md)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=10) · [Étude de terrain](BETA_ETUDES.md) · [Références de fréquentation et de coût](ETALONNAGE.md)
 
 Dans **Faisabilité**, analyser un projet puis ouvrir **Domicile-travail · temps simulés**. Choisir un arrêt et une direction. Chaque ligne du tableau s’ouvre pour comparer les trajets et situer les deux points sur la carte.
 

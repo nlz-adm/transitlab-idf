@@ -1,8 +1,10 @@
 # Atelier de lignes · bêta indépendante
 
+> **Bêta 10** · [Calcul des itinéraires et données dérivées](MOBILITE_BETA10.md) · [Contrôles sur les observations](VALIDATION_BETA10.md). Ces diagnostics expérimentaux restent séparés des estimations affichées ci-dessous.
+
 > Voir le [deuxième audit scientifique](AUDIT_BETA9.md) pour les résultats par projet, les exclusions et les limites de transfert de la bêta 9.
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=9)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=10)
 
 [Résultats de l’audit scientifique, erreurs et limites](AUDIT_SCIENTIFIQUE.md)
 

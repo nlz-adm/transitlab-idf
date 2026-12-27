@@ -50,7 +50,7 @@ export function adjacency(size,edges,reverse=false){
   };
 }
 
-export function footpaths(zones,entries,cfg,graph,backward){
+export function footpaths(zones,entries,cfg,graph,backward,origins=zones){
   const stops=new Map(),dest=new Map();
   function add(map,key,info){
     if(!map.has(key))map.set(key,[]);
@@ -61,10 +61,10 @@ export function footpaths(zones,entries,cfg,graph,backward){
   const speed=100*cfg.walkingMps,reach=100*cfg.accessM,max=100*cfg.directM;
   if(![max,speed,reach].every(n=>Number.isFinite(n)&&n>0))throw Error('Profil piéton requis');
   const output={};
-  for(const [z,{snap}] of Object.entries(zones)){
+  for(const [z,{snap}] of Object.entries(origins)){
     if(!snap)continue;
     const row=output[z]={direct:{},in:[],out:[]};
-    for(const forward of [true,false]){
+    for(const forward of backward?[true,false]:[true]){
       const best=new Map(),network=forward?graph:backward;
       network(snap[0],snap[1],forward?Math.max(max,reach):reach,(node,d)=>{
         if(forward&&dest.has(node))for(const [target,offset] of dest.get(node)){

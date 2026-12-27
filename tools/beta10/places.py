@@ -119,6 +119,10 @@ def places(raw, out, cfg):
         return [int(i),int(round(dist*100))]
     for row in areas.values():
         row['snap'] = snap(row['xy'],'zone')
+    # Contrôle de sensibilité géographique. Il ne modifie aucun repère communal.
+    iris = {code:dict(zone=z,population=pop,snap=snap(pt,'iris'))
+            for z,rows in groups.items() if z in areas for pop,pt,code,area in rows if pop>0}
+    write(out/'iris.json',iris)
     for key,(x,y,paths) in offer['entries'].items():
         offer['entries'][key].append(snap(to_m.transform(x,y),'entry'))
     write(out/'zones.json',areas)
