@@ -1,0 +1,95 @@
+{
+  "counts": {
+    "osm": {
+      "arcs": 8108470,
+      "bannedNodes": 22608,
+      "cuts": 8481,
+      "excludedWays": 111016,
+      "vertices": 3659464,
+      "ways": 819434
+    },
+    "timestamp": "2026-01-01T21:21:30Z",
+    "offer": {
+      "busRuns": 25182,
+      "entries": 32944,
+      "events": 506333,
+      "missingRailEntrances": 1,
+      "noSelfRule": 31716,
+      "pathsOutside": 1195,
+      "railRuns": 5035,
+      "rejectedTrips": 12,
+      "services": 403,
+      "stops": 31716,
+      "stopsWithPaths": 1288,
+      "surfacePoints": 30425,
+      "transfers": 166313,
+      "transfersOutside": 26736
+    },
+    "snapping": {
+      "entryFar": 144,
+      "entryLinked": 32773,
+      "entryWater": 27,
+      "irisFar": 383,
+      "irisLinked": 4797,
+      "irisWater": 28,
+      "zoneFar": 278,
+      "zoneLinked": 999,
+      "zoneWater": 8
+    },
+    "iris": 5264,
+    "matching": {
+      "development": 3077,
+      "flows": 4035,
+      "holdout": 958,
+      "unmatched": 0
+    },
+    "pairs": 120918,
+    "internal": 5653560.20624,
+    "externalToRegion": 432271.1279,
+    "externalFromRegion": 107277.74922,
+    "jobsResidual": -0.00284,
+    "pathCheck": {
+      "tooFar": 37744,
+      "unsnapped": 280,
+      "excluded": 2028,
+      "paired": 97964,
+      "medianNetworkToStraight": 1.35664,
+      "p90NetworkToStraight": 1.99296,
+      "eligibleRatio": 76260,
+      "proxy": {
+        "n": 97964,
+        "mae": 15.82273,
+        "mdape": 3.36391,
+        "relativeN": 97964,
+        "bias": -12.04091,
+        "min": -789,
+        "max": 58,
+        "covered": null,
+        "coverage": null,
+        "band": null,
+        "meanWidth": null
+      },
+      "walking": {
+        "n": 97964,
+        "mae": 165.91809,
+        "mdape": 52.36593,
+        "relativeN": 97964,
+        "bias": -158.08007,
+        "min": -391,
+        "max": 835,
+        "covered": null,
+        "coverage": null,
+        "band": null,
+        "meanWidth": null
+      }
+    }
+  },
+  "saved": {
+    "mobility": "1e0cef6e76c42ce2c5a84056bdffc416496aef5491559bae1370d75a4176f08c",
+    "iris": "e5a58a93d62ad5c438a6fceb618ebdf17336fc4fe19de63c933e166e132b3166",
+    "exposures": "c7f0668bea6c3b8576a8a5c61d2a56c51c0ce25129c4acf41765ae1c88fdd580",
+    "metro": "2941d35ad7e90cfc8214c225dbea85ea2cb1e7067e2d33cfda20a08a4635763d",
+    "development": "ce337d4602ec62e92341865f0076bba1067ee5d9744fb07f9e4eee423f8642c4",
+    "holdout": "152b7b4e2b84fda1f1b6ca1e0293f152b5fc75adceac4f0f851c633966c515f9"
+  }
+}

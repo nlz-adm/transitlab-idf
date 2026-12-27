@@ -1,0 +1,7 @@
+numpy==2.5.5
+scipy==1.18.1
+shapely==2.2.0
+pyproj==3.8.0
+polars==2.2.0
+fastexcel==0.22.0
+osmium==4.4.0

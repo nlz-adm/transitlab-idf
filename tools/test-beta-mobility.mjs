@@ -93,3 +93,5 @@ test('Un doublon de coordonnées ne crée pas une attente fictive, une boucle re
   assert.deepEqual(one.edges.slice(-3),twice.edges.slice(-3));
   assert.equal(graph([a,b,c,a]),null);
 });
+
+import './beta10/test.mjs';

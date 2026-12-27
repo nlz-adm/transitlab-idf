@@ -4,11 +4,17 @@ import {decode} from './rail-motion.js?v=9';
 
 import {commuteStudy} from './beta-commutes.js?v=9';
 import {buildNetwork} from './beta-routing.js?v=9';
+import {mobilityContext} from './beta-mobility-context.js?v=10';
 let network;
+async function context(codes){
+  const [data,areas]=await Promise.all([read('./beta10/mobility.txt'),read('./beta10/iris.txt')]);
+  return mobilityContext(data,areas,codes);
+}
 const files=new Map();
 function read(path) {
   if(!files.has(path)) files.set(path, (async()=>{
-    const r=await fetch(new URL(path,import.meta.url));
+    const r=await fetch(new URL(path,import.meta.url),
+      path.startsWith('./beta10/')&&typeof globalThis.AbortSignal?.timeout==='function'?{signal:AbortSignal.timeout(6000)}:{});
     if(!r.ok) throw Error(path);
     if(path.endsWith('.txt')) {
       const raw=await decode(await r.text());
@@ -24,6 +30,16 @@ function read(path) {
 self.onmessage=async({data})=>{
   const {id,paths}=data;
   try {
+    if(data.type==='service'){
+      const {compareServices}=await import('./beta-mobility-engine.js?v=10');
+      self.postMessage({id,result:compareServices(data.base,data.plan,data.query)});
+      return;
+    }
+    if(data.type==='mobility'){
+      if(!Array.isArray(data.zones)||!data.zones.every(s=>typeof s==='string'))throw Error('Territoires invalides');
+      self.postMessage({id,result:await context(data.zones)});
+      return;
+    }
     validate(data);
     const {departments}=await read('./population-iris-index.json');
     const points=paths.flat();
@@ -45,6 +61,8 @@ self.onmessage=async({data})=>{
       if(rail)network ||= buildNetwork(rail);
       result.commutes=commuteStudy(result,data,network,flows);
     } catch { result.commutes=null; }
+    // Diagnostic facultatif, sans transformation des minutes du projet ni de la demande.
+    if(data.includeMobility===true)result.mobility=await context(result.zones).catch(()=>null);
     self.postMessage({id,result});
   } catch(e) {
     self.postMessage({id,error:/^(Ajoute|Limite|Tracé|Tronçons|Coordonnées|Arrêts|Choisis|Rayon)/.test(e.message)?e.message:

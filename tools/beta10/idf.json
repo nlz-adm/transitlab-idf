@@ -1,0 +1,138 @@
+{
+  "id": "fr-idf-10",
+  "crs": "EPSG:2154",
+  "departments": [
+    "75",
+    "77",
+    "78",
+    "91",
+    "92",
+    "93",
+    "94",
+    "95"
+  ],
+  "holdout": [
+    "77",
+    "93"
+  ],
+  "date": "20270105",
+  "departures": [
+    27000,
+    28800,
+    30600
+  ],
+  "limit": 5400,
+  "walkingMps": 1.25,
+  "maxSnapM": 100,
+  "accessM": 1500,
+  "directM": 2000,
+  "sameStopSeconds": 120,
+  "railTypes": [
+    "0",
+    "1",
+    "2",
+    "7"
+  ],
+  "busTypes": [
+    "3"
+  ],
+  "walkingWays": [
+    "footway",
+    "pedestrian",
+    "path",
+    "steps",
+    "living_street",
+    "residential",
+    "service",
+    "track",
+    "unclassified",
+    "tertiary",
+    "tertiary_link",
+    "secondary",
+    "secondary_link",
+    "primary",
+    "primary_link",
+    "road"
+  ],
+  "areaRemap": {
+    "93059": "93066"
+  },
+  "sources": {
+    "idf-260101.osm.pbf": [
+      "https://download.geofabrik.de/europe/france/ile-de-france/ile-de-france-260101.osm.pbf",
+      "2c2835b5e99c185d88a26e98ec0190cd601ee3c7b2a709e10e3211ed0df19411",
+      "OpenStreetMap contributors · ODbL 1.0 · Geofabrik 2026-01-01"
+    ],
+    "gtfs-idfm.zip": [
+      "https://eu.ftp.opendatasoft.com/stif/GTFS/IDFM-gtfs.zip",
+      "7ac63e51c039e8e1f52ad5c799ba533b603430637ac108d530493b5c7ec8bda0",
+      "Île-de-France Mobilités · Licence Mobilité · 2026-12-23"
+    ],
+    "flux2023.zip": [
+      "https://www.insee.fr/fr/statistiques/fichier/8998300/base-flux-mobilite-domicile-lieu-travail-2023_csv.zip",
+      "ab658d314dca0ad7e15aa21cf50deca8153c29d86c8a9adb95cb4b5a8d68a25c",
+      "Insee · RP 2023 · Licence Ouverte 2.0"
+    ],
+    "RP2023_mobpro.parquet": [
+      "https://www.insee.fr/fr/statistiques/fichier/9004795/RP2023_mobpro.parquet",
+      "faeda03db90956107cc9f63f2efe5fc967c8819a2adf316b6da6c0f7fb79ed7d",
+      "Insee · RP 2023 · Licence Ouverte 2.0 · validation uniquement"
+    ],
+    "gares-idfm.geojson": [
+      "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/emplacement-des-gares-idf/exports/geojson",
+      "f52748717f5379f0a7ab8357a9c4397dc1ce93112c24f1fa0dc59fbe94ad6715",
+      "Île-de-France Mobilités · Licence Ouverte 2.0 · 2026-12-21 · gzip"
+    ],
+    "cal-ferre.zip": [
+      "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/histo-validations-reseau-ferre/files/f23d8b3b613b51008b8419a33a47e0cf",
+      "4d2ad8d00d974cf6e4d24bcf4256e658acd160d68a32272c7286b6bf765eaefc",
+      "Île-de-France Mobilités · ODbL 1.0 · 2025"
+    ]
+  },
+  "surfaceTypes": [
+    "0"
+  ],
+  "minWorkers": 200,
+  "minRecords": 30,
+  "ridge": 0.01,
+  "sensitivityQuantile": 0.9,
+  "stationStudy": {
+    "RER": {
+      "held": [
+        "RER D"
+      ],
+      "baseline": "p800"
+    },
+    "TRAIN": {
+      "held": [
+        "TRAIN J",
+        "TRAIN N"
+      ],
+      "baseline": "p1500"
+    }
+  },
+  "stopPrefix": "IDFM:monomodalStopPlace:",
+  "metroHoldout": [
+    "METRO 2",
+    "METRO 6"
+  ],
+  "repositoryInputs": {
+    "assets/etudes/reseau.txt": "8f9431a38d44a4b21ec925bfcebe23ded41781b0369e92904348cd7bf58d0347",
+    "assets/etudes/communes.txt": "2279174f0e4eef9d62c8147e49157689f43b25ceaf66ab7ffe2023decdac4a24",
+    "assets/network-data.json": "426fb853b30200f7406e859db0fa0c35a6acace1c6493fb505f031e40cf357e6",
+    "tools/fixtures/suburban-2025.json": "b1c940e0e4972252b2dc92b863aff0c5579fd69e7808fe3b41fc89a8fb16c141",
+    "docs/validation-metro.json": "9734c5d36c835cd367571df3db1aa7017802ffad5ba4d0962a2cf6aebaf2ce78",
+    "assets/beta-observed.js": "1803159af36524989411fc263d3a23f8a9ed4777c7d8e4169058b8188661c223",
+    "tools/fixtures/metro-reserve.json": "3177b72438f82e0769bf8918ddf30f9ef03c3284b9032ab958fee92fb951ddcf",
+    "tools/audit-beta-holdout.mjs": "c13156d6c51abe4d468f1bf73d9adb7295eaef869b385266d6162f2dee34d33d",
+    "assets/hydrography.geojson.gz": "32a9b859c2dcba681d68c2b4fa44701b71795d85c0a09a554055e0259b0d655c",
+    "assets/population-iris/75.geojson.gz": "e83ad459577009c25b3298088946df4481e30fd3d22576dc2b1557208a5ac5df",
+    "assets/population-iris/77.geojson.gz": "48e235f497a5d6ef8b44ea4c927e7b5500a4bd1f75902899ad1819b087955a33",
+    "assets/population-iris/78.geojson.gz": "4b246bf5966892c4b3b6e57cf424dae577e68573ec894afa6e6d6c517b3f2f64",
+    "assets/population-iris/91.geojson.gz": "2ea9dc2089408d5a0c6d2d79aba0bb3a0a74709a29053c9ecac62005fe118ffc",
+    "assets/population-iris/92.geojson.gz": "3bf96628a21cbe15ba8407b051ccc971a5610083fb864d7e2e94b39f411f1d43",
+    "assets/population-iris/93.geojson.gz": "302e6a30804d2ffe3a299f2788795061e68a300f83dc244859ceba873ebec508",
+    "assets/population-iris/94.geojson.gz": "7cfa432b7bb9869bdf7ac15e7649bbaa4e7b3d5303f50fb8487cb3d4e2469459",
+    "assets/population-iris/95.geojson.gz": "b80d3d11ff0f1f8685ccc6531dc9387e901bb094f1ff1d7442c376226b916167"
+  }
+}
