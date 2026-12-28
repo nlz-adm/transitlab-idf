@@ -106,8 +106,9 @@ export function carbonInventory(cfg) {
   const annualCo2BenefitM=annualCo2Tonnes===null?null:annualCo2Tonnes*carbonPrice/1e6;
   const delay=nonnegative(constructionTonnes)&&annualCo2Tonnes>0?
     constructionTonnes/annualCo2Tonnes:null;
-  const carbonPayback=delay!==null && delay<=horizon?delay:null;
-  const horizonTonnes=annualCo2Tonnes!==null && nonnegative(constructionTonnes) && nonnegative(endTonnes)?
+  const validHorizon=Number.isInteger(horizon)&&horizon>0;
+  const carbonPayback=validHorizon && delay!==null && delay<=horizon?delay:null;
+  const horizonTonnes=validHorizon && annualCo2Tonnes!==null && nonnegative(constructionTonnes) && nonnegative(endTonnes)?
     annualCo2Tonnes*horizon-constructionTonnes-endTonnes:null;
   return {carTonnes,annualCo2Tonnes,annualCo2BenefitM,carbonPayback,horizonTonnes};
 }

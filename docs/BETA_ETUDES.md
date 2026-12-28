@@ -4,7 +4,7 @@
 
 > Voir le [deuxième audit scientifique](AUDIT_BETA9.md) pour les résultats par projet, les exclusions et les limites de transfert de la bêta 9.
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=10)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=12) · [Arbitrage des variantes, calculs et contrôles](ARBITRAGE_BETA.md) · [Limites de la fréquentation](AUDIT_BETA11.md)
 
 [Résultats de l’audit scientifique, erreurs et limites](AUDIT_SCIENTIFIQUE.md)
 
@@ -13,14 +13,15 @@
 1. Dans **Extension**, choisir une ligne en service puis un terminus ou une gare de bifurcation. Le départ reste verrouillé. La couleur et le mode sont ceux de la ligne existante.
 2. Cliquer sur la carte pour ajouter des arrêts. Le champ de raccordement permet aussi de sélectionner précisément une gare. Le tracé d’origine reste intact. Le bouton **Créer** permet de dessiner une ligne indépendante et d’importer un GeoJSON.
 3. Dans **Faisabilité**, choisir le projet et un rayon, puis cliquer sur **Analyser le projet**. Les disques représentent les zones étudiées. Cliquer sur un tronçon dans le rapport pour le retrouver sur la carte. Après modification, relancer le calcul.
-4. **Réseau** permet d’adapter les couches visibles. Masquer une ligne en service ne la retire pas de la référence statistique.
+4. Le rapport indique le premier contrôle de terrain et les variantes restant à instruire. Dans **Variante à étudier**, choisir successivement chaque insertion. Renseigner **Avis technique et devis**, puis **Ajuster le bilan**. Les dossiers restent séparés en mémoire pour le tracé courant. Ils ne sont ni enregistrés dans le GeoJSON ni conservés après rechargement.
+5. **Réseau** permet d’adapter les couches visibles. Masquer une ligne en service ne la retire pas de la référence statistique.
 
 L’exemple du métro 1 illustre une variante fictive entre Château de Vincennes et Val de Fontenay. Il ne reproduit aucun dossier d’enquête publique. Les projets sont conservés dans le navigateur, séparément de la carte principale. Les deux exports GeoJSON incluent désormais les noms d’arrêts, les correspondances, les zones tarifaires, l’origine d’extension et les embranchements pour réimport dans TransitLab. Une copie de secours reste conseillée avant d’effacer les données du navigateur.
 
 ## Ce que les résultats permettent de comparer
 
 - **Géométrie** — Les distances suivent les segments directs entre arrêts, avec une projection locale approchée à la latitude fixe de 48,85°. Le lissage graphique, les décalages visuels des voies, les courbes d’exploitation et la profondeur ne sont pas modélisés. Les embranchements ajoutent leur propre longueur. Les retracés colinéaires détectés à 1 cm près sont refusés. Les voies parallèles, croisements à des niveaux différents et travaux communs exigent des métrés distincts. La bêta limite chaque étude à 160 points, raccordements de branches compris.
-- **Sol** — Un point au milieu de chaque intervalle de 40 m maximum sert à estimer la longueur par classe. La teinte résume le niveau le plus marqué sur le tronçon. Une petite zone peut échapper à cet échantillonnage. La grille d’exposition aux argiles mesure environ 67 m par cellule à Paris. Le masque régional et la limite de Paris sont approximatifs. Une cellule sans classe reste inconnue. À Paris, les deux périmètres du PLU sont vérifiés séparément et peuvent se chevaucher. Aucun diagnostic des carrières ou du gypse n’est effectué hors de Paris.
+- **Sol** — Chaque segment direct est découpé aux limites des mailles et des polygones. Les contacts ponctuels sont signalés sans créer de longueur. La teinte résume le niveau le plus marqué sur le tronçon. La grille d’exposition aux argiles mesure environ 67 m par cellule à Paris. Le masque régional et la limite de Paris sont approximatifs. Une cellule sans classe reste inconnue. À Paris, les deux périmètres du PLU sont vérifiés séparément et peuvent se chevaucher. Aucun diagnostic des carrières ou du gypse n’est effectué hors de Paris.
 - **Population** — Les centres de mailles de 75 m dans l’union des disques de 500, 800 ou 1 000 m sont comptés une seule fois. Le départ d’une extension est exclu des centres de disques. Pour chaque IRIS, l’estimation est la densité multipliée par la surface échantillonnée, plafonnée à sa population. La part hors du rayon des gares ferrées en service utilise la même grille et le même rayon. La population est supposée uniforme dans chaque IRIS. La couverture décrit la part des mailles renseignées. Aucune extrapolation sur les mailles manquantes.
 - **Desserte** — Une correspondance potentielle est relevée à 250 m au plus d’un point du réseau de référence, hors ligne prolongée. Ce seuil technique et la comparaison de la part de population déjà desservie à 50 % sont des choix exploratoires. Les obstacles, entrées et itinéraires piétons réels ne sont pas modélisés.
 - **Contexte social et économique** — Les statistiques concernent les communes des arrêts, Paris entière pour les arrondissements. Les emplois ne sont pas additionnés à la population. Les recommandations invitent à étudier les flux dans la commune comptant le plus d’emplois salariés et les besoins des ménages modestes là où le taux de pauvreté observé est le plus élevé parmi les communes traversées aux arrêts. Une valeur indisponible reste inconnue. Il n’existe aucune pénalité liée au taux de pauvreté.
@@ -37,21 +38,22 @@ Consulter les [projets réalisés, les validations de 2025 et les erreurs mesur�
 
 ## Bilan socio-économique (exploratoire)
 
-Le module **Bilan socio-économique** simule, sous conditions, les coûts d’exploitation annuels, les heures économisées, les émissions de CO₂ évitées et une partie des avantages collectifs (VAN, B/C, TRI) avec des hypothèses modifiables. Renseigner les véhicules-km nets évités par an. Un pourcentage de voyageurs ayant quitté la voiture ne suffit pas. Après deux analyses, le comparatif de l’onglet reprend les derniers scénarios centraux. Voir la [méthode, les sources et les limites](SOCIO_ECO.md).
+Le module **Carbone et bilan socio-économique** simule, sous conditions, les coûts d’exploitation annuels, les heures économisées, les émissions de CO₂ évitées et une partie des avantages collectifs (VAN, B/C, TRI) avec des hypothèses modifiables. Renseigner les véhicules-km nets évités par an. Un pourcentage de voyageurs ayant quitté la voiture ne suffit pas. Après deux analyses, le comparatif de l’onglet reprend les derniers scénarios centraux. Voir la [méthode, les sources et les limites](SOCIO_ECO.md).
 
 ## Coût des travaux
 
-Dans **Modifier les hypothèses**, les hypothèses changent immédiatement les chiffres. Elles restent propres au projet dans l’onglet jusqu’au rechargement. Le bouton de réinitialisation remet les valeurs ci-dessous. Les fourchettes représentent des tests de sensibilité, sans probabilité associée.
+Dans **Modifier les hypothèses**, les hypothèses changent immédiatement les chiffres. Elles restent propres au projet dans l’onglet jusqu’au rechargement. La réinitialisation des barèmes et de la demande conserve les devis et les bilans saisis. Les fourchettes représentent des tests de sensibilité, sans probabilité associée.
 
-Le budget HT est la somme du coût de ligne (distance directe en kilomètres × coefficient de longueur × montant par kilomètre) et du coût des points d’arrêt (nombre de sites distincts × montant unitaire). Pour une extension, le départ est exclu. Une correspondance suppose des installations nouvelles pour le projet. La longueur par défaut est la distance directe, ajustable entre 100 et 200 %. Le test de sensibilité initial de ±35 % reste un choix exploratoire. Les prix non documentés ne donnent de total qu’après choix explicite de la variante. Les valeurs sont arrondies après calcul.
+Le barème exploratoire HT est la somme du coût de ligne (distance directe en kilomètres × coefficient de longueur × montant par kilomètre) et du coût des points d’arrêt (nombre de sites distincts × montant unitaire). Pour une extension, le départ est exclu. Une correspondance suppose des installations nouvelles pour le projet. La longueur par défaut est la distance directe, ajustable entre 100 et 200 %. Le test de sensibilité initial de ±35 % reste un choix exploratoire. La bêta ne chiffre automatiquement que le tramway en surface et le métro souterrain. Les cas extrapolés restent identifiés. Un barème ne suffit jamais à départager les variantes.
 
-| Hypothèses TransitLab, M€ HT par km + M€ HT par arrêt | Surface | Aérien | Souterrain |
-| --- | --- | --- | --- |
-| Tramway | 32 + 4 | 65 + 14 | 130 + 42 |
-| Métro | 50 + 18 | 85 + 32 | 175 + 75 |
-| RER et Transilien | 55 + 24 | 100 + 45 | 210 + 105 |
+| Base historique de la simulation | M€ HT par km avant ajustement | M€ HT par arrêt avant ajustement |
+| --- | ---: | ---: |
+| Tramway en surface | 32 | 4 |
+| Métro souterrain | 175 | 75 |
 
-Ces tarifs initiaux restent des hypothèses sans année de prix commune. Le repère historique est exprimé en euros de décembre 2025. Les remplacer par des valeurs documentées à périmètre et date de prix constants pour une étude de projet. La bêta ne choisit aucune insertion automatiquement. Les transitions, adaptations du réseau existant, ouvrages exceptionnels, acquisitions, dépôts, matériel roulant, exploitation et inflation restent hors calcul. Un pont local ne justifie pas de compter tout un tronçon en viaduc. Les variantes sont conventionnellement uniformes.
+Les [références historiques](VALIDATION_COUTS.md) sont ramenées à décembre 2025 avec TP01. Les forfaits initiaux ne détaillent pas les acquisitions, transitions, ateliers, raccordements et ouvrages exceptionnels. Les variantes sont conventionnellement uniformes. Un pont local ne justifie pas de compter tout un tronçon en viaduc.
+
+Un devis total bas, central et haut de même périmètre, en M€ HT de décembre 2025 hors rames, remplace le barème dans les calculs. Une saisie incomplète suspend le chiffrage de cette variante. Pour l’arbitrage, indiquer également sa provenance et confirmer la comparabilité des dossiers. Voir les [règles détaillées](ARBITRAGE_BETA.md).
 
 Les projets franciliens aident à interpréter les ordres de grandeur. Les périmètres et bases de prix diffèrent, ce qui empêche d’en déduire un barème universel.
 

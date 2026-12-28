@@ -1,5 +1,5 @@
-import {unpackBand} from './beta-terrain.js?v=8';
-import {analyse,validate} from './beta-study.js?v=9';
+import {unpackBand} from './beta-terrain.js?v=12';
+import {analyse,validate} from './beta-study.js?v=12';
 import {decode} from './rail-motion.js?v=9';
 
 import {commuteStudy} from './beta-commutes.js?v=9';
@@ -52,11 +52,16 @@ self.onmessage=async({data})=>{
       Promise.all([0,1,2,3].map(i=>south<=49.26-i*.29 && north>=49.26-(i+1)*.29?
         read('./etudes/relief-'+i+'.txt').catch(()=>null):null)),
       read('./hydrography.geojson.gz').catch(()=>null),
-      ...['argiles','carriere','gypse','communes'].map(name=>read('./etudes/'+name+'.txt')),
+      ...['argiles','carriere','gypse'].map(name=>read('./etudes/'+name+'.txt').catch(()=>null)),
+      read('./etudes/communes.txt'),
       ...relevant.map(d=>read('../'+d.url))
     ]);
-    if(typeof argiles.grid==='string') argiles.grid=Uint8Array.from(atob(argiles.grid),c=>c.charCodeAt(0));
-    const result=analyse(data,{bands,water:hydro?.features,argiles,carriere,gypse,communes,features:regions.flatMap(r=>r.features)});
+    if(typeof argiles?.grid==='string'){
+      try { argiles.grid=Uint8Array.from(atob(argiles.grid),c=>c.charCodeAt(0)); }
+      catch { argiles.grid=null; }
+    }
+    const layer=entries=>Array.isArray(entries)&&entries.length?entries:null;
+    const result=analyse(data,{bands,water:layer(hydro?.features),argiles,carriere:layer(carriere),gypse:layer(gypse),communes,features:regions.flatMap(r=>r.features)});
     try {
       if(rail)network ||= buildNetwork(rail);
       result.commutes=commuteStudy(result,data,network,flows);
