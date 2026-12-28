@@ -2,9 +2,10 @@ import {estimateMetro,names as metroLabels} from './beta-metro.js?v=9';
 import {references,equivalent,trafficFit,validations,trafficSupport} from './beta-calibration.js?v=9';
 import {types,assumptions,variants,demand} from './beta-scenarios.js?v=9';
 import {insertion} from './beta-terrain.js?v=12';
-import {balanceView} from './beta-balance.js?v=12';
-import {fieldPriority,groundDetail,reviewOptions} from './beta-arbitrage.js?v=12';
-import {decisionView} from './beta-arbitrage-view.js?v=12';
+import {balanceView} from './beta-balance.js?v=13';
+import {fieldPriority,groundDetail,reviewOptions} from './beta-arbitrage.js?v=13';
+import {decisionView} from './beta-arbitrage-view.js?v=13';
+import {orient,screen} from './beta-orientation.js?v=13';
 
 const money=n=>n>=1000?(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Md€':
   n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?1:0})+' M€';
@@ -70,7 +71,11 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       map.fitBounds(pair,{padding:[70,70],maxZoom:16});closeMobile();
     };
     const priority=fieldPriority(s);
+    const analysis=screen(s,mode);
     add(card,'strong',priority.title+' · '+num(s.size)+' m');
+    add(card,'p',analysis.action);
+    if(s.built?.complete)add(card,'p','Axe dans une maille bâtie · '+num(s.built.axis)+' m. Présence sur les trois axes · '+num(s.built.persistent)+' m.');
+    else add(card,'p','Couverture du bâti incomplète.');
     drawProfile(card,s.terrain,add);
     add(card,'p',groundDetail(s)+priority.action+' '+reason);
     if(warnings.length) add(card,'p',warnings.join(' '),'precaution');
@@ -83,8 +88,8 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
     const estimates=variants(result,options,cfg);
     const simulations=Object.fromEntries(Object.keys(cfg.benchmarks).map(k=>[k,estimates[k]]));
     const rows=reviewOptions(cfg.files,cfg.balances,cfg.invalid?{}:simulations);
-    decision(cfg,rows);
-    const choice=cfg.variant,price=rows.find(r=>r.type===choice)?.price;
+    const auto=orient(result,mode,rows,cfg.lengthFactor);
+    const choice=decision(cfg,rows,auto),price=rows.find(r=>r.type===choice)?.price;
     const selected=cfg.invalid?null:price?.cost;
     const quoted=price?.kind==='quote';
     add(summary,'div',labels[mode]+' · mode saisi','eyebrow');
@@ -107,7 +112,7 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
     const estimate=reason||!cfg.showAnalogy?null:mode==='Metro'&&traffic.jobs?
       estimateMetro(result,radius,cfg):validations(result,traffic,cfg);
     const measured=mode==='Metro'?'Entrées / jour':'Validations / jour';
-    metric('Travaux HT',selected?money(selected.mid):'À préciser',selected?types[choice]+(quoted?' · devis saisi':' · barème simulé'):choice?'Devis attendu':'Choisir une variante');
+    metric('Travaux HT',selected?money(selected.mid):'À préciser',selected?types[choice]+(quoted?' · devis saisi':' · barème simulé'):choice?'Total indisponible':'Pas de total fiable');
     metric(traffic?measured:'Fréquentation',estimate?trips(estimate.mid):'n.d.',
       estimate?'Test · '+trips(estimate.low)+' – '+trips(estimate.high):reason?'Hors modèle':'Sur hypothèse');
     if(selected&&quoted)add(summary,'p','Devis total saisi, hors rames. Le facteur de longueur ne modifie pas ce total.'+(price.comparable?'':' Source ou périmètre à confirmer.'));
@@ -175,8 +180,9 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       const estimate=cfg.invalid?null:price.cost;
       const origin=price.kind==='quote'?'devis':!standard(type)?'test manuel':local(type)?'test':'test extrapolé';
       add(row,'td',estimate?money(estimate.mid)+' · '+origin:'n.d.');
-      add(row,'td',estimate?money(estimate.low)+' – '+money(estimate.high):price.kind==='invalid'?'À corriger':'Devis requis');
+      add(row,'td',estimate?money(estimate.low)+' – '+money(estimate.high):price.kind==='invalid'?'À corriger':'Sans barème');
     }
+    add(summary,'p','Ces totaux incluent des arrêts. Le comparatif automatique des ouvrages est présenté séparément.');
     add(summary,'p','Devis en € HT de décembre 2025, hors rames. Les tests de barème sont exploratoires, sans probabilité de couverture et exclus de l’arbitrage.','foot');
     const chosen=rows.find(r=>r.type===choice);
     if(chosen?.tech.state==='excluded')add(summary,'p','Insertion écartée selon l’avis saisi. Son bilan reste consultable pour comparaison.','benchmark');

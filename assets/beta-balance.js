@@ -30,8 +30,8 @@ export function projectHistory(getLines) {
 
 export function balanceView({panel,add,line,radius,result,record,onChange}) {
   const section=add(panel,'details','','socioeco');
-  section.open=true;
-  add(section,'summary','Carbone et bilan socio-économique');
+  section.open=false;
+  add(section,'summary','Facultatif · bilan carbone détaillé et VAN');
   const results=add(section,'div');
   const settings=add(section,'details','','balance-options');
   const caption=add(settings,'summary','Ajuster le bilan');
@@ -129,7 +129,7 @@ export function balanceView({panel,add,line,radius,result,record,onChange}) {
     results.replaceChildren();
     settings.hidden=!model.type;
     if(!model.type){
-      add(results,'p','Sélectionne une insertion dans « Variante à étudier ». Chaque insertion possède son propre inventaire et son propre bilan.');
+      add(results,'p','Le bilan détaillé reste facultatif. Pour le simuler, sélectionne une insertion dans « Examiner une variante ».');
       record?.(line,null);return;
     }
     caption.textContent='Ajuster le bilan · '+model.label;

@@ -1,3 +1,4 @@
+import {inspectCorridor} from './beta-built.js?v=13';
 import {unpackBand} from './beta-terrain.js?v=12';
 import {analyse,validate} from './beta-study.js?v=12';
 import {decode} from './rail-motion.js?v=9';
@@ -14,7 +15,7 @@ const files=new Map();
 function read(path) {
   if(!files.has(path)) files.set(path, (async()=>{
     const r=await fetch(new URL(path,import.meta.url),
-      path.startsWith('./beta10/')&&typeof globalThis.AbortSignal?.timeout==='function'?{signal:AbortSignal.timeout(6000)}:{});
+      (path.startsWith('./beta10/')||path.startsWith('./beta-sol/'))&&typeof globalThis.AbortSignal?.timeout==='function'?{signal:AbortSignal.timeout(6000)}:{});
     if(!r.ok) throw Error(path);
     if(path.endsWith('.txt')) {
       const raw=await decode(await r.text());
@@ -62,12 +63,14 @@ self.onmessage=async({data})=>{
     }
     const layer=entries=>Array.isArray(entries)&&entries.length?entries:null;
     const result=analyse(data,{bands,water:layer(hydro?.features),argiles,carriere:layer(carriere),gypse:layer(gypse),communes,features:regions.flatMap(r=>r.features)});
+    const buildings=inspectCorridor(result.segments,read).catch(()=>null);
     try {
       if(rail)network ||= buildNetwork(rail);
       result.commutes=commuteStudy(result,data,network,flows);
     } catch { result.commutes=null; }
     // Diagnostic facultatif, sans transformation des minutes du projet ni de la demande.
     if(data.includeMobility===true)result.mobility=await context(result.zones).catch(()=>null);
+    await buildings;
     self.postMessage({id,result});
   } catch(e) {
     self.postMessage({id,error:/^(Ajoute|Limite|Tracé|Tronçons|Coordonnées|Arrêts|Choisis|Rayon)/.test(e.message)?e.message:

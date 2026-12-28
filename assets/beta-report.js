@@ -1,4 +1,4 @@
-import {scenarios} from './beta-estimates.js?v=12';
+import {scenarios} from './beta-estimates.js?v=13';
 import {renderMobility} from './beta-access.js?v=8';
 const fmt=n=>n.toLocaleString('fr-FR');
 const km=m=>(m/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' km';

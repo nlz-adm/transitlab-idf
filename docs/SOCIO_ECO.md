@@ -2,9 +2,9 @@
 
 > **Bêta 10** · [Calcul des itinéraires et données dérivées](MOBILITE_BETA10.md) · [Contrôles sur les observations](VALIDATION_BETA10.md). Ces diagnostics expérimentaux restent séparés des estimations affichées ci-dessous.
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=12) · [Audit et résultats](AUDIT_BETA9.md) · [Coûts et hypothèses](BETA_ETUDES.md) · [Mobilités](MOBILITES.md)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=13) · [Audit et résultats](AUDIT_BETA9.md) · [Coûts et hypothèses](BETA_ETUDES.md) · [Mobilités](MOBILITES.md)
 
-**Aucune rentabilité automatique.** Sélectionner **Variante à étudier**, renseigner **Avis technique et devis**, puis saisir dans **Ajuster le bilan** les écarts entre deux situations cohérentes, avec et sans projet. Les réglages sont propres à chaque insertion et temporaires. Préciser les sources dans les champs dédiés et conserver les justificatifs hors de l’application. Les [règles de comparaison](ARBITRAGE_BETA.md) portent sur les contraintes, les travaux et le carbone physique. La VAN partielle en est exclue. Un champ vide est inconnu, y compris si la case correspondante valait zéro dans une autre étude. La comparaison entre projets reprend le dernier état de chaque tracé. Vérifier les hypothèses avant de comparer.
+**Aucune rentabilité automatique.** L’orientation géographique et la comparaison des ouvrages s’affichent sans saisie. Pour calculer en plus un bilan sur dossier, sélectionner **Examiner une variante**, renseigner **Facultatif · avis et devis**, puis saisir dans **Ajuster le bilan** les écarts entre deux situations cohérentes, avec et sans projet. Les réglages sont propres à chaque insertion et temporaires. Préciser les sources dans les champs dédiés et conserver les justificatifs hors de l’application. Les [règles de comparaison](ARBITRAGE_BETA.md) portent sur les contraintes, les travaux et le carbone physique. La VAN partielle en est exclue. Un champ vide est inconnu, y compris si la case correspondante valait zéro dans une autre étude. La comparaison entre projets reprend le dernier état de chaque tracé. Vérifier les hypothèses avant de comparer.
 
 ## Charges directes
 

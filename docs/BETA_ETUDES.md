@@ -4,7 +4,7 @@
 
 > Voir le [deuxième audit scientifique](AUDIT_BETA9.md) pour les résultats par projet, les exclusions et les limites de transfert de la bêta 9.
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=12) · [Arbitrage des variantes, calculs et contrôles](ARBITRAGE_BETA.md) · [Limites de la fréquentation](AUDIT_BETA11.md)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=13) · [Arbitrage des variantes, calculs et contrôles](ARBITRAGE_BETA.md) · [Limites de la fréquentation](AUDIT_BETA11.md)
 
 [Résultats de l’audit scientifique, erreurs et limites](AUDIT_SCIENTIFIQUE.md)
 
@@ -13,7 +13,7 @@
 1. Dans **Extension**, choisir une ligne en service puis un terminus ou une gare de bifurcation. Le départ reste verrouillé. La couleur et le mode sont ceux de la ligne existante.
 2. Cliquer sur la carte pour ajouter des arrêts. Le champ de raccordement permet aussi de sélectionner précisément une gare. Le tracé d’origine reste intact. Le bouton **Créer** permet de dessiner une ligne indépendante et d’importer un GeoJSON.
 3. Dans **Faisabilité**, choisir le projet et un rayon, puis cliquer sur **Analyser le projet**. Les disques représentent les zones étudiées. Cliquer sur un tronçon dans le rapport pour le retrouver sur la carte. Après modification, relancer le calcul.
-4. Le rapport indique le premier contrôle de terrain et les variantes restant à instruire. Dans **Variante à étudier**, choisir successivement chaque insertion. Renseigner **Avis technique et devis**, puis **Ajuster le bilan**. Les dossiers restent séparés en mémoire pour le tracé courant. Ils ne sont ni enregistrés dans le GeoJSON ni conservés après rechargement.
+4. **L’arbitrage est automatique.** Lire en tête du rapport l’insertion à étudier, le tronçon à vérifier et les comparaisons de coût et de carbone. **Examiner une variante** permet de consulter une autre option. Les avis, devis et inventaires détaillés sont facultatifs. Ils restent séparés en mémoire pour le tracé courant et ne sont ni enregistrés dans le GeoJSON ni conservés après rechargement.
 5. **Réseau** permet d’adapter les couches visibles. Masquer une ligne en service ne la retire pas de la référence statistique.
 
 L’exemple du métro 1 illustre une variante fictive entre Château de Vincennes et Val de Fontenay. Il ne reproduit aucun dossier d’enquête publique. Les projets sont conservés dans le navigateur, séparément de la carte principale. Les deux exports GeoJSON incluent désormais les noms d’arrêts, les correspondances, les zones tarifaires, l’origine d’extension et les embranchements pour réimport dans TransitLab. Une copie de secours reste conseillée avant d’effacer les données du navigateur.
@@ -38,7 +38,7 @@ Consulter les [projets réalisés, les validations de 2025 et les erreurs mesur�
 
 ## Bilan socio-économique (exploratoire)
 
-Le module **Carbone et bilan socio-économique** simule, sous conditions, les coûts d’exploitation annuels, les heures économisées, les émissions de CO₂ évitées et une partie des avantages collectifs (VAN, B/C, TRI) avec des hypothèses modifiables. Renseigner les véhicules-km nets évités par an. Un pourcentage de voyageurs ayant quitté la voiture ne suffit pas. Après deux analyses, le comparatif de l’onglet reprend les derniers scénarios centraux. Voir la [méthode, les sources et les limites](SOCIO_ECO.md).
+Le module **Facultatif · bilan carbone détaillé et VAN** simule, sous conditions, les coûts d’exploitation annuels, les heures économisées, les émissions de CO₂ évitées et une partie des avantages collectifs (VAN, B/C, TRI) avec des hypothèses modifiables. Renseigner les véhicules-km nets évités par an. Un pourcentage de voyageurs ayant quitté la voiture ne suffit pas. Après deux analyses, le comparatif de l’onglet reprend les derniers scénarios centraux. Voir la [méthode, les sources et les limites](SOCIO_ECO.md).
 
 ## Coût des travaux
 
@@ -53,7 +53,7 @@ Le barème exploratoire HT est la somme du coût de ligne (distance directe en k
 
 Les [références historiques](VALIDATION_COUTS.md) sont ramenées à décembre 2025 avec TP01. Les forfaits initiaux ne détaillent pas les acquisitions, transitions, ateliers, raccordements et ouvrages exceptionnels. Les variantes sont conventionnellement uniformes. Un pont local ne justifie pas de compter tout un tronçon en viaduc.
 
-Un devis total bas, central et haut de même périmètre, en M€ HT de décembre 2025 hors rames, remplace le barème dans les calculs. Une saisie incomplète suspend le chiffrage de cette variante. Pour l’arbitrage, indiquer également sa provenance et confirmer la comparabilité des dossiers. Voir les [règles détaillées](ARBITRAGE_BETA.md).
+Un devis total bas, central et haut de même périmètre, en M€ HT de décembre 2025 hors rames, remplace le barème dans les calculs. Une saisie incomplète suspend le chiffrage de cette variante. Pour remplacer la comparaison automatique par une comparaison sur dossiers, indiquer également sa provenance et confirmer la comparabilité des dossiers. Voir les [règles détaillées](ARBITRAGE_BETA.md).
 
 Les projets franciliens aident à interpréter les ordres de grandeur. Les périmètres et bases de prix diffèrent, ce qui empêche d’en déduire un barème universel.
 
