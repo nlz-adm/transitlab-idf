@@ -1,27 +1,12 @@
-import {profile} from './beta-terrain.js?v=8';
+import {profile} from './beta-terrain.js?v=12';
+import {contains,groundSection} from './beta-geology.js?v=12';
+export {contains,levelAt} from './beta-geology.js?v=12';
 import {mobility} from './beta-scenarios.js?v=9';
 // Projection locale et maillage commun à tous les disques pour éviter les doubles comptes.
 const rad = Math.PI / 180;
 const metres = 111320;
 // Une grille commune à l'étalonnage et à la carte, indépendante du sens du dessin.
 const gridEast=metres*Math.cos(48.85*rad);
-function ringContains(ring, x, y) {
-  let inside = false;
-  for (let i=0, j=ring.length-1; i<ring.length; j=i++) {
-    const [a,b]=ring[i], [c,d]=ring[j];
-    if ((b>y)!==(d>y) && x<(c-a)*(y-b)/(d-b)+a) inside=!inside;
-  }
-  return inside;
-}
-export function contains(geo, x, y) {
-  const polys=geo.type==='Polygon' ? [geo.coordinates] : geo.coordinates;
-  return polys.some(poly=>ringContains(poly[0],x,y) && !poly.slice(1).some(ring=>ringContains(ring,x,y)));
-}
-export function levelAt(g, lng, lat) {
-  const i=Math.floor(((lng/360+.5)*g.n-g.x)*g.res);
-  const j=Math.floor(((1-Math.asinh(Math.tan(lat*rad))/Math.PI)*g.n/2-g.y)*g.res);
-  return i>=0 && j>=0 && i<g.w && j<g.h ? g.grid[j*g.w+i] : 0;
-}
 export function indexIris(features) {
   const index=new Map(), bin=v=>Math.floor(50*v);
   for (const f of features) {
@@ -70,7 +55,7 @@ export function employmentLookup(features,lookup,communes) {
 export function analyse(request, data) {
   validate(request);
   const {paths,extension,radius,stations}=request;
-  const {argiles,carriere,gypse,communes,features}=data;
+  const {communes,features}=data;
   const lookup=indexIris(features);
   const projectStops=paths.flatMap((p,i)=>p.slice(i || extension ? 1 : 0));
   const stops=[...new Map(projectStops.filter(p=>!extension || p.lat!==paths[0][0].lat || p.lng!==paths[0][0].lng).map(p=>[p.lat+','+p.lng,p])).values()];
@@ -105,20 +90,11 @@ export function analyse(request, data) {
     }
     if(overlaps(a,b,size))throw Error('Tronçons superposés. Séparer les variantes pour ne pas compter deux fois les travaux.');
     length+=size;
-    const steps=Math.ceil(size/40), part=size/steps;
-    let peak=0, paris=false, quarry=false, gypsum=false, missing=false;
-    for(let j=0;j<steps;j++) {
-      const t=(j+.5)/steps, x=a.lng+(b.lng-a.lng)*t, y=a.lat+(b.lat-a.lat)*t;
-      const level=levelAt(argiles,x,y);
-      lengths[['unknown','low','medium','high','paris'][level]]+=part;
-      if(level===4) {
-        paris=true;
-        if(carriere.some(g=>contains(g,x,y))) {quarry=true; lengths.carriere+=part;}
-        if(gypse.some(g=>contains(g,x,y))) {gypsum=true; lengths.gypse+=part;}
-      } else if(!level) missing=true;
-      else peak=Math.max(peak,level);
+    const segment={a,b,size,...groundSection(a,b,size,data)};
+    for(const [key,value] of Object.entries(segment.lengths)) {
+      if(value===null)lengths[key]=null;
+      else if(lengths[key]!==null)lengths[key]+=value;
     }
-    const segment={a,b,size,peak,paris,quarry,gypsum,missing};
     segment.terrain=profile(segment,lookup,data);
     segments.push(segment);
   }

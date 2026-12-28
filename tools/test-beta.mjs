@@ -206,6 +206,7 @@ test('Réserver les analogies aux familles observées et aux arrêts localisés'
 
 // Même entrée dans la CI existante pour le contrôle numérique du relief.
 import './test-beta-terrain.mjs';
+import './test-beta-arbitrage.mjs';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 test('Reproduction hors ligne de l’audit figé, sans recalage sur les témoins',()=>{

@@ -1,8 +1,10 @@
 import {estimateMetro,names as metroLabels} from './beta-metro.js?v=9';
 import {references,equivalent,trafficFit,validations,trafficSupport} from './beta-calibration.js?v=9';
 import {types,assumptions,variants,demand} from './beta-scenarios.js?v=9';
-import {insertion} from './beta-terrain.js?v=8';
-import {balanceView} from './beta-balance.js?v=9';
+import {insertion} from './beta-terrain.js?v=12';
+import {balanceView} from './beta-balance.js?v=12';
+import {fieldPriority,groundDetail,reviewOptions} from './beta-arbitrage.js?v=12';
+import {decisionView} from './beta-arbitrage-view.js?v=12';
 
 const money=n=>n>=1000?(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Md€':
   n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?1:0})+' M€';
@@ -27,20 +29,31 @@ function drawProfile(card,t,add) {
 export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,record}) {
   const {segments,stops,length}=result;
   const mode=line.mode, cacheKey=JSON.stringify([line.id,mode,line.extension,line.stops,line.branches]);
-  let cfg=preferences.get(cacheKey)||assumptions(mode);
+  const fresh=()=>({...assumptions(mode),files:{},balances:{},variant:''});
+  let cfg=preferences.get(cacheKey)||fresh();
   const options=segments.map(s=>insertion(s,mode));
   const panel=add(host,'section','','simulator');
+  function change(type){
+    cfg.variant=type;
+    preferences.set(cacheKey,cfg);
+    update();
+  }
+  const decision=decisionView({panel,add,line,result,change});
   const summary=add(panel,'div','','estimate');
   const initial=trafficFit(mode,radius);
   const enriched=result.employment?trafficFit(mode,radius,true):null;
   const evidenceModel=()=>enriched && (cfg.useJobs??(mode==='Metro'||radius===800))?enriched:initial;
-  const refreshBalance=balanceView({panel,add,line,radius,result,record});
+  const refreshBalance=balanceView({panel,add,line,radius,result,record,onChange(type,settings){
+    cfg.balances[type]=settings;
+    change(type);
+  }});
   const evidence=add(panel,'details','','evidence');
   const controls=add(panel,'details','','parameters');
   add(controls,'summary','Modifier les hypothèses');
   const form=add(controls,'form');
   form.onsubmit=e=>e.preventDefault();
   const routes=add(panel,'details','','profiles');
+  panel.insertBefore(routes,summary);
   add(routes,'summary','Contraintes par tronçon ('+segments.length+')');
   add(routes,'p','Profils du sol, échelles verticales propres à chaque tronçon. Pentes calculées sur des fenêtres de 250 et 500 m. Ce ne sont pas les pentes des voies.');
   const highlight=L.layerGroup().addTo(overlay);
@@ -56,9 +69,10 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       L.polyline(pair,{interactive:false,weight:19,color:colors[type]||'#758292',opacity:.36}).addTo(highlight);
       map.fitBounds(pair,{padding:[70,70],maxZoom:16});closeMobile();
     };
-    add(card,'strong',(types[type]||'À arbitrer')+' · '+num(s.size)+' m');
+    const priority=fieldPriority(s);
+    add(card,'strong',priority.title+' · '+num(s.size)+' m');
     drawProfile(card,s.terrain,add);
-    add(card,'p',reason);
+    add(card,'p',groundDetail(s)+priority.action+' '+reason);
     if(warnings.length) add(card,'p',warnings.join(' '),'precaution');
   }
   routes.addEventListener('toggle',()=>{if(!routes.open)highlight.clearLayers();});
@@ -67,31 +81,38 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
     summary.replaceChildren();
     const projection=demand(result,cfg);
     const estimates=variants(result,options,cfg);
-    const choice=cfg.variant,selected=estimates[choice];
+    const simulations=Object.fromEntries(Object.keys(cfg.benchmarks).map(k=>[k,estimates[k]]));
+    const rows=reviewOptions(cfg.files,cfg.balances,cfg.invalid?{}:simulations);
+    decision(cfg,rows);
+    const choice=cfg.variant,price=rows.find(r=>r.type===choice)?.price;
+    const selected=cfg.invalid?null:price?.cost;
+    const quoted=price?.kind==='quote';
     add(summary,'div',labels[mode]+' · mode saisi','eyebrow');
-    add(summary,'h3','Scénarios de pré-étude');
-    add(summary,'p','Insertion à étudier. Il manque notamment les emprises, les sondages et la charge en pointe. Le terrain seul ne permet pas de trancher.');
+    add(summary,'h3','Coûts et fréquentation');
     const box=add(summary,'div','','figures');
     function metric(title,central,range) {
       const row=add(box,'div');add(row,'span',title);add(row,'strong',central);add(row,'span',range);
     }
-    const tuned=cfg.benchmarks[choice];
     const byMode=references.filter(r=>r.mode===mode);
     const defaults=assumptions(mode);
-    const standard=JSON.stringify(defaults.rates)===JSON.stringify(cfg.rates);
+    const standard=type=>JSON.stringify(defaults.rates[type])===JSON.stringify(cfg.rates[type]);
+    function local(type){
+      const sites=byMode.filter(r=>r.type===type);
+      const within=(key,x)=>x>=Math.min(...sites.map(r=>r[key]))&&x<=Math.max(...sites.map(r=>r[key]));
+      return !!cfg.benchmarks[type]&&!result.branched&&(mode!=='Metro'||!!result.extension)&&
+        within('km',length*cfg.lengthFactor/100000)&&within('stops',stops.length);
+    }
     const traffic=evidenceModel();
     const reason=trafficSupport(result,traffic);
     const estimate=reason||!cfg.showAnalogy?null:mode==='Metro'&&traffic.jobs?
       estimateMetro(result,radius,cfg):validations(result,traffic,cfg);
     const measured=mode==='Metro'?'Entrées / jour':'Validations / jour';
-    metric('Travaux HT',selected?money(selected.mid):'À préciser',selected?types[choice]+' · simulation':'Aucune insertion retenue');
+    metric('Travaux HT',selected?money(selected.mid):'À préciser',selected?types[choice]+(quoted?' · devis saisi':' · barème simulé'):choice?'Devis attendu':'Choisir une variante');
     metric(traffic?measured:'Fréquentation',estimate?trips(estimate.mid):'n.d.',
       estimate?'Test · '+trips(estimate.low)+' – '+trips(estimate.high):reason?'Hors modèle':'Sur hypothèse');
-    if(selected){
-      const sites=byMode.filter(r=>r.type===choice);
-      const within=key=>value=>value>=Math.min(...sites.map(r=>r[key])) && value<=Math.max(...sites.map(r=>r[key]));
-      const local=tuned&&within('km')(length*cfg.lengthFactor/100000)&&within('stops')(stops.length);
-      add(summary,'p',(local&&standard?'Barème dans la plage des trois références, prestations différentes.':!standard?'Prix modifiés à la main.':'Extrapolation ou références insuffisantes.')+' '+money(selected.track)+' pour le linéaire + '+money(selected.platforms)+' au forfait pour '+stops.length+' arrêt(s). Ces forfaits ne ventilent pas les lots réels. Hors rames et inflation future.');
+    if(selected&&quoted)add(summary,'p','Devis total saisi, hors rames. Le facteur de longueur ne modifie pas ce total.'+(price.comparable?'':' Source ou périmètre à confirmer.'));
+    if(selected&&!quoted){
+      add(summary,'p',(local(choice)&&standard(choice)?'Barème dans la plage des trois références, prestations différentes.':!standard(choice)?'Prix modifiés à la main.':'Extrapolation hors du domaine des trois références.')+' '+money(selected.track)+' pour le linéaire + '+money(selected.platforms)+' au forfait pour '+stops.length+' arrêt(s). Ces forfaits ne ventilent pas les lots réels. Hors rames et inflation future.');
     }
     if(!estimate)add(summary,'p',reason||(cfg.showAnalogy?'Bassin inexploitable. Aucun volume publié.':'Pas de prévision validée. Simulation par analogie disponible dans « Modifier les hypothèses ».'),'benchmark');
     else {
@@ -145,19 +166,22 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
     }
     const table=add(summary,'table');
     const head=add(table,'thead'), tr=add(head,'tr');
-    for(const label of ['Hypothèse','Barème HT','Sensibilité']) add(tr,'th',label);
+    for(const label of ['Insertion','Total HT','Fourchette']) add(tr,'th',label);
     const body=add(table,'tbody');
-    for(const [type,estimate] of Object.entries(estimates)) {
+    for(const {type,price} of rows) {
       const row=add(body,'tr','','scenario'+(type===choice?' preferred':''));
-      const label=add(row,'th',types[type]||'Mixte');
+      const label=add(row,'th',types[type]);
       label.scope='row';
-      const show=!!cfg.benchmarks[type]||type===choice;
-      add(row,'td',show?money(estimate.mid):'n.d.');
-      add(row,'td',show?money(estimate.low)+' – '+money(estimate.high):'Sans base');
+      const estimate=cfg.invalid?null:price.cost;
+      const origin=price.kind==='quote'?'devis':!standard(type)?'test manuel':local(type)?'test':'test extrapolé';
+      add(row,'td',estimate?money(estimate.mid)+' · '+origin:'n.d.');
+      add(row,'td',estimate?money(estimate.low)+' – '+money(estimate.high):price.kind==='invalid'?'À corriger':'Devis requis');
     }
-    add(summary,'p','Prix constants de 2025. Les variations de prix testent une hypothèse. Ce ne sont pas des bornes de devis.','foot');
+    add(summary,'p','Devis en € HT de décembre 2025, hors rames. Les tests de barème sont exploratoires, sans probabilité de couverture et exclus de l’arbitrage.','foot');
+    const chosen=rows.find(r=>r.type===choice);
+    if(chosen?.tech.state==='excluded')add(summary,'p','Insertion écartée selon l’avis saisi. Son bilan reste consultable pour comparaison.','benchmark');
     if(mode==='Tramway')add(summary,'p','Contrôle externe · le T2 Nord a coûté environ 2,1 fois le barème de surface.','benchmark');
-    refreshBalance({capex:selected,label:types[choice],lengthFactor:cfg.lengthFactor});
+    refreshBalance({capex:selected,label:types[choice],lengthFactor:cfg.lengthFactor,type:choice,balances:cfg.balances,quoted});
   }
   function fields() {
     form.replaceChildren();
@@ -169,19 +193,16 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       controls.push([input,set]);
     };
     add(form,'strong','Travaux · '+labels[mode]);
-    const variant=add(form,'label','Insertion simulée');
-    const select=add(variant,'select');
-    for(const [k,v] of Object.entries({'':'Sans choix',...types}))add(select,'option',v).value=k;
-    select.value=cfg.variant||'';
-    add(form,'p','Choix manuel pour le bilan. Les prix en M€ HT sans références sont des hypothèses à remplacer par un devis. Le test de sensibilité inclut les écarts du barème historique.');
+    add(form,'p','Seuls les barèmes avec trois références peuvent être simulés. Pour les autres variantes, utiliser « Avis technique et devis ». Le facteur de longueur est commun aux barèmes et aux charges par km.');
     for(const [type,[perKm,perStop]] of Object.entries(cfg.rates)) {
+      if(!cfg.benchmarks[type])continue;
       const group=add(form,'div','','priceGroup');
       add(group,'span',types[type]);
       field(group,types[type]+' / km',perKm,1,2000,n=>cfg.rates[type][0]=n,.5);
       field(group,types[type]+' / arrêt',perStop,0,1000,n=>cfg.rates[type][1]=n,.5);
     }
     field(form,'Longueur retenue (% du tracé direct)',cfg.lengthFactor,100,200,n=>cfg.lengthFactor=n);
-    field(form,'Variation de prix testée (± %)',cfg.spread,0,100,n=>cfg.spread=n);
+    if(Object.keys(cfg.benchmarks).length)field(form,'Variation de prix testée (± %)',cfg.spread,0,100,n=>cfg.spread=n);
     if(initial) {
       add(form,'strong','Validations · référence IDFM 2025');
       const analogy=add(add(form,'label','Simuler par analogie'),'input');
@@ -206,15 +227,19 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
     const message=add(form,'p','','error');
     message.setAttribute('role','status');
     form.oninput=()=>{
-      if(!form.checkValidity()) {message.textContent='Valeur hors limites. Les résultats gardent les dernières hypothèses valides.';return;}
+      cfg.invalid=!form.checkValidity();
+      if(cfg.invalid){message.textContent='Valeur hors limites. Corriger avant de chiffrer.';update();return;}
       message.textContent='Résultats actualisés.';
       for(const [input,set] of controls) set(input.valueAsNumber);
-      cfg.variant=select.value;cfg.showEGT=toggle.checked;
+      cfg.showEGT=toggle.checked;
       preferences.set(cacheKey,cfg);update();
     };
     const reset=add(form,'button','Rétablir les hypothèses','button small');
     reset.type='button';
-    reset.onclick=()=>{cfg=assumptions(mode);preferences.delete(cacheKey);fields();update();};
+    reset.onclick=()=>{
+      cfg={...fresh(),variant:cfg.variant,files:cfg.files,balances:cfg.balances};
+      preferences.set(cacheKey,cfg);fields();update();
+    };
   }
   update();fields();
 }

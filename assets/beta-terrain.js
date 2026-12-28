@@ -77,6 +77,7 @@ export function profile({a,b,size},lookup,{bands,water}) {
 export function insertion(segment,mode) {
   const {terrain:t,quarry,gypsum,peak,missing,paris}=segment;
   const warnings=[];
+  if(paris && (quarry===null||gypsum===null))warnings.push('Inventaire du PLU parisien incomplet. Consulter les cartes locales.');
   if(quarry || gypsum)warnings.push('Carrières ou gypse repérés. Examiner les cavités, les appuis et les accès pour chaque variante.');
   if(peak===3) warnings.push('Argiles fortement exposées. Contrôler les fondations et les accès.');
   if(missing) warnings.push('Classe d’exposition manquante sur une partie du tracé.');

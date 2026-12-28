@@ -2,9 +2,9 @@
 
 > **Bêta 10** · [Calcul des itinéraires et données dérivées](MOBILITE_BETA10.md) · [Contrôles sur les observations](VALIDATION_BETA10.md). Ces diagnostics expérimentaux restent séparés des estimations affichées ci-dessous.
 
-[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=10) · [Audit et résultats](AUDIT_BETA9.md) · [Coûts et hypothèses](BETA_ETUDES.md) · [Mobilités](MOBILITES.md)
+[Ouvrir la bêta](https://nlz-adm.github.io/transitlab-idf/beta/?v=12) · [Audit et résultats](AUDIT_BETA9.md) · [Coûts et hypothèses](BETA_ETUDES.md) · [Mobilités](MOBILITES.md)
 
-**Aucune rentabilité automatique.** Choisir une variante de travaux dans **Modifier les hypothèses**, puis saisir dans **Ajuster le bilan** les écarts entre deux situations cohérentes, avec et sans projet. Documenter les sources du scénario séparément. Les réglages de l’onglet sont temporaires. Un champ vide est inconnu, y compris si la case correspondante valait zéro dans une autre étude. La comparaison entre projets reprend le dernier état de chaque tracé. Vérifier les hypothèses avant de comparer.
+**Aucune rentabilité automatique.** Sélectionner **Variante à étudier**, renseigner **Avis technique et devis**, puis saisir dans **Ajuster le bilan** les écarts entre deux situations cohérentes, avec et sans projet. Les réglages sont propres à chaque insertion et temporaires. Préciser les sources dans les champs dédiés et conserver les justificatifs hors de l’application. Les [règles de comparaison](ARBITRAGE_BETA.md) portent sur les contraintes, les travaux et le carbone physique. La VAN partielle en est exclue. Un champ vide est inconnu, y compris si la case correspondante valait zéro dans une autre étude. La comparaison entre projets reprend le dernier état de chaque tracé. Vérifier les hypothèses avant de comparer.
 
 ## Charges directes
 
@@ -45,6 +45,8 @@ S repose sur le différentiel de trains-km, de consommations et de facteurs d’
 
 Le gain physique annuel est G = R − S − M. Le solde en tonnes à H ans est H × G − C − F, sans actualisation physique. Un solde négatif est un surplus d’émissions. Le délai C / G est calculable avant fin de vie si C est connu et G strictement positif. Au-delà de H, la bêta indique que la compensation n’est pas atteinte pendant la période. F peut annuler la compensation en dernière année. Sans F, le solde de période reste inconnu. L'inventaire physique se calcule indépendamment de la demande et des prix. Ni la décarbonation future ni l’effet foncier ne sont simulés.
 
+Le seuil de compensation physique à H ans, en véhicules-km évités nets par an, vaut (S + M + (C + F) / H) × 10⁶ / f pour un facteur routier f strictement positif. Au seuil, le solde physique est nul. Son calcul exige les postes d’émissions et la durée, indépendamment de la demande. Les bornes de trafic modifient seulement ΔV. Les autres hypothèses restent constantes.
+
 ## Valeurs et actualisation
 
 Les calculs supposent des prix constants proches de 2025. Les valeurs 2023 sont multipliées par 1,02 puis 1,009 suivant l’IPC. Les coûts de travaux restent des [scénarios paramétriques](ETALONNAGE.md).
@@ -57,7 +59,7 @@ L’année zéro conventionnelle est 2025. Les travaux et C sont comptés imméd
 - Prix de l’année t, Pₜ = P₀ × 1,032^min(t,35). Facteur a = (1 − (1 + r)⁻ᴴ) / r, ou H à taux nul.
 - Temps annuel T = heures × valeur horaire / 10⁶. Climat actualisé K = somme de G × Pₜ / (10⁶ × (1 + r)ᵗ) de t = 1 à H. Dépense initiale I = travaux + C × P₀ / 10⁶. Dette finale D = F × Pₕ / (10⁶ × (1 + r)ᴴ).
 - VAN partielle = a × (T − charges) + K − I − D. Bénéfices = a × max(T,0) + max(K,0). Coûts = I + D + a × (charges + max(−T,0)) + max(−K,0). B/C est le quotient des deux si le dénominateur est positif. Un flux défavorable n’apparaît qu’une fois. La VAN par euro de travaux est distincte du ratio B/C.
-- Gain requis en minutes = max(0, (I + D − K) / a + charges) × 60 × 10⁶ / (voyages comparables × valeur horaire), si dénominateur positif. Les variantes modifient seulement le devis.
+- Gain requis en minutes = max(0, (I + D − K) / a + charges) × 60 × 10⁶ / (voyages comparables × valeur horaire), si dénominateur positif. Dans le tableau de sensibilité de la VAN d’une insertion, seul le montant du devis varie.
 - TRI par 80 itérations de dichotomie sur la VAN avec les flux annuels variables, F déduit la dernière année. Il faut I positif, aucun flux annuel négatif et au moins un flux positif. Dans les autres cas la carte s’abstient pour éviter une interprétation ambiguë. Un TRI négatif reste possible.
 
 ### Écarts au cadre français

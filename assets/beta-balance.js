@@ -1,6 +1,6 @@
-import {carbonInventory,computeSocioEco,estimateTimeSaving,operatingCosts,socioDefaults} from './beta-socioeco.js?v=9';
+import {computeSocioEco,estimateTimeSaving,operatingCosts,socioDefaults} from './beta-socioeco.js?v=12';
+import {carbonTest} from './beta-arbitrage.js?v=12';
 
-const prefs=new Map();
 const fmt=(n,d=0)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d});
 const sign=n=>n>0?'+':n<0?'−':'';
 const money=n=>n==null?'n.d.':Math.abs(n)>=1000?fmt(n/1000,2)+' Md€':
@@ -15,6 +15,7 @@ const key=l=>JSON.stringify([l.mode,l.extension,l.stops,l.branches]);
 export function projectHistory(getLines) {
   const history=new Map();
   return (line,report)=>{
+    if(!report){history.delete(line.id);return [];}
     history.set(line.id,{...report,signature:key(line)});
     const list=[];
     for(const l of getLines()){
@@ -27,31 +28,41 @@ export function projectHistory(getLines) {
   };
 }
 
-export function balanceView({panel,add,line,radius,result,record}) {
-  const id=line.id+'|'+key(line);
+export function balanceView({panel,add,line,radius,result,record,onChange}) {
   const section=add(panel,'details','','socioeco');
   section.open=true;
-  add(section,'summary','Bilan socio-économique');
+  add(section,'summary','Carbone et bilan socio-économique');
   const results=add(section,'div');
   const settings=add(section,'details','','balance-options');
-  add(settings,'summary','Ajuster le bilan');
+  const caption=add(settings,'summary','Ajuster le bilan');
   const form=add(settings,'form');
   form.onsubmit=e=>e.preventDefault();
   const link=add(section,'a','Calculs, sources et limites ↗');
   link.href='https://github.com/nlz-adm/transitlab-idf/blob/main/docs/SOCIO_ECO.md';
   link.target='_blank';link.rel='noopener';
   const inferred=estimateTimeSaving(result.commutes,result.zones);
-  let cfg=prefs.get(id)||socioDefaults(line.mode),model;
+  let cfg,model;
 
-  function inventory(m){
+  function inventory(){
+    const {ledger:m,missing,threshold,range,comparable}=carbonTest(cfg);
     const net=m.annualCo2Tonnes;
     const emissions=add(results,'details');
-    add(emissions,'summary','Inventaire carbone différentiel');
+    const balance=m.horizonTonnes;
+    const label=balance===null?'Inventaire à compléter':balance===0?'Équilibre physique':
+      fmt(Math.abs(balance),1)+' tCO₂e '+(balance>0?'évitées':'supplémentaires');
+    add(emissions,'summary','Carbone à '+cfg.horizon+' ans · '+label);
+    if(missing.length)add(emissions,'p','Manquent · '+missing.join(', ')+'. Une case vide reste inconnue.');
+    add(emissions,'p','Projet comparé à la situation sans projet. Flux annuels constants.');
     for(const [label,value] of [['Route évitée nette / an',m.carTonnes],['Service net / an',cfg.serviceTonnes],
       ['Entretien et renouvellement / an',cfg.maintenanceTonnes],['Chantier et matériel initial',cfg.constructionTonnes],
-      ['Fin de période',cfg.endTonnes]])add(emissions,'p',label+' · '+(value===null?'n.d.':fmt(value,1)+' tCO₂e'));
-    add(emissions,'strong',m.horizonTonnes===null?'Solde physique indisponible':
-      fmt(Math.abs(m.horizonTonnes),1)+' tCO₂e '+(m.horizonTonnes>=0?'évitées':'supplémentaires')+' sur '+cfg.horizon+' ans');
+      ['Fin de période',cfg.endTonnes]])add(emissions,'p',label+' · '+(!Number.isFinite(value)?'n.d.':fmt(value,1)+' tCO₂e'));
+    if(net!==null)add(emissions,'strong',net===0?'Solde annuel nul':fmt(Math.abs(net),1)+' tCO₂e '+(net>0?'évitées':'supplémentaires')+' par an, hors travaux et fin de période.');
+    if(threshold!==null) {
+      add(emissions,'p',threshold>0?'Pour compenser l’ensemble sur '+cfg.horizon+' ans, éviter au moins '+fmt(Math.ceil(threshold))+' véhicules-km nets/an à facteur constant.':
+        'Le bilan atteint l’équilibre sans réduction du trafic routier dans ce scénario. Seuil signé · '+fmt(Math.ceil(threshold))+' véhicules-km nets/an.');
+    }else if(cfg.carCo2===0)add(emissions,'p','Facteur routier nul. Aucun seuil en véhicules-km ne peut être déduit.');
+    if(range)add(emissions,'p','Sensibilité au trafic net sur '+cfg.horizon+' ans · '+fmt(range.low,1)+' à '+fmt(range.high,1)+' tCO₂e évitées. Une valeur négative indique un surplus.');
+    if(!comparable)add(emissions,'p','Pour comparer, renseigner l’inventaire, deux bornes distinctes encadrant le trafic net et leur source.');
     if(cfg.constructionTonnes>0 && net!==null)add(emissions,'p',m.carbonPayback!==null&&m.carbonPayback<=cfg.horizon?
       'Chantier compensé en '+fmt(m.carbonPayback,1)+' ans avant fin de période.':'Chantier non compensé sur cet horizon.');
     if(m.carbonPayback!==null&&m.horizonTonnes<0)add(emissions,'p','La fin de période annule la compensation du chantier.');
@@ -89,7 +100,6 @@ export function balanceView({panel,add,line,radius,result,record}) {
     add(results,'p',fmt(m.dailyTrips)+' voyages/jour saisis · '+fmt(m.annualTrips)+' par an. '+
       (m.comparableTrips===null?'':fmt(m.comparableTrips)+' trajets comparables par an. ')+
       'Hors achat et renouvellement financier des rames, décongestion et effets non valorisés.');
-    inventory(m);
     if(m.thresholdMin!==null)add(results,'p','Gain requis pour une VAN au moins nulle · '+fmt(m.thresholdMin,1)+' min par trajet comparable.','breakpoint');
     if(!complete)return;
     const max=Math.max(m.pvBenefitsM,m.pvCostsM,1e-6);
@@ -117,26 +127,35 @@ export function balanceView({panel,add,line,radius,result,record}) {
   function render() {
     const open=[...results.querySelectorAll('details')].map(d=>d.open);
     results.replaceChildren();
+    settings.hidden=!model.type;
+    if(!model.type){
+      add(results,'p','Sélectionne une insertion dans « Variante à étudier ». Chaque insertion possède son propre inventaire et son propre bilan.');
+      record?.(line,null);return;
+    }
+    caption.textContent='Ajuster le bilan · '+model.label;
+    if(cfg.invalid){
+      add(results,'p','Corriger les valeurs du bilan avant toute comparaison.','error');
+      record?.(line,null);return;
+    }
+    inventory();
     const params={lengthMeters:result.length,stopCount:result.stops.length,
       commutes:result.commutes,zones:result.zones,...model,cfg};
     const output=computeSocioEco(params);
     const m=output?.mid||operatingCosts(params);
-    add(results,'p',model.capex?'Travaux simulés · '+model.label+' · '+money(model.capex.mid)+'.':'Choisis une variante de travaux dans « Modifier les hypothèses » pour simuler la VAN.');
+    add(results,'p',model.capex?(model.quoted?'Devis saisi':'Travaux simulés')+' · '+model.label+' · '+money(model.capex.mid)+'.':'Travaux non chiffrés. Complète le devis de la variante pour calculer la VAN.');
     if(output)central(output);
     else {
-      const ledger=carbonInventory(cfg);
-      if(ledger.annualCo2Tonnes!==null)inventory(ledger);
       add(results,'strong','Charges simulées · '+money(m.annualOpexM)+'/an');
       add(results,'p','Les validations et les flux de salariés ne mesurent pas les voyages concernés. Renseigne le scénario dans « Ajuster le bilan ». Un champ vide signifie que la valeur est inconnue.');
     }
-    const list=record?.(line,{m,radius,rate:cfg.discountRate,horizon:cfg.horizon});
+    const list=record?.(line,{m:{...m,...carbonTest(cfg).ledger},label:model.label,radius,rate:cfg.discountRate,horizon:cfg.horizon});
     if(list?.length>1){
       const compare=add(results,'details');
       add(compare,'summary','Comparer les '+list.length+' projets étudiés');
       add(compare,'p','Dernier scénario central de chaque projet analysé dans cet onglet. Vérifie que les hypothèses correspondent avant de comparer.');
       for(const row of list){
         const item=add(compare,'div','','compare-project'+(row.current?' active':''));
-        add(item,'strong',row.title);
+        add(item,'strong',row.title+' · '+row.label);
         add(item,'span',row.radius+' m · '+row.horizon+' ans à '+rate(row.rate)+' · VAN '+signed(row.m.vanM));
         add(item,'span','Par an · '+money(row.m.annualOpexM)+' de charges · '+hours(row.m.hoursSaved)+' gagnées · '+
           (row.m.annualCo2Tonnes==null?'CO₂e n.d.':fmt(Math.abs(row.m.annualCo2Tonnes))+' tCO₂e '+(row.m.annualCo2Tonnes>=0?'évitées':'en plus')));
@@ -151,7 +170,7 @@ export function balanceView({panel,add,line,radius,result,record}) {
     const field=(title,key,min,max,step=1,hint)=>{
       const label=add(form,'label',title);
       const input=add(label,'input');
-      input.type='number';input.min=min;input.max=max;input.step=step;input.required=hint===undefined;
+      input.name=key;input.type='number';input.min=min;input.max=max;input.step=step;input.required=hint===undefined;
       input.value=cfg[key]??'';input.placeholder=hint??'';
       inputs.push([input,key]);
     };
@@ -169,6 +188,9 @@ export function balanceView({panel,add,line,radius,result,record}) {
     if(inferred.minutes!==null)add(form,'p','Diagnostic rail et marche · '+fmt(inferred.minutes,1)+' min sur '+inferred.sampleCount+'/'+inferred.pairCount+' relations. Cette moyenne partielle ne sert pas au bilan.');
     add(form,'strong','Carbone par rapport au scénario sans projet');
     field('Véhicules-km évités nets / an','netVehicleKm',-1e10,1e10,1,'n.d.');
+    field('Borne basse des véhicules-km nets / an','kmLow',-1e10,1e10,1,'n.d.');
+    field('Borne haute des véhicules-km nets / an','kmHigh',-1e10,1e10,1,'n.d.');
+    add(form,'p','Les bornes ne font varier que les kilomètres routiers nets. Elles doivent encadrer la valeur centrale. Cette sensibilité ne couvre pas toute l’incertitude.');
     field('Voiture (gCO₂e/véhicule-km)','carCo2',0,500,.1);
     add(form,'p','Renseigne la circulation automobile sans projet moins celle avec projet. Intègre le covoiturage, les trajets de rabattement et le trafic réinduit. Un report de voyageurs ne prouve pas une baisse du trafic routier. Valeur négative si la circulation augmente.');
     field('Travaux et rames initiales (tCO₂e)','constructionTonnes',0,1e8,.1,'n.d.');
@@ -176,6 +198,11 @@ export function balanceView({panel,add,line,radius,result,record}) {
     field('Entretien et renouvellement (tCO₂e/an)','maintenanceTonnes',-1e7,1e7,.1,'n.d.');
     field('Fin de période (tCO₂e)','endTonnes',0,1e8,.1,'n.d.');
     add(form,'p','Service = traction, gares et variations d’offre des autres transports collectifs. La voiture est déjà comptée séparément. Évite les recouvrements entre postes. Inscris 0 uniquement pour un écart nul documenté.');
+    add(form,'p','Repère modifiable de 159 g par véhicule-km pour la voiture moyenne en trajet court. Vérifier la flotte et son évolution sur la période.');
+    const origin=add(form,'label','Source, périmètre et date de l’inventaire');
+    origin.style.flexDirection='column';
+    const ref=add(origin,'textarea','','field');
+    ref.rows=2;ref.name='carbonSource';ref.maxLength=500;ref.value=cfg.carbonSource||'';
     add(form,'strong','Valeurs collectives');
     field('Temps (€/h)','valueOfTime',0,100,.01);
     field('Carbone de base 2025 (€/tCO₂e)','carbonPrice',0,3000,1);
@@ -184,17 +211,26 @@ export function balanceView({panel,add,line,radius,result,record}) {
     field('Taux d’actualisation (%)','discountRate',0,15,.1);
     const status=add(form,'p');status.setAttribute('role','status');
     form.oninput=()=>{
-      if(!form.checkValidity()){status.textContent='Valeur hors limites. Le bilan conserve les dernières valeurs valides.';return;}
-      const next={...cfg};
+      const next={...cfg,carbonSource:ref.value};
       for(const [field,key] of inputs)next[key]=field.value===''?null:field.valueAsNumber;
-      if(next.carShare+next.excludedShare>100){status.textContent='Les parts dépassent 100 %. Dernières valeurs valides conservées.';return;}
+      const invalidShares=(next.carShare??0)+(next.excludedShare??0)>100;
+      next.invalid=!form.checkValidity()||invalidShares;
       cfg=next;
-      prefs.set(id,cfg);render();status.textContent='Bilan actualisé.';
+      status.textContent=next.invalid?(invalidShares?'Les parts dépassent 100 %.':'Valeur hors limites.') :
+        (next.kmLow!=null||next.kmHigh!=null)&&!carbonTest(next).range?'Sensibilité indisponible. Vérifie les bornes et l’inventaire.':'Bilan actualisé.';
+      onChange(model.type,cfg);
     };
     const reset=add(form,'button','Rétablir les hypothèses du bilan','button small');
     reset.type='button';
-    reset.onclick=()=>{cfg=socioDefaults(line.mode);prefs.delete(id);fields();render();};
+    reset.onclick=()=>{cfg=socioDefaults(line.mode);fields();onChange(model.type,cfg);};
   }
-  fields();
-  return data=>{model=data;render();};
+  return data=>{
+    const changed=!model||data.type!==model.type||model.balances!==data.balances;
+    model=data;
+    if(changed){
+      cfg=model.balances[model.type]||socioDefaults(line.mode);
+      fields();
+    }
+    render();
+  };
 }
