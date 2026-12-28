@@ -15,7 +15,7 @@ const server=createServer(async(req,res)=>{
     const path=new URL(req.url,'http://localhost').pathname;
     const file=path==='/beta/'?'beta/index.html':path.slice(1);
     if(!/^(assets|beta)\/[a-zA-Z0-9._/-]+$/.test(file)||file.includes('..'))throw Error();
-    if(outage&&/(argiles|carriere)\.txt$/.test(file))throw Error();
+    if(outage&&(/(argiles|carriere)\.txt$/.test(file)||file.includes('beta-sol/')))throw Error();
     const data=await readFile(new URL('../'+file,import.meta.url));
     res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'}).end(data);
   }catch{res.writeHead(404).end();}
@@ -60,9 +60,16 @@ try{
       await at('#example').click();
       await page.waitForFunction(()=>document.querySelector('[data-decision]')||/interrompu|indisponibles/.test(document.querySelector('#diagnosis').textContent),null,{timeout:30000});
       assert.ok(await at('[data-decision]').count());
-      assert.equal(await verdict(),'investigate');
-      assert.match(await at('.decision').innerText(),/souterrain/);
-      assert.match(await at('.estimate:not(.decision)').innerText(),/Devis requis/);
+      assert.equal(await verdict(),'automatic');
+      assert.equal(await at('.auto-comparison tbody tr').count(),3);
+      assert.match(await at('.estimate:not(.decision)').innerText(),/Sans barème/);
+      if(!outage){
+        assert.match(await at('.decision h3').innerText(),/Souterrain/);
+        assert.match(await at('.decision').innerText(),/mailles bâties/);
+        assert.match(await at('.auto-comparison .preferred').innerText(),/Souterrain/);
+        assert.equal(await field('variant').inputValue(),'');
+        assert.equal(await field('constructionTonnes').inputValue(),'');
+      }else assert.match(await at('.decision').innerText(),/Comparaison partielle/);
       await checkWidth();
       if(outage) {
         assert.match(await at('#report').innerText(),/non renseignée/);
@@ -70,7 +77,9 @@ try{
         assert.deepEqual(errors,[]);
         console.log(width+' px · couches indisponibles signalées');continue;
       }
-      await choose('surface');await open('.dossier');
+      await choose('surface');
+      assert.match(await at('.decision h3').innerText(),/Souterrain/);
+      await open('.dossier');
       await field('status').selectOption('compatible');
       await field('reviewed').check();
       await fill({evidence:'Avis fictif S',low:90,mid:100,high:110,costSource:'Devis fictif S'});
@@ -79,7 +88,7 @@ try{
       await fill({grade:4,maxGrade:3});
       assert.match(await at('.dossier').innerText(),/Pente hors limite/);
       await fill({grade:2});
-      await open('.balance-options');
+      await open('.socioeco');await open('.balance-options');
       const inventory={kmLow:900000,netVehicleKm:1000000,kmHigh:1100000,constructionTonnes:1000,
         serviceTonnes:20,maintenanceTonnes:10,endTonnes:50,carbonSource:'Étude fictive'};
       await fill(inventory);

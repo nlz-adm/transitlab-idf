@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {arbitrate,carbonTest,fieldPriority,investigation,reviewOptions,technicalReview,works} from '../assets/beta-arbitrage.js';
 import {groundSection,polygonExposure,levelAt} from '../assets/beta-geology.js';
 import {computeSocioEco,socioDefaults} from '../assets/beta-socioeco.js';
+import {comparators,orient,screen,winners} from '../assets/beta-orientation.js';
+import {cell,inspectCorridor,inspectBuildings,decodeTile} from '../assets/beta-built.js';
 
 const close=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,`${a} ≠ ${b}`);
 const p=(lng,lat=0)=>({lng,lat});
@@ -154,4 +156,83 @@ test('La VAN reprend une seule fois le montant total déclaré, même si la long
   close(m.mid.capexM,100);close(m.high.capexM,90);close(m.low.capexM,110);
   close(calc(150).mid.vanM,m.mid.vanM);
   close(m.high.vanM-m.low.vanM,20);
+});
+
+const clear={
+  a:{lng:2.33,lat:48.82,name:'A'},b:{lng:2.34,lat:48.82,name:'B'},size:732,
+  built:{axis:0,persistent:0,longest:0,complete:true},peak:1,
+  terrain:{heights:[44,45],water:[],grade:1}
+};
+const dense={...clear,built:{axis:270,persistent:150,longest:51,complete:true}};
+const river={...clear,terrain:{...clear.terrain,water:['Seine']}};
+const auto=(segments,mode='Metro',notes={})=>orient({segments,length:segments.reduce((n,s)=>n+s.size,0)},mode,reviewOptions(notes));
+test('Aucun dossier requis, orientation conditionnée au tracé et au franchissement',()=>{
+  for(const mode of ['Metro','Tramway','Transilien','RER']){
+    assert.equal(auto([clear],mode).choice,'surface');
+    assert.equal(auto([river],mode).choice,'air');
+    assert.equal(auto([dense],mode).choice,'tunnel');
+  }
+  assert.equal(auto([river,dense]).choice,auto([dense,river]).choice);
+  const x=auto([river]);
+  assert.equal(x.conditional,true);assert.deepEqual(x.concrete,['air']);
+  assert.deepEqual(x.steel,['air','tunnel']);
+  assert.match(x.reason,/Seine/);
+});
+test('Le choix demande à la fois un avantage de coût et de carbone',()=>{
+  const [s,a,t]=comparators(1000,'Metro');
+  assert.deepEqual(winners([a,t,s],'steel'),['surface']);
+  assert.deepEqual(winners([a,t],'concrete'),['air']);
+  assert.deepEqual(winners([a,{...t,index:[1,1]}],'concrete'),['air','tunnel']);
+  assert.deepEqual(winners([a,{...t,concrete:4200}],'concrete'),['air','tunnel']);
+  assert.deepEqual(winners([a,{...t,concrete:4200,index:[1,1]}],'concrete'),['tunnel']);
+  assert.deepEqual(a.line18,[50,60]);assert.deepEqual(t.line18,[90,100]);
+  assert.equal(s.line18,null);
+  const ref=comparators(2000,'RER',150);
+  assert.ok(ref.every(r=>!r.line18));
+  assert.equal(ref[0].concrete,1425);assert.equal(ref[1].steel,60531);
+  assert.equal(ref[2].concrete,44262);
+});
+test('Une lacune critique reste inconnue, une alerte isolée ne condamne pas la surface',()=>{
+  for(const s of [{...clear,built:null},{...clear,terrain:{...clear.terrain,water:null}}])
+    assert.equal(auto([s]).choice,null);
+  assert.match(auto([{...clear,missing:true}]).title,/provisoire/);
+  assert.equal(auto([{...clear,peak:3,quarry:true}]).choice,'surface');
+  assert.equal(auto([{...dense,gypsum:true}]).choice,null);
+  assert.equal(auto([{...dense,built:{...dense.built,longest:cell/2}}]).choice,'surface');
+  const steep={...clear,terrain:{...clear.terrain,grade:8}};
+  assert.equal(screen(steep,'Tramway').slope,true);
+  assert.equal(screen(steep,'RER').slope,false);
+  assert.match(auto([steep],'Tramway').title,/profil/);
+});
+test('Les avis techniques et conflits documentés corrigent la lecture automatique',()=>{
+  assert.equal(auto([river],'Metro',{surface:yes}).choice,'surface');
+  assert.equal(auto([clear],'Metro',{surface:no}).choice,'air');
+  assert.equal(auto([clear],'Metro',{surface:{width:4,minWidth:9}}).choice,'air');
+  assert.equal(auto([dense],'Metro',{tunnel:no}).choice,null);
+});
+test('Le calcul du bâti conserve le sens du tracé et signale les tuiles absentes',async()=>{
+  const pattern=(x,y)=>(x+y)%11>2;
+  const r=inspectBuildings(clear,pattern);
+  const v=inspectBuildings({...clear,a:clear.b,b:clear.a},pattern);
+  for(const k of ['axis','persistent','longest'])close(r[k],v[k]);
+  assert.throws(()=>decodeTile([0,1,'AAA='],0,1));
+  assert.throws(()=>decodeTile([0,2,''],0,1));
+  const rows=[{...clear},{...clear}];
+  let calls=0;
+  await inspectCorridor(rows,async()=>{calls++;throw Error('offline');});
+  assert.equal(calls,1);
+  assert.ok(rows.every(s=>!s.built.complete));
+});
+test('Les 80 tuiles OSM sont lisibles, localisées et bornées',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {gunzipSync}=await import('node:zlib');
+  const read=path=>JSON.parse(gunzipSync(Buffer.from(readFileSync(new URL('../assets/'+path,import.meta.url),'utf8'),'base64')));
+  for(let i=0;i<10;i++)for(let j=0;j<8;j++){
+    const tile=decodeTile(read('beta-sol/'+i+'-'+j+'.txt'),i,j);
+    assert.equal(tile.length,524288);
+  }
+  const route=[{...clear}];
+  await inspectCorridor(route,read);
+  assert.ok(route[0].built.complete);
+  assert.ok(route[0].built.axis>0&&route[0].built.axis<=clear.size);
 });

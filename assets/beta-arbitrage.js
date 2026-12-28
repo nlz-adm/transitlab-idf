@@ -30,7 +30,7 @@ export function technicalReview(file={}) {
   if(!source(file.evidence))issues.push('référence technique et motif attendus');
   if(file.status==='compatible'&&!file.reviewed)issues.push('revue du tracé à confirmer');
   if(file.status!=='compatible' && !issues.length)issues.push('avis technique attendu');
-  return {state:issues.length?'pending':'compatible',issues};
+  return {state:issues.length?'pending':'compatible',issues,conflict:conflicts.length>0};
 }
 
 // Pas de cumul entre devis total et prix au km. Un début de saisie
