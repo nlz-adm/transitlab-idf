@@ -1,5 +1,5 @@
-import {computeSocioEco,estimateTimeSaving,operatingCosts,socioDefaults} from './beta-socioeco.js?v=12';
-import {carbonTest} from './beta-arbitrage.js?v=12';
+import {computeSocioEco,estimateTimeSaving,operatingCosts,socioDefaults} from './beta-socioeco.js?v=14';
+import {carbonTest} from './beta-arbitrage.js?v=14';
 
 const fmt=(n,d=0)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d});
 const sign=n=>n>0?'+':n<0?'−':'';

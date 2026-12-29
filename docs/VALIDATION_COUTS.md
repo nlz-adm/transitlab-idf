@@ -2,7 +2,7 @@
 
 [Registre des montants et des postes](../tools/fixtures/costs-beta.json) · [Calcul](../tools/research-beta-costs.mjs) · [Résultats V8 et V9](validation-costs.json) · [Premier étalonnage](ETALONNAGE.md)
 
-**Aucun prix réajusté sur les contrôles.** Le registre passe de dix à dix-huit opérations documentées. Deux nouveaux cas historiques éclairent le souterrain, six lignes du tableau décrivent des enveloppes financières à un stade antérieur au décompte final. Ni une révision du budget ni une opération sur une ligne déjà utilisée ne fournissent un nouveau test indépendant du coût à terminaison.
+**Aucun prix réajusté sur les contrôles.** Le registre passe de dix à dix-huit opérations documentées. Deux nouveaux cas historiques éclairent le souterrain, six lignes du tableau décrivent des enveloppes financières à un stade antérieur au décompte final. Ni une révision du budget ni une opération sur une ligne déjà utilisée ne fournissent un nouveau test indépendant du coût à terminaison. Deux références de contexte supplémentaires, hors réglage et hors statistiques, sont décrites en fin de page.
 
 ## Base commune
 
@@ -83,3 +83,10 @@ Le tableau `breakdown` du résultat conserve par projet les lots connus, la part
 | T2Nord | Sans les deux postes fonciers isolés | 295,4 | -51,7 % | -45 % |
 
 Ces variantes mettent en évidence l’effet d’une convention de périmètre. Aucun choix n’est effectué en minimisant ces écarts. Pour reproduire le registre calculé, exécuter `node tools/research-beta-costs.mjs --json`, puis `node --test tools/test-beta-audit9.mjs`.
+
+## Références de contexte hors réglage
+
+Ces deux entrées du registre (`contextReferences`) sont converties en euros de décembre 2025 par `contextReferences()` dans le calcul. Elles ne règlent aucun barème, n'entrent dans aucune statistique de contrôle et ne font passer aucune case mode × insertion au seuil de trois références comparables : le métro aérien et le tramway souterrain restent « sans barème » dans l'interface.
+
+- **T10 Clamart, tramway souterrain, opération complète.** Schéma de principe approuvé le 2 juillet 2026 par Île-de-France Mobilités : environ 730 M€ HT en conditions économiques de juillet 2024, hors matériel roulant de 40,5 M€, tracé souterrain d'environ 3,8 km et 3 stations, enquête publique prévue en 2027. Converti avec TP01 de juillet 2024 (129,9 en base 2010) : environ 732,2 M€ de décembre 2025. L'hypothèse de matrice tramway souterrain (130 M€/km + 42 M€/arrêt, soit 620 M€ pour ce cas) ressort environ 15 % sous ce schéma de principe. Ne pas comparer au scénario de concertation 2023 (3,1 km, 700 M€) sans signaler le changement de définition du kilométrage : le ratio brut passe de 226 à 192 M€/km sans baisse de coût.
+- **Ligne 18, métro aérien, section courante.** Contre-expertise du 27 février 2020 : 50 à 60 M€ HT 2012 par km, génie civil et équipements inclus, hors gares, centre d'entretien et acquisitions foncières, pour 13,8 km dont 11,8 km de viaduc. Converti : 61 à 73 M€/km en euros de décembre 2025, section courante seule. L'hypothèse de matrice métro aérien (85 M€/km + 32 M€/arrêt) paraît donc prudente, sans pouvoir être recalibrée sur ce seul cas, car un barème complet doit aussi porter les gares.

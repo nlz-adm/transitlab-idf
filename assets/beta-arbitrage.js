@@ -1,7 +1,7 @@
 // Les cartes orientent les investigations. Seule une revue de projet
 // documentée par l'utilisateur change le statut technique d'une insertion.
-import {types} from './beta-scenarios.js?v=9';
-import {carbonInventory} from './beta-socioeco.js?v=12';
+import {types} from './beta-scenarios.js?v=14';
+import {carbonInventory} from './beta-socioeco.js?v=14';
 
 const finite=Number.isFinite;
 const source=s=>typeof s==='string' && !!s.trim();
@@ -82,6 +82,10 @@ function dominates(a,b) {
 export function arbitrate(rows) {
   const pending=rows.filter(r=>r.tech.state==='pending');
   const possible=rows.filter(r=>r.tech.state==='compatible');
+  // Arbitrage partiel : les variantes compatibles sont comparées entre elles
+  // même si une autre reste à examiner, sans masquer les pièces manquantes.
+  if(pending.length&&possible.length)
+    return {kind:'partial',pending,possible,partial:arbitrate(possible)};
   if(pending.length)return {kind:'investigate',pending,possible};
   if(!possible.length)return {kind:'redesign'};
   if(possible.length===1)return {kind:'only',option:possible[0]};

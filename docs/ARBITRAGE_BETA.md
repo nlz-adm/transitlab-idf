@@ -66,6 +66,7 @@ python tools/check-beta-buildings.py idf-260101.osm.pbf
 | Trois avis d’exclusion motivés | Reprendre le tracé ou étudier une solution mixte. |
 | Seule variante compatible, deux exclusions motivées | Instruire cette piste et contrôler ses coûts, son impact et son financement. |
 | Plusieurs variantes compatibles, périmètres différents ou bilans incomplets | Rendre les dossiers comparables. L’application indique les pièces manquantes. |
+| Variantes compatibles et variante encore à examiner | Arbitrage partiel visible entre les variantes compatibles, pièces manquantes nommées pour chacune, sans valeur de choix final tant que l’examen reste ouvert. |
 | Une variante domine toutes les autres dans les plages déclarées | L’approfondir en priorité. Si elle reste émettrice, corriger son impact avant de décider. |
 | Coût et climat en conflit | Afficher séparément le surcoût minimal et le gain carbone minimal. Le choix dépend de la priorité collective. |
 | Intervalles qui se recoupent sans dominance | Affiner les quantités de travaux ou les hypothèses de trafic, selon le critère non départagé. |
@@ -78,7 +79,7 @@ python tools/check-beta-buildings.py idf-260101.osm.pbf
 4. Si plusieurs variantes restent ouvertes, saisir les trois valeurs du devis et sa source. Dans **Ajuster le bilan**, renseigner l’inventaire physique et les bornes du trafic évité net. Contrôler les périmètres et références avant de confirmer leur équivalence.
 5. Répéter pour chaque insertion. Les calculs se mettent à jour sur place. Un champ vide signifie que l’information manque. Le zéro doit correspondre à un écart nul documenté.
 
-Les trois dossiers sont séparés, y compris les charges, le trafic et les émissions. Une modification du tracé ou du mode change le dossier actif. Un changement du rayon de desserte ne modifie pas les travaux. La réinitialisation du bilan porte sur l’insertion affichée. Les avis, références et hypothèses restent en mémoire dans l’onglet, hors GeoJSON. Conserver les pièces sources séparément avant de recharger. TransitLab vérifie la cohérence des valeurs et la présence de références sans pouvoir authentifier les pièces ni vérifier leur contenu.
+Les trois dossiers sont séparés, y compris les charges, le trafic et les émissions. Une modification du tracé ou du mode change le dossier actif. Un changement du rayon de desserte ne modifie pas les travaux. La réinitialisation du bilan porte sur l’insertion affichée. Les avis, références et hypothèses sont sauvegardés dans le navigateur pour la ligne concernée, hors GeoJSON, et exportables ou importables en JSON versionné depuis le panneau « Dossier ». Conserver les pièces sources séparément. TransitLab vérifie la cohérence des valeurs et la présence de références sans pouvoir authentifier les pièces ni vérifier leur contenu.
 
 ## Ce qui est connu et ce qui reste à prouver
 

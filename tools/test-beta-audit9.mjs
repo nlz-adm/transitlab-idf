@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
-import {reviewCosts,breakdown} from './research-beta-costs.mjs';
+import {reviewCosts,breakdown,contextReferences} from './research-beta-costs.mjs';
 import {metroInputs} from '../assets/beta-calibration.js';
 import {metroFit,fitMetro} from '../assets/beta-metro.js';
 import {carbonInventory} from '../assets/beta-socioeco.js';
@@ -58,6 +58,21 @@ test('Travaux · périmètres et tarifs séparés, postes inconnus non imputés'
   assert.equal(items.find(i=>i.key==='M8').price2025.rollingStock,0);
   assert.equal(scope.find(r=>r.key==='T5').amount,184.8);
   assert.equal(records.find(r=>r.key==='T2Nord').after.inside,false);
+});
+test('Références de contexte · converties, hors réglage et hors statistiques',()=>{
+  const refs=contextReferences();
+  assert.equal(refs.length,2);
+  for(const r of refs)assert.equal(r.role,'context',r.key);
+  const t10=refs.find(r=>r.key==='T10Clamart');
+  assert.equal(t10.category,'operation-complete');
+  assert.ok(Math.abs(t10.infrastructure2025-732.25)<0.01);
+  const m18=refs.find(r=>r.key==='M18AerienSectionCourante');
+  assert.equal(m18.category,'section-courante');
+  assert.equal(m18.infrastructure2025,null);
+  assert.ok(m18.rangePerKm2025[0]>60&&m18.rangePerKm2025[0]<62);
+  assert.ok(m18.rangePerKm2025[1]>72&&m18.rangePerKm2025[1]<74);
+  // Les 18 opérations de contrôle restent inchangées.
+  assert.equal(reviewCosts().records.length,18);
 });
 test('Le délai de compensation du chantier est indépendant du nombre de voyageurs et du prix de la tonne',()=>{
   const cfg={constructionTonnes:1000,netVehicleKm:1000000,carCo2:159,serviceTonnes:49,maintenanceTonnes:10,

@@ -16,7 +16,25 @@ La longueur directe en kilomètres est multipliée par le facteur du devis (100 
 | Tramway | 2,19 | 0 | [T2 vers Porte de Versailles, bilan LOTI p. 11](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/015101-01_rapport_2__cle794f1e.pdf#page=11) · 3,95 M€ aux prix de janvier 2010 pour 2,3 km. |
 | RER et Transilien | indéterminé | 0 | Coût au km requis, devis à fournir. |
 
-Les deux observations incluent exploitation, énergie et entretien du matériel et des installations. Le supplément par arrêt est donc nul au départ. Pour une première conversion aux prix 2025, les variations annuelles de l’[IPC Insee](https://www.insee.fr/fr/statistiques/4268033) donnent des multiplicateurs d’environ 1,296 depuis 2009 et 1,277 depuis 2010. Cette approximation assimile janvier à la moyenne annuelle. L’IPC général ne retrace pas précisément les salaires, les contrats ni les prix de traction. Un seul exemple par mode renseigne mal les écarts de fréquence, de longueur des trains, de profondeur des stations ou d’automatisation.
+Les deux observations incluent exploitation, énergie et entretien du matériel et des installations. Le supplément par arrêt est donc nul au départ. Pour une première conversion aux prix 2025, les variations annuelles de l’[IPC Insee](https://www.insee.fr/fr/statistiques/4268033) donnent des multiplicateurs d’environ 1,296 depuis 2009 et 1,277 depuis 2010. Cette approximation assimile janvier à la moyenne annuelle. L’IPC général ne retrace pas précisément les salaires, les contrats ni les prix de traction.
+
+### Témoins supplémentaires, hors réglage
+
+Ces références documentent la dispersion des charges sans changer les tarifs ci-dessus. Les ratios sont bruts, aux prix de leur source ; les conversions en euros 2025 restent à recalculer avec une méthode unique avant tout recalage.
+
+| Cas | Statut | Montant annuel | Linéaire | Brut M€/km/an |
+| --- | --- | ---: | ---: | ---: |
+| [M14 Olympiades, bilan LOTI](https://www.vie-publique.fr/files/rapport/pdf/164000244.pdf) | constaté 2008 | 2,5 M€ CE janv. 1999, 2,1 à méthodologie constante | 0,7 à 0,9 km, 1 station | 2,33 à 3,57 |
+| [M8 Pointe du Lac, bilan LOTI](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/015448-01_rapport_publie_cle51f8d7.pdf) | ex post estimé | 1,88 M€2012 | 1,8 km, 1 station | 1,04 |
+| M11 Rosny, fiche projet IDFM 2018 | prévision | 27 M€ | 6 km, 6 stations | 4,50 |
+| M14 Saint-Ouen, budget IDFM 2020 | prévision | près de 40 M€ | 5,8 km, 4 stations | environ 6,9 |
+| [T5 Saint-Denis – Garges-Sarcelles, bilan LOTI](https://portail.documentation.developpement-durable.gouv.fr/pub/CGE00001141-avis-sur-bilan-economique-social-loti-creation-sit.html) | constaté | 9,11 M€2014 décomposés | 6,6 km, 16 stations | 1,38 |
+| [T7 Villejuif – Athis-Mons, bilan LOTI](https://igedd.documentation.developpement-durable.gouv.fr/documents/Affaires-0013852/015757-01%20-%20Rapport_publie.pdf) | constaté à la mise en service | 10,01 M€ HT CE 01/2014 hors effet bus, 11,17 avec réseau bus non réduit | 11,2 km, 18 stations | 0,89 hors bus |
+| T9 Porte de Choisy – Orly, IDFM 2018 | prévision | 10 M€ | 10 km, 19 stations | 1,00 |
+| [T13 phase 2 Saint-Germain – Achères, dossier IDFM](https://www.iledefrance-mobilites.fr/medias/portail-idfm-projets/bf0ba8a6-9b72-4590-b703-cb8728dd2166_16.pdf) | prévision tram-train | 13,8 M€ | 10,5 km, 4 stations | 1,31 |
+| [T12 Massy – Évry, avant-projet IDFM](https://www.iledefrance-mobilites.fr/medias/portail-idfm-projets/63d2e5a6-7fc7-42c2-a850-a2d671bf3428_SYNTHESE-AVANT-PROJET.pdf) | objectif maximal | 18,00 € HT/train.km, péages inclus | 20,4 km, 16 stations | — |
+
+Lecture : le tarif métro de 2,69 M€/km/an paraît plutôt bas pour un prolongement récent à forte fréquence, au vu des prévisions M11 et M14 Saint-Ouen, dont les périmètres ne sont toutefois pas décomposés comme ceux des bilans LOTI. Le tarif tramway de 2,19 M€/km/an paraît prudent, voire haut, pour une ligne complète, tous les témoins constatés T5 et T7 ressortant en dessous ; il reste défendable pour un prolongement court. Aucun bilan constaté transposable à un prolongement RER lourd n’a été trouvé : T13 et T12 ne documentent que le tram-train, en borne basse du suburbain léger, et le devis reste requis pour le RER. Le ratio au km dépend d’abord de l’offre en train.km ; le €/train.km est l’unité la plus transférable.
 
 ## Temps et demande
 

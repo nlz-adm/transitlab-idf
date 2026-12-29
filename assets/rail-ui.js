@@ -1,5 +1,5 @@
-import {clock,epoch,hhmm,prepare,services,match,position,decode,articulation,applyFeed} from './rail-motion.js?v=9';
-import {fleet,paint,miniature,paintMini} from './rail-models.js?v=8';
+import {clock,epoch,hhmm,prepare,services,match,position,decode,articulation,applyFeed} from './rail-motion.js?v=14';
+import {fleet,paint,miniature,paintMini} from './rail-models.js?v=14';
 const icons={
  train:'M6 17h12a2 2 0 0 0 2-2V6c0-4-16-4-16 0v9a2 2 0 0 0 2 2ZM4 11h16M8 14h.1M16 14h.1M8 17l-3 4m11-4 3 4M12 4v7',
  close:'M6 6l12 12M6 18 18 6',minus:'M5 12h14',plus:'M5 12h14M12 5v14',
@@ -9,11 +9,31 @@ const icons={
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
 const button=(id,label,k)=>'<button type="button" class="rail-icon" data-id="'+id+'" aria-label="'+label+'" title="'+label+'">'+icon(k)+'</button>';
 const label=name=>name.replace('METRO','Métro').replace('TRAIN','Train').replace('TRAM','Tram T').replace('Tram T ','Tram T').replace('BIS',' bis').replace('CABLE 1','Câble C1').replace('FUNICULAIRE MONTMART','Funiculaire de Montmartre');
+// Replis navigateur : AbortSignal.timeout/any et roundRect absents des
+// navigateurs anciens ne doivent pas casser le suivi.
+function timeoutSignal(ms,extra){
+  if(typeof AbortSignal.timeout==='function'&&typeof AbortSignal.any==='function')
+    return extra?AbortSignal.any([extra,AbortSignal.timeout(ms)]):AbortSignal.timeout(ms);
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),ms);
+  const done=()=>clearTimeout(timer);
+  controller.signal.addEventListener('abort',done,{once:true});
+  if(extra){
+    if(extra.aborted)controller.abort();
+    else extra.addEventListener('abort',()=>controller.abort(),{once:true});
+  }
+  return controller.signal;
+}
+function roundRectPath(ctx,x,y,w,h,r){
+  if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r);return;}
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
 const root='assets/horaires/';
 const daily='https://raw.githubusercontent.com/nlz-adm/transitlab-idf/horaires-idfm/';
 async function get(file,base=root){
   if(file!=='index.json'&&!/^[a-z0-9-]+\.txt$/.test(file))throw Error('Fichier invalide');
-  const res=await fetch(base+file,{credentials:'omit',signal:AbortSignal.timeout(6000)});
+  const res=await fetch(base+file,{credentials:'omit',signal:timeoutSignal(6000)});
   if(!res.ok)throw Error('Horaires indisponibles');
   return res.text();
 }
@@ -29,7 +49,8 @@ export function install({map,apiBase,apiReady}){
       <div class="rail-network">
         <div class="rail-row"><strong data-id="overview"></strong>${button('extent','Recentrer le réseau','fit')}</div>
         <div class="rail-counts">${[['METRO','Métro'],['RER','RER'],['TRAM','Tram'],['TRAIN','Transilien']].map(([m,title])=>'<span>'+title+'<b data-id="'+m+'"></b><small data-id="n-'+m+'"></small></span>').join('')}</div>
-        <div class="rail-info"><span data-id="details"></span><button class="rail-main" data-id="open3" hidden>Ouvrir en 3D</button></div>
+        <div class="rail-info"><span data-id="details" role="status"></span><button class="rail-main" data-id="open3" hidden>Ouvrir en 3D</button></div>
+        <div class="rail-row rail-tools">${button('prevMarker','Rame précédente du réseau','back')}<span>Choisir une rame au clavier</span>${button('nextMarker','Rame suivante du réseau','next')}</div>
         <p data-id="fresh"></p>
         <div class="rail-key">Chaque point reprend la couleur de sa ligne. Au zoom rapproché, le cercle vert signale une estimation ajustée par PRIM.</div>
       </div>
@@ -58,7 +79,7 @@ export function install({map,apiBase,apiReady}){
   const el=q=>ui.querySelector(q),id=k=>el('[data-id="'+k+'"]');
   const box=el('.rail-box'),select=el('select'),input=el('input'),preview=el('canvas'),status=el('.rail-status');
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-  canvas.className='rail-track';
+  canvas.className='rail-track';canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Carte des rames estimées. Utiliser les boutons rame précédente et suivante pour choisir une rame au clavier.');
   const pane=map.createPane('rail-route');pane.style.zIndex=630;pane.style.pointerEvents='none';
   let source=root,catalog,line,data,model,mini,color,tracks,fullBounds,day,trips=[],list=[],chosen,follow=false;
   let network=false,worker,state,marker,globalTimer,latest,globalAfter=0;
@@ -66,6 +87,21 @@ export function install({map,apiBase,apiReady}){
   let anchor=null;
   let generation=0,raf=0,timer,controller,offset=0,sim=false,angle=.41,requestAfter=0,visible=[],lastSecond=-1;
   let lastFrame=0,zooming=false,moving=false,expired=false,liveText='';
+  // Mesure de fluidité : durée moyenne et pire durée de dessin sur les
+  // 60 dernières frames, et rames masquées par la déduplication d'écran.
+  const frameStats={samples:[],hidden:0,painted:0};
+  function recordFrame(ms,painted,hidden){
+    frameStats.samples.push(ms);
+    if(frameStats.samples.length>60)frameStats.samples.shift();
+    frameStats.painted=painted;frameStats.hidden=hidden;
+  }
+  function frameSummary(){
+    if(!frameStats.samples.length)return '';
+    const avg=frameStats.samples.reduce((a,b)=>a+b,0)/frameStats.samples.length;
+    const worst=Math.max(...frameStats.samples);
+    return ' · dessin '+avg.toFixed(1).replace('.',',')+' ms en moyenne, pire '+worst.toFixed(1).replace('.',',')+' ms'+
+      (frameStats.hidden?' · '+frameStats.hidden+' rame(s) regroupée(s) à l’écran':'');
+  }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const time=()=>Date.now()/1000+offset;
   const text=(node,value)=>{if(node.textContent!==value)node.textContent=value};
@@ -255,8 +291,20 @@ export function install({map,apiBase,apiReady}){
     id('fresh').textContent='';
     for(const mode of modes){id(mode).textContent='…';id('n-'+mode).textContent=''}
     id('extent').onclick=()=>centerOn({lat:48.859,lng:2.35},11);
+    const cycleMarker=step=>{
+      const rows=state?.markers||[];
+      if(!rows.length)return;
+      const at=rows.findIndex(row=>row.line+'|'+row.key===marker);
+      const row=rows[(at+step+rows.length)%rows.length];
+      marker=row.line+'|'+row.key;
+      id('open3').hidden=false;
+      text(id('details'),label(row.line)+' → '+row.terminal+' · '+row.next+' · '+hhmm(row.eta)+(row.live?' · PRIM':' · théorique'));
+      centerOn(row,Math.max(map.getZoom(),13));
+    };
+    id('prevMarker').onclick=()=>cycleMarker(-1);
+    id('nextMarker').onclick=()=>cycleMarker(1);
     id('extent').onclick();
-    worker=new Worker(new URL('./rail-network.js?v=9',import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./rail-network.js?v=14',import.meta.url),{type:'module'});
     worker.onmessage=({data:result})=>{
       if(!network||!worker)return;
       state=result;
@@ -281,7 +329,7 @@ export function install({map,apiBase,apiReady}){
       text(id('details'),current?label(current.line)+' → '+current.terminal+' · '+(current.dwell?'À quai à '+current.station+' · départ dans '+wait(current.departure,now):current.next+' dans '+wait(current.eta,now))+
         (current.live?' · PRIM':' · théorique'):'Sélectionne un point pour afficher sa destination et le prochain arrêt.');
       text(id('fresh'),live+' ajustées · '+(markers.length-live)+' théoriques · '+(done-failed)+'/'+total+' lignes'+(failed?' · '+failed+' indisponibles':'')+
-        (at&&now-at<165?' · PRIM à '+hhmm(at):' · horaires théoriques'));
+        (at&&now-at<165?' · PRIM à '+hhmm(at):' · horaires théoriques')+frameSummary());
     };
     worker.onerror=()=>{text(id('overview'),'Réseau indisponible. Rouvre le suivi.')};
     worker.postMessage({index:catalog,base:source===daily?daily:''});
@@ -333,7 +381,7 @@ export function install({map,apiBase,apiReady}){
     if(Date.now()>=globalAfter){
       globalAfter=Date.now()+30000;
       try{
-        const res=await fetch(apiBase+'/v1/reseau',{credentials:'omit',signal:AbortSignal.timeout(49000)});
+        const res=await fetch(apiBase+'/v1/reseau',{credentials:'omit',signal:timeoutSignal(49000)});
         if(!res.ok)throw Error();
         const feed=await res.json();
         if(feed.at>Date.now()/1000-165&&Array.isArray(feed.journeys)){
@@ -373,11 +421,20 @@ export function install({map,apiBase,apiReady}){
       visible.push({...v,x,y,selected:v.trip===chosen});
     }
     visible.sort((a,b)=>Number(b.selected)-Number(a.selected)||Number(b.live)-Number(a.live));
-    const drawn=[];
+    const drawn=[],cell=z<13?37:z<15?49:25,grid=new Map();
     for(const p of visible){
-      if(drawn.some(q=>Math.hypot(p.x-q.x,p.y-q.y)<(z<13?37:z<15?49:25)))continue;
+      const gx=Math.floor(p.x/cell),gy=Math.floor(p.y/cell);
+      let close=false;
+      for(let i=-1;i<=1&&!close;i++)for(let j=-1;j<=1&&!close;j++)
+        for(const q of grid.get((gx+i)+','+(gy+j))||[])
+          if(Math.hypot(p.x-q.x,p.y-q.y)<cell){close=true;break;}
+      if(close)continue;
       drawn.push(p);
+      const key=gx+','+gy;
+      if(!grid.has(key))grid.set(key,[]);
+      grid.get(key).push(p);
     }
+    frameStats.hidden=visible.length-drawn.length;
     visible=drawn;
     const main=visible.find(v=>v.selected);
     if(main&&z>=13){
@@ -391,7 +448,7 @@ export function install({map,apiBase,apiReady}){
         ctx.lineWidth=2;ctx.strokeStyle='#193550';ctx.stroke();
         const off=(Math.hypot(x-main.x,y-main.y)<82?80:63)*dy;
         ctx.strokeStyle='#63768e';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y+5*dy);ctx.lineTo(x,y+off);ctx.stroke();
-        ctx.beginPath();ctx.roundRect(x-width/2,y+off-12,width,24,8);
+        ctx.beginPath();roundRectPath(ctx,x-width/2,y+off-12,width,24,8);
         ctx.fillStyle=dy===-1?'#102942':'#ffffffef';ctx.fill();ctx.strokeStyle='#10294244';ctx.stroke();
         ctx.fillStyle=dy===-1?'#fff':'#102942';ctx.fillText(call.name,x,y+off+4);
       }
@@ -405,8 +462,7 @@ export function install({map,apiBase,apiReady}){
         ctx.beginPath();ctx.arc(0,0,size*.52,0,Math.PI*2);
         ctx.fillStyle='#ffffffab';ctx.fill();ctx.strokeStyle=live?'#01866c':'#10294277';ctx.lineWidth=2;ctx.stroke();
       }
-      ctx.shadowColor='#18283c77';ctx.shadowBlur=3;ctx.shadowOffsetY=2;
-      ctx.shadowColor='transparent';paintMini(ctx,mini,color,0,0,size,angle,.68,joints);
+      paintMini(ctx,mini,color,0,0,size,angle,.68,joints);
       if(live){
         ctx.beginPath();ctx.arc(size*.28,-size*.27,5,0,Math.PI*2);
         ctx.fillStyle='#00ae85';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
@@ -417,12 +473,13 @@ export function install({map,apiBase,apiReady}){
   function frame(t){
     if((!network&&!data)||document.hidden||box.hidden)return;
     if(!zooming&&t-lastFrame>=(moving?30:reduced.matches?1000:network?95:50)){
-      const now=time();
+      const now=time(),started=performance.now();
       if(network)drawNetwork();
       else{
         if(lastSecond!==Math.floor(now)){lastSecond=Math.floor(now);refresh(now)}
         draw(now);
       }
+      recordFrame(performance.now()-started,visible.length,network?0:frameStats.hidden);
       lastFrame=t;
     }
     raf=requestAnimationFrame(frame);
@@ -442,7 +499,7 @@ export function install({map,apiBase,apiReady}){
     requestAfter=Date.now()+61000;
     controller=new AbortController();
     const active=controller;
-    const signal=AbortSignal.any([active.signal,AbortSignal.timeout(10000)]);
+    const signal=timeoutSignal(10000,active.signal);
     const results=await Promise.allSettled(zones.map(async zone=>{
       const response=await fetch(apiBase+'/v1/rames/'+zone,{credentials:'omit',signal});
       if(!response.ok)throw Error('PRIM');

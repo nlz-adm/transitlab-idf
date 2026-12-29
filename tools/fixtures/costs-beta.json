@@ -23,7 +23,9 @@
     "late": "https://www.ccomptes.fr/sites/default/files/2024-10/20241016-S2024-1197-Gestion-infrastructures-par-RATP.pdf#page=69",
     "m11": "https://www.iledefrance-mobilites.fr/medias/portail-idfm/d0bdecf7-a575-483f-96ed-6a4feed9d8b8_RAA%2B132.pdf#page=134",
     "t9": "https://www.iledefrance-mobilites.fr/medias/portail-idfm/18692ddc-1333-4091-93be-d73e948c54b3_raa_no108_r1-pages_1_a_295.pdf#page=258",
-    "t10": "https://www.iledefrance-mobilites.fr/medias/portail-idfm-projets/df9f1118-a342-4bf5-b23d-ecb0bd27257d_avp_synthese_20170301_vfinale.pdf#page=19"
+    "t10": "https://www.iledefrance-mobilites.fr/medias/portail-idfm-projets/df9f1118-a342-4bf5-b23d-ecb0bd27257d_avp_synthese_20170301_vfinale.pdf#page=19",
+    "t10p-2026": "https://presse.iledefrance-mobilites.fr/download?n=20260707+-+CP+-+Prolongement+des+lignes+du+r%C3%A9seau+francilien-pdf&id=42769",
+    "m18-contre-expertise-2020": "https://www.ville-palaiseau.fr/fileadmin/medias/PRATIQUE/Urbanisme/Annexe_du_memoire_SGP__avis_SGPI_.pdf"
   },
   "projects": [
     {
@@ -373,6 +375,46 @@
       "outsideScope": {
         "existingLine": 214
       }
+    }
+  ],
+  "contextReferences": [
+    {
+      "key": "T10Clamart",
+      "role": "context",
+      "mode": "Tramway",
+      "type": "tunnel",
+      "km": 3.8,
+      "stops": 3,
+      "period": "2024-07",
+      "tp": 848.83155,
+      "infrastructure": 730,
+      "rollingStock": 40.5,
+      "stage": "schema-de-principe-approuve-2026-07-02",
+      "category": "operation-complete",
+      "source": "t10p-2026",
+      "items": {},
+      "notes": "730 M€ HT CE juillet 2024 hors matériel roulant ; tracé souterrain environ 3,8 km ; enquête publique prévue en 2027. TP01 juillet 2024 = 129,9 en base 2010, soit 848,83155 sur l'ancienne échelle après raccord 6,5345. Ne pas comparer au scénario concertation 2023 (3,1 km, 700 M€) sans signaler le changement de définition du kilométrage."
+    },
+    {
+      "key": "M18AerienSectionCourante",
+      "role": "context",
+      "mode": "Metro",
+      "type": "air",
+      "km": 13.8,
+      "stops": 0,
+      "period": "2012",
+      "tp": 699.291667,
+      "infrastructure": null,
+      "rollingStock": null,
+      "stage": "contre-expertise-dup-2020",
+      "category": "section-courante",
+      "rangePerKm": [
+        50,
+        60
+      ],
+      "source": "m18-contre-expertise-2020",
+      "items": {},
+      "notes": "Fourchette 50-60 M€ HT 2012/km, génie civil et équipements inclus, hors gares, centre d'entretien et acquisitions foncières. 13,8 km dont 11,8 km de viaduc. Converti : 61-73 M€/km en euros de décembre 2025. Ne jamais additionner à un prix par arrêt sans le signaler."
     }
   ]
 }

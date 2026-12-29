@@ -5,6 +5,8 @@ import {gunzipSync} from 'node:zlib';
 import {contains,analyse,validate,levelAt} from '../assets/beta-study.js';
 import {advice} from '../assets/beta-report.js';
 import {restoreOrigin} from '../assets/beta-atelier.js';
+import {encodeDossier,decodeDossier,loadDossier,saveDossier} from '../assets/beta-dossier.js';
+import {servicePlan} from '../assets/beta-service.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url));
 const layer=name=>JSON.parse(gunzipSync(Buffer.from(read('assets/etudes/'+name+'.txt').toString(),'base64')));
@@ -48,6 +50,8 @@ test('Le départ et les bifurcations ne gonflent pas la population',()=>{
 test('Les gares existantes réduisent le gain et indiquent les correspondances',()=>{
   const r=study({stations:[{...b,lines:['METRO 1','RER A']}]});
   assert.equal(r.added,0);assert.deepEqual(r.lines,['RER A']);
+  assert(r.interchanges.some(x=>x.lines.includes('RER A')&&x.distance<=250));
+  assert(advice(r).some(x=>x.includes('Correspondance possible')));
   assert(advice(r).some(x=>x.includes('redondante')));
 });
 test('Paris utilise les secteurs du PLU et les données de la ville',()=>{
@@ -63,6 +67,49 @@ test('Pas de conclusion favorable hors couverture',()=>{
   assert.equal(r.total,null);assert.equal(r.added,null);assert.equal(r.coverage,0);
   assert(Math.abs(r.lengths.unknown-r.length)<1e-6);
   assert(advice(r).some(t=>t.includes('partielle')));
+});
+test('Les couches indisponibles sont nommées dans les points à vérifier',()=>{
+  const r=study();
+  assert(!advice(r).some(t=>t.includes('Couches indisponibles')));
+  const degraded={...r,unavailableLayers:['relief','hydrographie']};
+  assert(advice(degraded).some(t=>t.includes('relief, hydrographie')));
+});
+test('Le dossier de faisabilité se sauvegarde, s’exporte et se réimporte sans perte utile',()=>{
+  const cfg={variant:'tunnel',lengthFactor:120,spread:40,useJobs:true,
+    segmentInsertions:['surface',null,'tunnel','invalide'],
+    rates:{tunnel:[180,80],surface:[32,4]},
+    files:{tunnel:{status:'compatible',evidence:'Étude 2026',reviewed:true,low:900,mid:1000,high:1200,costSource:'Devis',scope:true,invalidQuote:true}},
+    balances:{tunnel:{horizon:30,carbonSource:'Inventaire',netVehicleKm:1e6}}};
+  const encoded=encodeDossier(cfg);
+  assert.equal(encoded.version,1);
+  assert.equal(encoded.files.tunnel.invalidQuote,undefined);
+  const decoded=decodeDossier(JSON.parse(JSON.stringify(encoded)));
+  assert.equal(decoded.variant,'tunnel');
+  assert.equal(decoded.lengthFactor,120);
+  assert.deepEqual(decoded.rates.tunnel,[180,80]);
+  assert.equal(decoded.files.tunnel.evidence,'Étude 2026');
+  assert.equal(decoded.balances.tunnel.horizon,30);
+  assert.deepEqual(decoded.segmentInsertions,['surface',null,'tunnel',null]);
+  assert.equal(decodeDossier({version:99}),null);
+  assert.equal(decodeDossier(null),null);
+  const store=new Map();
+  const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+  assert.equal(saveDossier(storage,'ligne',cfg),true);
+  assert.equal(loadDossier(storage,'ligne').variant,'tunnel');
+  assert.equal(loadDossier(storage,'absente'),null);
+});
+test('Le dimensionnement du service calcule cycle, parc et ordres de grandeur',()=>{
+  const tram=servicePlan({lengthM:10000,mode:'Tramway'});
+  assert.equal(tram.headwayMin,6);
+  assert(Math.abs(tram.oneWayMin-10000/1000/18*60)<1e-9);
+  assert.equal(tram.inService,Math.ceil(tram.cycleMin/6));
+  assert.equal(tram.fleet,tram.inService+tram.reserve);
+  assert(tram.rollingStock[0]<tram.rollingStock[1]);
+  assert(tram.depotCapacity>0);
+  const dense=servicePlan({lengthM:10000,mode:'Tramway',headwayMin:3});
+  assert(dense.fleet>tram.fleet);
+  assert.equal(servicePlan({lengthM:0,mode:'Tramway'}),null);
+  assert.equal(servicePlan({lengthM:1000,mode:'Inconnu'}),null);
 });
 test('Refus explicite des tracés vides, dégénérés ou trop grands',()=>{
   assert.throws(()=>validate({...base,paths:[]}));
@@ -127,6 +174,7 @@ test('Demande par zone, captation et absence de données',()=>{
   assert.equal(demand(input,cfg).high,600);
   assert.equal(demand({...input,coverage:.94},cfg),null);
   assert.equal(demand({...input,unlocated:1},cfg),null);
+  assert.equal(demand({...input,branched:true},cfg),null);
 });
 test('Calcul complet sur la variante de Vincennes, incluant la zone de recouvrement',()=>{
   const result=analyse({...base,stations:[{...a,lines:['METRO 1']}]},{...data,bands,water});

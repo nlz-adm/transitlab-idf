@@ -7,6 +7,7 @@ const STATIC_ASSETS = [
   './assets/leaflet.css',
   './assets/map-boot.js',
   './assets/map-app.js',
+  './assets/map-core.js',
   './assets/custom-geojson.js',
   './assets/line-index-worker.js',
   './assets/data-catalog.json',

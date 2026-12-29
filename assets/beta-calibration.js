@@ -1,4 +1,4 @@
-import {observations} from './beta-observed.js?v=8';
+import {observations} from './beta-observed.js?v=14';
 
 // Bases de prix et périmètres dans docs/ETALONNAGE.md.
 export const references=[

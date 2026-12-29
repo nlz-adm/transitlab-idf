@@ -1,5 +1,5 @@
 // Sélection strictement limitée aux opérations de développement décrites dans le protocole.
-import {metroInputs,trafficFit,trafficSupport,validations} from './beta-calibration.js?v=9';
+import {metroInputs,trafficFit,trafficSupport,validations} from './beta-calibration.js?v=14';
 const median=xs=>{
   const a=xs.slice().sort((x,y)=>x-y),n=a.length;
   if(!n)throw Error('Apprentissage vide');

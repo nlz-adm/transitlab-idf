@@ -95,6 +95,19 @@ export function reviewCosts(){
     breakdown:input.projects.map(breakdown)};
 }
 
+// Références de contexte : converties en euros de décembre 2025, jamais utilisées
+// pour régler un barème ni incluses dans les statistiques de contrôle ci-dessus.
+export function contextReferences(){
+  return (input.contextReferences||[]).map(r=>{
+    const ratio=priceIndex.tp*priceIndex.bridge/r.tp;
+    return {key:r.key,role:r.role,mode:r.mode,type:r.type,stage:r.stage,category:r.category,
+      km:r.km,stops:r.stops,period:r.period,source:input.sources[r.source],
+      infrastructure2025:r.infrastructure===null?null:round(r.infrastructure*ratio),
+      rollingStock2025:r.rollingStock===null?null:round(r.rollingStock*ratio),
+      rangePerKm2025:r.rangePerKm?r.rangePerKm.map(x=>round(x*ratio)):null};
+  });
+}
+
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const report=reviewCosts();
   if(process.argv.includes('--json'))console.log(JSON.stringify(report,null,2));

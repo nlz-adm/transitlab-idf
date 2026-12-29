@@ -1,12 +1,13 @@
-import {scenarios} from './beta-estimates.js?v=13';
-import {renderMobility} from './beta-access.js?v=8';
+import {scenarios} from './beta-estimates.js?v=14';
+import {renderMobility} from './beta-access.js?v=14';
 const fmt=n=>n.toLocaleString('fr-FR');
 const km=m=>(m/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' km';
 const residents=n=>n===null?'n.d.':n===0?'0':n<100?'< 100':'≈ '+fmt(Math.round(n/100)*100);
 const pt=s=>[s.lat,s.lng];
 
-export function advice({commutes,stops,segments,lengths,coverage,added,total,lines,towns,unlocated}) {
+export function advice({commutes,stops,segments,lengths,coverage,added,total,lines,towns,unlocated,unavailableLayers,interchanges,branched}) {
   const tips=[];
+  if(unavailableLayers?.length)tips.push('Couches indisponibles pendant l’étude · '+unavailableLayers.join(', ')+'. Les résultats correspondants sont absents ou appauvris ; réessayer avant de comparer les variantes.');
   const near=seg=>seg.a.name+' → '+seg.b.name;
   for(const [field,label] of [['quarry','d’anciennes carrières'],['gypsum','de dissolution du gypse']]) {
     const seg=segments.find(s=>s[field]);
@@ -21,8 +22,12 @@ export function advice({commutes,stops,segments,lengths,coverage,added,total,lin
   if(total>0 && added!==null && !unlocated && coverage>=.98) tips.push(added*2>total?
     'La majorité des habitants estimés est hors du rayon du réseau ferré actuel. Vérifier les cheminements piétons et les besoins de rabattement en bus.':
     'Au moins la moitié des habitants estimés est déjà proche du réseau ferré. Comparer les temps de trajet gagnés avec une variante moins redondante.');
-  if(lines.length) tips.push('Autres lignes à 250 m au plus à vol d’oiseau · '+lines.join(', ')+'. Mesurer les temps de correspondance et vérifier la capacité des quais.');
+  if(interchanges?.length) for(const x of interchanges)
+    tips.push('Correspondance possible à '+x.stop+' · '+x.lines.join(', ')+' à environ '+x.distance+' m à vol d’oiseau, soit de l’ordre de '+
+      Math.max(1,Math.round(x.distance/80))+' min de marche hors cheminement réel, niveaux et attente. Capacité des quais non vérifiée ; le chiffrage paie le forfait d’arrêt complet, sans coût de correspondance différencié.');
+  else if(lines.length) tips.push('Autres lignes à 250 m au plus à vol d’oiseau · '+lines.join(', ')+'. Mesurer les temps de correspondance et vérifier la capacité des quais.');
   else tips.push('Aucune autre ligne repérée à 250 m dans la base. Tester une variante desservant un pôle de correspondance.');
+  if(branched)tips.push('Projet à branches · fréquentation par analogie et scénario EGT non calculés, faute de fréquence par branche. Les charges comptent la longueur totale ; affiner par branche avant de comparer.');
   const jobs=towns.filter(t=>t.jobs!=null).sort((a,b)=>b.jobs-a.jobs)[0];
   const benefit=commutes?.studies.flatMap((s,i)=>s.out.map(o=>({...o,i})))
     .filter(o=>o.n>=200 && o.route?.gain>=5).sort((a,b)=>b.n-a.n||b.route.gain-a.route.gain)[0];

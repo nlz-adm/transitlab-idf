@@ -1,7 +1,7 @@
 // Pré-étude automatique. Les repères ne sont jamais injectés dans les devis,
 // l'inventaire physique du projet ou la VAN. Voir docs/ARBITRAGE_BETA.md.
-import {cell} from './beta-built.js?v=13';
-import {types} from './beta-scenarios.js?v=9';
+import {cell} from './beta-built.js?v=14';
+import {types} from './beta-scenarios.js?v=14';
 
 // Coût relatif métro neuf (Halcrow Fox), puis ouvrages double voie tCO₂e/km
 // (SGP, CarbOptimum 2024). Les deux viaducs sont deux conceptions distinctes.
