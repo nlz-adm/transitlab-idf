@@ -49,7 +49,8 @@ export function install({map,apiBase,apiReady}){
       <div class="rail-network">
         <div class="rail-row"><strong data-id="overview"></strong>${button('extent','Recentrer le réseau','fit')}</div>
         <div class="rail-counts">${[['METRO','Métro'],['RER','RER'],['TRAM','Tram'],['TRAIN','Transilien']].map(([m,title])=>'<span>'+title+'<b data-id="'+m+'"></b><small data-id="n-'+m+'"></small></span>').join('')}</div>
-        <div class="rail-info"><span data-id="details"></span><button class="rail-main" data-id="open3" hidden>Ouvrir en 3D</button></div>
+        <div class="rail-info"><span data-id="details" role="status"></span><button class="rail-main" data-id="open3" hidden>Ouvrir en 3D</button></div>
+        <div class="rail-row rail-tools">${button('prevMarker','Rame précédente du réseau','back')}<span>Choisir une rame au clavier</span>${button('nextMarker','Rame suivante du réseau','next')}</div>
         <p data-id="fresh"></p>
         <div class="rail-key">Chaque point reprend la couleur de sa ligne. Au zoom rapproché, le cercle vert signale une estimation ajustée par PRIM.</div>
       </div>
@@ -78,7 +79,7 @@ export function install({map,apiBase,apiReady}){
   const el=q=>ui.querySelector(q),id=k=>el('[data-id="'+k+'"]');
   const box=el('.rail-box'),select=el('select'),input=el('input'),preview=el('canvas'),status=el('.rail-status');
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-  canvas.className='rail-track';
+  canvas.className='rail-track';canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Carte des rames estimées. Utiliser les boutons rame précédente et suivante pour choisir une rame au clavier.');
   const pane=map.createPane('rail-route');pane.style.zIndex=630;pane.style.pointerEvents='none';
   let source=root,catalog,line,data,model,mini,color,tracks,fullBounds,day,trips=[],list=[],chosen,follow=false;
   let network=false,worker,state,marker,globalTimer,latest,globalAfter=0;
@@ -290,6 +291,18 @@ export function install({map,apiBase,apiReady}){
     id('fresh').textContent='';
     for(const mode of modes){id(mode).textContent='…';id('n-'+mode).textContent=''}
     id('extent').onclick=()=>centerOn({lat:48.859,lng:2.35},11);
+    const cycleMarker=step=>{
+      const rows=state?.markers||[];
+      if(!rows.length)return;
+      const at=rows.findIndex(row=>row.line+'|'+row.key===marker);
+      const row=rows[(at+step+rows.length)%rows.length];
+      marker=row.line+'|'+row.key;
+      id('open3').hidden=false;
+      text(id('details'),label(row.line)+' → '+row.terminal+' · '+row.next+' · '+hhmm(row.eta)+(row.live?' · PRIM':' · théorique'));
+      centerOn(row,Math.max(map.getZoom(),13));
+    };
+    id('prevMarker').onclick=()=>cycleMarker(-1);
+    id('nextMarker').onclick=()=>cycleMarker(1);
     id('extent').onclick();
     worker=new Worker(new URL('./rail-network.js?v=9',import.meta.url),{type:'module'});
     worker.onmessage=({data:result})=>{
