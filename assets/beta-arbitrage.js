@@ -82,6 +82,10 @@ function dominates(a,b) {
 export function arbitrate(rows) {
   const pending=rows.filter(r=>r.tech.state==='pending');
   const possible=rows.filter(r=>r.tech.state==='compatible');
+  // Arbitrage partiel : les variantes compatibles sont comparées entre elles
+  // même si une autre reste à examiner, sans masquer les pièces manquantes.
+  if(pending.length&&possible.length)
+    return {kind:'partial',pending,possible,partial:arbitrate(possible)};
   if(pending.length)return {kind:'investigate',pending,possible};
   if(!possible.length)return {kind:'redesign'};
   if(possible.length===1)return {kind:'only',option:possible[0]};

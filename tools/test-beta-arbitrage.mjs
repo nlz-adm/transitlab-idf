@@ -87,7 +87,15 @@ test('L’action locale ne constitue jamais une exclusion ni un choix automatiqu
   assert.match(d.action,/Seine/);assert.match(d.link,/raccordement/);
   assert.doesNotMatch(d.study,/souterrain/);
   assert.equal(decision({},{}).kind,'investigate');
-  assert.equal(decision({...files,air:{}},balances).kind,'investigate');
+  const partial=decision({...files,air:{}},balances);
+  assert.equal(partial.kind,'partial');
+  assert.deepEqual(partial.pending.map(r=>r.type),['air']);
+  assert.ok(partial.pending[0].tech.issues.length);
+  assert.equal(partial.partial.kind,'preferred');
+  assert.equal(partial.partial.option.type,'surface');
+  const partialIncomplete=decision({...files,air:{},surface:{...files.surface,costSource:''}},balances);
+  assert.equal(partialIncomplete.kind,'partial');
+  assert.equal(partialIncomplete.partial.kind,'incomplete');
   assert.equal(decision({...files,surface:no},{}).kind,'only');
   assert.equal(decision({surface:no,air:no,tunnel:no}).kind,'redesign');
 });

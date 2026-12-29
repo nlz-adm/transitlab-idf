@@ -42,6 +42,22 @@ function conclusion(box,rows,add) {
       title((d.option.carbon.range.high<0?'Impact à réduire pour ':'Privilégier ')+({air:'l’aérien',surface:'la surface',tunnel:'le souterrain'})[d.option.type]);
       note('Dans les plages saisies, cette option ne coûte pas plus cher et évite au moins autant de CO₂e que ses concurrentes. Au moins un critère est strictement meilleur.');
       break;
+    case 'partial':{
+      title('Arbitrage partiel · '+names(d.possible));
+      const p=d.partial;
+      if(p.kind==='preferred')note('Entre les variantes compatibles, '+label(p.option)+' ne coûte pas plus cher et évite au moins autant de CO₂e que ses concurrentes, dans les plages saisies.');
+      else if(p.kind==='only')note(label(p.option)+' est la seule variante compatible à ce stade.');
+      else if(p.kind==='compare')note('Entre les variantes compatibles, le choix reste à départager entre coût et climat.');
+      else if(p.kind==='incomplete')for(const row of p.missing)note(label(row)+' · '+[
+        !row.price.comparable&&'devis sourcé à périmètre commun',
+        !row.carbon.comparable&&'inventaire carbone sourcé et bornes de trafic'
+      ].filter(Boolean).join(' et ')+' à renseigner.');
+      else if(p.kind==='basis')note('Appliquer le même horizon et le même facteur routier aux variantes compatibles.');
+      for(const row of d.pending)
+        note(label(row)+' reste à examiner · '+(row.tech.issues.join(', ')||'avis technique attendu')+'.');
+      note('Ce classement partiel ne vaut pas choix final tant qu’une variante reste à examiner.');
+      break;
+    }
     case 'compare':
       title(d.pairs.every(p=>p.kind==='tradeoff')?'Choisir entre coût et climat':'Choix non départagé');
       for(const {kind,cheap,other,costGap,gain} of d.pairs){
@@ -55,7 +71,8 @@ function conclusion(box,rows,add) {
   if(d.option?.carbon.range?.low<0)
     note(d.option.carbon.range.high<0?'Cette option augmente les émissions sur toute la plage testée. Revoir le projet.':
       'Cette option peut aggraver le bilan carbone. Vérifier le scénario bas.');
-  if(d.dominated?.length)note('Moins favorables sur les critères comparés · '+names(d.dominated)+'.');
+  const dominated=d.dominated||d.partial?.dominated;
+  if(dominated?.length)note('Moins favorables sur les critères comparés · '+names(dominated)+'.');
   if(excluded.length)note('Écartées selon les avis saisis · '+names(excluded)+'.');
 }
 
@@ -161,8 +178,8 @@ export function decisionView({panel,add,line,result,change}) {
   let active,feedback;
   return (cfg,rows,auto)=>{
     const d=arbitrate(rows);
-    const documented=['redesign','only','preferred','compare'].includes(d.kind);
-    const suggested=documented?d.option?.type:auto.choice;
+    const documented=['redesign','only','preferred','compare','partial'].includes(d.kind);
+    const suggested=documented?(d.option||d.partial?.option)?.type:auto.choice;
     const choice=cfg.variant||suggested||'';
     select.options[0].textContent=suggested?'Auto · '+types[suggested]:'Automatique';
     select.value=cfg.variant||'';

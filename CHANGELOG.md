@@ -12,6 +12,7 @@ Sélection de changements intégrés à [`main`](https://github.com/nlz-adm/tran
 - **Références de coûts de contexte** — ajout au registre du schéma de principe du prolongement du T10 à Clamart (tramway souterrain, approuvé en juillet 2026) et du prix de section courante aérienne de la ligne 18 (contre-expertise de 2020), convertis en euros de décembre 2025, hors réglage des barèmes, avec contrôle dans `test-beta-audit9.mjs`.
 - **Témoins d’exploitation** — documentation des charges enrichie des bilans M14 Olympiades, M8, T5 et T7 et des prévisions M11, M14 Saint-Ouen, T9, T13 et T12, sans changement des tarifs ; aucun bilan transposable au RER lourd, devis toujours requis.
 - **Registre matériel roulant et dépôts** — nouveau document `docs/MATERIEL_ROULANT_DEPOTS.md` : prix par rame, par voiture et par place pour métro, tramway, tram-train et RER/Transilien, et références de sites de maintenance, avec règles d’usage sur les bases HT/TTC, les études et les périmètres mutualisés.
+- **Arbitrage partiel visible** — quand une variante reste à examiner, les variantes compatibles sont désormais comparées entre elles, avec les pièces manquantes nommées pour chacune et l’avertissement que ce classement ne vaut pas choix final.
 
 ## Décembre 2026
 
