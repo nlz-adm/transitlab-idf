@@ -9,11 +9,31 @@ const icons={
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
 const button=(id,label,k)=>'<button type="button" class="rail-icon" data-id="'+id+'" aria-label="'+label+'" title="'+label+'">'+icon(k)+'</button>';
 const label=name=>name.replace('METRO','Métro').replace('TRAIN','Train').replace('TRAM','Tram T').replace('Tram T ','Tram T').replace('BIS',' bis').replace('CABLE 1','Câble C1').replace('FUNICULAIRE MONTMART','Funiculaire de Montmartre');
+// Replis navigateur : AbortSignal.timeout/any et roundRect absents des
+// navigateurs anciens ne doivent pas casser le suivi.
+function timeoutSignal(ms,extra){
+  if(typeof AbortSignal.timeout==='function'&&typeof AbortSignal.any==='function')
+    return extra?AbortSignal.any([extra,AbortSignal.timeout(ms)]):AbortSignal.timeout(ms);
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),ms);
+  const done=()=>clearTimeout(timer);
+  controller.signal.addEventListener('abort',done,{once:true});
+  if(extra){
+    if(extra.aborted)controller.abort();
+    else extra.addEventListener('abort',()=>controller.abort(),{once:true});
+  }
+  return controller.signal;
+}
+function roundRectPath(ctx,x,y,w,h,r){
+  if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r);return;}
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
 const root='assets/horaires/';
 const daily='https://raw.githubusercontent.com/nlz-adm/transitlab-idf/horaires-idfm/';
 async function get(file,base=root){
   if(file!=='index.json'&&!/^[a-z0-9-]+\.txt$/.test(file))throw Error('Fichier invalide');
-  const res=await fetch(base+file,{credentials:'omit',signal:AbortSignal.timeout(6000)});
+  const res=await fetch(base+file,{credentials:'omit',signal:timeoutSignal(6000)});
   if(!res.ok)throw Error('Horaires indisponibles');
   return res.text();
 }
@@ -348,7 +368,7 @@ export function install({map,apiBase,apiReady}){
     if(Date.now()>=globalAfter){
       globalAfter=Date.now()+30000;
       try{
-        const res=await fetch(apiBase+'/v1/reseau',{credentials:'omit',signal:AbortSignal.timeout(49000)});
+        const res=await fetch(apiBase+'/v1/reseau',{credentials:'omit',signal:timeoutSignal(49000)});
         if(!res.ok)throw Error();
         const feed=await res.json();
         if(feed.at>Date.now()/1000-165&&Array.isArray(feed.journeys)){
@@ -415,7 +435,7 @@ export function install({map,apiBase,apiReady}){
         ctx.lineWidth=2;ctx.strokeStyle='#193550';ctx.stroke();
         const off=(Math.hypot(x-main.x,y-main.y)<82?80:63)*dy;
         ctx.strokeStyle='#63768e';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y+5*dy);ctx.lineTo(x,y+off);ctx.stroke();
-        ctx.beginPath();ctx.roundRect(x-width/2,y+off-12,width,24,8);
+        ctx.beginPath();roundRectPath(ctx,x-width/2,y+off-12,width,24,8);
         ctx.fillStyle=dy===-1?'#102942':'#ffffffef';ctx.fill();ctx.strokeStyle='#10294244';ctx.stroke();
         ctx.fillStyle=dy===-1?'#fff':'#102942';ctx.fillText(call.name,x,y+off+4);
       }
@@ -466,7 +486,7 @@ export function install({map,apiBase,apiReady}){
     requestAfter=Date.now()+61000;
     controller=new AbortController();
     const active=controller;
-    const signal=AbortSignal.any([active.signal,AbortSignal.timeout(10000)]);
+    const signal=timeoutSignal(10000,active.signal);
     const results=await Promise.allSettled(zones.map(async zone=>{
       const response=await fetch(apiBase+'/v1/rames/'+zone,{credentials:'omit',signal});
       if(!response.ok)throw Error('PRIM');

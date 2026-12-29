@@ -1092,7 +1092,7 @@ importFileInput.addEventListener('change',async e=>{const file=e.target.files?.[
 document.getElementById('panelButton').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
 map.on('click',()=>{if(window.innerWidth<=760)document.getElementById('sidebar').classList.remove('open')});
 syncFields();
-import('./rail-ui.js?v=9').then(({install})=>install({map,apiBase,apiReady})).catch(()=>console.warn('Suivi des rames indisponible'));
+import('./rail-ui.js?v=9').then(({install})=>install({map,apiBase,apiReady})).catch(()=>setStatus('Suivi des rames indisponible dans ce navigateur. La carte reste utilisable.',true));
 setTimeout(()=>map.invalidateSize(),150);
 }).catch(error=>{console.error('TransitLab: chargement des données impossible',error)});
 })();
