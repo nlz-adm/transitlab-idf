@@ -15,6 +15,7 @@ Sélection de changements intégrés à [`main`](https://github.com/nlz-adm/tran
 - **Arbitrage partiel visible** — quand une variante reste à examiner, les variantes compatibles sont désormais comparées entre elles, avec les pièces manquantes nommées pour chacune et l’avertissement que ce classement ne vaut pas choix final.
 - **Échecs de couches signalés** — le worker nomme désormais les couches facultatives indisponibles pendant l’étude, relief, hydrographie, argiles, carrières, gypse, bâti, flux, réseau et mobilité, et le rapport les liste en tête des points à vérifier au lieu d’un résultat appauvri en silence.
 - **Persistance et export du dossier** — avis, devis, bilans et hypothèses de faisabilité sont sauvegardés dans le navigateur par ligne, exportables et importables en JSON versionné depuis le panneau « Dossier », au lieu d’être perdus au rechargement.
+- **Insertion par tronçon éditable** — chaque tronçon peut recevoir une insertion surface, aérienne ou souterraine ; quand tous les tronçons sont précisés avec au moins deux insertions différentes, le total mixte est calculé et affiché, avec mention des insertions sans barème et des rampes de transition non chiffrées. Le choix est sauvegardé et exporté avec le dossier.
 
 ## Décembre 2026
 

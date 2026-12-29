@@ -32,14 +32,17 @@ export function encodeDossier(cfg={}) {
   for(const k of ['lengthFactor','spread','age','capture','overlap','other','intensity'])
     if(Number.isFinite(cfg[k]))settings[k]=cfg[k];
   if(typeof cfg.useJobs==='boolean')settings.useJobs=cfg.useJobs;
+  const segmentInsertions=Array.isArray(cfg.segmentInsertions)?
+    cfg.segmentInsertions.slice(0,200).map(t=>types.includes(t)?t:null):[];
   return {version:dossierVersion,variant:types.includes(cfg.variant)?cfg.variant:'',
-    files,balances,rates,settings};
+    files,balances,rates,settings,segmentInsertions};
 }
 export function decodeDossier(data) {
   if(!data||typeof data!=='object'||data.version!==dossierVersion)return null;
   const cfg=encodeDossier({...data,...plain(data.settings),
     files:plain(data.files),balances:plain(data.balances),rates:plain(data.rates)});
-  return {...cfg.settings,variant:cfg.variant,files:cfg.files,balances:cfg.balances,rates:cfg.rates};
+  return {...cfg.settings,variant:cfg.variant,files:cfg.files,balances:cfg.balances,rates:cfg.rates,
+    segmentInsertions:cfg.segmentInsertions};
 }
 export function loadDossier(storage,key) {
   try{return decodeDossier(JSON.parse(storage.getItem(key)));}catch{return null;}

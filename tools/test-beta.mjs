@@ -73,6 +73,7 @@ test('Les couches indisponibles sont nommées dans les points à vérifier',()=>
 });
 test('Le dossier de faisabilité se sauvegarde, s’exporte et se réimporte sans perte utile',()=>{
   const cfg={variant:'tunnel',lengthFactor:120,spread:40,useJobs:true,
+    segmentInsertions:['surface',null,'tunnel','invalide'],
     rates:{tunnel:[180,80],surface:[32,4]},
     files:{tunnel:{status:'compatible',evidence:'Étude 2026',reviewed:true,low:900,mid:1000,high:1200,costSource:'Devis',scope:true,invalidQuote:true}},
     balances:{tunnel:{horizon:30,carbonSource:'Inventaire',netVehicleKm:1e6}}};
@@ -85,6 +86,7 @@ test('Le dossier de faisabilité se sauvegarde, s’exporte et se réimporte san
   assert.deepEqual(decoded.rates.tunnel,[180,80]);
   assert.equal(decoded.files.tunnel.evidence,'Étude 2026');
   assert.equal(decoded.balances.tunnel.horizon,30);
+  assert.deepEqual(decoded.segmentInsertions,['surface',null,'tunnel',null]);
   assert.equal(decodeDossier({version:99}),null);
   assert.equal(decodeDossier(null),null);
   const store=new Map();

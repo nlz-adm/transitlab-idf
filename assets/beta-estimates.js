@@ -37,7 +37,8 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
   let cfg=preferences.get(cacheKey)||(restored?{...fresh(),...restored,
     rates:{...fresh().rates,...restored.rates}}:fresh());
   const persist=()=>{preferences.set(cacheKey,cfg);saveDossier(localStorage,storageKey,cfg);};
-  const options=segments.map(s=>insertion(s,mode));
+  const baseOptions=segments.map(s=>insertion(s,mode));
+  const options=()=>baseOptions.map((o,i)=>({...o,type:cfg.segmentInsertions?.[i]||null}));
   const panel=add(host,'section','','simulator');
   function change(type){
     cfg.variant=type;
@@ -91,7 +92,8 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
   add(routes,'p','Profils du sol, échelles verticales propres à chaque tronçon. Pentes calculées sur des fenêtres de 250 et 500 m. Ce ne sont pas les pentes des voies.');
   const highlight=L.layerGroup().addTo(overlay);
   for(const [i,s] of segments.entries()) {
-    const {type,reason,warnings}=options[i];
+    const {reason,warnings}=baseOptions[i];
+    const type=cfg.segmentInsertions?.[i]||null;
     const card=add(routes,'article','','profile');
     card.style.setProperty('--route',colors[type]||'#758292');
     const locate=add(card,'button',s.a.name+' → '+s.b.name+' ↗');
@@ -101,6 +103,19 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       highlight.clearLayers();
       L.polyline(pair,{interactive:false,weight:19,color:colors[type]||'#758292',opacity:.36}).addTo(highlight);
       map.fitBounds(pair,{padding:[70,70],maxZoom:16});closeMobile();
+    };
+    const insertionLabel=add(card,'label','Insertion retenue pour ce tronçon');
+    const insertionSelect=add(insertionLabel,'select');
+    for(const [value,label] of [['','Non précisée'],...Object.entries(types)]){
+      const option=add(insertionSelect,'option',label);
+      option.value=value;
+    }
+    insertionSelect.value=type||'';
+    insertionSelect.onchange=()=>{
+      cfg.segmentInsertions=segments.map((_,j)=>cfg.segmentInsertions?.[j]||null);
+      cfg.segmentInsertions[i]=insertionSelect.value||null;
+      card.style.setProperty('--route',colors[insertionSelect.value]||'#758292');
+      persist();update();
     };
     const priority=fieldPriority(s);
     const analysis=screen(s,mode);
@@ -117,7 +132,7 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
   function update() {
     summary.replaceChildren();
     const projection=demand(result,cfg);
-    const estimates=variants(result,options,cfg);
+    const estimates=variants(result,options(),cfg);
     const simulations=Object.fromEntries(Object.keys(cfg.benchmarks).map(k=>[k,estimates[k]]));
     const rows=reviewOptions(cfg.files,cfg.balances,cfg.invalid?{}:simulations);
     const auto=orient(result,mode,rows,cfg.lengthFactor);
@@ -147,6 +162,16 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
     metric('Travaux HT',selected?money(selected.mid):'À préciser',selected?types[choice]+(quoted?' · devis saisi':' · barème simulé'):choice?'Total indisponible':'Pas de total fiable');
     metric(traffic?measured:'Fréquentation',estimate?trips(estimate.mid):'n.d.',
       estimate?'Test · '+trips(estimate.low)+' – '+trips(estimate.high):reason?'Hors modèle':'Sur hypothèse');
+    if(estimates.mix){
+      const used=[...new Set(options().map(o=>o.type))];
+      const calibrated=used.every(t=>cfg.benchmarks[t]);
+      add(summary,'p','Insertion mixte saisie par tronçon ('+used.map(t=>types[t]).join(', ')+') · '+
+        money(estimates.mix.mid)+' ('+money(estimates.mix.low)+' – '+money(estimates.mix.high)+'), hors rames. '+
+        (calibrated?'Barèmes des insertions utilisées.':'Au moins une insertion sans barème : hypothèse de travail, pas un chiffrage validé.')+
+        ' Rampes de transition entre insertions non chiffrées séparément.','benchmark');
+    }else if(options().some(o=>o.type)&&!options().every(o=>o.type)){
+      add(summary,'p','Insertion précisée sur une partie des tronçons seulement : le total mixte exige une insertion par tronçon.','benchmark');
+    }
     if(selected&&quoted)add(summary,'p','Devis total saisi, hors rames. Le facteur de longueur ne modifie pas ce total.'+(price.comparable?'':' Source ou périmètre à confirmer.'));
     if(selected&&!quoted){
       add(summary,'p',(local(choice)&&standard(choice)?'Barème dans la plage des trois références, prestations différentes.':!standard(choice)?'Prix modifiés à la main.':'Extrapolation hors du domaine des trois références.')+' '+money(selected.track)+' pour le linéaire + '+money(selected.platforms)+' au forfait pour '+stops.length+' arrêt(s). Ces forfaits ne ventilent pas les lots réels. Hors rames et inflation future.');
