@@ -29,7 +29,7 @@ export function encodeDossier(cfg={}) {
     if(Array.isArray(rate)&&rate.length===2&&rate.every(Number.isFinite))rates[type]=[...rate];
   }
   const settings={};
-  for(const k of ['lengthFactor','spread','age','capture','overlap','other','intensity'])
+  for(const k of ['lengthFactor','spread','age','capture','overlap','other','intensity','headwayMin','speedKmh'])
     if(Number.isFinite(cfg[k]))settings[k]=cfg[k];
   if(typeof cfg.useJobs==='boolean')settings.useJobs=cfg.useJobs;
   const segmentInsertions=Array.isArray(cfg.segmentInsertions)?

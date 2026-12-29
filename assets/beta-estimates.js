@@ -7,6 +7,7 @@ import {fieldPriority,groundDetail,reviewOptions} from './beta-arbitrage.js?v=13
 import {decisionView} from './beta-arbitrage-view.js?v=13';
 import {orient,screen} from './beta-orientation.js?v=13';
 import {encodeDossier,decodeDossier,loadDossier,saveDossier} from './beta-dossier.js?v=1';
+import {servicePlan,serviceDefaults} from './beta-service.js?v=1';
 
 const money=n=>n>=1000?(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Md€':
   n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?1:0})+' M€';
@@ -172,6 +173,15 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
     }else if(options().some(o=>o.type)&&!options().every(o=>o.type)){
       add(summary,'p','Insertion précisée sur une partie des tronçons seulement : le total mixte exige une insertion par tronçon.','benchmark');
     }
+    const service=servicePlan({lengthM:length*cfg.lengthFactor/100,mode,
+      headwayMin:cfg.headwayMin,speedKmh:cfg.speedKmh});
+    if(service)add(summary,'p','Service dimensionné à titre indicatif · intervalle de pointe '+
+      service.headwayMin.toLocaleString('fr-FR')+' min ('+Math.round(service.trainsPerHour)+' rames/h/sens), vitesse commerciale '+
+      service.speedKmh.toLocaleString('fr-FR')+' km/h, aller simple ≈ '+Math.round(service.oneWayMin)+' min, cycle ≈ '+
+      Math.round(service.cycleMin)+' min retournements inclus. Parc : '+service.inService+' rames en ligne + '+
+      service.reserve+' de réserve = '+service.fleet+' rames. Matériel roulant ≈ '+money(service.rollingStock[0])+' – '+
+      money(service.rollingStock[1])+' ('+service.trainNote+'), capacité de dépôt à prévoir ≈ '+money(service.depotCapacity)+
+      '. Ordres de grandeur du registre matériel roulant et dépôts, bases de prix hétérogènes, hors coût d’infrastructure ci-dessus et hors renouvellement. Pour un prolongement, le parc réel dépend du service existant.','benchmark');
     if(selected&&quoted)add(summary,'p','Devis total saisi, hors rames. Le facteur de longueur ne modifie pas ce total.'+(price.comparable?'':' Source ou périmètre à confirmer.'));
     if(selected&&!quoted){
       add(summary,'p',(local(choice)&&standard(choice)?'Barème dans la plage des trois références, prestations différentes.':!standard(choice)?'Prix modifiés à la main.':'Extrapolation hors du domaine des trois références.')+' '+money(selected.track)+' pour le linéaire + '+money(selected.platforms)+' au forfait pour '+stops.length+' arrêt(s). Ces forfaits ne ventilent pas les lots réels. Hors rames et inflation future.');
@@ -265,6 +275,9 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       field(group,types[type]+' / arrêt',perStop,0,1000,n=>cfg.rates[type][1]=n,.5);
     }
     field(form,'Longueur retenue (% du tracé direct)',cfg.lengthFactor,100,200,n=>cfg.lengthFactor=n);
+    add(form,'strong','Service de pointe');
+    field(form,'Intervalle de pointe (min)',cfg.headwayMin??serviceDefaults[mode].headwayMin,1,60,n=>cfg.headwayMin=n,.5);
+    field(form,'Vitesse commerciale (km/h)',cfg.speedKmh??serviceDefaults[mode].speedKmh,5,100,n=>cfg.speedKmh=n);
     if(Object.keys(cfg.benchmarks).length)field(form,'Variation de prix testée (± %)',cfg.spread,0,100,n=>cfg.spread=n);
     if(initial) {
       add(form,'strong','Validations · référence IDFM 2025');

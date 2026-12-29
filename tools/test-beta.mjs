@@ -6,6 +6,7 @@ import {contains,analyse,validate,levelAt} from '../assets/beta-study.js';
 import {advice} from '../assets/beta-report.js';
 import {restoreOrigin} from '../assets/beta-atelier.js';
 import {encodeDossier,decodeDossier,loadDossier,saveDossier} from '../assets/beta-dossier.js';
+import {servicePlan} from '../assets/beta-service.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url));
 const layer=name=>JSON.parse(gunzipSync(Buffer.from(read('assets/etudes/'+name+'.txt').toString(),'base64')));
@@ -94,6 +95,19 @@ test('Le dossier de faisabilité se sauvegarde, s’exporte et se réimporte san
   assert.equal(saveDossier(storage,'ligne',cfg),true);
   assert.equal(loadDossier(storage,'ligne').variant,'tunnel');
   assert.equal(loadDossier(storage,'absente'),null);
+});
+test('Le dimensionnement du service calcule cycle, parc et ordres de grandeur',()=>{
+  const tram=servicePlan({lengthM:10000,mode:'Tramway'});
+  assert.equal(tram.headwayMin,6);
+  assert(Math.abs(tram.oneWayMin-10000/1000/18*60)<1e-9);
+  assert.equal(tram.inService,Math.ceil(tram.cycleMin/6));
+  assert.equal(tram.fleet,tram.inService+tram.reserve);
+  assert(tram.rollingStock[0]<tram.rollingStock[1]);
+  assert(tram.depotCapacity>0);
+  const dense=servicePlan({lengthM:10000,mode:'Tramway',headwayMin:3});
+  assert(dense.fleet>tram.fleet);
+  assert.equal(servicePlan({lengthM:0,mode:'Tramway'}),null);
+  assert.equal(servicePlan({lengthM:1000,mode:'Inconnu'}),null);
 });
 test('Refus explicite des tracés vides, dégénérés ou trop grands',()=>{
   assert.throws(()=>validate({...base,paths:[]}));
