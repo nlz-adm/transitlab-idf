@@ -1,13 +1,13 @@
-import {estimateMetro,names as metroLabels} from './beta-metro.js?v=9';
-import {references,equivalent,trafficFit,validations,trafficSupport} from './beta-calibration.js?v=9';
-import {types,assumptions,variants,demand} from './beta-scenarios.js?v=9';
-import {insertion} from './beta-terrain.js?v=12';
-import {balanceView} from './beta-balance.js?v=13';
-import {fieldPriority,groundDetail,reviewOptions} from './beta-arbitrage.js?v=13';
-import {decisionView} from './beta-arbitrage-view.js?v=13';
-import {orient,screen} from './beta-orientation.js?v=13';
-import {encodeDossier,decodeDossier,loadDossier,saveDossier} from './beta-dossier.js?v=1';
-import {servicePlan,serviceDefaults} from './beta-service.js?v=1';
+import {estimateMetro,names as metroLabels} from './beta-metro.js?v=14';
+import {references,equivalent,trafficFit,validations,trafficSupport} from './beta-calibration.js?v=14';
+import {types,assumptions,variants,demand} from './beta-scenarios.js?v=14';
+import {insertion} from './beta-terrain.js?v=14';
+import {balanceView} from './beta-balance.js?v=14';
+import {fieldPriority,groundDetail,reviewOptions} from './beta-arbitrage.js?v=14';
+import {decisionView} from './beta-arbitrage-view.js?v=14';
+import {orient,screen} from './beta-orientation.js?v=14';
+import {encodeDossier,decodeDossier,loadDossier,saveDossier} from './beta-dossier.js?v=14';
+import {servicePlan,serviceDefaults} from './beta-service.js?v=14';
 
 const money=n=>n>=1000?(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Md€':
   n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?1:0})+' M€';

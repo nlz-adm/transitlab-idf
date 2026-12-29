@@ -1,11 +1,11 @@
-import {inspectCorridor} from './beta-built.js?v=13';
-import {unpackBand} from './beta-terrain.js?v=12';
-import {analyse,validate} from './beta-study.js?v=12';
-import {decode} from './rail-motion.js?v=9';
+import {inspectCorridor} from './beta-built.js?v=14';
+import {unpackBand} from './beta-terrain.js?v=14';
+import {analyse,validate} from './beta-study.js?v=14';
+import {decode} from './rail-motion.js?v=14';
 
-import {commuteStudy} from './beta-commutes.js?v=9';
-import {buildNetwork} from './beta-routing.js?v=9';
-import {mobilityContext} from './beta-mobility-context.js?v=10';
+import {commuteStudy} from './beta-commutes.js?v=14';
+import {buildNetwork} from './beta-routing.js?v=14';
+import {mobilityContext} from './beta-mobility-context.js?v=14';
 let network;
 async function context(codes){
   const [data,areas]=await Promise.all([read('./beta10/mobility.txt'),read('./beta10/iris.txt')]);
@@ -32,7 +32,7 @@ self.onmessage=async({data})=>{
   const {id,paths}=data;
   try {
     if(data.type==='service'){
-      const {compareServices}=await import('./beta-mobility-engine.js?v=10');
+      const {compareServices}=await import('./beta-mobility-engine.js?v=14');
       self.postMessage({id,result:compareServices(data.base,data.plan,data.query)});
       return;
     }

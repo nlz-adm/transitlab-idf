@@ -1,7 +1,7 @@
 // Les cartes orientent les investigations. Seule une revue de projet
 // documentée par l'utilisateur change le statut technique d'une insertion.
-import {types} from './beta-scenarios.js?v=9';
-import {carbonInventory} from './beta-socioeco.js?v=12';
+import {types} from './beta-scenarios.js?v=14';
+import {carbonInventory} from './beta-socioeco.js?v=14';
 
 const finite=Number.isFinite;
 const source=s=>typeof s==='string' && !!s.trim();

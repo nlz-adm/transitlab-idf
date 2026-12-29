@@ -1,5 +1,5 @@
-import {clock,epoch,hhmm,prepare,services,match,position,decode,articulation,applyFeed} from './rail-motion.js?v=9';
-import {fleet,paint,miniature,paintMini} from './rail-models.js?v=8';
+import {clock,epoch,hhmm,prepare,services,match,position,decode,articulation,applyFeed} from './rail-motion.js?v=14';
+import {fleet,paint,miniature,paintMini} from './rail-models.js?v=14';
 const icons={
  train:'M6 17h12a2 2 0 0 0 2-2V6c0-4-16-4-16 0v9a2 2 0 0 0 2 2ZM4 11h16M8 14h.1M16 14h.1M8 17l-3 4m11-4 3 4M12 4v7',
  close:'M6 6l12 12M6 18 18 6',minus:'M5 12h14',plus:'M5 12h14M12 5v14',
@@ -304,7 +304,7 @@ export function install({map,apiBase,apiReady}){
     id('prevMarker').onclick=()=>cycleMarker(-1);
     id('nextMarker').onclick=()=>cycleMarker(1);
     id('extent').onclick();
-    worker=new Worker(new URL('./rail-network.js?v=9',import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./rail-network.js?v=14',import.meta.url),{type:'module'});
     worker.onmessage=({data:result})=>{
       if(!network||!worker)return;
       state=result;

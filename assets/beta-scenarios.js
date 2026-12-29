@@ -1,4 +1,4 @@
-import {costFit} from './beta-calibration.js?v=9';
+import {costFit} from './beta-calibration.js?v=14';
 export const types={surface:'Surface',air:'Aérien',tunnel:'Souterrain'};
 // Scénarios de travail en M€ HT, et non prix contractuels. Voir docs/BETA_ETUDES.md.
 export function assumptions(mode) {

@@ -1,7 +1,7 @@
-import {profile} from './beta-terrain.js?v=12';
-import {contains,groundSection} from './beta-geology.js?v=12';
-export {contains,levelAt} from './beta-geology.js?v=12';
-import {mobility} from './beta-scenarios.js?v=9';
+import {profile} from './beta-terrain.js?v=14';
+import {contains,groundSection} from './beta-geology.js?v=14';
+export {contains,levelAt} from './beta-geology.js?v=14';
+import {mobility} from './beta-scenarios.js?v=14';
 // Projection locale et maillage commun à tous les disques pour éviter les doubles comptes.
 const rad = Math.PI / 180;
 const metres = 111320;

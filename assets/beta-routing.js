@@ -1,5 +1,5 @@
 // Arcs orientés gare à gare. Chaque arc est un trajet sans changement de rame.
-import {geoCode} from './beta-study.js?v=9';
+import {geoCode} from './beta-study.js?v=14';
 const distance=(a,b)=>Math.hypot((a.lat-b.lat)*111320,(a.lng-b.lng)*73200);
 const walk=m=>m*1.2/75;
 const wait=line=>line.startsWith('METRO')?3:line.startsWith('TRAM')?4:line.startsWith('RER')?6:8;

@@ -1,5 +1,5 @@
-import {types} from './beta-scenarios.js?v=9';
-import {arbitrate,checks,investigation} from './beta-arbitrage.js?v=13';
+import {types} from './beta-scenarios.js?v=14';
+import {arbitrate,checks,investigation} from './beta-arbitrage.js?v=14';
 
 const label=row=>types[row.type];
 const names=rows=>rows.map(label).join(', ');
