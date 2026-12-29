@@ -9,7 +9,7 @@ Sélection de changements intégrés à [`main`](https://github.com/nlz-adm/tran
 - **Sauvegarde GeoJSON des embranchements** — module partagé `assets/custom-geojson.js` utilisé par la carte principale et la bêta pour préserver les branches, noms d’arrêts, correspondances et zones tarifaires dans les deux exports GeoJSON (`Exporter toutes les lignes` et `Télécharger GeoJSON`), tout en restant compatible avec les anciens fichiers `LineString`.
 - **Accessibilité clavier** — remplacement du libellé lié à l’input caché par un bouton natif `Importer GeoJSON` avec indicateur `:focus-visible` en thèmes clair et sombre ([#12](https://github.com/nlz-adm/transitlab-idf/issues/12)).
 - **Isolation et CI** — exclusion de `/beta/` du service worker racine (`sw.js`) et ajout des tests `test-custom-geojson.mjs`, `test-beta.mjs` et `test-beta-mobility.mjs` dans le workflow [CI](.github/workflows/ci.yml).
-- **Références de coûts de contexte** — ajout au registre du schéma de principe du prolongement du T10 à Clamart (tramway souterrain, approuvé en juillet 2026) et du prix de section courante aérienne de la ligne 18 (contre-expertise de 2020), convertis en euros de décembre 2025, hors réglage des barèmes ; tests `test-beta-audit9.mjs` et `test-beta-arbitrage.mjs` ajoutés à la CI.
+- **Références de coûts de contexte** — ajout au registre du schéma de principe du prolongement du T10 à Clamart (tramway souterrain, approuvé en juillet 2026) et du prix de section courante aérienne de la ligne 18 (contre-expertise de 2020), convertis en euros de décembre 2025, hors réglage des barèmes, avec contrôle dans `test-beta-audit9.mjs`.
 
 ## Décembre 2026
 
