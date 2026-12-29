@@ -27,8 +27,10 @@ export function mobility(code) {
   if(['92','93','94'].includes(dept)) return .89;
   return ['77','78','91','95'].includes(dept) ? .53 : null;
 }
-export function demand({trips,coverage,unlocated},s) {
-  if(!trips || !(coverage>=.95) || unlocated || trips.unknown) return null;
+export function demand({trips,coverage,unlocated,branched},s) {
+  // Même posture que la fréquentation par analogie : pas de scénario de
+  // demande pour un projet à branches, faute de fréquence par branche.
+  if(!trips || branched || !(coverage>=.95) || unlocated || trips.unknown) return null;
   const pool=(trips.fresh+trips.shared*s.overlap/100)*s.age/100;
   const estimate=ratio=>pool*Math.min(100,s.capture*ratio)/100+s.other;
   return {low:estimate(.5),mid:estimate(1),high:estimate(1.5)};

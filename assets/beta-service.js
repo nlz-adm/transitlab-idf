@@ -12,7 +12,7 @@ export const serviceDefaults={
   Transilien:{headwayMin:15,speedKmh:50,turnaroundMin:8,train:[14,18],depotPerTrain:5.23,
     trainNote:'rame deux niveaux de 104 à 130 m, prix récurrent'}
 };
-export function servicePlan({lengthM,mode,headwayMin,speedKmh,reservePct=15}={}) {
+export function servicePlan({lengthM,mode,headwayMin,speedKmh,reservePct=15,branches=1}={}) {
   const d=serviceDefaults[mode];
   if(!d||!(lengthM>0))return null;
   const headway=headwayMin>0?headwayMin:d.headwayMin;
@@ -25,6 +25,8 @@ export function servicePlan({lengthM,mode,headwayMin,speedKmh,reservePct=15}={})
   return {headwayMin:headway,speedKmh:speed,turnaroundMin:d.turnaroundMin,
     oneWayMin,cycleMin,inService,reserve,fleet,
     trainsPerHour:60/headway,
+    branches:Math.max(1,branches|0),
+    branchHeadwayMin:headway*Math.max(1,branches|0),
     rollingStock:[fleet*d.train[0],fleet*d.train[1]],
     depotCapacity:fleet*d.depotPerTrain,
     trainNote:d.trainNote};

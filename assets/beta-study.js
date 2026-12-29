@@ -104,7 +104,7 @@ export function analyse(request, data) {
 
 export function catchment(stops,stations,radius,lookup,communes={},extension=null,east=gridEast) {
   const distance=(a,b)=>Math.hypot((a.lng-b.lng)*east,(a.lat-b.lat)*metres);
-  const lines=new Set(), towns=new Map(), cells=new Set(), areas=new Map();
+  const lines=new Set(), towns=new Map(), cells=new Set(), areas=new Map(), interchanges=[];
   const step=75;
   let covered=0, total=0, added=0, unlocated=0;
   for(const stop of stops) {
@@ -114,7 +114,12 @@ export function catchment(stops,stations,radius,lookup,communes={},extension=nul
       towns.set(code,{code,name:paris?'Paris':iris.communeCode==='93059'?'Saint-Denis':iris.commune,...communes[code]});
     } else unlocated++;
     const close=stations.filter(st=>distance(st,stop)<=radius*2);
-    for(const st of close) if(distance(st,stop)<=250) for(const line of st.lines) if(line!==extension) lines.add(line);
+    for(const st of close) if(distance(st,stop)<=250) {
+      const others=st.lines.filter(line=>line!==extension);
+      for(const line of others) lines.add(line);
+      if(others.length)interchanges.push({stop:stop.name,station:st.name||stop.name,
+        distance:Math.round(distance(st,stop)),lines:others});
+    }
     const x=stop.lng*east/step, y=stop.lat*metres/step, r=radius/step;
     for(let i=Math.ceil(x-r);i<=x+r;i++) for(let j=Math.ceil(y-r);j<=y+r;j++) {
       const key=i+','+j;
@@ -141,6 +146,6 @@ export function catchment(stops,stations,radius,lookup,communes={},extension=nul
     total+=estimate;
     added+=estimate*extra/count;
   }
-  return {trips,stops,lines:[...lines],towns:[...towns.values()],unlocated,
+  return {trips,stops,lines:[...lines],interchanges,towns:[...towns.values()],unlocated,
     sampledAreaKm2:covered*step*step/1e6,coverage:covered/cells.size,total:covered?Math.round(total):null,added:covered?Math.round(added):null};
 }

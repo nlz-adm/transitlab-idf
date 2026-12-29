@@ -174,14 +174,17 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       add(summary,'p','Insertion précisée sur une partie des tronçons seulement : le total mixte exige une insertion par tronçon.','benchmark');
     }
     const service=servicePlan({lengthM:length*cfg.lengthFactor/100,mode,
-      headwayMin:cfg.headwayMin,speedKmh:cfg.speedKmh});
+      headwayMin:cfg.headwayMin,speedKmh:cfg.speedKmh,
+      branches:result.branched?(line.branches?.length||2):1});
     if(service)add(summary,'p','Service dimensionné à titre indicatif · intervalle de pointe '+
       service.headwayMin.toLocaleString('fr-FR')+' min ('+Math.round(service.trainsPerHour)+' rames/h/sens), vitesse commerciale '+
       service.speedKmh.toLocaleString('fr-FR')+' km/h, aller simple ≈ '+Math.round(service.oneWayMin)+' min, cycle ≈ '+
       Math.round(service.cycleMin)+' min retournements inclus. Parc : '+service.inService+' rames en ligne + '+
       service.reserve+' de réserve = '+service.fleet+' rames. Matériel roulant ≈ '+money(service.rollingStock[0])+' – '+
       money(service.rollingStock[1])+' ('+service.trainNote+'), capacité de dépôt à prévoir ≈ '+money(service.depotCapacity)+
-      '. Ordres de grandeur du registre matériel roulant et dépôts, bases de prix hétérogènes, hors coût d’infrastructure ci-dessus et hors renouvellement. Pour un prolongement, le parc réel dépend du service existant.','benchmark');
+      '. Ordres de grandeur du registre matériel roulant et dépôts, bases de prix hétérogènes, hors coût d’infrastructure ci-dessus et hors renouvellement. Pour un prolongement, le parc réel dépend du service existant.'+
+      (service.branches>1?' Projet à branches : en alternance régulière, l’intervalle par branche ressort à environ '+
+        service.branchHeadwayMin.toLocaleString('fr-FR')+' min ; le parc ci-dessus suppose la longueur totale exploitée à l’intervalle de pointe, borne haute à affiner par branche.':''),'benchmark');
     if(selected&&quoted)add(summary,'p','Devis total saisi, hors rames. Le facteur de longueur ne modifie pas ce total.'+(price.comparable?'':' Source ou périmètre à confirmer.'));
     if(selected&&!quoted){
       add(summary,'p',(local(choice)&&standard(choice)?'Barème dans la plage des trois références, prestations différentes.':!standard(choice)?'Prix modifiés à la main.':'Extrapolation hors du domaine des trois références.')+' '+money(selected.track)+' pour le linéaire + '+money(selected.platforms)+' au forfait pour '+stops.length+' arrêt(s). Ces forfaits ne ventilent pas les lots réels. Hors rames et inflation future.');

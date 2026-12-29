@@ -50,6 +50,8 @@ test('Le départ et les bifurcations ne gonflent pas la population',()=>{
 test('Les gares existantes réduisent le gain et indiquent les correspondances',()=>{
   const r=study({stations:[{...b,lines:['METRO 1','RER A']}]});
   assert.equal(r.added,0);assert.deepEqual(r.lines,['RER A']);
+  assert(r.interchanges.some(x=>x.lines.includes('RER A')&&x.distance<=250));
+  assert(advice(r).some(x=>x.includes('Correspondance possible')));
   assert(advice(r).some(x=>x.includes('redondante')));
 });
 test('Paris utilise les secteurs du PLU et les données de la ville',()=>{
@@ -172,6 +174,7 @@ test('Demande par zone, captation et absence de données',()=>{
   assert.equal(demand(input,cfg).high,600);
   assert.equal(demand({...input,coverage:.94},cfg),null);
   assert.equal(demand({...input,unlocated:1},cfg),null);
+  assert.equal(demand({...input,branched:true},cfg),null);
 });
 test('Calcul complet sur la variante de Vincennes, incluant la zone de recouvrement',()=>{
   const result=analyse({...base,stations:[{...a,lines:['METRO 1']}]},{...data,bands,water});
