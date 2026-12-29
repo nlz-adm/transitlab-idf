@@ -66,6 +66,21 @@ export function install({map,apiBase,apiReady}){
   let anchor=null;
   let generation=0,raf=0,timer,controller,offset=0,sim=false,angle=.41,requestAfter=0,visible=[],lastSecond=-1;
   let lastFrame=0,zooming=false,moving=false,expired=false,liveText='';
+  // Mesure de fluidité : durée moyenne et pire durée de dessin sur les
+  // 60 dernières frames, et rames masquées par la déduplication d'écran.
+  const frameStats={samples:[],hidden:0,painted:0};
+  function recordFrame(ms,painted,hidden){
+    frameStats.samples.push(ms);
+    if(frameStats.samples.length>60)frameStats.samples.shift();
+    frameStats.painted=painted;frameStats.hidden=hidden;
+  }
+  function frameSummary(){
+    if(!frameStats.samples.length)return '';
+    const avg=frameStats.samples.reduce((a,b)=>a+b,0)/frameStats.samples.length;
+    const worst=Math.max(...frameStats.samples);
+    return ' · dessin '+avg.toFixed(1).replace('.',',')+' ms en moyenne, pire '+worst.toFixed(1).replace('.',',')+' ms'+
+      (frameStats.hidden?' · '+frameStats.hidden+' rame(s) regroupée(s) à l’écran':'');
+  }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const time=()=>Date.now()/1000+offset;
   const text=(node,value)=>{if(node.textContent!==value)node.textContent=value};
@@ -281,7 +296,7 @@ export function install({map,apiBase,apiReady}){
       text(id('details'),current?label(current.line)+' → '+current.terminal+' · '+(current.dwell?'À quai à '+current.station+' · départ dans '+wait(current.departure,now):current.next+' dans '+wait(current.eta,now))+
         (current.live?' · PRIM':' · théorique'):'Sélectionne un point pour afficher sa destination et le prochain arrêt.');
       text(id('fresh'),live+' ajustées · '+(markers.length-live)+' théoriques · '+(done-failed)+'/'+total+' lignes'+(failed?' · '+failed+' indisponibles':'')+
-        (at&&now-at<165?' · PRIM à '+hhmm(at):' · horaires théoriques'));
+        (at&&now-at<165?' · PRIM à '+hhmm(at):' · horaires théoriques')+frameSummary());
     };
     worker.onerror=()=>{text(id('overview'),'Réseau indisponible. Rouvre le suivi.')};
     worker.postMessage({index:catalog,base:source===daily?daily:''});
@@ -373,11 +388,20 @@ export function install({map,apiBase,apiReady}){
       visible.push({...v,x,y,selected:v.trip===chosen});
     }
     visible.sort((a,b)=>Number(b.selected)-Number(a.selected)||Number(b.live)-Number(a.live));
-    const drawn=[];
+    const drawn=[],cell=z<13?37:z<15?49:25,grid=new Map();
     for(const p of visible){
-      if(drawn.some(q=>Math.hypot(p.x-q.x,p.y-q.y)<(z<13?37:z<15?49:25)))continue;
+      const gx=Math.floor(p.x/cell),gy=Math.floor(p.y/cell);
+      let close=false;
+      for(let i=-1;i<=1&&!close;i++)for(let j=-1;j<=1&&!close;j++)
+        for(const q of grid.get((gx+i)+','+(gy+j))||[])
+          if(Math.hypot(p.x-q.x,p.y-q.y)<cell){close=true;break;}
+      if(close)continue;
       drawn.push(p);
+      const key=gx+','+gy;
+      if(!grid.has(key))grid.set(key,[]);
+      grid.get(key).push(p);
     }
+    frameStats.hidden=visible.length-drawn.length;
     visible=drawn;
     const main=visible.find(v=>v.selected);
     if(main&&z>=13){
@@ -405,8 +429,7 @@ export function install({map,apiBase,apiReady}){
         ctx.beginPath();ctx.arc(0,0,size*.52,0,Math.PI*2);
         ctx.fillStyle='#ffffffab';ctx.fill();ctx.strokeStyle=live?'#01866c':'#10294277';ctx.lineWidth=2;ctx.stroke();
       }
-      ctx.shadowColor='#18283c77';ctx.shadowBlur=3;ctx.shadowOffsetY=2;
-      ctx.shadowColor='transparent';paintMini(ctx,mini,color,0,0,size,angle,.68,joints);
+      paintMini(ctx,mini,color,0,0,size,angle,.68,joints);
       if(live){
         ctx.beginPath();ctx.arc(size*.28,-size*.27,5,0,Math.PI*2);
         ctx.fillStyle='#00ae85';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
@@ -417,12 +440,13 @@ export function install({map,apiBase,apiReady}){
   function frame(t){
     if((!network&&!data)||document.hidden||box.hidden)return;
     if(!zooming&&t-lastFrame>=(moving?30:reduced.matches?1000:network?95:50)){
-      const now=time();
+      const now=time(),started=performance.now();
       if(network)drawNetwork();
       else{
         if(lastSecond!==Math.floor(now)){lastSecond=Math.floor(now);refresh(now)}
         draw(now);
       }
+      recordFrame(performance.now()-started,visible.length,network?0:frameStats.hidden);
       lastFrame=t;
     }
     raf=requestAnimationFrame(frame);

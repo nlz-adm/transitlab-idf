@@ -18,6 +18,7 @@ Sélection de changements intégrés à [`main`](https://github.com/nlz-adm/tran
 - **Insertion par tronçon éditable** — chaque tronçon peut recevoir une insertion surface, aérienne ou souterraine ; quand tous les tronçons sont précisés avec au moins deux insertions différentes, le total mixte est calculé et affiché, avec mention des insertions sans barème et des rampes de transition non chiffrées. Le choix est sauvegardé et exporté avec le dossier.
 - **Dimensionnement minimal du service** — intervalle de pointe et vitesse commerciale réglables, temps de cycle avec retournements, parc de rames avec réserve, et ordres de grandeur matériel roulant et capacité de dépôt issus du registre, affichés hors coût d’infrastructure.
 - **Correspondances et embranchements** — chaque correspondance détectée est listée avec arrêt, lignes, distance et ordre de grandeur du temps de marche, capacité des quais et coût différencié signalés comme non traités ; posture unique pour les projets à branches, fréquentation par analogie et scénario EGT non calculés, intervalle par branche affiché dans le dimensionnement.
+- **Fluidité du suivi de rames mesurée** — durée de dessin moyenne et pire durée sur 60 frames affichées dans le panneau réseau, compteur de rames regroupées à l’écran, déduplication par grille au lieu d’un balayage quadratique, suppression du `shadowBlur` mort dans la boucle de dessin.
 
 ## Décembre 2026
 
