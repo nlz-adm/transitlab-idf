@@ -6,6 +6,7 @@ import {balanceView} from './beta-balance.js?v=13';
 import {fieldPriority,groundDetail,reviewOptions} from './beta-arbitrage.js?v=13';
 import {decisionView} from './beta-arbitrage-view.js?v=13';
 import {orient,screen} from './beta-orientation.js?v=13';
+import {encodeDossier,decodeDossier,loadDossier,saveDossier} from './beta-dossier.js?v=1';
 
 const money=n=>n>=1000?(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Md€':
   n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?1:0})+' M€';
@@ -31,12 +32,16 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
   const {segments,stops,length}=result;
   const mode=line.mode, cacheKey=JSON.stringify([line.id,mode,line.extension,line.stops,line.branches]);
   const fresh=()=>({...assumptions(mode),files:{},balances:{},variant:''});
-  let cfg=preferences.get(cacheKey)||fresh();
+  const storageKey='transitlab-beta-dossier:'+cacheKey;
+  const restored=preferences.get(cacheKey)?null:loadDossier(localStorage,storageKey);
+  let cfg=preferences.get(cacheKey)||(restored?{...fresh(),...restored,
+    rates:{...fresh().rates,...restored.rates}}:fresh());
+  const persist=()=>{preferences.set(cacheKey,cfg);saveDossier(localStorage,storageKey,cfg);};
   const options=segments.map(s=>insertion(s,mode));
   const panel=add(host,'section','','simulator');
   function change(type){
     cfg.variant=type;
-    preferences.set(cacheKey,cfg);
+    persist();
     update();
   }
   const decision=decisionView({panel,add,line,result,change});
@@ -53,6 +58,33 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
   add(controls,'summary','Modifier les hypothèses');
   const form=add(controls,'form');
   form.onsubmit=e=>e.preventDefault();
+  const dossierBox=add(panel,'details','','dossier-export');
+  add(dossierBox,'summary','Dossier · sauvegarde, export et import');
+  add(dossierBox,'p','Avis, devis, bilans et hypothèses sont sauvegardés dans ce navigateur pour cette ligne. L’export JSON permet de les archiver ou de les transférer ; l’import remplace le dossier courant de la ligne.');
+  const exportButton=add(dossierBox,'button','Exporter le dossier JSON','button small');
+  exportButton.type='button';
+  exportButton.onclick=()=>{
+    const blob=new Blob([JSON.stringify(encodeDossier(cfg),null,2)],{type:'application/json'});
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(blob);
+    link.download='transitlab-dossier.json';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+  const importLabel=add(dossierBox,'label','Importer un dossier JSON');
+  const importInput=add(importLabel,'input');
+  importInput.type='file';importInput.accept='application/json,.json';
+  const dossierStatus=add(dossierBox,'p','','error');
+  dossierStatus.setAttribute('role','status');
+  importInput.onchange=async()=>{
+    try{
+      const data=decodeDossier(JSON.parse(await importInput.files[0].text()));
+      if(!data)throw Error('format');
+      cfg={...fresh(),...data,rates:{...fresh().rates,...data.rates}};
+      persist();fields();update();
+      dossierStatus.textContent='Dossier importé.';
+    }catch{dossierStatus.textContent='Fichier de dossier invalide ou version non prise en charge.';}
+  };
   const routes=add(panel,'details','','profiles');
   panel.insertBefore(routes,summary);
   add(routes,'summary','Contraintes par tronçon ('+segments.length+')');
@@ -238,13 +270,13 @@ export function scenarios({host,line,result,radius,add,map,closeMobile,overlay,r
       message.textContent='Résultats actualisés.';
       for(const [input,set] of controls) set(input.valueAsNumber);
       cfg.showEGT=toggle.checked;
-      preferences.set(cacheKey,cfg);update();
+      persist();update();
     };
     const reset=add(form,'button','Rétablir les hypothèses','button small');
     reset.type='button';
     reset.onclick=()=>{
       cfg={...fresh(),variant:cfg.variant,files:cfg.files,balances:cfg.balances};
-      preferences.set(cacheKey,cfg);fields();update();
+      persist();fields();update();
     };
   }
   update();fields();

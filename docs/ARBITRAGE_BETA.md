@@ -79,7 +79,7 @@ python tools/check-beta-buildings.py idf-260101.osm.pbf
 4. Si plusieurs variantes restent ouvertes, saisir les trois valeurs du devis et sa source. Dans **Ajuster le bilan**, renseigner l’inventaire physique et les bornes du trafic évité net. Contrôler les périmètres et références avant de confirmer leur équivalence.
 5. Répéter pour chaque insertion. Les calculs se mettent à jour sur place. Un champ vide signifie que l’information manque. Le zéro doit correspondre à un écart nul documenté.
 
-Les trois dossiers sont séparés, y compris les charges, le trafic et les émissions. Une modification du tracé ou du mode change le dossier actif. Un changement du rayon de desserte ne modifie pas les travaux. La réinitialisation du bilan porte sur l’insertion affichée. Les avis, références et hypothèses restent en mémoire dans l’onglet, hors GeoJSON. Conserver les pièces sources séparément avant de recharger. TransitLab vérifie la cohérence des valeurs et la présence de références sans pouvoir authentifier les pièces ni vérifier leur contenu.
+Les trois dossiers sont séparés, y compris les charges, le trafic et les émissions. Une modification du tracé ou du mode change le dossier actif. Un changement du rayon de desserte ne modifie pas les travaux. La réinitialisation du bilan porte sur l’insertion affichée. Les avis, références et hypothèses sont sauvegardés dans le navigateur pour la ligne concernée, hors GeoJSON, et exportables ou importables en JSON versionné depuis le panneau « Dossier ». Conserver les pièces sources séparément. TransitLab vérifie la cohérence des valeurs et la présence de références sans pouvoir authentifier les pièces ni vérifier leur contenu.
 
 ## Ce qui est connu et ce qui reste à prouver
 

@@ -14,6 +14,7 @@ Sélection de changements intégrés à [`main`](https://github.com/nlz-adm/tran
 - **Registre matériel roulant et dépôts** — nouveau document `docs/MATERIEL_ROULANT_DEPOTS.md` : prix par rame, par voiture et par place pour métro, tramway, tram-train et RER/Transilien, et références de sites de maintenance, avec règles d’usage sur les bases HT/TTC, les études et les périmètres mutualisés.
 - **Arbitrage partiel visible** — quand une variante reste à examiner, les variantes compatibles sont désormais comparées entre elles, avec les pièces manquantes nommées pour chacune et l’avertissement que ce classement ne vaut pas choix final.
 - **Échecs de couches signalés** — le worker nomme désormais les couches facultatives indisponibles pendant l’étude, relief, hydrographie, argiles, carrières, gypse, bâti, flux, réseau et mobilité, et le rapport les liste en tête des points à vérifier au lieu d’un résultat appauvri en silence.
+- **Persistance et export du dossier** — avis, devis, bilans et hypothèses de faisabilité sont sauvegardés dans le navigateur par ligne, exportables et importables en JSON versionné depuis le panneau « Dossier », au lieu d’être perdus au rechargement.
 
 ## Décembre 2026
 

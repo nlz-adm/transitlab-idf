@@ -117,7 +117,7 @@ function editFile(form,file,type,add,change) {
   field(form,'costSource','Source, périmètre et date du devis','text');
   field(form,'scope','Même service, scénario sans projet, périmètres des travaux et du carbone, date de prix et hypothèses communes vérifiés','checkbox');
   const feedback=add(form,'p');feedback.setAttribute('role','status');
-  add(form,'p','Facultatif. Ces précisions restent en mémoire dans cet onglet jusqu’au rechargement.');
+  add(form,'p','Facultatif. Ces précisions sont sauvegardées dans ce navigateur pour cette ligne et exportables en JSON.');
   form.oninput=()=>{
     file.status=status.value;
     for(const input of fields){

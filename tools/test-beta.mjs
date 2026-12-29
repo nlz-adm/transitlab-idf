@@ -5,6 +5,7 @@ import {gunzipSync} from 'node:zlib';
 import {contains,analyse,validate,levelAt} from '../assets/beta-study.js';
 import {advice} from '../assets/beta-report.js';
 import {restoreOrigin} from '../assets/beta-atelier.js';
+import {encodeDossier,decodeDossier,loadDossier,saveDossier} from '../assets/beta-dossier.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url));
 const layer=name=>JSON.parse(gunzipSync(Buffer.from(read('assets/etudes/'+name+'.txt').toString(),'base64')));
@@ -69,6 +70,28 @@ test('Les couches indisponibles sont nommées dans les points à vérifier',()=>
   assert(!advice(r).some(t=>t.includes('Couches indisponibles')));
   const degraded={...r,unavailableLayers:['relief','hydrographie']};
   assert(advice(degraded).some(t=>t.includes('relief, hydrographie')));
+});
+test('Le dossier de faisabilité se sauvegarde, s’exporte et se réimporte sans perte utile',()=>{
+  const cfg={variant:'tunnel',lengthFactor:120,spread:40,useJobs:true,
+    rates:{tunnel:[180,80],surface:[32,4]},
+    files:{tunnel:{status:'compatible',evidence:'Étude 2026',reviewed:true,low:900,mid:1000,high:1200,costSource:'Devis',scope:true,invalidQuote:true}},
+    balances:{tunnel:{horizon:30,carbonSource:'Inventaire',netVehicleKm:1e6}}};
+  const encoded=encodeDossier(cfg);
+  assert.equal(encoded.version,1);
+  assert.equal(encoded.files.tunnel.invalidQuote,undefined);
+  const decoded=decodeDossier(JSON.parse(JSON.stringify(encoded)));
+  assert.equal(decoded.variant,'tunnel');
+  assert.equal(decoded.lengthFactor,120);
+  assert.deepEqual(decoded.rates.tunnel,[180,80]);
+  assert.equal(decoded.files.tunnel.evidence,'Étude 2026');
+  assert.equal(decoded.balances.tunnel.horizon,30);
+  assert.equal(decodeDossier({version:99}),null);
+  assert.equal(decodeDossier(null),null);
+  const store=new Map();
+  const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+  assert.equal(saveDossier(storage,'ligne',cfg),true);
+  assert.equal(loadDossier(storage,'ligne').variant,'tunnel');
+  assert.equal(loadDossier(storage,'absente'),null);
 });
 test('Refus explicite des tracés vides, dégénérés ou trop grands',()=>{
   assert.throws(()=>validate({...base,paths:[]}));
