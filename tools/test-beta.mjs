@@ -64,6 +64,12 @@ test('Pas de conclusion favorable hors couverture',()=>{
   assert(Math.abs(r.lengths.unknown-r.length)<1e-6);
   assert(advice(r).some(t=>t.includes('partielle')));
 });
+test('Les couches indisponibles sont nommées dans les points à vérifier',()=>{
+  const r=study();
+  assert(!advice(r).some(t=>t.includes('Couches indisponibles')));
+  const degraded={...r,unavailableLayers:['relief','hydrographie']};
+  assert(advice(degraded).some(t=>t.includes('relief, hydrographie')));
+});
 test('Refus explicite des tracés vides, dégénérés ou trop grands',()=>{
   assert.throws(()=>validate({...base,paths:[]}));
   assert.throws(()=>study({paths:[[a,a]]}));

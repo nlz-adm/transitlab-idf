@@ -5,8 +5,9 @@ const km=m=>(m/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' km';
 const residents=n=>n===null?'n.d.':n===0?'0':n<100?'< 100':'≈ '+fmt(Math.round(n/100)*100);
 const pt=s=>[s.lat,s.lng];
 
-export function advice({commutes,stops,segments,lengths,coverage,added,total,lines,towns,unlocated}) {
+export function advice({commutes,stops,segments,lengths,coverage,added,total,lines,towns,unlocated,unavailableLayers}) {
   const tips=[];
+  if(unavailableLayers?.length)tips.push('Couches indisponibles pendant l’étude · '+unavailableLayers.join(', ')+'. Les résultats correspondants sont absents ou appauvris ; réessayer avant de comparer les variantes.');
   const near=seg=>seg.a.name+' → '+seg.b.name;
   for(const [field,label] of [['quarry','d’anciennes carrières'],['gypsum','de dissolution du gypse']]) {
     const seg=segments.find(s=>s[field]);
