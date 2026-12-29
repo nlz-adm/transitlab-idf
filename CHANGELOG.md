@@ -22,6 +22,7 @@ Sélection de changements intégrés à [`main`](https://github.com/nlz-adm/tran
 - **Échec visible et replis navigateur du suivi de rames** — message utilisateur si le module ne charge pas au lieu d’un simple avertissement console, replis pour `AbortSignal.timeout/any` et `roundRect` sur les navigateurs anciens.
 - **Accessibilité de la sélection des rames** — boutons rame précédente et suivante au clavier dans la vue réseau, détail annoncé en `role=status`, alternative textuelle du canvas de suivi.
 - **Versions d’import synchronisées** — tous les imports de modules passent en `?v=14`, fin du cache mixte entre bêta, suivi de rames et carte principale.
+- **Fusion map-core.js** — la carte principale et l’atelier bêta partagent un moteur cartographique unique paramétré par lanceur, clés de stockage distinctes conservées, service worker et suivi de rames côté principal, atelier côté bêta ; les deux correctifs bêta, arrêt en double refusé et rendu au changement de mode dessin, bénéficient aux deux pages. Environ 197 ko de duplication supprimés.
 
 ## Décembre 2026
 
