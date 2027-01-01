@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-31",
+  "snapshot": "2027-01-01",
   "lines": [
     {
       "line": "CABLE 1",
@@ -165,153 +165,153 @@
       "line": "RER A",
       "color": "FF1400",
       "file": "rer-a.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 3509
+      "first": 20816,
+      "last": 20848,
+      "count": 3093
     },
     {
       "line": "RER B",
       "color": "3C91DC",
       "file": "rer-b.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 3891
+      "first": 20816,
+      "last": 20848,
+      "count": 3532
     },
     {
       "line": "RER C",
       "color": "FFBE00",
       "file": "rer-c.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 3505
+      "first": 20816,
+      "last": 20848,
+      "count": 3170
     },
     {
       "line": "RER D",
       "color": "00643C",
       "file": "rer-d.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 3141
+      "first": 20816,
+      "last": 20848,
+      "count": 2891
     },
     {
       "line": "RER E",
       "color": "A0006E",
       "file": "rer-e.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 2926
+      "first": 20816,
+      "last": 20848,
+      "count": 2527
     },
     {
       "line": "TER BOURGOGNE FC",
       "color": "AAAAAA",
       "file": "ter-bourgogne-fc.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 376
+      "first": 20816,
+      "last": 20848,
+      "count": 353
     },
     {
       "line": "TER CENTRE VDL",
       "color": "AAAAAA",
       "file": "ter-centre-vdl.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 579
+      "first": 20816,
+      "last": 20848,
+      "count": 485
     },
     {
       "line": "TER GRAND EST",
       "color": "AAAAAA",
       "file": "ter-grand-est.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 181
+      "first": 20816,
+      "last": 20848,
+      "count": 153
     },
     {
       "line": "TER HAUTS DE FRANCE",
       "color": "AAAAAA",
       "file": "ter-hauts-de-france.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 243
+      "first": 20816,
+      "last": 20848,
+      "count": 205
     },
     {
       "line": "TER NORMANDIE",
       "color": "AAAAAA",
       "file": "ter-normandie.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 454
+      "first": 20816,
+      "last": 20848,
+      "count": 384
     },
     {
       "line": "TRAIN H",
       "color": "6E491E",
       "file": "train-h.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 2858
+      "first": 20816,
+      "last": 20848,
+      "count": 2473
     },
     {
       "line": "TRAIN J",
       "color": "D2D200",
       "file": "train-j.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 3400
+      "first": 20816,
+      "last": 20848,
+      "count": 3029
     },
     {
       "line": "TRAIN K",
       "color": "6E6E00",
       "file": "train-k.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 239
+      "first": 20816,
+      "last": 20848,
+      "count": 204
     },
     {
       "line": "TRAIN L",
       "color": "D282BE",
       "file": "train-l.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 3653
+      "first": 20816,
+      "last": 20848,
+      "count": 3624
     },
     {
       "line": "TRAIN N",
       "color": "00A092",
       "file": "train-n.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 1566
+      "first": 20816,
+      "last": 20848,
+      "count": 1334
     },
     {
       "line": "TRAIN P",
       "color": "FF5A00",
       "file": "train-p.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 1527
+      "first": 20816,
+      "last": 20848,
+      "count": 1294
     },
     {
       "line": "TRAIN R",
       "color": "FF82B4",
       "file": "train-r.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 980
+      "first": 20816,
+      "last": 20848,
+      "count": 897
     },
     {
       "line": "TRAIN U",
       "color": "A50034",
       "file": "train-u.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 624
+      "first": 20816,
+      "last": 20848,
+      "count": 592
     },
     {
       "line": "TRAIN V",
       "color": "6E6E00",
       "file": "train-v.txt",
-      "first": 20815,
-      "last": 20847,
-      "count": 451
+      "first": 20816,
+      "last": 20848,
+      "count": 384
     },
     {
       "line": "TRAM 1",
